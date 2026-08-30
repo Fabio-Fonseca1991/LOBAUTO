@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Desvio_Residual__c</fullName>
+    <description>Diferenca entre o valor real de revenda e o residual estimado.</description>
+    <formula>IF(ISBLANK(Valor_Venda_Usado__c), 0, Valor_Venda_Usado__c - Valor_Residual_Estimado__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Desvio face ao Residual</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

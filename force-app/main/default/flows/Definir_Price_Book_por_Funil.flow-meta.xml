@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Definir_Price_Book</name>
+        <label>Definir o Price Book</label>
+        <locationX>176</locationX>
+        <locationY>407</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Pricebook2Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Obter_Price_Book.Id</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Ao criar uma oportunidade, preenche a lista de preços conforme o funil: as frotas empresariais usam o Pricebook B2B Grandes Frotas, com os preços negociados para volume, e as vendas a particulares usam o Standard Price Book. Sem isto o comercial tem de escolher à mão e um engano custa margem. Só actua quando o campo vem vazio, para nunca sobrepor uma escolha deliberada.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Procura-se o price book pelo nome e não pelo Id, para o fluxo continuar a funcionar noutra org sem reescrever nada.</description>
+        <name>Nome_do_Price_Book</name>
+        <dataType>String</dataType>
+        <expression>IF({!$Record.RecordType.DeveloperName} = &quot;Frota_B2B&quot;, &quot;Pricebook B2B Grandes Frotas&quot;, &quot;Standard Price Book&quot;)</expression>
+    </formulas>
+    <interviewLabel>Definir Price Book por Funil {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Definir Price Book por Funil</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Obter_Price_Book</name>
+        <label>Obter o price book do funil</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Definir_Price_Book</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Nome_do_Price_Book</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Pricebook2</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Obter_Price_Book</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Pricebook2Id</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sorted>false</sorted>
+    <standardValue>
+        <fullName>Open - Not Contacted</fullName>
+        <default>true</default>
+        <label>Novo</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Working - Contacted</fullName>
+        <default>false</default>
+        <label>Contactado</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Test Drive Agendado</fullName>
+        <default>false</default>
+        <label>Test Drive Agendado</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Analise de Necessidades</fullName>
+        <default>false</default>
+        <label>Análise de Necessidades</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Proposta Enviada</fullName>
+        <default>false</default>
+        <label>Proposta Enviada</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Qualificado</fullName>
+        <default>false</default>
+        <label>Qualificado</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Closed - Converted</fullName>
+        <default>false</default>
+        <label>Convertido</label>
+        <converted>true</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Closed - Not Converted</fullName>
+        <default>false</default>
+        <label>Perdido</label>
+        <converted>false</converted>
+    </standardValue>
+</StandardValueSet>

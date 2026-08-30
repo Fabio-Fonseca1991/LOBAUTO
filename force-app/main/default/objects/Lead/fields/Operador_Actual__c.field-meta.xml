@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Operador_Actual__c</fullName>
+    <description>Com quem a empresa trabalha hoje. E o dado que diz se isto e uma conquista a concorrencia ou uma primeira frota.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Marca ou operador de renting actual, se existir.</inlineHelpText>
+    <label>Operador Actual</label>
+    <length>80</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

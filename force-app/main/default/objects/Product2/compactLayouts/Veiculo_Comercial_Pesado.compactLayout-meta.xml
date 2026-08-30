@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Veiculo_Comercial_Pesado</fullName>
+    <fields>Name</fields>
+    <fields>S_rie_Modelo_Mercedes__c</fields>
+    <fields>N_de_Eixos__c</fields>
+    <fields>PBT_GVWR_kg__c</fields>
+    <fields>Pre_o_de_Custo__c</fields>
+    <label>Veículo Comercial Pesado</label>
+</CompactLayout>

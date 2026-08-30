@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Segmento__c</fullName>
+    <description>O record type da viatura escrito no mesmo vocabulario do Tipo de Frota do contrato, para que os graficos de frota e de viatura usem as mesmas palavras e possam ser lidos lado a lado.</description>
+    <externalId>false</externalId>
+    <formula>CASE(RecordType.DeveloperName, &quot;Ligeiro&quot;, &quot;Ligeiros&quot;, &quot;Comercial_Ligeiro&quot;, &quot;Comerciais Ligeiros&quot;, &quot;Comercial_Pesado&quot;, &quot;Pesados&quot;, RecordType.Name)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Segmento</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BusinessProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Leads_Frotas</fullName>
+    <description>Ciclo longo de empresa: a analise de necessidades precede sempre a proposta, porque o dimensionamento da frota determina o preco.</description>
+    <isActive>true</isActive>
+    <values>
+        <fullName>Análise de Necessidades</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Contactado</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Convertido</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Novo</fullName>
+        <default>true</default>
+    </values>
+    <values>
+        <fullName>Perdido</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Proposta Enviada</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Qualificado</fullName>
+        <default>false</default>
+    </values>
+</BusinessProcess>

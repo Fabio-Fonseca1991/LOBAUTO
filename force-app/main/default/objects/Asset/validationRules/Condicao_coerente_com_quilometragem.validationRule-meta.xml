@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Condicao_coerente_com_quilometragem</fullName>
+    <active>true</active>
+    <description>Impede marcar como Novo uma viatura ja rodada, ou como Seminovo uma com mais de 15.000 km. Foi o que permitiu registar um Actros com 461.000 km como viatura nova.</description>
+    <errorConditionFormula>OR(
+  AND(
+    ISPICKVAL(Condi_o__c, &quot;Novo&quot;),
+    NOT(ISBLANK(Quilometragem__c)),
+    Quilometragem__c &gt; 1000
+  ),
+  AND(
+    ISPICKVAL(Condi_o__c, &quot;Seminovo (Demonstração)&quot;),
+    NOT(ISBLANK(Quilometragem__c)),
+    Quilometragem__c &gt; 15000
+  )
+)</errorConditionFormula>
+    <errorDisplayField>Condi_o__c</errorDisplayField>
+    <errorMessage>A condição não corresponde à quilometragem: Novo só até 1.000 km, Seminovo (Demonstração) só até 15.000 km. Acima disso a viatura é Usada.</errorMessage>
+</ValidationRule>

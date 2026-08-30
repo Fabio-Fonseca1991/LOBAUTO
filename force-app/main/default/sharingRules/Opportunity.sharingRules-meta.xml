@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Negocios_Frota_para_B2B</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Todo o funil de frotas para o comercial B2B.</description>
+        <label>Negocios de Frota para o Comercial B2B</label>
+        <sharedTo>
+            <role>Standard_B2B_User</role>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Frota B2B</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Negocios_Particulares_para_B2C</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Todo o funil de particulares para a comercial B2C.</description>
+        <label>Negocios de Particulares para o Comercial B2C</label>
+        <sharedTo>
+            <role>Standard_B2C_User</role>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Venda B2C</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

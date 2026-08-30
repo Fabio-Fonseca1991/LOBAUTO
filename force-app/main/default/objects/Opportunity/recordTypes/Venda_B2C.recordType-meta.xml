@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Venda_B2C</fullName>
+    <active>true</active>
+    <businessProcess>Venda_B2C</businessProcess>
+    <description>Venda directa a consumidor final (Person Account).</description>
+    <label>Venda B2C</label>
+    <picklistValues>
+        <picklist>DeliveryInstallationStatus__c</picklist>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yet to begin</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ForecastCategoryName</picklist>
+        <values>
+            <fullName>Best Case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Omitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pipeline</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>LeadSource</picklist>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phone Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchased List</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Web</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Modalidade_de_Financiamento__c</picklist>
+        <values>
+            <fullName>Credito automovel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Leasing pessoal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pronto pagamento</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Renting</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Motivo_de_Perda__c</picklist>
+        <values>
+            <fullName>Adiou a decisao</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Condicoes de financiamento</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Escolheu concorrente</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prazo de entrega</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Preco</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sem resposta do cliente</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Viatura indisponivel</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Processo_de_Decisao__c</picklist>
+        <values>
+            <fullName>Administracao aprova</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Concurso ou consulta formal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direccao Financeira aprova</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gestor de Frota decide</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Tipo_de_Frota_Pretendido__c</picklist>
+        <values>
+            <fullName>Comerciais Ligeiros</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ligeiros</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mista</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pesados</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Existing Customer - Downgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing Customer - Replacement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing Customer - Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Customer</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

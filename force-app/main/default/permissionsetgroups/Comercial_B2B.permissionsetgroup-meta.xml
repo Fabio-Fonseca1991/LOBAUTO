@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Funcao de comercial de frotas empresariais.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Comercial B2B</label>
+    <permissionSets>B2BComercialQuotes</permissionSets>
+    <permissionSets>Gestao_de_Frotas_B2B</permissionSets>
+    <permissionSets>Vendas_Base</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

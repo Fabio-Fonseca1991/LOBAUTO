@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Modelo_de_Interesse__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Modelo do catalogo que interessa ao contacto. E uma ligacao ao catalogo e nao texto livre, para o interesse ser analisavel por modelo.</description>
+    <inlineHelpText>Escolha o modelo no catalogo, nao escreva o nome.</inlineHelpText>
+    <label>Modelo de Interesse</label>
+    <referenceTo>Product2</referenceTo>
+    <relationshipLabel>Leads Interessadas</relationshipLabel>
+    <relationshipName>Leads_Interessadas</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Lookup</type>
+</CustomField>

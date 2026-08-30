@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Venda_em_usado_completa</fullName>
+    <active>true</active>
+    <description>Quando ha data de venda em usado tem de haver valor, a venda nao pode ser anterior a entrada em stock nem estar no futuro. Protege a margem do ciclo e os dias medios ate revenda.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Data_Venda_Usado__c)),
+  OR(
+    ISBLANK(Valor_Venda_Usado__c),
+    Valor_Venda_Usado__c &lt;= 0,
+    Data_Venda_Usado__c &gt; TODAY(),
+    AND(
+      NOT(ISBLANK(Data_Entrada_Stock_Usado__c)),
+      Data_Venda_Usado__c &lt; Data_Entrada_Stock_Usado__c
+    )
+  )
+)</errorConditionFormula>
+    <errorDisplayField>Data_Venda_Usado__c</errorDisplayField>
+    <errorMessage>Venda em usado incompleta ou incoerente: indique um valor de venda positivo, com data que não esteja no futuro nem seja anterior à entrada em stock.</errorMessage>
+</ValidationRule>

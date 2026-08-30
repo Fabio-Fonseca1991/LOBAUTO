@@ -1,0 +1,16 @@
+Aviso de nivel de servico - Frota
+
+O caso abaixo aproxima-se do limite contratual de resposta de 4 horas.
+Falta aproximadamente 1 hora.
+
+Caso:        {!Case.CaseNumber}
+Assunto:     {!Case.Subject}
+Cliente:     {!Account.Name}
+Viatura:     {!Case.Asset}
+Prioridade:  {!Case.Priority}
+Aberto em:   {!Case.CreatedDate}
+
+Uma viatura pesada imobilizada representa custo directo para o cliente.
+Por favor assegure a primeira resposta antes do limite.
+
+-- Lobauto | Gestao de Pos-Venda

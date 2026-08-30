@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>WorkOrder</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <label>Ordens de Trabalho</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Subject</field>
+            <table>WorkOrder</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Status</field>
+            <table>WorkOrder</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>StartDate</field>
+            <table>WorkOrder</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Subtotal</field>
+            <table>WorkOrder</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>GrandTotal</field>
+            <table>WorkOrder</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>LineItemCount</field>
+            <table>WorkOrder</table>
+        </columns>
+        <masterLabel>Ordens de Trabalho</masterLabel>
+    </sections>
+</ReportType>

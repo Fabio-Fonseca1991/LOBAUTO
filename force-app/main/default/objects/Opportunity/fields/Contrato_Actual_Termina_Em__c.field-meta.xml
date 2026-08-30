@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contrato_Actual_Termina_Em__c</fullName>
+    <description>Quando expira o contrato de frota que a empresa tem hoje. E a melhor janela de entrada e define sozinha a data de fecho realista.</description>
+    <label>Fim do Contrato Actual</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

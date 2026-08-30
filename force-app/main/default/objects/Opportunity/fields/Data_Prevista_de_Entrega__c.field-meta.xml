@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_Prevista_de_Entrega__c</fullName>
+    <description>Data de entrega acordada no CPCV. Nao coincide com a data de fecho: o negocio fecha na assinatura, a viatura entrega-se depois.</description>
+    <label>Data Prevista de Entrega</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

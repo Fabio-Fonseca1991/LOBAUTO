@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>N_de_Viaturas__c</fullName>
+    <description>Numero de viaturas cobertas pelo contrato, contado a partir das linhas do contrato. E o denominador que falta para comparar frotas de tamanhos diferentes.</description>
+    <label>N.º de Viaturas</label>
+    <summaryForeignKey>ContractLineItem.ServiceContractId</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

@@ -1,0 +1,15 @@
+Violacao de nivel de servico - Frota
+
+O limite contratual de resposta de 4 horas foi ultrapassado neste caso.
+
+Caso:        {!Case.CaseNumber}
+Assunto:     {!Case.Subject}
+Cliente:     {!Account.Name}
+Viatura:     {!Case.Asset}
+Prioridade:  {!Case.Priority}
+Aberto em:   {!Case.CreatedDate}
+
+Esta ocorrencia fica registada no historico do contrato de servico do cliente
+e deve ser justificada na revisao mensal da frota.
+
+-- Lobauto | Gestao de Pos-Venda

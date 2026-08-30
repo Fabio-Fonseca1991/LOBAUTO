@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Leads_Empresas_para_B2B</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Da ao comercial de frotas todas as leads do funil B2B.</description>
+        <label>Leads de Empresas para o Comercial B2B</label>
+        <sharedTo>
+            <role>Standard_B2B_User</role>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Empresa B2B</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Leads_Particulares_para_B2C</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Da a comercial de particulares todas as leads do funil B2C, incluindo as que nasceram noutro dono.</description>
+        <label>Leads de Particulares para o Comercial B2C</label>
+        <sharedTo>
+            <role>Standard_B2C_User</role>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Particular B2C</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

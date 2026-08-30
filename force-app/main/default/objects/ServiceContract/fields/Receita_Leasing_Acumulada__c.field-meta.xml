@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Receita_Leasing_Acumulada__c</fullName>
+    <description>Mensalidade vezes os meses ja decorridos, limitada ao prazo do contrato. Um contrato terminado deixa de acumular.</description>
+    <formula>Valor_Mensal_Leasing__c * MIN(Meses_Decorridos__c, Term)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Receita de Leasing Acumulada</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

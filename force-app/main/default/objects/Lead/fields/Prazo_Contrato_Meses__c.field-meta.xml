@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prazo_Contrato_Meses__c</fullName>
+    <description>Duracao de contrato que a empresa procura. Alimenta o Term do contrato de servico.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Tipicamente 36, 48 ou 60 meses.</inlineHelpText>
+    <label>Prazo Pretendido (meses)</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

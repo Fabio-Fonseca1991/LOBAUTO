@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contrato_de_Servi_o__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Contrato de serviço/leasing que passa a cobrir as viaturas deste negócio quando é ganho.</description>
+    <label>Contrato de Serviço</label>
+    <referenceTo>ServiceContract</referenceTo>
+    <relationshipLabel>Negócios</relationshipLabel>
+    <relationshipName>Negocios</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fabrico_anterior_ao_contrato</fullName>
+    <active>true</active>
+    <description>A viatura tem de ser fabricada antes do inicio do contrato de frota que a cobre. Apanha datas de fabrico copiadas de outro registo.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Data_de_Fabrico__c)),
+  NOT(ISBLANK(Contrato_Frota__c)),
+  Data_de_Fabrico__c &gt; Contrato_Frota__r.StartDate
+)</errorConditionFormula>
+    <errorDisplayField>Data_de_Fabrico__c</errorDisplayField>
+    <errorMessage>A data de fabrico é posterior ao início do contrato de frota. Uma viatura não pode ser entregue antes de ser fabricada.</errorMessage>
+</ValidationRule>

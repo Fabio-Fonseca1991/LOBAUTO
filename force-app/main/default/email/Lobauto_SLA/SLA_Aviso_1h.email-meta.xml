@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>SLA Frota - aviso a 1 hora do limite</name>
+    <style>none</style>
+    <subject>[AVISO SLA] Caso {!Case.CaseNumber} - falta 1 hora para o limite de resposta</subject>
+    <type>text</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Precisao_Residual__c</fullName>
+    <description>Valor real de revenda contra o residual estimado. Acima de zero vendeu melhor do que previu. Fica a zero enquanto nao vender.</description>
+    <formula>IF(OR(Valor_Venda_Usado__c = 0, Valor_Residual_Estimado__c = 0), 0, (Valor_Venda_Usado__c / Valor_Residual_Estimado__c) - 1)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Precisao do Residual (%)</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>1</scale>
+    <trackHistory>false</trackHistory>
+    <type>Percent</type>
+</CustomField>

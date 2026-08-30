@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Ao ganhar um negócio de frota, cria uma linha de contrato por viatura, que é a forma standard de dizer que o contrato cobre aquele Asset e a base para os Entitlements de SLA.</description>
+    <environments>Default</environments>
+    <interviewLabel>Cobrir Viaturas no Contrato de Servico {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Cobrir Viaturas no Contrato de Serviço</label>
+    <loops>
+        <name>Cada_Linha</name>
+        <label>Para cada linha</label>
+        <locationX>176</locationX>
+        <locationY>407</locationY>
+        <collectionReference>Obter_Linhas</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Criar_Linha_Contrato</targetReference>
+        </nextValueConnector>
+    </loops>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Criar_Linha_Contrato</name>
+        <label>Criar linha de contrato</label>
+        <locationX>352</locationX>
+        <locationY>407</locationY>
+        <connector>
+            <targetReference>Cada_Linha</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AssetId</field>
+            <value>
+                <elementReference>Cada_Linha.Viatura__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PricebookEntryId</field>
+            <value>
+                <elementReference>Cada_Linha.PricebookEntryId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Quantity</field>
+            <value>
+                <elementReference>Cada_Linha.Quantity</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ServiceContractId</field>
+            <value>
+                <elementReference>$Record.Contrato_de_Servi_o__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>UnitPrice</field>
+            <value>
+                <elementReference>Cada_Linha.UnitPrice</elementReference>
+            </value>
+        </inputAssignments>
+        <object>ContractLineItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Obter_Linhas</name>
+        <label>Obter linhas com viatura</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Cada_Linha</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>OpportunityId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Viatura__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>OpportunityLineItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Obter_Linhas</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>1 AND 2</filterLogic>
+        <filters>
+            <field>StageName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Closed Won</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Contrato_de_Servi_o__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

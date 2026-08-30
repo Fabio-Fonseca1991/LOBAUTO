@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sorted>false</sorted>
+    <standardValue>
+        <fullName>None</fullName>
+        <default>false</default>
+        <label>None</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Mercedes-Benz Trucks</fullName>
+        <default>false</default>
+        <label>Mercedes-Benz Trucks</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Mercedes-Benz Vans</fullName>
+        <default>false</default>
+        <label>Mercedes-Benz Vans</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Mercedes-Benz Cars</fullName>
+        <default>false</default>
+        <label>Mercedes-Benz Cars</label>
+    </standardValue>
+</StandardValueSet>

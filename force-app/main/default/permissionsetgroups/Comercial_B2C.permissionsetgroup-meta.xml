@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Funcao de comercial de particulares. Sem acesso a frotas.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Comercial B2C</label>
+    <permissionSets>Particulares_B2C</permissionSets>
+    <permissionSets>Vendas_Base</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_CPCV__c</fullName>
+    <description>Data em que o contrato promessa de compra e venda foi assinado. E a partir daqui que o negocio deixa de ser uma intencao e passa a ser um compromisso com valor legal.</description>
+    <label>Data do CPCV</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Empresa_B2B</fullName>
+    <fields>Name</fields>
+    <fields>Company</fields>
+    <fields>Status</fields>
+    <fields>Dimensao_da_Frota__c</fields>
+    <fields>Tipo_de_Frota_Pretendido__c</fields>
+    <label>Empresa B2B</label>
+</CompactLayout>

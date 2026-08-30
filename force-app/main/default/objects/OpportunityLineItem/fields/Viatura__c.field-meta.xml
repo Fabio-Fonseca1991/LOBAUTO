@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Viatura__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Viatura física (Asset) que esta linha vende. Sem isto não é possível saber que VIN saiu com o negócio.</description>
+    <label>Viatura</label>
+    <referenceTo>Asset</referenceTo>
+    <relationshipLabel>Linhas de Oportunidade</relationshipLabel>
+    <relationshipName>Linhas_de_Oportunidade</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

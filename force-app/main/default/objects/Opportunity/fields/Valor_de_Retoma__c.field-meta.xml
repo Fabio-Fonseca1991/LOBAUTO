@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valor_de_Retoma__c</fullName>
+    <description>Avaliacao final da viatura entregue pelo cliente. Abate ao valor a pagar e por isso e das ultimas coisas a fechar.</description>
+    <label>Valor de Retoma</label>
+    <precision>16</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

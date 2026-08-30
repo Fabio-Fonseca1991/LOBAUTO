@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Retoma__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Assinalado na qualificacao, quando ainda so se sabe que existe viatura a entregar. O valor apura-se mais tarde, na negociacao.</description>
+    <label>Tem Viatura de Retoma</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
