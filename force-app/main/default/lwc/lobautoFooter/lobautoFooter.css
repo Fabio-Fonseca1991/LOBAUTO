@@ -1,0 +1,234 @@
+:host {
+    display: block;
+}
+
+.footer {
+    position: relative;
+    /* Cinzento metalico escuro: mais claro em cima, como chapa sob luz de topo. */
+    background: linear-gradient(180deg, var(--ft-top, #262b30) 0%, var(--ft-bottom, #171b1f) 100%);
+    color: #9aa3ab;
+    font-family:
+        'Inter',
+        -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow: hidden;
+}
+
+/* Fio metalico: brilha ao centro e apaga nas pontas. */
+.footer__edge {
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, #6b757d 50%, transparent 100%);
+}
+
+/* ================= Corpo ================= */
+.footer__body {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 56px 24px 28px;
+    display: grid;
+    grid-template-columns: 1.6fr repeat(4, 1fr);
+    gap: 40px 32px;
+}
+
+.footer__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.footer__mark {
+    color: #c8cdd2;
+    display: block;
+}
+
+.footer__emblem {
+    width: 40px;
+    height: 40px;
+    display: block;
+}
+
+.footer__lockup {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.footer__wordmark {
+    color: #f0f3f5;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.footer__subline {
+    color: #7d868e;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.footer__tagline {
+    margin: 10px 0 0;
+    max-width: 34ch;
+    color: #868f97;
+}
+
+.footer__col-title {
+    margin: 0 0 16px;
+    color: #e4e8eb;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.footer__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.footer__link {
+    color: #99a2aa;
+    text-decoration: none;
+    transition:
+        color 0.18s ease,
+        transform 0.18s ease;
+    display: inline-block;
+}
+
+.footer__link:hover,
+.footer__link:focus-visible {
+    color: #f0f3f5;
+    transform: translateX(2px);
+}
+
+.footer__link--strong {
+    color: #dfe4e8;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.footer__address {
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+}
+
+.footer__hours {
+    margin: 14px 0 0;
+    color: #79828a;
+    font-size: 13px;
+}
+
+/* ================= Silhueta da frota ================= */
+.footer__fleet {
+    color: var(--ft-fleet, #464f57);
+    /* A faixa assenta na barra legal; o -1px tapa o fio de subpixel. */
+    margin-bottom: -1px;
+}
+
+.footer__fleet-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ================= Barra legal ================= */
+.footer__legal {
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(0, 0, 0, 0.24);
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 28px;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.footer__copy {
+    margin: 0;
+    color: #79828a;
+    font-size: 13px;
+}
+
+.footer__note {
+    display: block;
+    color: #656e76;
+    font-size: 12px;
+}
+
+.footer__legal-links,
+.footer__social {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 13px;
+}
+
+.footer__social-link {
+    color: #99a2aa;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.18s ease;
+}
+
+.footer__social-link:hover,
+.footer__social-link:focus-visible {
+    color: var(--ft-accent, #00adef);
+}
+
+/* ================= Responsivo ================= */
+@media (max-width: 1024px) {
+    .footer__body {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px 28px;
+        padding: 44px 20px 32px;
+    }
+
+    .footer__brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer__body {
+        grid-template-columns: 1fr;
+    }
+
+    .footer__legal {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer__link,
+    .footer__social-link {
+        transition: none;
+    }
+
+    .footer__link:hover,
+    .footer__link:focus-visible {
+        transform: none;
+    }
+}

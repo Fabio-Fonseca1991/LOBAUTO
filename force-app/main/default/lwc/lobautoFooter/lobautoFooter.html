@@ -1,0 +1,205 @@
+<template>
+    <footer class="footer" style={footerStyle}>
+        <!-- Fio metalico no topo, a marcar o corte com a pagina. -->
+        <div class="footer__edge" aria-hidden="true"></div>
+
+        <div class="footer__body">
+            <div class="footer__brand">
+                <span class="footer__mark" aria-hidden="true">
+                    <!-- Lobo Lobauto, o mesmo simbolo do lobautoNavbar. E um
+                         desenho proprio de proposito: a estrela Mercedes-Benz e
+                         marca registada e precisa de aprovacao para uso publico. -->
+                    <svg viewBox="28 22 160 148" class="footer__emblem">
+                        <path
+                            d="M46 62 L52 26 L76 62 L86 30 L108 68 L128 74 L156 92 L180 104 L184 116 L166 122 L146 126 L152 138 L134 146 L104 154 L78 166 L40 140 L32 96 Z"
+                            fill="currentColor"
+                        />
+                    </svg>
+                </span>
+                <span class="footer__lockup">
+                    <span class="footer__wordmark">{brandName}</span>
+                    <template lwc:if={brandSubline}>
+                        <span class="footer__subline">{brandSubline}</span>
+                    </template>
+                </span>
+                <template lwc:if={tagline}>
+                    <p class="footer__tagline">{tagline}</p>
+                </template>
+            </div>
+
+            <template for:each={columns} for:item="column">
+                <nav class="footer__col" key={column.key} aria-label={column.title}>
+                    <h2 class="footer__col-title">{column.title}</h2>
+                    <ul class="footer__list">
+                        <template for:each={column.links} for:item="link">
+                            <li key={link.key}>
+                                <a
+                                    href={link.url}
+                                    class="footer__link"
+                                    data-url={link.url}
+                                    data-external={link.external}
+                                    onclick={handleLink}
+                                    >{link.label}</a
+                                >
+                            </li>
+                        </template>
+                    </ul>
+                </nav>
+            </template>
+
+            <div class="footer__col footer__col--contact">
+                <h2 class="footer__col-title">{contactTitle}</h2>
+                <address class="footer__address">
+                    <template for:each={addressBlock} for:item="row">
+                        <span class="footer__address-line" key={row.key}>{row.line}</span>
+                    </template>
+                </address>
+                <ul class="footer__list">
+                    <template lwc:if={phone}>
+                        <li><a href={phoneHref} class="footer__link footer__link--strong">{phone}</a></li>
+                    </template>
+                    <template lwc:if={email}>
+                        <li><a href={emailHref} class="footer__link">{email}</a></li>
+                    </template>
+                </ul>
+                <template lwc:if={hours}>
+                    <p class="footer__hours">{hours}</p>
+                </template>
+            </div>
+        </div>
+
+        <!-- Silhueta da frota: atravessa a largura toda e assenta na barra legal.
+             Escala com a largura porque o SVG tem width:100% e height:auto.
+
+             Cada viatura e desenhada a comecar em x=0 e depois colocada com um
+             translate, por isso mexer numa nao obriga a recalcular as outras.
+             Todas assentam na mesma linha de chao, y=190: o centro de cada roda
+             esta a 190 menos o raio. As cavas das rodas sao arcos "A r r 0 0 0"
+             no bordo inferior da carrocaria - o sweep 0 e o que faz o arco subir. -->
+        <div class="footer__fleet" aria-hidden="true">
+            <svg class="footer__fleet-svg" viewBox="0 0 2800 210" xmlns="http://www.w3.org/2000/svg">
+                <g fill="currentColor">
+                    <!-- Actros: tractor + semi-reboque -->
+                    <g transform="translate(60,0)">
+                        <path
+                            d="M0 152 L0 70 Q0 46 26 44 L180 40 Q198 39 198 56 L198 152
+                               L192 152 A 32 32 0 0 0 128 152 L90 152 A 32 32 0 0 0 26 152 Z"
+                        />
+                        <rect x="194" y="124" width="22" height="26" />
+                        <path
+                            d="M206 30 L530 30 Q538 30 538 38 L538 148
+                               L504 148 A 32 32 0 0 0 440 148 A 32 32 0 0 0 376 148 L206 148 Z"
+                        />
+                        <circle cx="58" cy="164" r="26" />
+                        <circle cx="160" cy="164" r="26" />
+                        <circle cx="408" cy="164" r="26" />
+                        <circle cx="472" cy="164" r="26" />
+                    </g>
+
+                    <!-- Sprinter: furgao alto -->
+                    <g transform="translate(690,0)">
+                        <path
+                            d="M0 170 L0 116 Q0 106 12 102 L36 96 L60 56 Q68 44 86 44 L230 44 Q244 44 244 58 L244 170
+                               L218 170 A 30 30 0 0 0 158 170 L88 170 A 30 30 0 0 0 28 170 Z"
+                        />
+                        <circle cx="58" cy="166" r="24" />
+                        <circle cx="188" cy="166" r="24" />
+                    </g>
+
+                    <!-- Atego: camiao rigido. Cabine e caixa num contorno unico,
+                         para nao haver emenda entre as duas. -->
+                    <g transform="translate(1026,0)">
+                        <path
+                            d="M0 150 L0 84 Q0 62 24 60 L96 56 L100 42 L328 42 Q336 42 336 50 L336 150
+                               L284 150 A 30 30 0 0 0 224 150 L84 150 A 30 30 0 0 0 24 150 Z"
+                        />
+                        <circle cx="54" cy="166" r="24" />
+                        <circle cx="254" cy="166" r="24" />
+                    </g>
+
+                    <!-- GLE: SUV -->
+                    <g transform="translate(1454,0)">
+                        <path
+                            d="M0 172 L0 124 Q0 112 14 108 L56 98 L86 70 Q96 60 114 60 L182 60 Q198 60 206 72
+                               L228 106 Q240 110 240 124 L240 172
+                               L216 172 A 29 29 0 0 0 158 172 L84 172 A 29 29 0 0 0 26 172 Z"
+                        />
+                        <circle cx="55" cy="167" r="23" />
+                        <circle cx="187" cy="167" r="23" />
+                    </g>
+
+                    <!-- Vito: furgao medio -->
+                    <g transform="translate(1786,0)">
+                        <path
+                            d="M0 170 L0 124 Q0 114 12 110 L34 104 L56 72 Q64 60 82 60 L196 60 Q214 60 214 76 L214 170
+                               L190 170 A 28 28 0 0 0 134 170 L78 170 A 28 28 0 0 0 22 170 Z"
+                        />
+                        <circle cx="50" cy="168" r="22" />
+                        <circle cx="162" cy="168" r="22" />
+                    </g>
+
+                    <!-- Classe E: berlina de tres volumes -->
+                    <g transform="translate(2092,0)">
+                        <path
+                            d="M0 174 L0 152 Q0 142 12 138 L50 128 L86 100 Q96 92 114 92 L170 92 Q186 92 194 100
+                               L226 128 L262 136 Q272 139 272 150 L272 174
+                               L250 174 A 27 27 0 0 0 196 174 L86 174 A 27 27 0 0 0 32 174 Z"
+                        />
+                        <circle cx="59" cy="169" r="21" />
+                        <circle cx="223" cy="169" r="21" />
+                    </g>
+
+                    <!-- Classe A: compacto com traseira inclinada -->
+                    <g transform="translate(2456,0)">
+                        <path
+                            d="M0 174 L0 150 Q0 140 12 136 L46 126 L78 98 Q88 90 106 90 L158 90 Q174 90 182 100
+                               L218 140 Q232 146 232 156 L232 174
+                               L210 174 A 26 26 0 0 0 158 174 L78 174 A 26 26 0 0 0 26 174 Z"
+                        />
+                        <circle cx="52" cy="170" r="20" />
+                        <circle cx="184" cy="170" r="20" />
+                    </g>
+                </g>
+            </svg>
+        </div>
+
+        <div class="footer__legal">
+            <p class="footer__copy">
+                {copyright}
+                <template lwc:if={legalNote}>
+                    <span class="footer__note">{legalNote}</span>
+                </template>
+            </p>
+
+            <ul class="footer__legal-links">
+                <template for:each={legal} for:item="link">
+                    <li key={link.key}>
+                        <a
+                            href={link.url}
+                            class="footer__link"
+                            data-url={link.url}
+                            data-external={link.external}
+                            onclick={handleLink}
+                            >{link.label}</a
+                        >
+                    </li>
+                </template>
+            </ul>
+
+            <ul class="footer__social">
+                <template for:each={social} for:item="link">
+                    <li key={link.key}>
+                        <a
+                            href={link.url}
+                            class="footer__social-link"
+                            data-url={link.url}
+                            data-external={link.external}
+                            onclick={handleLink}
+                            >{link.label}</a
+                        >
+                    </li>
+                </template>
+            </ul>
+        </div>
+    </footer>
+</template>

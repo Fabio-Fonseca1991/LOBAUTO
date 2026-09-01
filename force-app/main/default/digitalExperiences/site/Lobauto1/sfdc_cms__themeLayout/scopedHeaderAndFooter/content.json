@@ -92,6 +92,16 @@
                             },
                             "children": [
                                 {
+                                    "children": [
+                                        {
+                                            "attributes": {
+                                                "dxpStyle": {}
+                                            },
+                                            "definition": "c:lobautoFooter",
+                                            "id": "02d9ee17-b893-4687-978c-4182244f9054",
+                                            "type": "component"
+                                        }
+                                    ],
                                     "id": "63e89fa4-1ef8-4e6a-af10-1afc5f62cb80",
                                     "name": "footerSection",
                                     "title": "Theme Footer",

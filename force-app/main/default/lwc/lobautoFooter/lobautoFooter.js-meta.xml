@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Lobauto Footer</masterLabel>
+    <description
+    >Rodapé Lobauto em cinzento metálico escuro, com a silhueta da frota (Actros, Sprinter, Atego, GLE, Vito, Classe E, Classe A) a atravessar a largura toda.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="brandName" type="String" label="Marca — Nome" default="Lobauto" />
+            <property name="brandSubline" type="String" label="Marca — Subtítulo" default="Mercedes-Benz" />
+            <property
+                name="tagline"
+                type="String"
+                label="Marca — Frase"
+                default="Concessionário e parceiro de gestão de frotas Mercedes-Benz. Da compra ao último quilómetro."
+            />
+
+            <property name="column1Title" type="String" label="Coluna 1 — Título" default="Empresa" />
+            <property
+                name="column1Links"
+                type="String"
+                label="Coluna 1 — Links"
+                description="Um link por item, no formato &quot;Texto | destino&quot;, separados por &quot;;&quot;. Um destino que comece por http abre em separador novo."
+                default="Sobre nós | /sobre; Stands | /stand; Soluções de frota | /frotas; Trabalhar connosco | /carreiras; Notícias | /noticias"
+            />
+
+            <property name="column2Title" type="String" label="Coluna 2 — Título" default="Veículos" />
+            <property
+                name="column2Links"
+                type="String"
+                label="Coluna 2 — Links"
+                description="Mesmo formato da Coluna 1."
+                default="Modelos novos | /veiculos; Usados certificados | /veiculos?tipo=usado; Comerciais ligeiros | /veiculos?tipo=comercial; Pesados | /veiculos?tipo=pesado; Marcar test drive | /contacto"
+            />
+
+            <property name="column3Title" type="String" label="Coluna 3 — Título" default="Serviços" />
+            <property
+                name="column3Links"
+                type="String"
+                label="Coluna 3 — Links"
+                description="Mesmo formato da Coluna 1."
+                default="Manutenção e reparação | /servicos; Peças e acessórios | /pecas; Financiamento | /financiamento; Seguros | /seguros; Assistência em viagem | /assistencia"
+            />
+
+            <property name="contactTitle" type="String" label="Contactos — Título" default="Contactos" />
+            <property
+                name="addressLines"
+                type="String"
+                label="Contactos — Morada"
+                description="Uma linha da morada por item, separadas por &quot;;&quot;."
+                default="Lobauto, S.A.; Estrada Nacional 10, km 32; 2695-066 Bobadela"
+            />
+            <property name="phone" type="String" label="Contactos — Telefone" default="+351 210 000 000" />
+            <property name="email" type="String" label="Contactos — Email" default="geral@lobauto.pt" />
+            <property name="hours" type="String" label="Contactos — Horário" default="Seg-Sex 9h-19h · Sáb 9h-13h" />
+
+            <property
+                name="legalLinks"
+                type="String"
+                label="Barra legal — Links"
+                description="Mesmo formato das colunas. O Livro de Reclamações é obrigatório para empresas em Portugal."
+                default="Política de Privacidade | /privacidade; Termos e Condições | /termos; Política de Cookies | /cookies; Livro de Reclamações | https://www.livroreclamacoes.pt/inicio"
+            />
+            <property
+                name="legalNote"
+                type="String"
+                label="Barra legal — Nota"
+                description="NIPC, capital social ou outra menção legal."
+                default="NIPC 500 000 000 · Capital social 1.000.000 €"
+            />
+            <property
+                name="socialLinks"
+                type="String"
+                label="Barra legal — Redes sociais"
+                description="Mesmo formato das colunas."
+                default="LinkedIn | https://www.linkedin.com/; Instagram | https://www.instagram.com/; Facebook | https://www.facebook.com/; YouTube | https://www.youtube.com/"
+            />
+
+            <property name="surfaceTop" type="Color" label="Cor — Cinzento metálico (topo)" default="#262B30" />
+            <property name="surfaceBottom" type="Color" label="Cor — Cinzento metálico (base)" default="#171B1F" />
+            <property name="fleetColor" type="Color" label="Cor — Silhueta da frota" default="#464F57" />
+            <property name="accentColor" type="Color" label="Cor — Destaque" default="#00ADEF" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
