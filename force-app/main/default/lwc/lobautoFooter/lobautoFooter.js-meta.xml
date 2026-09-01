@@ -4,7 +4,7 @@
     <isExposed>true</isExposed>
     <masterLabel>Lobauto Footer</masterLabel>
     <description
-    >Rodapé Lobauto em cinzento metálico escuro, com a silhueta da frota (Actros, Sprinter, Atego, GLE, Vito, Classe E, Classe A) a atravessar a largura toda.</description>
+    >Rodapé Lobauto em cinzento metálico escuro, com a gama Mercedes-Benz ao entardecer como imagem de fundo, escurecida por um filtro regulável.</description>
     <targets>
         <target>lightningCommunity__Page</target>
         <target>lightningCommunity__Default</target>
@@ -81,9 +81,25 @@
                 default="LinkedIn | https://www.linkedin.com/; Instagram | https://www.instagram.com/; Facebook | https://www.facebook.com/; YouTube | https://www.youtube.com/"
             />
 
-            <property name="surfaceTop" type="Color" label="Cor — Cinzento metálico (topo)" default="#262B30" />
-            <property name="surfaceBottom" type="Color" label="Cor — Cinzento metálico (base)" default="#171B1F" />
-            <property name="fleetColor" type="Color" label="Cor — Silhueta da frota" default="#464F57" />
+            <property
+                name="backgroundImageUrl"
+                type="String"
+                label="Fundo — URL da imagem"
+                description="Em branco usa a imagem incluída (recurso estático LobautoFleetBackdrop). Pondo aqui um URL externo, esse ganha — é assim que se troca a imagem sem gastar quota do org."
+            />
+            <property
+                name="darkenAmount"
+                type="String"
+                label="Fundo — Força do filtro escuro"
+                description="De 0 (imagem crua) a 1 (filtro completo). Abaixo de 0,8 o texto começa a perder contraste."
+                default="1"
+            />
+            <property name="surfaceBottom" type="Color" label="Cor — Fundo de espera" default="#14181B" />
+
+            <!-- Obsoletas: sobraram da versao com a silhueta desenhada. Saem
+                 depois de o site ser republicado sem elas. -->
+            <property name="surfaceTop" type="Color" label="(obsoleto — ignorado)" default="#262B30" />
+            <property name="fleetColor" type="Color" label="(obsoleto — ignorado)" default="#464F57" />
             <property name="accentColor" type="Color" label="Cor — Destaque" default="#00ADEF" />
         </targetConfig>
     </targetConfigs>

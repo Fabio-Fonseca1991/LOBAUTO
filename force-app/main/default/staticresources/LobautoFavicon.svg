@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Lobauto">
+  <path d="M26 0 H174 A26 26 0 0 1 200 26 V174 A26 26 0 0 1 174 200 H26 A26 26 0 0 1 0 174 V26 A26 26 0 0 1 26 0 Z" fill="#0B0E11"/>
+  <g transform="translate(-5.45 14.5) scale(0.95)">
+    <path d="M44 60 L52 12 L74 54 L88 54 L102 12 L114 60 L114 128 L178 128 L178 168 L44 168 Z" fill="#DFE4E8"/>
+    <path d="M56 78 L78 86 L75 98 L55 90 Z" fill="#0B0E11"/>
+    <path d="M102 78 L84 86 L87 98 L103 90 Z" fill="#0B0E11"/>
+    <rect x="130" y="140" width="36" height="9" rx="4.5" fill="#00ADEF"/>
+  </g>
+</svg>

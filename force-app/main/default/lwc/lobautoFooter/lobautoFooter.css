@@ -4,8 +4,12 @@
 
 .footer {
     position: relative;
-    /* Cinzento metalico escuro: mais claro em cima, como chapa sob luz de topo. */
-    background: linear-gradient(180deg, var(--ft-top, #262b30) 0%, var(--ft-bottom, #171b1f) 100%);
+    /* Cor de espera enquanto a imagem de fundo carrega. */
+    background-color: var(--ft-bottom, #14181b);
+    /* Altura minima para a fila de viaturas caber sem ser cortada. */
+    min-height: 560px;
+    display: flex;
+    flex-direction: column;
     color: #9aa3ab;
     font-family:
         'Inter',
@@ -19,14 +23,43 @@
     overflow: hidden;
 }
 
+/* ================= Fundo ================= */
+.footer__backdrop {
+    position: absolute;
+    inset: 0;
+    background-image: var(--ft-image);
+    background-size: cover;
+    /* 62% desce o enquadramento o suficiente para a fila de viaturas assentar
+       na metade de baixo, longe das colunas de texto. */
+    background-position: center bottom;
+    background-repeat: no-repeat;
+}
+
+/* O filtro a escurecer. Bem escuro em cima, onde assenta o texto, e mais aberto
+   a meio para as viaturas se lerem. A opacidade regula o filtro todo de uma vez. */
+.footer__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(16, 19, 22, 0.96) 0%,
+        rgba(16, 19, 22, 0.92) 42%,
+        rgba(16, 19, 22, 0.68) 66%,
+        rgba(16, 19, 22, 0.5) 100%
+    );
+    opacity: var(--ft-darken, 1);
+}
+
 /* Fio metalico: brilha ao centro e apaga nas pontas. */
 .footer__edge {
+    position: relative;
     height: 1px;
     background: linear-gradient(90deg, transparent 0%, #6b757d 50%, transparent 100%);
 }
 
 /* ================= Corpo ================= */
 .footer__body {
+    position: relative;
     max-width: 1240px;
     margin: 0 auto;
     padding: 56px 24px 28px;
@@ -134,32 +167,22 @@
     font-size: 13px;
 }
 
-/* ================= Silhueta da frota ================= */
-.footer__fleet {
-    color: var(--ft-fleet, #464f57);
-    /* A faixa assenta na barra legal; o -1px tapa o fio de subpixel. */
-    margin-bottom: -1px;
-}
-
-.footer__fleet-svg {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
 /* ================= Barra legal ================= */
 .footer__legal {
     position: relative;
+    /* Empurra a barra legal para o fundo, deixando a faixa de viaturas a
+       descoberto entre ela e as colunas de texto. */
+    margin-top: auto;
     border-top: 1px solid rgba(255, 255, 255, 0.07);
-    background: rgba(0, 0, 0, 0.24);
-    padding: 18px 24px;
+    background: rgba(10, 12, 14, 0.78);
+    /* A faixa escura atravessa a largura toda, mas o conteudo fica alinhado com
+       as colunas de cima: o padding lateral cresce ate sobrar so 1240px ao meio. */
+    padding: 18px max(24px, calc((100% - 1240px) / 2));
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px 28px;
-    max-width: 1240px;
-    margin: 0 auto;
 }
 
 .footer__copy {
@@ -199,10 +222,32 @@
 
 /* ================= Responsivo ================= */
 @media (max-width: 1024px) {
+    .footer {
+        min-height: 0;
+    }
+
+    /* Em ecra estreito o rodape fica muito mais alto do que largo. Se a imagem
+       cobrisse tudo, o "cover" escalava-a pela altura e a fila de viaturas caia
+       a meio do texto - por isso passa a ocupar so uma faixa no fundo. */
+    .footer__backdrop {
+        top: auto;
+        height: 300px;
+    }
+
+    .footer__scrim {
+        background: linear-gradient(
+            180deg,
+            rgba(16, 19, 22, 0.97) 0%,
+            rgba(16, 19, 22, 0.95) 62%,
+            rgba(16, 19, 22, 0.7) 82%,
+            rgba(16, 19, 22, 0.52) 100%
+        );
+    }
+
     .footer__body {
         grid-template-columns: 1fr 1fr;
         gap: 36px 28px;
-        padding: 44px 20px 32px;
+        padding: 44px 20px 140px;
     }
 
     .footer__brand {

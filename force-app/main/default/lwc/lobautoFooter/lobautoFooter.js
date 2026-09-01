@@ -1,5 +1,6 @@
 import { LightningElement, api } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
+import fleetBackdrop from '@salesforce/resourceUrl/LobautoFleetBackdrop';
 
 // Uma mudanca de linha ou um ";" separam itens em todas as listas do rodape.
 const SEPARATOR = /[\n;]/;
@@ -36,14 +37,17 @@ function parseLinks(text, keyPrefix) {
 /**
  * Rodape do site Lobauto (Experience Cloud / LWR).
  *
- * Tem tres partes, de cima para baixo:
- *   1. o corpo - marca, tres colunas de links e o bloco de contactos;
- *   2. a silhueta da frota - uma faixa SVG que atravessa a largura toda;
- *   3. a barra legal - copyright, links obrigatorios e redes sociais.
+ * O fundo e uma fotografia da gama Mercedes-Benz ao entardecer, coberta por um
+ * filtro escuro. Sao duas camadas separadas no template - .footer__backdrop tem
+ * a imagem, .footer__scrim o filtro - para a forca do filtro se poder regular
+ * (darkenAmount) sem mexer na imagem.
  *
- * Nao le nada do org: todo o conteudo vem das propriedades configuradas no
- * Experience Builder. A silhueta e SVG inline, por isso nao gasta a quota de
- * ficheiros do org nem faz pedidos extra.
+ * Por cima do fundo ficam duas partes: o corpo, com a marca, tres colunas de
+ * links e os contactos; e a barra legal, com copyright, links obrigatorios e
+ * redes sociais.
+ *
+ * Nao le dados do org: o conteudo todo vem das propriedades configuradas no
+ * Experience Builder.
  */
 export default class LobautoFooter extends NavigationMixin(LightningElement) {
     // ---- Marca ----
@@ -96,18 +100,36 @@ Facebook | https://www.facebook.com/
 YouTube | https://www.youtube.com/`;
 
     // ---- Marca visual ----
-    // Cinzento metalico escuro: o topo e mais claro que a base, o que da a
-    // leitura de chapa metalica sob luz vinda de cima.
-    @api surfaceTop = '#262B30';
-    @api surfaceBottom = '#171B1F';
-    @api fleetColor = '#464F57';
+    // A imagem de fundo e a gama Mercedes-Benz ao entardecer. Vem do recurso
+    // estatico LobautoFleetBackdrop; pondo um URL em backgroundImageUrl, esse
+    // ganha - e assim que se troca a imagem sem mexer no org.
+    @api backgroundImageUrl = '';
+    // Quanto o filtro escurece a imagem, de 0 (imagem crua) a 1 (filtro todo).
+    // Abaixo de ~0.8 o texto do rodape comeca a perder contraste.
+    @api darkenAmount = 1;
+    @api surfaceBottom = '#14181B';
     @api accentColor = '#00ADEF';
+
+    /**
+     * As aspas e a barra invertida sao removidas do URL para nao poderem fechar
+     * o url(...) do CSS e injectar outra regra.
+     */
+    get backgroundImage() {
+        return String(this.backgroundImageUrl || fleetBackdrop).replace(/['"\\]/g, '');
+    }
+
+    // O Experience Builder devolve numeros como texto, por isso e preciso o
+    // Number(); um valor invalido volta ao filtro completo.
+    get darkenOpacity() {
+        const value = Number(this.darkenAmount);
+        return Number.isFinite(value) ? Math.min(Math.max(value, 0), 1) : 1;
+    }
 
     get footerStyle() {
         return [
-            `--ft-top:${this.surfaceTop}`,
+            `--ft-image:url('${this.backgroundImage}')`,
+            `--ft-darken:${this.darkenOpacity}`,
             `--ft-bottom:${this.surfaceBottom}`,
-            `--ft-fleet:${this.fleetColor}`,
             `--ft-accent:${this.accentColor}`
         ].join(';');
     }
@@ -171,4 +193,14 @@ YouTube | https://www.youtube.com/`;
             attributes: { url }
         });
     }
+
+    // ================= Propriedades obsoletas =================
+    // Ficaram da versao com a silhueta desenhada a mao, que a imagem de fundo
+    // substituiu. Nao sao lidas. Continuam declaradas apenas porque o Salesforce
+    // recusa remover uma design property que uma instancia publicada do site
+    // ainda refira - o deploy falha com "You can't remove the property tag(s)".
+    // Para as apagar: republicar o site e depois remove-las daqui e do
+    // js-meta.xml.
+    @api surfaceTop;
+    @api fleetColor;
 }
