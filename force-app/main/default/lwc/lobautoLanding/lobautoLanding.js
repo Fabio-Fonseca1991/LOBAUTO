@@ -1,32 +1,18 @@
 import { LightningElement, api } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 
+// Imagem usada quando a pagina nao define nenhuma. E um URL externo de
+// proposito: o org e Developer Edition e nao tem quota para guardar media.
+const DEFAULT_HERO_IMAGE = 'https://www.instyleexecutive.co.nz/wp-content/uploads/2025/08/Instyle_Executive.webp';
+
 /**
- * Hero cinematográfico da landing page Lobauto.
+ * Hero da landing page Lobauto.
  *
- * Os nomes curtos (headline, eyebrow, backgroundImageUrl, ...) são a API nova.
- * Os nomes hero* / accentColor são os que estão declarados no js-meta.xml e já
- * configurados na página Home do site, por isso continuam a funcionar como
- * fallback — é o que faz o texto atual da Home aparecer sem ter de mexer no site.
- *
- * As restantes propriedades no fundo do ficheiro sobraram da versão anterior
- * (intro, stats, split Frotas/Stand, closing). Já não fazem nada, mas o
- * Salesforce não deixa remover uma design property que esteja a ser usada por
- * uma instância publicada — saem todas assim que o site for publicado outra vez.
+ * Desenha uma seccao unica: imagem de fundo, tres linhas de texto e ate dois
+ * botoes. Todo o conteudo vem das propriedades configuradas no Experience
+ * Builder; o componente nao le dados do org.
  */
 export default class LobautoLanding extends NavigationMixin(LightningElement) {
-    // ---- API nova ----
-    @api variant = 'stand';
-    @api eyebrow = '';
-    @api headline = '';
-    @api subheadline = '';
-    @api primaryLabel = '';
-    @api primaryUrl = '';
-    @api secondaryLabel = '';
-    @api secondaryUrl = '';
-    @api backgroundImageUrl = 'https://www.instyleexecutive.co.nz/wp-content/uploads/2025/08/Instyle_Executive.webp';
-
-    // ---- Nomes do Experience Builder (usados como fallback) ----
     @api heroEyebrow = '';
     @api heroHeadline = '';
     @api heroSubheadline = '';
@@ -35,62 +21,29 @@ export default class LobautoLanding extends NavigationMixin(LightningElement) {
     @api heroPrimaryUrl = '';
     @api heroSecondaryLabel = '';
     @api heroSecondaryUrl = '';
-    @api accentColor = '#D4B07A';
+    @api accentColor = '#DFE7EE';
 
-    // ================= Valores efetivos =================
-    get resolvedEyebrow() {
-        return this.eyebrow || this.heroEyebrow || '';
-    }
-
-    get resolvedHeadline() {
-        return this.headline || this.heroHeadline || '';
-    }
-
-    get resolvedSubheadline() {
-        return this.subheadline || this.heroSubheadline || '';
-    }
-
-    get resolvedPrimaryLabel() {
-        return this.primaryLabel || this.heroPrimaryLabel || '';
-    }
-
-    get resolvedPrimaryUrl() {
-        return this.primaryUrl || this.heroPrimaryUrl || '';
-    }
-
-    get resolvedSecondaryLabel() {
-        return this.secondaryLabel || this.heroSecondaryLabel || '';
-    }
-
-    get resolvedSecondaryUrl() {
-        return this.secondaryUrl || this.heroSecondaryUrl || '';
-    }
-
+    // Um botao so aparece se tiver texto e destino.
     get hasPrimary() {
-        return !!this.resolvedPrimaryLabel && !!this.resolvedPrimaryUrl;
+        return !!this.heroPrimaryLabel && !!this.heroPrimaryUrl;
     }
 
     get hasSecondary() {
-        return !!this.resolvedSecondaryLabel && !!this.resolvedSecondaryUrl;
+        return !!this.heroSecondaryLabel && !!this.heroSecondaryUrl;
     }
 
-    connectedCallback() {
-        this.applyBrandTokens();
+    /**
+     * As aspas e a barra invertida sao removidas do URL para nao poderem fechar
+     * o url(...) do CSS e injectar outra regra.
+     */
+    get backgroundImage() {
+        const url = this.heroImageUrl || DEFAULT_HERO_IMAGE;
+        return String(url).replace(/['"\\]/g, '');
     }
 
-    applyBrandTokens() {
-        const image = this.heroImageUrl || this.backgroundImageUrl;
-        const accent = '#DFE7EE';
-        const hover = '#DFEAF8';
-
-        if (image) {
-            this.style.setProperty('--hero-bg-image', `url('${String(image).replace(/['"\\]/g, '')}')`);
-        } else {
-            this.style.removeProperty('--hero-bg-image');
-        }
-
-        this.style.setProperty('--color-accent', accent);
-        this.style.setProperty('--color-accent-hover', hover);
+    // Passa a imagem e a cor de destaque ao CSS como custom properties.
+    get heroStyle() {
+        return `--hero-bg-image:url('${this.backgroundImage}');--color-accent:${this.accentColor}`;
     }
 
     handleNav(evt) {
@@ -106,7 +59,13 @@ export default class LobautoLanding extends NavigationMixin(LightningElement) {
     }
 
     // ================= Propriedades obsoletas =================
-    // Declaradas apenas para o js-meta.xml continuar válido. Não são lidas.
+    // Sobraram da versao anterior deste componente (intro, stats, split
+    // Frotas/Stand, closing) e nao sao lidas em lado nenhum. Continuam aqui
+    // apenas porque o Salesforce recusa remover uma design property que uma
+    // instancia publicada do site ainda refira - o deploy falha com
+    // "You can't remove the property tag(s)". Para as apagar a serio:
+    //   1. Publicar o site sem elas (o home/content.json ja nao as define);
+    //   2. Apagar este bloco e as <property> correspondentes no js-meta.xml.
     @api gradientFrom;
     @api gradientTo;
     @api textColorDark;

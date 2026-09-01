@@ -1,0 +1,12 @@
+{
+    "type": "sfdc_cms__route",
+    "title": "Stand",
+    "contentBody": {
+        "activeViewId": "Stand",
+        "configurationTags": [],
+        "pageAccess": "UseParent",
+        "routeType": "custom-stand",
+        "urlPrefix": "stand"
+    },
+    "urlName": "stand"
+}

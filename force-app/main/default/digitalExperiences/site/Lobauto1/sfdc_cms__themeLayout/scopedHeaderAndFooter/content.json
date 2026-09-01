@@ -1,0 +1,118 @@
+{
+    "type": "sfdc_cms__themeLayout",
+    "title": "Scoped Header and Footer",
+    "contentBody": {
+        "component": {
+            "attributes": {
+                "hideThemeFooter": false,
+                "showThemeFooterAtBottom": true,
+                "stickyThemeHeader": false
+            },
+            "children": [
+                {
+                    "children": [
+                        {
+                            "attributes": {
+                                "backgroundImageConfig": "",
+                                "backgroundImageOverlay": "rgba(0,0,0,0)",
+                                "componentSpacerSize": "",
+                                "dxpStyle": {},
+                                "layoutDirectionDesktop": "row",
+                                "layoutDirectionMobile": "column",
+                                "layoutDirectionTablet": "column",
+                                "maxContentWidth": "",
+                                "sectionColumnGutterWidth": "",
+                                "sectionConfig": "{\"UUID\":\"311fc46e-e7a2-47d0-a8cd-cd4d985e97a3\",\"columns\":[{\"UUID\":\"9cdc4f3a-e940-4353-8958-30c9501cb69c\",\"columnName\":\"Column 1\",\"columnKey\":\"headerSection\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+                                "sectionMinHeight": "",
+                                "sectionVerticalAlign": "flex-start"
+                            },
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "attributes": {
+                                                "accentColor": "#DFE7EE",
+                                                "ctaLabel": "",
+                                                "ctaUrl": "",
+                                                "dxpStyle": {},
+                                                "enableShimmer": true,
+                                                "enableSpeedLines": true,
+                                                "gradientFrom": "#0A0A0A",
+                                                "gradientTo": "#C4C8CC",
+                                                "homeUrl": "/",
+                                                "languageOptions": "pt_PT,en_US",
+                                                "logoAltText": "Lobauto",
+                                                "logoResourceName": "",
+                                                "menuItems": "Stand | /stand; Frotas | /frotas; Modelos | /veiculos; Contacto | /contacto",
+                                                "searchPlaceholder": "Search stands, fleets, models...",
+                                                "showLanguageSelector": true,
+                                                "showSearch": true,
+                                                "shrinkOnScroll": true,
+                                                "sticky": true,
+                                                "textColorDark": "#F4F6F7",
+                                                "textColorLight": "#12161A"
+                                            },
+                                            "definition": "c:lobautoNavbar",
+                                            "id": "266961dc-276c-4850-9a4f-fb76122816e2",
+                                            "type": "component"
+                                        }
+                                    ],
+                                    "id": "9cdc4f3a-e940-4353-8958-30c9501cb69c",
+                                    "name": "headerSection",
+                                    "title": "Theme Header",
+                                    "type": "region"
+                                }
+                            ],
+                            "definition": "community_layout:section",
+                            "id": "311fc46e-e7a2-47d0-a8cd-cd4d985e97a3",
+                            "type": "component"
+                        }
+                    ],
+                    "id": "95808fa3-f951-4b50-b8fe-85302ca8eee7",
+                    "name": "header",
+                    "title": "Theme Header",
+                    "type": "region"
+                },
+                {
+                    "children": [
+                        {
+                            "attributes": {
+                                "backgroundImageConfig": "",
+                                "backgroundImageOverlay": "rgba(0,0,0,0)",
+                                "componentSpacerSize": "",
+                                "dxpStyle": {},
+                                "layoutDirectionDesktop": "row",
+                                "layoutDirectionMobile": "column",
+                                "layoutDirectionTablet": "column",
+                                "maxContentWidth": "",
+                                "sectionColumnGutterWidth": "",
+                                "sectionConfig": "{\"UUID\":\"dc435ae2-ed0a-493b-a936-78f4c4636d22\",\"columns\":[{\"UUID\":\"63e89fa4-1ef8-4e6a-af10-1afc5f62cb80\",\"columnName\":\"Column 1\",\"columnKey\":\"footerSection\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+                                "sectionMinHeight": "",
+                                "sectionVerticalAlign": "flex-start"
+                            },
+                            "children": [
+                                {
+                                    "id": "63e89fa4-1ef8-4e6a-af10-1afc5f62cb80",
+                                    "name": "footerSection",
+                                    "title": "Theme Footer",
+                                    "type": "region"
+                                }
+                            ],
+                            "definition": "community_layout:section",
+                            "id": "dc435ae2-ed0a-493b-a936-78f4c4636d22",
+                            "type": "component"
+                        }
+                    ],
+                    "id": "b7498be2-29ac-442f-937e-aa208c1d1866",
+                    "name": "footer",
+                    "title": "Theme Footer",
+                    "type": "region"
+                }
+            ],
+            "definition": "community_byo:scopedHeaderAndFooter",
+            "id": "7f23ad68-48d1-4eb6-8e0b-00282e0923a1",
+            "type": "component"
+        }
+    },
+    "urlName": "scoped-header-and-footer"
+}

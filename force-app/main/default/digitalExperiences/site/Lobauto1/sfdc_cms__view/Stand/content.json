@@ -1,0 +1,102 @@
+{
+    "type": "sfdc_cms__view",
+    "title": "Stand",
+    "contentBody": {
+        "component": {
+            "children": [
+                {
+                    "children": [
+                        {
+                            "attributes": {
+                                "backgroundImageConfig": "",
+                                "backgroundImageOverlay": "rgba(0,0,0,0)",
+                                "componentSpacerSize": "",
+                                "dxpStyle": {},
+                                "layoutDirectionDesktop": "row",
+                                "layoutDirectionMobile": "column",
+                                "layoutDirectionTablet": "column",
+                                "maxContentWidth": "",
+                                "sectionColumnGutterWidth": "",
+                                "sectionConfig": "{\"UUID\":\"1bd10b24-80f1-43cb-8b72-c83bfdebe253\",\"columns\":[{\"UUID\":\"1bedfa83-dbcd-4b10-874b-7df337cb8fe0\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":[]}]}",
+                                "sectionMinHeight": "",
+                                "sectionVerticalAlign": "flex-start"
+                            },
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "attributes": {
+                                                "accentColor": "#DFE7EE",
+                                                "catalogHeading": "Modelos disponíveis",
+                                                "columnsDesktop": 3,
+                                                "ctaLabel": "Tenho interesse",
+                                                "ctaUrlPattern": "/contacto?modelo={id}",
+                                                "detailNavigation": true,
+                                                "dxpStyle": {},
+                                                "gradientFrom": "#0A0A0A",
+                                                "gradientTo": "#C4C8CC",
+                                                "heroEyebrow": "Stand Mercedes-Benz Lobauto",
+                                                "heroHeadline": "O seu próximo Mercedes começa aqui.",
+                                                "heroPrimaryLabel": "Marcar test drive",
+                                                "heroPrimaryUrl": "/contacto",
+                                                "heroSecondaryLabel": "Simular financiamento",
+                                                "heroSecondaryUrl": "/contacto",
+                                                "heroSubheadline": "Modelos novos e usados certificados, financiamento à medida e test drive quando lhe der jeito.",
+                                                "pageSize": 9,
+                                                "showFilters": true,
+                                                "textColorDark": "#F4F6F7",
+                                                "textColorLight": "#12161A",
+                                                "variant": "stand"
+                                            },
+                                            "definition": "c:lobautoCatalogPage",
+                                            "id": "b7e1c0a2-5f01-4a2a-9f01-0a1b2c3d4e5f",
+                                            "type": "component"
+                                        }
+                                    ],
+                                    "id": "1bedfa83-dbcd-4b10-874b-7df337cb8fe0",
+                                    "name": "col1",
+                                    "title": "Column 1",
+                                    "type": "region"
+                                }
+                            ],
+                            "definition": "community_layout:section",
+                            "id": "1bd10b24-80f1-43cb-8b72-c83bfdebe253",
+                            "type": "component"
+                        }
+                    ],
+                    "id": "1398bc55-5ddb-4dae-a371-0c95d3e5daf9",
+                    "name": "content",
+                    "title": "Content",
+                    "type": "region"
+                },
+                {
+                    "children": [
+                        {
+                            "attributes": {
+                                "customHeadTags": "",
+                                "description": "",
+                                "dxpStyle": {},
+                                "pageTitle": "Stand",
+                                "recordId": "{!recordId}"
+                            },
+                            "definition": "community_builder:seoAssistant",
+                            "id": "409ce5c9-dbb1-4f23-a851-ac284076db49",
+                            "type": "component"
+                        }
+                    ],
+                    "id": "24c39141-0e0b-4a5d-8c62-edbce2c69eea",
+                    "name": "sfdcHiddenRegion",
+                    "title": "sfdcHiddenRegion",
+                    "type": "region"
+                }
+            ],
+            "definition": "community_layout:sldsFlexibleLayout",
+            "id": "9daf0903-8d70-4452-ab39-1dd51bf20f63",
+            "type": "component"
+        },
+        "dataProviders": [],
+        "themeLayoutType": "Inner",
+        "viewType": "custom-stand"
+    },
+    "urlName": "stand"
+}

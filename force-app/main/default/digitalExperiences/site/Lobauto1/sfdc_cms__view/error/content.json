@@ -1,0 +1,84 @@
+{
+    "type": "sfdc_cms__view",
+    "title": "Error",
+    "contentBody": {
+        "component": {
+            "children": [
+                {
+                    "children": [
+                        {
+                            "attributes": {
+                                "backgroundImageConfig": "",
+                                "backgroundImageOverlay": "rgba(0,0,0,0)",
+                                "componentSpacerSize": "",
+                                "dxpStyle": {},
+                                "layoutDirectionDesktop": "row",
+                                "layoutDirectionMobile": "column",
+                                "layoutDirectionTablet": "column",
+                                "maxContentWidth": "",
+                                "sectionColumnGutterWidth": "",
+                                "sectionConfig": "{\"UUID\":\"57e695a2-e697-4509-9992-ec2c50bea1d2\",\"columns\":[{\"UUID\":\"92d01407-c7e7-4155-bb2d-35319a3d02a4\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+                                "sectionMinHeight": "",
+                                "sectionVerticalAlign": "flex-start"
+                            },
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "attributes": {
+                                                "dxpStyle": {},
+                                                "imageInfos": "",
+                                                "richTextValue": "<h1 style=\"text-align: center;\">Invalid Page</h1>"
+                                            },
+                                            "definition": "community_builder:richTextEditor",
+                                            "id": "24c5dabb-18e2-4d8a-903f-7648dea58d66",
+                                            "type": "component"
+                                        }
+                                    ],
+                                    "id": "92d01407-c7e7-4155-bb2d-35319a3d02a4",
+                                    "name": "col1",
+                                    "title": "Column 1",
+                                    "type": "region"
+                                }
+                            ],
+                            "definition": "community_layout:section",
+                            "id": "57e695a2-e697-4509-9992-ec2c50bea1d2",
+                            "type": "component"
+                        }
+                    ],
+                    "id": "94503f44-cd05-451a-b359-7e03fe1f4a97",
+                    "name": "content",
+                    "title": "Content",
+                    "type": "region"
+                },
+                {
+                    "children": [
+                        {
+                            "attributes": {
+                                "customHeadTags": "",
+                                "description": "",
+                                "dxpStyle": {},
+                                "pageTitle": "Error",
+                                "recordId": "{!recordId}"
+                            },
+                            "definition": "community_builder:seoAssistant",
+                            "id": "d384c8ea-aa02-44ae-882a-cc315c4baf8e",
+                            "type": "component"
+                        }
+                    ],
+                    "id": "22683849-182c-49a6-861e-de21b9f1681d",
+                    "name": "sfdcHiddenRegion",
+                    "title": "sfdcHiddenRegion",
+                    "type": "region"
+                }
+            ],
+            "definition": "community_layout:sldsFlexibleLayout",
+            "id": "731479bd-32b2-409e-a942-732e0a37c7f4",
+            "type": "component"
+        },
+        "dataProviders": [],
+        "themeLayoutType": "Inner",
+        "viewType": "error"
+    },
+    "urlName": "error"
+}

@@ -20,7 +20,7 @@
  *
  * Guest / member access: the site's user profile or permission set needs Read on
  * Product2, field-level Read on every field selected below, and Apex class access
- * to this class - the same setup that LobautoNavigationController relies on.
+ * to this class.
  */
 public with sharing class LobautoVehicleCatalogController {
     private static final Set<String> ALL_VEHICLE_RT = new Set<String>{

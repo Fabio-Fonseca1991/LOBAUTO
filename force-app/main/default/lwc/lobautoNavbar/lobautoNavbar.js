@@ -30,13 +30,36 @@ Test drives | /area-cliente?tab=test-drives
 Favoritos | /area-cliente?tab=favoritos
 Definições | /area-cliente?tab=definicoes`;
 
+/**
+ * Barra de navegacao do site Lobauto (Experience Cloud / LWR).
+ *
+ * Vive no Theme Layout, por isso aparece em todas as paginas. Nao le nada do
+ * org tirando duas coisas: o nome e a foto do utilizador autenticado (wire
+ * getRecord) e as sugestoes da caixa de pesquisa (Apex searchVehicles). Todo o
+ * resto - menu, textos, cores, efeitos - vem das propriedades configuradas no
+ * Experience Builder.
+ *
+ * O ficheiro esta dividido em seccoes, pela ordem em que aparecem:
+ *   Lifecycle              ligar/desligar os listeners de scroll e de clique fora
+ *   Wires                  utilizador autenticado e rota atual
+ *   Menu                   transforma o texto da propriedade menuItems numa arvore
+ *   Active-link detection  decide que link fica marcado como pagina atual
+ *   Branding / style       passa as cores ao CSS como custom properties
+ *   Language               seletor de idioma opcional
+ *   Scroll effects         encolher a barra e as linhas de velocidade
+ *   Navigation helpers     um unico sitio que faz navegacao
+ *   Search + autocomplete  caixa de pesquisa com debounce
+ *   User menu              dropdown "Bem-vindo {nome}" e login/logout
+ *   Mobile drawer          menu lateral em ecra pequeno
+ *   Shared                 fechar tudo (clique fora, Escape)
+ */
 export default class LobautoNavbar extends NavigationMixin(LightningElement) {
     // ---- Design attributes (Experience Builder) ----
     @api menuItems = DEFAULT_MENU;
     @api accountMenuItems = DEFAULT_ACCOUNT_MENU;
-    // Deprecated and unused - the menu now comes from `menuItems`. Kept only
-    // because Salesforce blocks removing an in-use design property; remove it
-    // (here and in the meta) once the site has been published without it.
+    // Nao e lido: o menu vem de `menuItems`. So continua declarado porque o
+    // Salesforce recusa remover uma design property que uma instancia publicada
+    // do site ainda refira. Sai assim que o site for republicado sem ela.
     @api navigationMenuName;
     @api logoResourceName = '';
     @api logoAltText = 'Lobauto';
@@ -631,6 +654,9 @@ export default class LobautoNavbar extends NavigationMixin(LightningElement) {
         document.body.style.overflow = '';
     }
 
+    // ================= Shared =================
+    // Um unico sitio a fechar tudo, para os handlers nao terem de saber que
+    // dropdowns existem.
     closeAll() {
         this.activeMenuId = null;
         this.userMenuOpen = false;

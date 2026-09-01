@@ -1,0 +1,12 @@
+{
+    "type": "sfdc_cms__route",
+    "title": "Frota",
+    "contentBody": {
+        "activeViewId": "Frota",
+        "configurationTags": [],
+        "pageAccess": "UseParent",
+        "routeType": "custom-frota",
+        "urlPrefix": "frota"
+    },
+    "urlName": "frota"
+}

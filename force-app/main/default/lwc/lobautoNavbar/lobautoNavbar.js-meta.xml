@@ -21,8 +21,8 @@
             <property
                 name="navigationMenuName"
                 type="String"
-                label="Navigation Menu Name (deprecated — ignored)"
-                description="No longer used. The menu now comes from the Menu Items property above. Left here only because Salesforce blocks removing an in-use property; it will be deleted after the site is next published."
+                label="Navigation Menu Name (obsoleto — ignorado)"
+                description="Já não é usado: o menu vem da propriedade Menu Items acima. Só continua aqui porque o Salesforce bloqueia remover uma propriedade em uso; sai depois de republicar o site."
                 default=""
             />
             <property

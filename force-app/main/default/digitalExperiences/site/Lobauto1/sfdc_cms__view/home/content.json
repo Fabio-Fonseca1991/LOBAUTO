@@ -1,0 +1,91 @@
+{
+    "type": "sfdc_cms__view",
+    "title": "Home",
+    "contentBody": {
+        "component": {
+            "children": [
+                {
+                    "children": [
+                        {
+                            "attributes": {
+                                "backgroundImageConfig": "",
+                                "backgroundImageOverlay": "rgba(0,0,0,0)",
+                                "componentSpacerSize": "",
+                                "dxpStyle": {},
+                                "layoutDirectionDesktop": "row",
+                                "layoutDirectionMobile": "column",
+                                "layoutDirectionTablet": "column",
+                                "maxContentWidth": "",
+                                "sectionColumnGutterWidth": "",
+                                "sectionConfig": "{\"UUID\":\"4eab5556-7a98-4bf6-8cc0-2601c9cb699c\",\"columns\":[{\"UUID\":\"95fd4371-17c3-42fe-a52f-06099781594d\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+                                "sectionMinHeight": "",
+                                "sectionVerticalAlign": "flex-start"
+                            },
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "attributes": {
+                                                "accentColor": "#DFE7EE",
+                                                "dxpStyle": {},
+                                                "heroEyebrow": "Mercedes-Benz · Lobauto",
+                                                "heroHeadline": "A sua frota. A nossa pista.",
+                                                "heroImageUrl": "",
+                                                "heroPrimaryLabel": "Ver modelos",
+                                                "heroPrimaryUrl": "/veiculos",
+                                                "heroSecondaryLabel": "Falar connosco",
+                                                "heroSecondaryUrl": "/contacto",
+                                                "heroSubheadline": "Concessionário e parceiro de gestão de frotas Mercedes-Benz. Da compra ao último quilómetro."
+                                            },
+                                            "definition": "c:lobautoLanding",
+                                            "id": "fe92b9cb-e245-4c1b-be9a-e129ab7f852d",
+                                            "type": "component"
+                                        }
+                                    ],
+                                    "id": "95fd4371-17c3-42fe-a52f-06099781594d",
+                                    "name": "col1",
+                                    "title": "Column 1",
+                                    "type": "region"
+                                }
+                            ],
+                            "definition": "community_layout:section",
+                            "id": "4eab5556-7a98-4bf6-8cc0-2601c9cb699c",
+                            "type": "component"
+                        }
+                    ],
+                    "id": "25c0d179-41b5-4172-88a7-ca60b597ce53",
+                    "name": "content",
+                    "title": "Content",
+                    "type": "region"
+                },
+                {
+                    "children": [
+                        {
+                            "attributes": {
+                                "customHeadTags": "",
+                                "description": "",
+                                "dxpStyle": {},
+                                "pageTitle": "Home",
+                                "recordId": "{!recordId}"
+                            },
+                            "definition": "community_builder:seoAssistant",
+                            "id": "b226bc3c-ca91-4b63-9252-ac17c6416233",
+                            "type": "component"
+                        }
+                    ],
+                    "id": "e1a0e87e-bf63-4fd4-8953-be87ae4f0b62",
+                    "name": "sfdcHiddenRegion",
+                    "title": "sfdcHiddenRegion",
+                    "type": "region"
+                }
+            ],
+            "definition": "community_layout:sldsFlexibleLayout",
+            "id": "77b50e6f-3887-4666-89dd-7a070b9e06ec",
+            "type": "component"
+        },
+        "dataProviders": [],
+        "themeLayoutType": "Inner",
+        "viewType": "home"
+    },
+    "urlName": "home"
+}

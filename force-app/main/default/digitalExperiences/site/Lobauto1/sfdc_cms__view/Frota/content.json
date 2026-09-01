@@ -1,0 +1,102 @@
+{
+    "type": "sfdc_cms__view",
+    "title": "Frota",
+    "contentBody": {
+        "component": {
+            "children": [
+                {
+                    "children": [
+                        {
+                            "attributes": {
+                                "backgroundImageConfig": "",
+                                "backgroundImageOverlay": "rgba(0,0,0,0)",
+                                "componentSpacerSize": "",
+                                "dxpStyle": {},
+                                "layoutDirectionDesktop": "row",
+                                "layoutDirectionMobile": "column",
+                                "layoutDirectionTablet": "column",
+                                "maxContentWidth": "",
+                                "sectionColumnGutterWidth": "",
+                                "sectionConfig": "{\"UUID\":\"3d38e388-50ce-4c40-98d5-99d02f8fe8fb\",\"columns\":[{\"UUID\":\"86215843-5974-4048-af3f-7af69ad9ef16\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":[]}]}",
+                                "sectionMinHeight": "",
+                                "sectionVerticalAlign": "flex-start"
+                            },
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "attributes": {
+                                                "accentColor": "#00ADEF",
+                                                "catalogHeading": "Viaturas para frota",
+                                                "columnsDesktop": 3,
+                                                "ctaLabel": "Pedir proposta",
+                                                "ctaUrlPattern": "/contacto?modelo={id}",
+                                                "detailNavigation": true,
+                                                "dxpStyle": {},
+                                                "gradientFrom": "#0A0A0A",
+                                                "gradientTo": "#C4C8CC",
+                                                "heroEyebrow": "Gestão de frotas Mercedes-Benz",
+                                                "heroHeadline": "A frota certa. O custo certo. Sempre a rolar.",
+                                                "heroPrimaryLabel": "Pedir proposta de frota",
+                                                "heroPrimaryUrl": "/contacto",
+                                                "heroSecondaryLabel": "Falar com um gestor",
+                                                "heroSecondaryUrl": "/contacto",
+                                                "heroSubheadline": "Aquisição, manutenção, seguros e valor residual num único contrato — com viaturas ligeiras, comerciais e pesadas Mercedes-Benz.",
+                                                "pageSize": 9,
+                                                "showFilters": true,
+                                                "textColorDark": "#F4F6F7",
+                                                "textColorLight": "#12161A",
+                                                "variant": "frotas"
+                                            },
+                                            "definition": "c:lobautoCatalogPage",
+                                            "id": "5399ecab-5653-4c2e-908f-56a9d63de99f",
+                                            "type": "component"
+                                        }
+                                    ],
+                                    "id": "86215843-5974-4048-af3f-7af69ad9ef16",
+                                    "name": "col1",
+                                    "title": "Column 1",
+                                    "type": "region"
+                                }
+                            ],
+                            "definition": "community_layout:section",
+                            "id": "3d38e388-50ce-4c40-98d5-99d02f8fe8fb",
+                            "type": "component"
+                        }
+                    ],
+                    "id": "669d2fe0-46b8-4968-8bac-089aad03dc24",
+                    "name": "content",
+                    "title": "Content",
+                    "type": "region"
+                },
+                {
+                    "children": [
+                        {
+                            "attributes": {
+                                "customHeadTags": "",
+                                "description": "",
+                                "dxpStyle": {},
+                                "pageTitle": "Frota",
+                                "recordId": "{!recordId}"
+                            },
+                            "definition": "community_builder:seoAssistant",
+                            "id": "d9c06727-af2f-449f-8a15-7c3f1f0f49eb",
+                            "type": "component"
+                        }
+                    ],
+                    "id": "dd3be597-9101-4621-a635-33816ab53c2c",
+                    "name": "sfdcHiddenRegion",
+                    "title": "sfdcHiddenRegion",
+                    "type": "region"
+                }
+            ],
+            "definition": "community_layout:sldsFlexibleLayout",
+            "id": "b8f34f8c-acfd-429a-800a-736ef3fb89c8",
+            "type": "component"
+        },
+        "dataProviders": [],
+        "themeLayoutType": "Inner",
+        "viewType": "custom-frota"
+    },
+    "urlName": "frota"
+}

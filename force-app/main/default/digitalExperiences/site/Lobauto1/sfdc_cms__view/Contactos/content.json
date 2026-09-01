@@ -1,0 +1,82 @@
+{
+    "type": "sfdc_cms__view",
+    "title": "Contactos",
+    "contentBody": {
+        "component": {
+            "children": [
+                {
+                    "children": [
+                        {
+                            "attributes": {
+                                "backgroundImageConfig": "",
+                                "backgroundImageOverlay": "rgba(0,0,0,0)",
+                                "componentSpacerSize": "",
+                                "dxpStyle": {},
+                                "layoutDirectionDesktop": "row",
+                                "layoutDirectionMobile": "column",
+                                "layoutDirectionTablet": "column",
+                                "maxContentWidth": "",
+                                "sectionColumnGutterWidth": "",
+                                "sectionConfig": "{\"UUID\":\"716382ba-5c69-40ae-acb4-395bdf978272\",\"columns\":[{\"UUID\":\"89d4365f-a499-473e-8b77-fa8d85f62e1e\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":[]}]}",
+                                "sectionMinHeight": "",
+                                "sectionVerticalAlign": "flex-start"
+                            },
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "attributes": {
+                                                "dxpStyle": {}
+                                            },
+                                            "definition": "c:lobautoWebToLead",
+                                            "id": "8d661975-8dec-4d00-8f39-4433787933e3",
+                                            "type": "component"
+                                        }
+                                    ],
+                                    "id": "89d4365f-a499-473e-8b77-fa8d85f62e1e",
+                                    "name": "col1",
+                                    "title": "Column 1",
+                                    "type": "region"
+                                }
+                            ],
+                            "definition": "community_layout:section",
+                            "id": "716382ba-5c69-40ae-acb4-395bdf978272",
+                            "type": "component"
+                        }
+                    ],
+                    "id": "a8e80e45-0c07-4323-a30e-325bd84b769d",
+                    "name": "content",
+                    "title": "Content",
+                    "type": "region"
+                },
+                {
+                    "children": [
+                        {
+                            "attributes": {
+                                "customHeadTags": "",
+                                "description": "",
+                                "dxpStyle": {},
+                                "pageTitle": "Contactos",
+                                "recordId": "{!recordId}"
+                            },
+                            "definition": "community_builder:seoAssistant",
+                            "id": "798f9ee2-6a01-4091-befa-c08a7c1fc66b",
+                            "type": "component"
+                        }
+                    ],
+                    "id": "8c95541e-1238-4b21-8335-0b57a8a42dbf",
+                    "name": "sfdcHiddenRegion",
+                    "title": "sfdcHiddenRegion",
+                    "type": "region"
+                }
+            ],
+            "definition": "community_layout:sldsFlexibleLayout",
+            "id": "fd90bb7d-3b84-414a-ae28-11dcf0e18ad8",
+            "type": "component"
+        },
+        "dataProviders": [],
+        "themeLayoutType": "Inner",
+        "viewType": "custom-contactos"
+    },
+    "urlName": "contactos"
+}

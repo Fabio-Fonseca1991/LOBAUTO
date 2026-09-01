@@ -1,0 +1,103 @@
+{
+    "type": "sfdc_cms__view",
+    "title": "Register",
+    "contentBody": {
+        "component": {
+            "children": [
+                {
+                    "children": [
+                        {
+                            "attributes": {
+                                "backgroundImageConfig": "",
+                                "backgroundImageOverlay": "rgba(0,0,0,0)",
+                                "componentSpacerSize": "",
+                                "dxpStyle": {},
+                                "layoutDirectionDesktop": "row",
+                                "layoutDirectionMobile": "column",
+                                "layoutDirectionTablet": "column",
+                                "maxContentWidth": "",
+                                "sectionColumnGutterWidth": "",
+                                "sectionConfig": "{\"UUID\":\"56f83500-735e-4b50-8402-e51119ac78ec\",\"columns\":[{\"UUID\":\"3a899258-b9d7-4a88-b235-c656ef33f526\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+                                "sectionMinHeight": "",
+                                "sectionVerticalAlign": "flex-start"
+                            },
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "attributes": {
+                                                "alignment": "left",
+                                                "dxpStyle": {},
+                                                "imageInfo": "",
+                                                "imageInfoMobile": "",
+                                                "logoWidth": 250
+                                            },
+                                            "definition": "dxp_content_layout:siteLogo",
+                                            "id": "d8978e3b-9947-49ab-aeec-63ed29469fcd",
+                                            "type": "component"
+                                        },
+                                        {
+                                            "attributes": {
+                                                "cancelLinkLabel": "Already have an account?",
+                                                "confirmPasswordLabel": "Confirm Password",
+                                                "dxpStyle": {},
+                                                "emailLabel": "Email",
+                                                "firstnameLabel": "First Name",
+                                                "includePasswordField": true,
+                                                "lastnameLabel": "Last Name",
+                                                "passwordLabel": "Create Password",
+                                                "regConfirmUrl": "./CheckPasswordResetEmail",
+                                                "submitButtonLabel": "Sign Up"
+                                            },
+                                            "definition": "community_login:selfRegister",
+                                            "id": "3ccd6785-514c-4dd9-b24e-501a569663bc",
+                                            "type": "component"
+                                        }
+                                    ],
+                                    "id": "3a899258-b9d7-4a88-b235-c656ef33f526",
+                                    "name": "col1",
+                                    "title": "Column 1",
+                                    "type": "region"
+                                }
+                            ],
+                            "definition": "community_layout:section",
+                            "id": "56f83500-735e-4b50-8402-e51119ac78ec",
+                            "type": "component"
+                        }
+                    ],
+                    "id": "afc1408a-abfe-417e-8806-0f25fbd192d4",
+                    "name": "content",
+                    "title": "Content",
+                    "type": "region"
+                },
+                {
+                    "children": [
+                        {
+                            "attributes": {
+                                "customHeadTags": "",
+                                "description": "",
+                                "dxpStyle": {},
+                                "pageTitle": "Register",
+                                "recordId": "{!recordId}"
+                            },
+                            "definition": "community_builder:seoAssistant",
+                            "id": "9ff54272-3306-4bb4-912b-c3c24fd8064b",
+                            "type": "component"
+                        }
+                    ],
+                    "id": "08287334-94ac-4bfa-9b9a-3292393d178c",
+                    "name": "sfdcHiddenRegion",
+                    "title": "sfdcHiddenRegion",
+                    "type": "region"
+                }
+            ],
+            "definition": "community_layout:sldsFlexibleLayout",
+            "id": "4826a1e6-08a1-4f3c-953a-bac85bdf67ce",
+            "type": "component"
+        },
+        "dataProviders": [],
+        "themeLayoutType": "Inner",
+        "viewType": "self-register"
+    },
+    "urlName": "register"
+}
