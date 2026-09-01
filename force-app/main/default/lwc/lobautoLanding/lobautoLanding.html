@@ -1,0 +1,49 @@
+<template>
+    <section class="hero">
+        <div class="hero__bg" aria-hidden="true"></div>
+        <div class="hero__overlay" aria-hidden="true"></div>
+
+        <div class="hero__content">
+            <div class="hero__content-inner">
+                <template lwc:if={resolvedEyebrow}>
+                    <p class="hero__eyebrow">
+                        <span class="hero__eyebrow-line"></span>
+                        {resolvedEyebrow}
+                    </p>
+                </template>
+
+                <h1 class="hero__headline">{resolvedHeadline}</h1>
+
+                <template lwc:if={resolvedSubheadline}>
+                    <p class="hero__subheadline">{resolvedSubheadline}</p>
+                </template>
+
+                <div class="hero__actions">
+                    <template lwc:if={hasPrimary}>
+                        <a
+                            href={resolvedPrimaryUrl}
+                            data-url={resolvedPrimaryUrl}
+                            onclick={handleNav}
+                            class="btn btn--primary"
+                        >
+                            <span class="btn__text">{resolvedPrimaryLabel}</span>
+                            <span class="btn__icon"></span>
+                        </a>
+                    </template>
+
+                    <template lwc:if={hasSecondary}>
+                        <a
+                            href={resolvedSecondaryUrl}
+                            data-url={resolvedSecondaryUrl}
+                            onclick={handleNav}
+                            class="btn btn--secondary"
+                        >
+                            <span class="btn__text">{resolvedSecondaryLabel}</span>
+                            <span class="btn__icon"></span>
+                        </a>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>

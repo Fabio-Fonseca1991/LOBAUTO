@@ -1,0 +1,89 @@
+<template>
+    <article class="card" style={accentStyle}>
+        <div class={mediaClass}>
+            <template lwc:if={showImage}>
+                <img
+                    class="card__img"
+                    src={vehicle.imageUrl}
+                    alt={title}
+                    loading="lazy"
+                    decoding="async"
+                    onerror={handleImgError}
+                />
+            </template>
+            <template lwc:else>
+                <div class="card__placeholder" aria-hidden="true">
+                    <span class="card__shimmer"></span>
+                    <svg class="card__silhouette" viewBox="0 0 160 90" role="img">
+                        <template lwc:if={isTruck}>
+                            <path
+                                d="M8 62 L8 30 Q8 24 16 24 L38 24 Q46 24 49 33 L55 50 L55 62 Z M60 62 L60 26 L152 26 L152 62 Z"
+                            />
+                            <circle cx="28" cy="66" r="9" />
+                            <circle cx="98" cy="66" r="9" />
+                            <circle cx="128" cy="66" r="9" />
+                        </template>
+                        <template lwc:elseif={isVan}>
+                            <path
+                                d="M10 62 L10 30 Q10 22 20 22 L96 22 Q108 22 116 30 L140 40 Q150 44 150 56 L150 62 Z"
+                            />
+                            <circle cx="40" cy="66" r="10" />
+                            <circle cx="122" cy="66" r="10" />
+                        </template>
+                        <template lwc:else>
+                            <path
+                                d="M8 58 Q10 44 26 42 L46 42 Q54 26 74 24 L102 24 Q120 26 128 42 L146 44 Q154 47 154 58 L154 62 L8 62 Z"
+                            />
+                            <circle cx="44" cy="64" r="11" />
+                            <circle cx="120" cy="64" r="11" />
+                        </template>
+                    </svg>
+                    <span class="card__placeholder-label">{vehicle.modelo}</span>
+                </div>
+            </template>
+
+            <template lwc:if={vehicle.segmento}>
+                <span class="card__chip">{vehicle.segmento}</span>
+            </template>
+            <template lwc:if={vehicle.carrocaria}>
+                <span class="card__chip">{vehicle.carrocaria}</span>
+            </template>
+        </div>
+
+        <div class="card__body">
+            <h3 class="card__title">{title}</h3>
+
+            <ul class="card__specs">
+                <template for:each={specs} for:item="spec">
+                    <li key={spec.key} class="card__spec">{spec.label}</li>
+                </template>
+            </ul>
+
+            <div class="card__footer">
+                <div class="card__price">
+                    <template lwc:if={hasPrice}>
+                        <span class="card__price-label">PVP desde</span>
+                        <lightning-formatted-number
+                            value={vehicle.precoPvp}
+                            format-style="currency"
+                            currency-code="EUR"
+                            maximum-fraction-digits="0"
+                        ></lightning-formatted-number>
+                    </template>
+                    <template lwc:else>
+                        <span class="card__price-label">Sob consulta</span>
+                    </template>
+                </div>
+
+                <div class="card__actions">
+                    <template lwc:if={detailNavigation}>
+                        <a href="#" class="card__link" onclick={handleDetails}>Ver detalhes</a>
+                    </template>
+                    <template lwc:if={hasCta}>
+                        <a href={resolvedCtaUrl} class="card__cta" onclick={handleCta}>{ctaLabel}</a>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </article>
+</template>

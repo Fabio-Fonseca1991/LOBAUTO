@@ -1,0 +1,234 @@
+:host {
+    display: block;
+    /* Paleta premium em prata metálico */
+    --color-text: #f3f5f7;
+    --color-muted: #dfe7ee;
+    --color-accent: #c8cdd2;
+    --color-accent-hover: #aab1b9;
+    --color-bg-fallback: #111111;
+    font-family:
+        'Inter',
+        -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+}
+
+.hero {
+    position: relative;
+    height: 85vh;
+    min-height: 600px;
+    max-height: 900px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--color-bg-fallback);
+}
+
+/* --- Imagem e Efeito Cinematográfico --- */
+.hero__bg {
+    position: absolute;
+    inset: -5%; /* Margem extra para permitir o zoom sem cortar */
+    background-image: var(--hero-bg-image, none);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* O efeito WOW: um zoom ultra-lento que dá vida à secção */
+    animation: cinematicZoom 20s ease-out forwards;
+    z-index: 1;
+}
+
+/* O gradiente escurece o lado esquerdo (onde está o texto) e desaparece para a direita (mostrando o carro) */
+.hero__overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(17, 17, 17, 0.88) 0%, rgba(17, 17, 17, 0.64) 40%, rgba(17, 17, 17, 0) 100%),
+        linear-gradient(0deg, rgba(17, 17, 17, 0.35) 0%, rgba(17, 17, 17, 0) 30%);
+    z-index: 2;
+}
+
+/* --- Layout do Texto --- */
+.hero__content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 clamp(24px, 5vw, 80px);
+}
+
+.hero__content-inner {
+    max-width: 680px;
+}
+
+/* --- Tipografia (Entrada em Cascata) --- */
+.hero__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--color-muted);
+    margin: 0 0 24px 0;
+
+    opacity: 0;
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+}
+
+/* Linha editorial ao lado da "eyebrow" */
+.hero__eyebrow-line {
+    width: 48px;
+    height: 1px;
+    background-color: var(--color-accent);
+}
+
+.hero__headline {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 300; /* Letra fina grita "Premium" */
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    margin: 0 0 24px 0;
+
+    opacity: 0;
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+}
+
+.hero__subheadline {
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--color-muted);
+    margin: 0 0 48px 0;
+    max-width: 90%;
+
+    opacity: 0;
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+}
+
+/* --- Botões de Ação (Estilo Automóvel Executivo) --- */
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+
+    opacity: 0;
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 1s forwards;
+}
+
+.btn,
+.btn:link,
+.btn:visited,
+.btn:active,
+.btn__text {
+    color: #ffffff;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 36px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    color: #ffffff;
+    box-shadow: none;
+}
+
+.btn:hover {
+    background: linear-gradient(180deg, rgba(207, 212, 217, 0.95) 0%, rgba(146, 154, 162, 0.95) 100%);
+    border-color: rgba(255, 255, 255, 0.7);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        0 10px 28px rgba(0, 0, 0, 0.18);
+    color: #ffffff;
+    transform: translateX(4px);
+}
+
+/* Botão principal sólido */
+.btn--primary,
+.btn--primary:link,
+.btn--primary:visited,
+.btn--primary:active {
+    background: transparent;
+    color: #ffffff;
+}
+
+/* Seta animada no hover dos botões */
+.btn .btn__icon {
+    display: inline-block;
+    width: 0;
+    height: 1px;
+    background-color: currentColor;
+    margin-left: 0;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn:hover .btn__icon {
+    width: 24px;
+    margin-left: 16px;
+}
+
+/* Botão secundário em linha (Ghost) */
+.btn--secondary,
+.btn--secondary:link,
+.btn--secondary:visited,
+.btn--secondary:active {
+    background: transparent;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn--secondary:hover,
+.btn--secondary:hover:link,
+.btn--secondary:hover:visited,
+.btn--secondary:hover:active {
+    border-color: rgba(255, 255, 255, 0.7);
+    background: linear-gradient(180deg, rgba(207, 212, 217, 0.95) 0%, rgba(146, 154, 162, 0.95) 100%);
+    color: #ffffff;
+}
+
+/* --- Keyframes --- */
+@keyframes cinematicZoom {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes fadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+    .hero__bg {
+        animation: none !important;
+    }
+    .hero__eyebrow,
+    .hero__headline,
+    .hero__subheadline,
+    .hero__actions {
+        animation-duration: 0.01ms !important;
+    }
+}

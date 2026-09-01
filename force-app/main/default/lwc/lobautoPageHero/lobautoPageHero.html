@@ -1,0 +1,41 @@
+<template>
+    <section class={rootClass} style={hostStyle}>
+        <div class="hero__fx" aria-hidden="true">
+            <span class="hero__grid"></span>
+            <span class="hero__speedlines"></span>
+            <span class="hero__shimmer"></span>
+            <span class="hero__checker"></span>
+        </div>
+
+        <div class="hero__inner">
+            <span class="hero__badge">{badge}</span>
+
+            <template lwc:if={eyebrow}>
+                <p class="hero__eyebrow">{eyebrow}</p>
+            </template>
+
+            <h1 class="hero__headline">{headline}</h1>
+
+            <template lwc:if={subheadline}>
+                <p class="hero__lede">{subheadline}</p>
+            </template>
+
+            <div class="hero__cta-row">
+                <template lwc:if={hasPrimary}>
+                    <a href={primaryUrl} data-url={primaryUrl} onclick={handleNav} class="hero__btn hero__btn--primary"
+                        >{primaryLabel}</a
+                    >
+                </template>
+                <template lwc:if={hasSecondary}>
+                    <a
+                        href={secondaryUrl}
+                        data-url={secondaryUrl}
+                        onclick={handleNav}
+                        class="hero__btn hero__btn--ghost"
+                        >{secondaryLabel}</a
+                    >
+                </template>
+            </div>
+        </div>
+    </section>
+</template>

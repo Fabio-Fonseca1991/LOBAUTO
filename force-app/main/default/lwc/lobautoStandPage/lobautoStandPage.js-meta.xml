@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Lobauto Stand Page</masterLabel>
+    <description
+    >Turn-key Stand page: sporty B2C banner + vehicle grid pre-filtered to passenger cars. Drop on the /stand page.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="heroEyebrow" type="String" label="Hero — Eyebrow" default="Stand Mercedes-Benz Lobauto" />
+            <property
+                name="heroHeadline"
+                type="String"
+                label="Hero — Headline"
+                default="O seu próximo Mercedes começa aqui."
+            />
+            <property
+                name="heroSubheadline"
+                type="String"
+                label="Hero — Subheadline"
+                default="Modelos novos e usados certificados, financiamento à medida e test drive quando lhe der jeito."
+            />
+            <property
+                name="heroPrimaryLabel"
+                type="String"
+                label="Hero — Primary button label"
+                default="Marcar test drive"
+            />
+            <property name="heroPrimaryUrl" type="String" label="Hero — Primary button URL" default="/contacto" />
+            <property
+                name="heroSecondaryLabel"
+                type="String"
+                label="Hero — Secondary button label"
+                default="Simular financiamento"
+            />
+            <property name="heroSecondaryUrl" type="String" label="Hero — Secondary button URL" default="/contacto" />
+
+            <property name="catalogHeading" type="String" label="Grid — Heading" default="Modelos disponíveis" />
+            <property
+                name="columnsDesktop"
+                type="Integer"
+                label="Grid — Columns (desktop)"
+                default="3"
+                min="1"
+                max="6"
+            />
+            <property name="pageSize" type="Integer" label="Grid — Cards per page" default="9" min="3" max="60" />
+            <property name="showFilters" type="Boolean" label="Grid — Show sidebar filters" default="true" />
+            <property name="detailNavigation" type="Boolean" label="Grid — Enable 'Ver detalhes' link" default="true" />
+            <property name="ctaLabel" type="String" label="Grid — Card CTA label" default="Tenho interesse" />
+            <property name="ctaUrlPattern" type="String" label="Grid — Card CTA URL" default="/contacto?modelo={id}" />
+
+            <property name="gradientFrom" type="Color" label="Brand — Gradient start" default="#0A0A0A" />
+            <property name="gradientTo" type="Color" label="Brand — Gradient end" default="#C4C8CC" />
+            <property name="accentColor" type="Color" label="Brand — Accent color" default="#00ADEF" />
+            <property name="textColorDark" type="Color" label="Brand — Text on dark" default="#F4F6F7" />
+            <property name="textColorLight" type="Color" label="Brand — Text on light" default="#12161A" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

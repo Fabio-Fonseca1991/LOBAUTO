@@ -1,0 +1,94 @@
+<template>
+    <div class="filters">
+        <div class="filters__head">
+            <h2 class="filters__title">Filtros</h2>
+            <template lwc:if={hasActiveFilters}>
+                <button type="button" class="filters__clear" onclick={handleClear}>Limpar</button>
+            </template>
+        </div>
+
+        <p class="filters__count">{resultLabel}</p>
+
+        <fieldset class="filters__group">
+            <legend class="filters__legend">Preço (€)</legend>
+            <div class="filters__range">
+                <input
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    step="500"
+                    class="filters__num"
+                    data-key="priceMin"
+                    value={value.priceMin}
+                    placeholder={pricePlaceholderMin}
+                    aria-label="Preço mínimo"
+                    onchange={handleNumber}
+                />
+                <span class="filters__dash">–</span>
+                <input
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    step="500"
+                    class="filters__num"
+                    data-key="priceMax"
+                    value={value.priceMax}
+                    placeholder={pricePlaceholderMax}
+                    aria-label="Preço máximo"
+                    onchange={handleNumber}
+                />
+            </div>
+        </fieldset>
+
+        <fieldset class="filters__group">
+            <legend class="filters__legend">Potência (cv)</legend>
+            <div class="filters__range">
+                <input
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    step="10"
+                    class="filters__num"
+                    data-key="powerMin"
+                    value={value.powerMin}
+                    placeholder={powerPlaceholderMin}
+                    aria-label="Potência mínima"
+                    onchange={handleNumber}
+                />
+                <span class="filters__dash">–</span>
+                <input
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    step="10"
+                    class="filters__num"
+                    data-key="powerMax"
+                    value={value.powerMax}
+                    placeholder={powerPlaceholderMax}
+                    aria-label="Potência máxima"
+                    onchange={handleNumber}
+                />
+            </div>
+        </fieldset>
+
+        <template for:each={groups} for:item="group">
+            <fieldset key={group.key} class="filters__group">
+                <legend class="filters__legend">{group.title}</legend>
+                <div class="filters__options">
+                    <template for:each={group.items} for:item="item">
+                        <label key={item.key} class="filters__option">
+                            <input
+                                type="checkbox"
+                                data-field={item.field}
+                                data-value={item.value}
+                                checked={item.checked}
+                                onchange={handleCheckbox}
+                            />
+                            <span>{item.label}</span>
+                        </label>
+                    </template>
+                </div>
+            </fieldset>
+        </template>
+    </div>
+</template>

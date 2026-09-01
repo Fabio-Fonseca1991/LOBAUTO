@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Lobauto Landing</masterLabel>
+    <description
+    >One-drop landing page for the Lobauto LWR site: kinetic Mercedes-themed hero, short company intro, animated stat counters, a Frotas / Stand split, and a closing call to action. All copy and links are configurable; no org storage is used.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <!-- Branding -->
+            <property name="gradientFrom" type="Color" label="Brand — Gradient start (left / dark)" default="#0A0A0A" />
+            <property name="gradientTo" type="Color" label="Brand — Gradient end (right / silver)" default="#C4C8CC" />
+            <property name="accentColor" type="Color" label="Brand — Accent color" default="#DFE7EE" />
+            <property name="textColorDark" type="Color" label="Brand — Text on dark" default="#F4F6F7" />
+            <property name="textColorLight" type="Color" label="Brand — Text on light" default="#12161A" />
+
+            <!-- Hero -->
+            <property name="heroEyebrow" type="String" label="Hero — Eyebrow" default="Mercedes-Benz · Lobauto" />
+            <property name="heroHeadline" type="String" label="Hero — Headline" default="A sua frota. A nossa pista." />
+            <property
+                name="heroSubheadline"
+                type="String"
+                label="Hero — Subheadline"
+                default="Concessionário e parceiro de gestão de frotas Mercedes-Benz. Da compra ao último quilómetro."
+            />
+            <property
+                name="heroImageUrl"
+                type="String"
+                label="Hero — Background image URL"
+                description="Optional external image URL (never stored in the org). Leave blank for the pure metallic gradient."
+            />
+            <property name="heroPrimaryLabel" type="String" label="Hero — Primary button label" default="Ver modelos" />
+            <property name="heroPrimaryUrl" type="String" label="Hero — Primary button URL" default="/veiculos" />
+            <property
+                name="heroSecondaryLabel"
+                type="String"
+                label="Hero — Secondary button label"
+                default="Falar connosco"
+            />
+            <property name="heroSecondaryUrl" type="String" label="Hero — Secondary button URL" default="/contacto" />
+            <property
+                name="tickerItems"
+                type="String"
+                label="Hero — Ticker (pit board)"
+                default="Classe A · CLA · Classe C · GLC 300 e · Classe E · EQE · GLE 4MATIC · Classe S · Vito · eSprinter · Actros"
+                description="Scrolling model strip under the hero. Separate items with ·, ; or |."
+            />
+
+            <!-- Intro -->
+            <property name="introEyebrow" type="String" label="Intro — Eyebrow" default="Quem somos" />
+            <property name="introHeading" type="String" label="Intro — Heading" default="Movidos por precisão" />
+            <property
+                name="introText"
+                type="String"
+                label="Intro — Paragraph"
+                default="Somos parceiros Mercedes-Benz com duas missões: colocar cada cliente ao volante do carro certo e manter as frotas empresariais sempre em movimento — com a mesma exigência de engenharia em ambas."
+            />
+
+            <!-- Stats -->
+            <property
+                name="statsItems"
+                type="String"
+                label="Stats — Items"
+                default="30+|anos de estrada;8|stands no país;1200+|viaturas sob gestão;98%|clientes que ficam"
+                description="Example figures — replace with real numbers. Format: value|label; value|label. The number counts up on scroll; any trailing + or % is kept."
+            />
+
+            <!-- Frotas / Stand -->
+            <property
+                name="segmentsHeading"
+                type="String"
+                label="Split — Heading"
+                default="Dois caminhos, a mesma exigência"
+            />
+            <property name="fleetLabel" type="String" label="Split — Fleet title" default="Frotas" />
+            <property
+                name="fleetText"
+                type="String"
+                label="Split — Fleet text"
+                default="Gestão integral de frotas empresariais: aquisição, manutenção, seguros e valor residual, num único contrato."
+            />
+            <property
+                name="fleetCtaLabel"
+                type="String"
+                label="Split — Fleet button label"
+                default="Soluções de frota"
+            />
+            <property name="fleetUrl" type="String" label="Split — Fleet button URL" default="/frotas" />
+            <property name="standLabel" type="String" label="Split — Stand title" default="Stand" />
+            <property
+                name="standText"
+                type="String"
+                label="Split — Stand text"
+                default="Viaturas novas e usadas certificadas, financiamento à medida e test drive quando lhe der jeito."
+            />
+            <property
+                name="standCtaLabel"
+                type="String"
+                label="Split — Stand button label"
+                default="Explorar o stand"
+            />
+            <property name="standUrl" type="String" label="Split — Stand button URL" default="/stand" />
+
+            <!-- Closing -->
+            <property name="closingText" type="String" label="Closing — Text" default="Pronto para arrancar?" />
+            <property name="closingCtaLabel" type="String" label="Closing — Button label" default="Marcar test drive" />
+            <property name="closingCtaUrl" type="String" label="Closing — Button URL" default="/contacto" />
+
+            <!-- Motion -->
+            <property
+                name="enableMotion"
+                type="Boolean"
+                label="Enable motion effects"
+                default="true"
+                description="Master switch for parallax, shimmer, speed lines and counter animation. Users with 'reduce motion' set always get the static version."
+            />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

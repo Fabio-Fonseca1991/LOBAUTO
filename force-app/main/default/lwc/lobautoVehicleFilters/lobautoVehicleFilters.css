@@ -1,0 +1,120 @@
+:host {
+    --vc-accent: #00adef;
+    --vc-ink: #12161a;
+    --vc-muted: #5c666e;
+    --vc-line: rgba(18, 22, 26, 0.12);
+    --vc-font: 'Inter', 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+    display: block;
+    font-family: var(--vc-font);
+}
+
+.filters {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid var(--vc-line);
+    border-radius: 14px;
+}
+
+.filters__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.filters__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--vc-ink);
+}
+
+.filters__clear {
+    border: 0;
+    background: transparent;
+    color: var(--vc-accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.filters__count {
+    margin: -6px 0 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--vc-muted);
+}
+
+.filters__group {
+    border: 0;
+    border-top: 1px solid var(--vc-line);
+    margin: 0;
+    padding: 16px 0 0;
+}
+
+.filters__legend {
+    padding: 0;
+    margin-bottom: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--vc-ink);
+}
+
+.filters__range {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filters__num {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--vc-ink);
+    border: 1px solid var(--vc-line);
+    border-radius: 8px;
+    background: #fff;
+}
+
+.filters__num:focus {
+    outline: 2px solid var(--vc-accent);
+    outline-offset: 1px;
+    border-color: var(--vc-accent);
+}
+
+.filters__dash {
+    color: var(--vc-muted);
+}
+
+.filters__options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.filters__option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.86rem;
+    color: var(--vc-ink);
+    cursor: pointer;
+}
+
+.filters__option input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--vc-accent);
+    flex: 0 0 auto;
+}

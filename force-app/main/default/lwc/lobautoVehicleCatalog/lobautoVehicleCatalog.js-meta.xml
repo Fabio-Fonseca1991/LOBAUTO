@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Lobauto Vehicle Catalog</masterLabel>
+    <description
+    >Mercedes-branded vehicle grid with a sidebar filter, fed from active Product2 records. Images are external URLs so no org storage is used.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="heading" type="String" label="Heading" default="Os nossos veículos" />
+            <property
+                name="audience"
+                type="String"
+                label="Audience"
+                default="all"
+                datasource="all,b2c,fleet,Ligeiro,Comercial_Ligeiro,Comercial_Pesado"
+                description="Which vehicles to show. 'b2c' = passenger cars (Stand); 'fleet' = cars + vans + trucks (Frotas); 'all' = every vehicle; or an exact Product2 record type. Maintenance materials are always excluded."
+            />
+            <property
+                name="columnsDesktop"
+                type="Integer"
+                label="Columns (desktop)"
+                default="3"
+                min="1"
+                max="6"
+                description="Card columns on screens wider than 1024px. Narrower screens auto-fit."
+            />
+            <property
+                name="pageSize"
+                type="Integer"
+                label="Cards per page"
+                default="9"
+                min="3"
+                max="60"
+                description="How many cards to show before the 'Carregar mais' button."
+            />
+            <property name="showFilters" type="Boolean" label="Show sidebar filters" default="true" />
+            <property
+                name="defaultSort"
+                type="String"
+                label="Default sort"
+                default="name"
+                datasource="name,price-asc,price-desc,power-desc,year-desc"
+            />
+            <property
+                name="detailNavigation"
+                type="Boolean"
+                label="Enable 'Ver detalhes' link"
+                default="true"
+                description="Links each card to the Product2 record page. Requires Product2 pages to be enabled on the site."
+            />
+            <property
+                name="ctaLabel"
+                type="String"
+                label="Card CTA label"
+                default="Pedir proposta"
+                description="Leave blank (or clear the CTA URL) to hide the call-to-action button."
+            />
+            <property
+                name="ctaUrlPattern"
+                type="String"
+                label="Card CTA URL"
+                description="Relative URL for the CTA button. Use {id} and {code} as placeholders, e.g. /contacto?modelo={id}."
+            />
+            <property name="gradientFrom" type="Color" label="Header gradient start (left)" default="#0A0A0A" />
+            <property name="gradientTo" type="Color" label="Header gradient end (right)" default="#C4C8CC" />
+            <property name="accentColor" type="Color" label="Accent color" default="#00ADEF" />
+            <property name="textColorDark" type="Color" label="Header text (on dark)" default="#F4F6F7" />
+            <property name="textColorLight" type="Color" label="Header text (on silver)" default="#12161A" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

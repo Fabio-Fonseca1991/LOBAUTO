@@ -1,0 +1,371 @@
+<template>
+    <nav class={navClass} style={navStyle} role="navigation" aria-label="Navegação principal" onkeydown={handleKeydown}>
+        <!-- Metallic shimmer + speed-line overlays (decorative) -->
+        <div class="navbar__fx" aria-hidden="true">
+            <span class="navbar__shimmer"></span>
+            <span class="navbar__speedlines"></span>
+        </div>
+
+        <div class="navbar__inner">
+            <!-- Brand -->
+            <a href={homeUrl} class="navbar__brand" onclick={handleBrandClick} aria-label={logoAltText}>
+                <template lwc:if={useBuiltInMark}>
+                    <span class="navbar__mark" aria-hidden="true">
+                        <!-- Lobo Lobauto simplificado. Fills lisos de proposito: o LWC
+                             renomeia ids e parte referencias url(#gradiente). -->
+                        <svg viewBox="28 22 160 148" class="navbar__emblem">
+                            <path
+                                d="M46 62 L52 26 L76 62 L86 30 L108 68 L128 74 L156 92 L180 104 L184 116 L166 122 L146 126 L152 138 L134 146 L104 154 L78 166 L40 140 L32 96 Z"
+                                fill="currentColor"
+                            />
+                            <path d="M118 88 L136 94 L133 102 L117 96 Z" fill="#0B0E11" />
+                            <path d="M150 124 L178 117 L179 122 L152 130 Z" fill="#0B0E11" />
+                        </svg>
+                    </span>
+                </template>
+                <template lwc:else>
+                    <img src={logoUrl} alt={logoAltText} class="navbar__logo-img" />
+                </template>
+                <span class="navbar__lockup">
+                    <span class="navbar__wordmark">{logoAltText}</span>
+                    <template lwc:if={brandSubline}>
+                        <span class="navbar__subline">
+                            <svg class="navbar__star" viewBox="0 0 40 40" aria-hidden="true">
+                                <path
+                                    d="M20.0 1.0 L24.8 17.3 L36.5 29.5 L20.0 25.5 L3.5 29.5 L15.2 17.3 Z"
+                                    fill="currentColor"
+                                /></svg
+                            >{brandSubline}
+                        </span>
+                    </template>
+                </span>
+            </a>
+
+            <!-- Desktop menu -->
+            <ul class="navbar__menu" role="menubar">
+                <template for:each={topLevelItems} for:item="item">
+                    <li
+                        key={item.key}
+                        class={item.cssClass}
+                        role="none"
+                        onmouseenter={handleTopItemHover}
+                        data-id={item.id}
+                    >
+                        <a
+                            href={item.target}
+                            class="navbar__link"
+                            role="menuitem"
+                            aria-haspopup={item.hasChildren}
+                            aria-expanded={item.ariaExpanded}
+                            aria-current={item.ariaCurrent}
+                            data-id={item.id}
+                            onclick={handleTopItemClick}
+                        >
+                            <span>{item.label}</span>
+                            <template lwc:if={item.hasChildren}>
+                                <svg class="navbar__caret" viewBox="0 0 10 6" aria-hidden="true">
+                                    <path
+                                        d="M1 1l4 4 4-4"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                    />
+                                </svg>
+                            </template>
+                        </a>
+                    </li>
+                </template>
+            </ul>
+
+            <!-- Actions -->
+            <div class="navbar__actions">
+                <template lwc:if={showSearch}>
+                    <div class="navbar__searchwrap">
+                        <form class="navbar__search" role="search" onsubmit={handleSearchSubmit}>
+                            <svg class="navbar__search-icon" viewBox="0 0 20 20" aria-hidden="true">
+                                <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2" />
+                                <line
+                                    x1="13.5"
+                                    y1="13.5"
+                                    x2="18"
+                                    y2="18"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+                            <input
+                                type="search"
+                                class="navbar__search-input"
+                                placeholder={searchPlaceholder}
+                                value={searchTerm}
+                                oninput={handleSearchInput}
+                                onkeydown={handleSearchKeydown}
+                                onfocus={handleSearchFocus}
+                                onblur={handleSearchBlur}
+                                autocomplete="off"
+                                aria-label="Pesquisar viaturas"
+                            />
+                        </form>
+
+                        <template lwc:if={suggestionsOpen}>
+                            <div class="navbar__suggestions" role="listbox">
+                                <template lwc:if={isSearching}>
+                                    <p class="navbar__suggestion navbar__suggestion--info">A pesquisar…</p>
+                                </template>
+
+                                <template for:each={suggestions} for:item="s">
+                                    <button
+                                        key={s.id}
+                                        type="button"
+                                        class="navbar__suggestion"
+                                        role="option"
+                                        data-label={s.label}
+                                        onmousedown={handleSuggestionClick}
+                                    >
+                                        <span class="navbar__suggestion-title">{s.label}</span>
+                                        <template lwc:if={s.sublabel}>
+                                            <span class="navbar__suggestion-sub">{s.sublabel}</span>
+                                        </template>
+                                    </button>
+                                </template>
+
+                                <template lwc:if={hasNoSuggestions}>
+                                    <p class="navbar__suggestion navbar__suggestion--info">
+                                        Nenhuma viatura encontrada.
+                                    </p>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <template lwc:if={showLanguageSelector}>
+                    <div class="navbar__lang" role="group" aria-label="Idioma">
+                        <template for:each={languages} for:item="lang">
+                            <button
+                                key={lang.code}
+                                type="button"
+                                class={lang.cssClass}
+                                data-code={lang.code}
+                                onclick={handleLanguageChange}
+                                aria-pressed={lang.isActive}
+                            >
+                                {lang.short}
+                            </button>
+                        </template>
+                    </div>
+                </template>
+
+                <template lwc:if={hasCta}>
+                    <a href={ctaUrl} class="navbar__cta">{ctaLabel}</a>
+                </template>
+
+                <template lwc:if={isGuest}>
+                    <button type="button" class="navbar__login-link" onclick={handleLogin}>Entrar</button>
+                    <button type="button" class="navbar__cta navbar__cta--ghost" onclick={handleRegister}>
+                        Registar
+                    </button>
+                </template>
+                <template lwc:else>
+                    <div class={userMenuClass}>
+                        <button
+                            type="button"
+                            class="navbar__welcome-trigger"
+                            onclick={toggleUserMenu}
+                            aria-haspopup="true"
+                            aria-expanded={userMenuOpen}
+                        >
+                            <span class="navbar__welcome-text">{welcomeLabel}</span>
+                            <span class="navbar__welcome-avatar" aria-hidden="true">{userInitial}</span>
+                            <svg class="navbar__welcome-caret" viewBox="0 0 10 6" aria-hidden="true">
+                                <path
+                                    d="M1 1l4 4 4-4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+                        </button>
+
+                        <div class="navbar__welcome-panel" role="menu">
+                            <template lwc:if={hasUserName}
+                                ><p class="navbar__welcome-name">{userDisplayName}</p></template
+                            >
+                            <template for:each={accountItems} for:item="acc">
+                                <a
+                                    key={acc.key}
+                                    href={acc.target}
+                                    role="menuitem"
+                                    class="navbar__welcome-item"
+                                    data-url={acc.target}
+                                    onclick={handleAccountItemClick}
+                                    >{acc.label}</a
+                                >
+                            </template>
+                            <span class="navbar__welcome-sep" aria-hidden="true"></span>
+                            <button
+                                type="button"
+                                role="menuitem"
+                                class="navbar__welcome-item navbar__welcome-item--logout"
+                                onclick={handleLogout}
+                            >
+                                Terminar sessão
+                            </button>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Hamburger -->
+                <button
+                    type="button"
+                    class="navbar__hamburger"
+                    onclick={toggleMobile}
+                    aria-label="Menu"
+                    aria-expanded={mobileOpen}
+                >
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mega-menu panel (desktop) -->
+        <template lwc:if={activePanel}>
+            <div class="navbar__mega" onmouseleave={handlePanelLeave} role="region" aria-label={activePanel.label}>
+                <div class="navbar__mega-inner">
+                    <template for:each={activePanel.columns} for:item="col">
+                        <ul key={col.key} class="navbar__mega-col">
+                            <template for:each={col.items} for:item="child">
+                                <li key={child.key}>
+                                    <a
+                                        href={child.target}
+                                        class="navbar__mega-link"
+                                        data-url={child.target}
+                                        data-newtab={child.newTab}
+                                        onclick={handleChildClick}
+                                        >{child.label}</a
+                                    >
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                </div>
+            </div>
+        </template>
+    </nav>
+
+    <!-- Mobile drawer -->
+    <div class={drawerClass}>
+        <div class="navbar__drawer-backdrop" onclick={toggleMobile}></div>
+        <aside class="navbar__drawer-panel" aria-label="Navegação móvel">
+            <div class="navbar__drawer-head">
+                <span class="navbar__wordmark">{logoAltText}</span>
+                <button type="button" class="navbar__drawer-close" onclick={toggleMobile} aria-label="Fechar menu">
+                    &times;
+                </button>
+            </div>
+
+            <template lwc:if={showSearch}>
+                <form class="navbar__search navbar__search--drawer" role="search" onsubmit={handleSearchSubmit}>
+                    <svg class="navbar__search-icon" viewBox="0 0 20 20" aria-hidden="true">
+                        <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2" />
+                        <line
+                            x1="13.5"
+                            y1="13.5"
+                            x2="18"
+                            y2="18"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+                    <input
+                        type="search"
+                        class="navbar__search-input"
+                        placeholder={searchPlaceholder}
+                        value={searchTerm}
+                        oninput={handleSearchInput}
+                        onkeydown={handleSearchKeydown}
+                        autocomplete="off"
+                        aria-label="Pesquisar viaturas"
+                    />
+                </form>
+            </template>
+
+            <ul class="navbar__drawer-menu">
+                <template for:each={topLevelItems} for:item="item">
+                    <li key={item.key} class={item.cssClass}>
+                        <button
+                            type="button"
+                            class="navbar__drawer-link"
+                            data-id={item.id}
+                            onclick={handleMobileItemClick}
+                        >
+                            {item.label}
+                            <template lwc:if={item.hasChildren}><span class="navbar__drawer-plus">+</span></template>
+                        </button>
+                        <template lwc:if={item.hasChildren}>
+                            <ul class="navbar__drawer-sub">
+                                <template for:each={item.children} for:item="child">
+                                    <li key={child.key}>
+                                        <a
+                                            href={child.target}
+                                            class="navbar__drawer-sublink"
+                                            data-url={child.target}
+                                            data-newtab={child.newTab}
+                                            onclick={handleChildClick}
+                                            >{child.label}</a
+                                        >
+                                    </li>
+                                </template>
+                            </ul>
+                        </template>
+                    </li>
+                </template>
+            </ul>
+
+            <div class="navbar__drawer-foot">
+                <template lwc:if={showLanguageSelector}>
+                    <div class="navbar__lang" role="group" aria-label="Idioma">
+                        <template for:each={languages} for:item="lang">
+                            <button
+                                key={lang.code}
+                                type="button"
+                                class={lang.cssClass}
+                                data-code={lang.code}
+                                onclick={handleLanguageChange}
+                            >
+                                {lang.short}
+                            </button>
+                        </template>
+                    </div>
+                </template>
+
+                <template lwc:if={isGuest}>
+                    <button type="button" class="navbar__cta" onclick={handleLogin}>Entrar</button>
+                    <button type="button" class="navbar__cta navbar__cta--ghost" onclick={handleRegister}>
+                        Registar
+                    </button>
+                </template>
+                <template lwc:else>
+                    <p class="navbar__welcome-name">{welcomeLabel}</p>
+                    <template for:each={accountItems} for:item="acc">
+                        <a
+                            key={acc.key}
+                            href={acc.target}
+                            class="navbar__drawer-sublink"
+                            data-url={acc.target}
+                            onclick={handleAccountItemClick}
+                            >{acc.label}</a
+                        >
+                    </template>
+                    <button type="button" class="navbar__cta navbar__cta--ghost" onclick={handleLogout}>
+                        Terminar sessão
+                    </button>
+                </template>
+            </div>
+        </aside>
+    </div>
+</template>

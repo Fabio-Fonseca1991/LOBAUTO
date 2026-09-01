@@ -1,0 +1,34 @@
+<template>
+    <div class="fleet-page">
+        <c-lobauto-page-hero
+            variant="fleet"
+            eyebrow={heroEyebrow}
+            headline={heroHeadline}
+            subheadline={heroSubheadline}
+            primary-label={heroPrimaryLabel}
+            primary-url={heroPrimaryUrl}
+            secondary-label={heroSecondaryLabel}
+            secondary-url={heroSecondaryUrl}
+            gradient-from={gradientFrom}
+            gradient-to={gradientTo}
+            accent-color={accentColor}
+            text-color-dark={textColorDark}
+        ></c-lobauto-page-hero>
+
+        <c-lobauto-vehicle-catalog
+            audience="fleet"
+            heading={catalogHeading}
+            columns-desktop={columnsDesktop}
+            page-size={pageSize}
+            show-filters={showFilters}
+            detail-navigation={detailNavigation}
+            cta-label={ctaLabel}
+            cta-url-pattern={ctaUrlPattern}
+            gradient-from={gradientFrom}
+            gradient-to={gradientTo}
+            accent-color={accentColor}
+            text-color-dark={textColorDark}
+            text-color-light={textColorLight}
+        ></c-lobauto-vehicle-catalog>
+    </div>
+</template>

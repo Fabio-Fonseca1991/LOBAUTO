@@ -1,0 +1,110 @@
+<template>
+    <section class="catalog" style={hostStyle}>
+        <header class="catalog__header">
+            <div class="catalog__fx" aria-hidden="true">
+                <span class="catalog__shimmer"></span>
+            </div>
+
+            <h1 class="catalog__heading">{heading}</h1>
+
+            <template lwc:if={hasActiveQuery}>
+                <button type="button" class="catalog__query-chip" onclick={clearQuery}>
+                    Pesquisa: “{activeQuery}” <span aria-hidden="true">&times;</span>
+                </button>
+            </template>
+
+            <div class="catalog__toolbar">
+                <span class="catalog__count">{resultLabel}</span>
+
+                <template lwc:if={showSidebar}>
+                    <button type="button" class="catalog__filter-toggle" onclick={toggleDrawer}>
+                        {filterToggleLabel}
+                    </button>
+                </template>
+
+                <label class="catalog__sort">
+                    <span class="catalog__sort-label">Ordenar</span>
+                    <select class="catalog__sort-select" onchange={handleSort}>
+                        <template for:each={sortOptions} for:item="opt">
+                            <option key={opt.value} value={opt.value} selected={opt.selected}>{opt.label}</option>
+                        </template>
+                    </select>
+                </label>
+            </div>
+        </header>
+
+        <div class={layoutClass}>
+            <template lwc:if={showSidebar}>
+                <aside class="catalog__sidebar">
+                    <c-lobauto-vehicle-filters
+                        options={facetOptions}
+                        value={filters}
+                        result-count={resultCount}
+                        onfilterchange={handleFilterChange}
+                    ></c-lobauto-vehicle-filters>
+                </aside>
+            </template>
+
+            <div class="catalog__main">
+                <template lwc:if={loading}>
+                    <div class="catalog__state">A carregar veículos…</div>
+                </template>
+
+                <template lwc:if={loadError}>
+                    <div class="catalog__state catalog__state--error">
+                        Não foi possível carregar os veículos. Tente novamente mais tarde.
+                    </div>
+                </template>
+
+                <template lwc:if={isEmpty}>
+                    <div class="catalog__state">Nenhum veículo corresponde aos filtros escolhidos.</div>
+                </template>
+
+                <div class="catalog__grid">
+                    <template for:each={visibleVehicles} for:item="vehicle">
+                        <c-lobauto-vehicle-card
+                            key={vehicle.id}
+                            vehicle={vehicle}
+                            cta-label={ctaLabel}
+                            cta-url={ctaUrlPattern}
+                            detail-navigation={detailNavigation}
+                            accent-color={accentColor}
+                        ></c-lobauto-vehicle-card>
+                    </template>
+                </div>
+
+                <template lwc:if={hasMore}>
+                    <div class="catalog__more">
+                        <button type="button" class="catalog__more-btn" onclick={handleLoadMore}>Carregar mais</button>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <template lwc:if={showSidebar}>
+            <div class={drawerClass}>
+                <div class="catalog__drawer-backdrop" onclick={closeDrawer}></div>
+                <div class="catalog__drawer-panel" role="dialog" aria-label="Filtros">
+                    <div class="catalog__drawer-head">
+                        <span class="catalog__drawer-title">Filtros</span>
+                        <button
+                            type="button"
+                            class="catalog__drawer-close"
+                            onclick={closeDrawer}
+                            aria-label="Fechar filtros"
+                        >
+                            &times;
+                        </button>
+                    </div>
+                    <c-lobauto-vehicle-filters
+                        options={facetOptions}
+                        value={filters}
+                        result-count={resultCount}
+                        onfilterchange={handleFilterChange}
+                    ></c-lobauto-vehicle-filters>
+                    <button type="button" class="catalog__drawer-apply" onclick={closeDrawer}>Ver {resultLabel}</button>
+                </div>
+            </div>
+        </template>
+    </section>
+</template>

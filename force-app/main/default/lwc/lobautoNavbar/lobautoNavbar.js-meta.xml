@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Lobauto Navbar</masterLabel>
+    <description
+    >Custom branded navigation bar for the Lobauto Experience Cloud site (Mercedes black-to-silver theme with metallic shimmer and speed effects).</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property
+                name="menuItems"
+                type="String"
+                label="Menu Items"
+                description="One item per line as &quot;Label | url&quot;. Indent a line (or start it with &gt;) to make it a sub-item of the line above. This single-line box also accepts &quot;;&quot; between items, e.g. Stand | /stand; Frotas | /frotas; Modelos | /veiculos; &gt; Ligeiros | /veiculos?tipo=ligeiro. A url starting with http opens in a new tab; add | blank to force it."
+                default="Stand | /stand; Frotas | /frotas; Modelos | /veiculos; Contacto | /contacto"
+            />
+            <property
+                name="navigationMenuName"
+                type="String"
+                label="Navigation Menu Name (deprecated — ignored)"
+                description="No longer used. The menu now comes from the Menu Items property above. Left here only because Salesforce blocks removing an in-use property; it will be deleted after the site is next published."
+                default=""
+            />
+            <property
+                name="logoResourceName"
+                type="String"
+                label="Logo Static Resource Name"
+                description="API name of a Static Resource holding the Lobauto logo (SVG or PNG, light version for the dark bar). Leave blank to use the built-in placeholder mark."
+            />
+            <property name="logoAltText" type="String" label="Logo Alt Text" default="Lobauto" />
+            <property
+                name="brandSubline"
+                type="String"
+                label="Brand Subline"
+                default="Mercedes-Benz"
+                description="Segunda linha da marca, com a estrela de tres pontas a frente. Deixar em branco para esconder."
+            />
+            <property
+                name="homeUrl"
+                type="String"
+                label="Home URL"
+                default="/"
+                description="Relative URL the logo links to."
+            />
+            <property
+                name="accountMenuItems"
+                type="String"
+                label="Account Menu Items"
+                description="Items in the &quot;Bem-vindo {nome}&quot; dropdown, same syntax as Menu Items (&quot;Label | url&quot;, separated by ; or new lines). &quot;Terminar sessão&quot; is always added at the end."
+                default="A minha área | /area-cliente; As minhas propostas | /area-cliente?tab=propostas; Test drives | /area-cliente?tab=test-drives; Favoritos | /area-cliente?tab=favoritos; Definições | /area-cliente?tab=definicoes"
+            />
+            <property name="showSearch" type="Boolean" label="Show Search Box" default="true" />
+            <property
+                name="searchPlaceholder"
+                type="String"
+                label="Search Placeholder"
+                default="Pesquisar modelos Mercedes-Benz..."
+            />
+            <property
+                name="searchResultsUrl"
+                type="String"
+                label="Search Results Page"
+                default="/veiculos"
+                description="Where Enter (or a suggestion click) sends the visitor. The term is appended as ?q=... and the vehicle grid on that page filters by it."
+            />
+            <property name="showLanguageSelector" type="Boolean" label="Show Language Selector" default="true" />
+            <property
+                name="languageOptions"
+                type="String"
+                label="Language Options"
+                description="Comma-separated list of locale codes to offer, e.g. pt_PT,en_US. The site must have these languages enabled with translations."
+                default="pt_PT,en_US"
+            />
+            <property
+                name="ctaLabel"
+                type="String"
+                label="CTA Button Label"
+                description="Optional highlighted call-to-action button, e.g. 'Request a quote'. Leave blank to hide."
+            />
+            <property name="ctaUrl" type="String" label="CTA Button URL" />
+            <property name="sticky" type="Boolean" label="Sticky (stays on top when scrolling)" default="true" />
+            <property name="shrinkOnScroll" type="Boolean" label="Shrink &amp; sharpen on scroll" default="true" />
+            <property name="enableShimmer" type="Boolean" label="Animated metallic shimmer" default="true" />
+            <property name="enableSpeedLines" type="Boolean" label="Speed lines on scroll" default="true" />
+            <property name="gradientFrom" type="Color" label="Gradient Start (left / logo side)" default="#0A0A0A" />
+            <property name="gradientTo" type="Color" label="Gradient End (right / silver side)" default="#C4C8CC" />
+            <property name="accentColor" type="Color" label="Accent Color" default="#C8CDD2" />
+            <property name="textColorDark" type="Color" label="Text Color (on dark area)" default="#F4F6F7" />
+            <property name="textColorLight" type="Color" label="Text Color (on silver area)" default="#12161A" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
