@@ -3,9 +3,10 @@
     <fullName>Particular_tem_de_ter_NIF</fullName>
     <active>true</active>
     <description
-    >O CPCV e um contrato: sem o NIF do comprador nao serve. Exige-se a partir da fase CPCV, que e quando o documento e gerado, e nao antes, para nao travar o registo rapido de quem entra no stand.</description>
+    >O CPCV e um contrato: sem o NIF do comprador nao serve. Exige-se a partir da fase CPCV, que e quando o documento e gerado, e nao antes, So corre quando a fase muda, para nao travar a edicao dos negocios antigos que ja la estavam sem NIF.</description>
     <errorConditionFormula>AND(
   RecordType.DeveloperName = &quot;Venda_B2C&quot;,
+  OR( ISNEW(), ISCHANGED(StageName) ),
   OR(
     ISPICKVAL(StageName, &quot;CPCV&quot;),
     ISPICKVAL(StageName, &quot;Closed Won&quot;)

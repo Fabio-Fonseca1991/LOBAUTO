@@ -3077,6 +3077,11 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
+        <field>Opportunity.Desconto_Comercial__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>Opportunity.Desconto_de_Volume__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -3118,6 +3123,11 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>Opportunity.MainCompetitors__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Opportunity.Matricula_Retoma__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

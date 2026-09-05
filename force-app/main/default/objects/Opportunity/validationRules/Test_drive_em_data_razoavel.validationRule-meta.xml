@@ -3,9 +3,10 @@
     <fullName>Test_drive_em_data_razoavel</fullName>
     <active>true</active>
     <description
-    >Um test drive marcado para daqui a um ano nao e um test drive, e um engano de escrita. E experimentar o carro depois de assinar o contrato nao faz sentido nenhum.</description>
+    >Um test drive marcado para daqui a um ano nao e um test drive, e um engano de escrita. E experimentar o carro depois de assinar o contrato nao faz sentido. So corre quando uma das datas muda, para nao travar os negocios antigos.</description>
     <errorConditionFormula>AND(
   NOT(ISBLANK(Data_Test_Drive__c)),
+  OR( ISNEW(), ISCHANGED(Data_Test_Drive__c), ISCHANGED(Data_CPCV__c) ),
   OR(
     Data_Test_Drive__c &gt; TODAY() + 90,
     AND(

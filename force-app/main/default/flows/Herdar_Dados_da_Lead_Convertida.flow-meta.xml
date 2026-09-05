@@ -67,30 +67,6 @@
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
-        <inputAssignments>
-            <field>Retoma__c</field>
-            <value>
-                <elementReference>$Record.Retoma__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Matricula_Retoma__c</field>
-            <value>
-                <elementReference>$Record.Matricula_Retoma__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Modalidade_de_Financiamento__c</field>
-            <value>
-                <elementReference>$Record.Modalidade_de_Financiamento__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Data_Test_Drive__c</field>
-            <value>
-                <elementReference>$Record.Data_Test_Drive__c</elementReference>
-            </value>
-        </inputAssignments>
         <object>Opportunity</object>
         <queriedFields>Id</queriedFields>
         <queriedFields>Numero_de_Linhas__c</queriedFields>
@@ -197,6 +173,30 @@
             <field>Tipo_de_Frota_Pretendido__c</field>
             <value>
                 <elementReference>$Record.Tipo_de_Frota_Pretendido__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Retoma__c</field>
+            <value>
+                <elementReference>$Record.Retoma__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Matricula_Retoma__c</field>
+            <value>
+                <elementReference>$Record.Matricula_Retoma__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Modalidade_de_Financiamento__c</field>
+            <value>
+                <elementReference>$Record.Modalidade_de_Financiamento__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Data_Test_Drive__c</field>
+            <value>
+                <elementReference>$Record.Data_Test_Drive__c</elementReference>
             </value>
         </inputAssignments>
         <object>Opportunity</object>

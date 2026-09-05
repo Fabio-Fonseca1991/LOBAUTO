@@ -41,8 +41,10 @@ private with sharing class PercursoComercialB2CTest {
     private static Account clienteParticular() {
         Account cliente = [SELECT Id, Name, NIF__c FROM Account WHERE IsPersonAccount = TRUE LIMIT 1];
         if (String.isBlank(cliente.NIF__c)) {
+            // Num Person Account o nome e calculado e nao se escreve, por isso
+            // grava-se so o campo que muda em vez do registo inteiro.
             cliente.NIF__c = '2' + String.valueOf(Math.abs(Crypto.getRandomInteger())).right(8);
-            update cliente;
+            update new Account(Id = cliente.Id, NIF__c = cliente.NIF__c);
         }
         return cliente;
     }
@@ -171,9 +173,8 @@ private with sharing class PercursoComercialB2CTest {
     @IsTest
     static void oCpcvExigeONifDoComprador() {
         System.runAs(comercialB2C()) {
-            Account semNif = [SELECT Id, Name FROM Account WHERE IsPersonAccount = TRUE LIMIT 1];
-            semNif.NIF__c = null;
-            update semNif;
+            Account semNif = [SELECT Id FROM Account WHERE IsPersonAccount = TRUE LIMIT 1];
+            update new Account(Id = semNif.Id, NIF__c = null);
 
             Opportunity negocio = abrirNegocio(semNif, 'Teste de permissoes - sem NIF');
             Boolean recusado = false;
