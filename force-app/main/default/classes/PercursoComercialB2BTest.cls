@@ -1,0 +1,271 @@
+/**
+ * Prova que o comercial B2B consegue mesmo levar um negocio de frota do
+ * principio ao fim.
+ *
+ * O teste corre como o comercial e nao como administrador. E a unica forma de
+ * apanhar falta de permissoes: o administrador ve tudo, por isso um percurso
+ * que passa com o administrador nao prova nada sobre o comercial.
+ *
+ * Usa os dados reais da org porque o percurso depende do catalogo, dos tipos
+ * de registo e das viaturas que estao em stock. Nada fica gravado: a Salesforce
+ * desfaz tudo no fim de cada teste.
+ */
+// "with sharing" e essencial: sem isso o teste corria em modo de sistema e via
+// tudo, mesmo os registos que as regras de partilha escondem do comercial.
+@IsTest(SeeAllData=true)
+private with sharing class PercursoComercialB2BTest {
+    private static User comercialB2B() {
+        return [
+            SELECT Id
+            FROM User
+            WHERE Profile.Name = 'Comercial B2B Lobauto' AND IsActive = TRUE
+            LIMIT 1
+        ];
+    }
+
+    /** Um modelo que esteja ao mesmo tempo no catalogo e com viaturas em stock. */
+    private static PricebookEntry modeloComStock(Id catalogoId) {
+        Set<Id> comStock = new Set<Id>();
+        for (Asset viatura : [SELECT Product2Id FROM Asset WHERE Estado_de_Stock__c = 'Em Stock']) {
+            comStock.add(viatura.Product2Id);
+        }
+        for (PricebookEntry entrada : [
+            SELECT Id, UnitPrice, Product2Id
+            FROM PricebookEntry
+            WHERE Pricebook2Id = :catalogoId AND IsActive = TRUE AND Product2Id IN :comStock
+        ]) {
+            Integer quantas = [
+                SELECT COUNT()
+                FROM Asset
+                WHERE Product2Id = :entrada.Product2Id AND Estado_de_Stock__c = 'Em Stock'
+            ];
+            if (quantas >= 2) {
+                return entrada;
+            }
+        }
+        return null;
+    }
+
+    @IsTest
+    static void veAsContasDeEmpresaEAsPessoasDelas() {
+        System.runAs(comercialB2B()) {
+            List<Account> contas = [
+                SELECT Id, (SELECT Id FROM Contacts)
+                FROM Account
+                WHERE RecordType.DeveloperName = 'Business_Account'
+            ];
+            System.assert(!contas.isEmpty(), 'O comercial B2B tem de ver as contas de empresa');
+
+            Integer pessoas = 0;
+            for (Account conta : contas) {
+                pessoas += conta.Contacts.size();
+            }
+            System.assert(pessoas > 0, 'Tem de ver os contactos das contas de empresa');
+
+            Integer viaturas = [SELECT COUNT() FROM Asset WHERE Estado_de_Stock__c = 'Em Stock'];
+            System.assert(viaturas > 0, 'Tem de ver o stock para escolher a viatura de cada linha');
+        }
+    }
+
+    @IsTest
+    static void naoVeOsNegociosDeParticulares() {
+        System.runAs(comercialB2B()) {
+            // Dos outros, nada. Os registos que ele proprio criou continuam a ser
+            // dele, por isso ficam de fora da conta: a partilha nunca tira a
+            // ninguem aquilo de que e dono.
+            Integer particulares = [
+                SELECT COUNT()
+                FROM Opportunity
+                WHERE RecordType.DeveloperName = 'Venda_B2C' AND OwnerId != :UserInfo.getUserId()
+            ];
+            System.assertEquals(0, particulares, 'O funil de particulares dos outros nao lhe diz respeito');
+        }
+    }
+
+    @IsTest
+    static void levaUmNegocioDeFrotaAteGanho() {
+        System.runAs(comercialB2B()) {
+            Account conta = [
+                SELECT Id, Name
+                FROM Account
+                WHERE RecordType.DeveloperName = 'Business_Account'
+                LIMIT 1
+            ];
+
+            Id negocioId = converterUmaLead(conta, 'Teste de permissoes - frota ganha');
+            Opportunity negocio = [
+                SELECT Id, Pricebook2Id, RecordType.DeveloperName
+                FROM Opportunity
+                WHERE Id = :negocioId
+            ];
+            System.assertEquals(
+                'Frota_B2B',
+                negocio.RecordType.DeveloperName,
+                'A lead de empresa tem de cair no funil de frota'
+            );
+
+            PricebookEntry entrada = modeloComStock(negocio.Pricebook2Id);
+            System.assertNotEquals(null, entrada, 'Faltam viaturas em stock de um modelo do catalogo B2B');
+            List<Asset> viaturas = [
+                SELECT Id
+                FROM Asset
+                WHERE Product2Id = :entrada.Product2Id AND Estado_de_Stock__c = 'Em Stock'
+                LIMIT 2
+            ];
+
+            List<OpportunityLineItem> linhas = new List<OpportunityLineItem>();
+            for (Asset viatura : viaturas) {
+                linhas.add(
+                    new OpportunityLineItem(
+                        OpportunityId = negocioId,
+                        PricebookEntryId = entrada.Id,
+                        Quantity = 1,
+                        UnitPrice = entrada.UnitPrice,
+                        Viatura__c = viatura.Id
+                    )
+                );
+            }
+            insert linhas;
+
+            // Em proposta as viaturas ficam reservadas para este negocio.
+            update new Opportunity(Id = negocioId, StageName = 'Proposal/Price Quote', Desconto_de_Volume__c = 3);
+            Integer reservadas = [
+                SELECT COUNT()
+                FROM Asset
+                WHERE Id IN :viaturas AND Estado_de_Stock__c = 'Reservado'
+            ];
+            System.assertEquals(viaturas.size(), reservadas, 'Em proposta o stock tem de ficar reservado');
+
+            Date dataDoCpcv = Date.today();
+            update new Opportunity(
+                Id = negocioId,
+                StageName = 'CPCV',
+                Data_CPCV__c = dataDoCpcv,
+                Data_Prevista_de_Entrega__c = dataDoCpcv.addDays(45)
+            );
+
+            // O contrato de manutencao e criado pelo proprio comercial.
+            ServiceContract contrato = new ServiceContract(
+                Name = 'Teste de permissoes - manutencao',
+                AccountId = conta.Id,
+                StartDate = dataDoCpcv.addDays(45),
+                Term = 48,
+                Pricebook2Id = negocio.Pricebook2Id
+            );
+            insert contrato;
+
+            update new Opportunity(Id = negocioId, Contrato_de_Servi_o__c = contrato.Id, StageName = 'Closed Won');
+
+            Opportunity ganho = [SELECT StageName, CloseDate FROM Opportunity WHERE Id = :negocioId];
+            System.assertEquals('Closed Won', ganho.StageName, 'O comercial tem de conseguir fechar o negocio');
+            System.assertEquals(dataDoCpcv, ganho.CloseDate, 'A data de fecho e a da assinatura do CPCV');
+
+            for (Asset vendida : [
+                SELECT Estado_de_Stock__c, AccountId, PurchaseDate, Contrato_Frota__c
+                FROM Asset
+                WHERE Id IN :viaturas
+            ]) {
+                System.assertEquals('Vendido', vendida.Estado_de_Stock__c, 'A viatura tem de ficar vendida');
+                System.assertEquals(conta.Id, vendida.AccountId, 'A viatura passa para o cliente');
+                System.assertEquals(dataDoCpcv, vendida.PurchaseDate, 'A data de compra e a do CPCV');
+                System.assertEquals(contrato.Id, vendida.Contrato_Frota__c, 'A viatura entra no contrato');
+            }
+
+            Integer linhasDoContrato = [
+                SELECT COUNT()
+                FROM ContractLineItem
+                WHERE ServiceContractId = :contrato.Id
+            ];
+            System.assertEquals(viaturas.size(), linhasDoContrato, 'Cada viatura gera uma linha de contrato');
+        }
+    }
+
+    @IsTest
+    static void naoFechaComDescontoPorAprovar() {
+        System.runAs(comercialB2B()) {
+            Account conta = [
+                SELECT Id, Name
+                FROM Account
+                WHERE RecordType.DeveloperName = 'Business_Account'
+                LIMIT 1
+            ];
+            Id negocioId = converterUmaLead(conta, 'Teste de permissoes - desconto alto');
+            Opportunity negocio = [SELECT Id, Pricebook2Id FROM Opportunity WHERE Id = :negocioId];
+
+            PricebookEntry entrada = modeloComStock(negocio.Pricebook2Id);
+            Asset viatura = [
+                SELECT Id
+                FROM Asset
+                WHERE Product2Id = :entrada.Product2Id AND Estado_de_Stock__c = 'Em Stock'
+                LIMIT 1
+            ];
+            insert new OpportunityLineItem(
+                OpportunityId = negocioId,
+                PricebookEntryId = entrada.Id,
+                Quantity = 1,
+                UnitPrice = entrada.UnitPrice,
+                Viatura__c = viatura.Id
+            );
+
+            Date dataDoCpcv = Date.today();
+            update new Opportunity(
+                Id = negocioId,
+                StageName = 'CPCV',
+                Data_CPCV__c = dataDoCpcv,
+                Data_Prevista_de_Entrega__c = dataDoCpcv.addDays(45),
+                Desconto_de_Volume__c = 7
+            );
+
+            ServiceContract contrato = new ServiceContract(
+                Name = 'Teste de permissoes - contrato',
+                AccountId = conta.Id,
+                StartDate = dataDoCpcv.addDays(45),
+                Term = 48,
+                Pricebook2Id = negocio.Pricebook2Id
+            );
+            insert contrato;
+
+            Boolean recusado = false;
+            try {
+                update new Opportunity(Id = negocioId, Contrato_de_Servi_o__c = contrato.Id, StageName = 'Closed Won');
+            } catch (DmlException erro) {
+                recusado = true;
+            }
+            System.assert(recusado, 'Sete por cento de desconto nao pode fechar sem aprovacao');
+        }
+    }
+
+    /** A lead de empresa, convertida para uma conta que ja existe. */
+    private static Id converterUmaLead(Account conta, String nomeDoNegocio) {
+        Id tipoEmpresa = [
+            SELECT Id
+            FROM RecordType
+            WHERE SobjectType = 'Lead' AND DeveloperName = 'Empresa_B2B'
+            LIMIT 1
+        ]
+        .Id;
+        Lead lead = new Lead(
+            RecordTypeId = tipoEmpresa,
+            LastName = 'Teste',
+            FirstName = 'Permissoes',
+            Company = conta.Name,
+            Email = 'teste.permissoes.' + Math.abs(Crypto.getRandomInteger()) + '@exemplo-lobauto.pt',
+            LeadSource = 'Web'
+        );
+        // A regra de duplicados avisa que a empresa ja existe, e bem. O comercial
+        // carregaria em gravar mesmo assim; aqui faz-se o equivalente.
+        Database.DMLOptions semDuplicados = new Database.DMLOptions();
+        semDuplicados.DuplicateRuleHeader.AllowSave = true;
+        // Com DMLOptions o insert nao rebenta sozinho: falha em silencio. Sem
+        // esta verificacao o erro so aparecia depois, na conversao, disfarcado.
+        Database.SaveResult gravou = Database.insert(lead, semDuplicados);
+        System.assert(gravou.isSuccess(), 'O comercial nao conseguiu criar a lead: ' + gravou.getErrors());
+
+        Database.LeadConvert conversao = new Database.LeadConvert();
+        conversao.setLeadId(lead.Id);
+        conversao.setConvertedStatus([SELECT ApiName FROM LeadStatus WHERE IsConverted = TRUE LIMIT 1].ApiName);
+        conversao.setAccountId(conta.Id);
+        conversao.setOpportunityName(nomeDoNegocio);
+        return Database.convertLead(conversao).getOpportunityId();
+    }
+}
