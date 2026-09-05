@@ -5262,45 +5262,31 @@
     </fieldPermissions>
     <flowAccesses>
         <enabled>false</enabled>
-        <flow>
-Cobrir_Viaturas_no_Contrato;
-        </flow>
+        <flow>Cobrir_Viaturas_no_Contrato</flow>
     </flowAccesses>
     <flowAccesses>
         <enabled>false</enabled>
-        <flow>
-Definir_Price_Book_por_Funil;
-        </flow>
+        <flow>Definir_Price_Book_por_Funil</flow>
     </flowAccesses>
     <flowAccesses>
         <enabled>false</enabled>
-        <flow>
-Entregar_Viaturas_em_Closed_Won;
-        </flow>
+        <flow>Entregar_Viaturas_em_Closed_Won</flow>
     </flowAccesses>
     <flowAccesses>
         <enabled>false</enabled>
-        <flow>
-Herdar_Dados_da_Lead_Convertida;
-        </flow>
+        <flow>Herdar_Dados_da_Lead_Convertida</flow>
     </flowAccesses>
     <flowAccesses>
         <enabled>false</enabled>
-        <flow>
-Libertar_Viaturas_em_Closed_Lost;
-        </flow>
+        <flow>Libertar_Viaturas_em_Closed_Lost</flow>
     </flowAccesses>
     <flowAccesses>
         <enabled>false</enabled>
-        <flow>
-Reservar_Viaturas_em_Negociacao;
-        </flow>
+        <flow>Reservar_Viaturas_em_Negociacao</flow>
     </flowAccesses>
     <flowAccesses>
         <enabled>false</enabled>
-        <flow>
-sfdc_default_ReportExport_Protection_Flow;
-        </flow>
+        <flow>sfdc_default_ReportExport_Protection_Flow</flow>
     </flowAccesses>
     <layoutAssignments>
         <layout>Account-Account Layout</layout>

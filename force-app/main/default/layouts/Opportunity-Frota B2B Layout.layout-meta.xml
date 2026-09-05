@@ -64,6 +64,10 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
+                <field>Modelo_de_Interesse__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
                 <field>Custo_Anual_da_Frota_Actual__c</field>
             </layoutItems>
         </layoutColumns>
@@ -107,6 +111,10 @@
                 <behavior>Edit</behavior>
                 <field>Desconto_de_Volume__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Estado_da_Aprovacao__c</field>
+            </layoutItems>
         </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
     </layoutSections>
@@ -129,6 +137,22 @@
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>Data_Prevista_de_Entrega__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Modalidade_de_Financiamento__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Financiamento_Aprovado__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Retoma__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Valor_de_Retoma__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
@@ -209,6 +233,7 @@
     </layoutSections>
     <relatedLists>
         <fields>Product2</fields>
+        <fields>Viatura__c</fields>
         <fields>Quantity</fields>
         <fields>UnitPrice</fields>
         <fields>ServiceDate</fields>

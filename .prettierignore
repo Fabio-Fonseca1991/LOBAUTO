@@ -9,3 +9,9 @@
 .vscode
 
 coverage/
+
+# Os perfis e os permission sets sao XML gerado pela plataforma. O prettier parte
+# as tags <flow> dos flowAccesses, pondo o nome numa linha propria e com um ponto
+# e virgula colado, o que impede o deploy. Formata-los nao traz nada e estraga-os.
+force-app/main/default/profiles/
+force-app/main/default/permissionsets/

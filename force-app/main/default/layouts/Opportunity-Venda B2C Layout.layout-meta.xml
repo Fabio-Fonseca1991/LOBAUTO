@@ -91,6 +91,10 @@
                 <behavior>Edit</behavior>
                 <field>Financiamento_Aprovado__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Estado_da_Aprovacao__c</field>
+            </layoutItems>
         </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
     </layoutSections>
@@ -189,6 +193,7 @@
     </layoutSections>
     <relatedLists>
         <fields>Product2</fields>
+        <fields>Viatura__c</fields>
         <fields>Quantity</fields>
         <fields>UnitPrice</fields>
         <fields>ServiceDate</fields>
