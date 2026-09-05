@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
     <sharingCriteriaRules>
         <fullName>Contas_Empresa_para_B2B</fullName>
@@ -8,7 +8,8 @@
             <contactAccessLevel>Edit</contactAccessLevel>
             <opportunityAccessLevel>Edit</opportunityAccessLevel>
         </accountSettings>
-        <description>Todas as contas empresariais para o comercial de frotas. As viaturas seguem automaticamente, porque o OWD de Asset e ControlledByParent.</description>
+        <description
+        >As contas de clientes empresa para o comercial de frotas. As viaturas seguem automaticamente, porque o OWD de Asset e ControlledByParent, e e por isso que a conta do proprio stand fica de fora: dava ao comercial o direito de editar todo o stock. O stand ve-se pela regra Stock Visivel aos Dois, que da so leitura.</description>
         <label>Contas Empresa para o Comercial B2B</label>
         <sharedTo>
             <role>Standard_B2B_User</role>
@@ -17,6 +18,11 @@
             <field>RecordTypeId</field>
             <operation>equals</operation>
             <value>Business Account</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Type</field>
+            <operation>notEqual</operation>
+            <value>Other</value>
         </criteriaItems>
         <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
     </sharingCriteriaRules>
@@ -48,7 +54,8 @@
             <contactAccessLevel>Read</contactAccessLevel>
             <opportunityAccessLevel>None</opportunityAccessLevel>
         </accountSettings>
-        <description>A conta que detem o stock e a unica com Type=Other. Sem esta regra a comercial de particulares nao veria uma unica viatura disponivel, porque o stock esta numa conta empresarial.</description>
+        <description
+        >A conta que detem o stock e a unica com Type=Other. Sem esta regra a comercial de particulares nao veria uma unica viatura disponivel, porque o stock esta numa conta empresarial.</description>
         <label>Stock da Lobauto visivel aos dois</label>
         <sharedTo>
             <roleAndSubordinates>Sales_Manager</roleAndSubordinates>
