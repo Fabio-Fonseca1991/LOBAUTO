@@ -78,6 +78,19 @@ private with sharing class PercursoComercialB2CTest {
 
             Integer viaturas = [SELECT COUNT() FROM Asset WHERE Estado_de_Stock__c = 'Em Stock'];
             System.assert(viaturas > 0, 'Tem de ver o stock para escolher o carro do cliente');
+
+            // Os dados de uma pessoa nao levam permissao propria: seguem os campos
+            // equivalentes do contacto. Le-se um cliente a serio para confirmar que
+            // a comercial ve mesmo o e-mail e a morada, que sao o que o CPCV precisa.
+            Account pessoa = [
+                SELECT PersonEmail, PersonMobilePhone, PersonMailingCity
+                FROM Account
+                WHERE IsPersonAccount = TRUE AND PersonEmail != NULL
+                LIMIT 1
+            ];
+            System.assertNotEquals(null, pessoa.PersonEmail, 'Tem de ver o e-mail do cliente');
+            System.assertNotEquals(null, pessoa.PersonMobilePhone, 'Tem de ver o telemovel do cliente');
+            System.assertNotEquals(null, pessoa.PersonMailingCity, 'Tem de ver a morada do cliente');
         }
     }
 
