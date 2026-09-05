@@ -45,6 +45,7 @@
   ISPICKVAL({!$Record.Estado_da_Aprovacao__c}, &quot;Aprovada&quot;),
   OR(
     {!$Record.Desconto_de_Volume__c} &gt; {!$Record__Prior.Desconto_de_Volume__c},
+    {!$Record.Desconto_Comercial__c} &gt; {!$Record__Prior.Desconto_Comercial__c},
     {!$Record.Amount} &gt; {!$Record__Prior.Amount}
   )
 )</filterFormula>

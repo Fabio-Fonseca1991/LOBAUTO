@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Particular_tem_de_ter_NIF</fullName>
+    <active>true</active>
+    <description
+    >O CPCV e um contrato: sem o NIF do comprador nao serve. Exige-se a partir da fase CPCV, que e quando o documento e gerado, e nao antes, para nao travar o registo rapido de quem entra no stand.</description>
+    <errorConditionFormula>AND(
+  RecordType.DeveloperName = &quot;Venda_B2C&quot;,
+  OR(
+    ISPICKVAL(StageName, &quot;CPCV&quot;),
+    ISPICKVAL(StageName, &quot;Closed Won&quot;)
+  ),
+  ISBLANK(Account.NIF__c)
+)</errorConditionFormula>
+    <errorDisplayField>AccountId</errorDisplayField>
+    <errorMessage
+    >O CPCV precisa do NIF do comprador. Preencha o NIF na ficha do cliente antes de chegar a esta fase.</errorMessage>
+</ValidationRule>

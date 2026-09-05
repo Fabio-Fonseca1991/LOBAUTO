@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Catalogo_do_stand_nas_vendas</fullName>
+    <active>true</active>
+    <description
+    >O catalogo foi separado em Stand Viaturas, Oficina e frotas. So corre ao criar o negocio ou ao mudar de catalogo, para nao travar a edicao dos negocios antigos que ficaram no catalogo padrao.</description>
+    <errorConditionFormula>AND(
+  RecordType.DeveloperName = &quot;Venda_B2C&quot;,
+  OR( ISNEW(), ISCHANGED(Pricebook2Id) ),
+  NOT(ISBLANK(Pricebook2Id)),
+  Pricebook2.Name &lt;&gt; &quot;Stand Viaturas&quot;
+)</errorConditionFormula>
+    <errorDisplayField>Pricebook2Id</errorDisplayField>
+    <errorMessage
+    >Uma venda a particular faz-se do catálogo Stand Viaturas. Escolha esse catálogo para o negócio.</errorMessage>
+</ValidationRule>

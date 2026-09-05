@@ -3,6 +3,21 @@
     <description>Permite criar clientes particulares (Person Account) e negocios do funil Venda B2C. Nao inclui qualquer acesso a frotas.</description>
     <fieldPermissions>
         <editable>true</editable>
+        <field>Account.PersonEmail</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Account.PersonMailingAddress</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Account.PersonMobilePhone</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>Lead.Data_Test_Drive__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -29,6 +44,11 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>Opportunity.Data_Test_Drive__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Opportunity.Desconto_Comercial__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <hasActivationRequired>false</hasActivationRequired>

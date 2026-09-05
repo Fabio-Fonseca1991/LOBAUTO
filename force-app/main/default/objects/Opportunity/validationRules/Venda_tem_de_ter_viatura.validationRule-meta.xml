@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Venda_tem_de_ter_viatura</fullName>
+    <active>true</active>
+    <description
+    >Espelho da regra das frotas, agora para os particulares. Sem isto uma venda fechava ganha sem nada em cima: nao entregava viatura nenhuma mas contava na receita.</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(StageName, &quot;Closed Won&quot;),
+  RecordType.DeveloperName = &quot;Venda_B2C&quot;,
+  Numero_de_Linhas__c = 0
+)</errorConditionFormula>
+    <errorDisplayField>StageName</errorDisplayField>
+    <errorMessage
+    >Uma venda a particular não pode ser ganha sem viatura. Acrescente ao negócio o carro que vai ser entregue antes de o fechar.</errorMessage>
+</ValidationRule>

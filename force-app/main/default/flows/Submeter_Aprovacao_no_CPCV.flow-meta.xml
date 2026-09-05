@@ -50,6 +50,7 @@
   ISPICKVAL({!$Record.Estado_da_Aprovacao__c}, &quot;&quot;),
   OR(
     {!$Record.Desconto_de_Volume__c} &gt; 0.05,
+    {!$Record.Desconto_Comercial__c} &gt; 0.05,
     {!$Record.Amount} &gt; 1500000
   )
 )</filterFormula>

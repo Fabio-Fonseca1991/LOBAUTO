@@ -43,6 +43,7 @@
         <entryCriteria>
             <formula>OR(
   Desconto_de_Volume__c &gt; 0.10,
+  Desconto_Comercial__c &gt; 0.10,
   Amount &gt; 5000000
 )</formula>
         </entryCriteria>
@@ -58,6 +59,7 @@
     <entryCriteria>
         <formula>OR(
   Desconto_de_Volume__c &gt; 0.05,
+  Desconto_Comercial__c &gt; 0.05,
   Amount &gt; 1500000
 )</formula>
     </entryCriteria>

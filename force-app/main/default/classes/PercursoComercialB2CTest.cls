@@ -1,0 +1,218 @@
+/**
+ * O mesmo que o teste das frotas, mas para o funil dos particulares.
+ *
+ * Corre como a comercial B2C e nao como administrador, porque um administrador
+ * ve tudo e por isso nunca apanharia uma permissao em falta.
+ *
+ * Usa os dados reais da org e a Salesforce desfaz tudo no fim de cada teste.
+ * O "with sharing" e essencial: sem ele o teste corria em modo de sistema e
+ * veria registos que as regras de partilha escondem.
+ */
+@IsTest(SeeAllData=true)
+private with sharing class PercursoComercialB2CTest {
+    private static final String CATALOGO_DO_STAND = 'Stand Viaturas';
+
+    private static User comercialB2C() {
+        return [
+            SELECT Id
+            FROM User
+            WHERE Profile.Name = 'Comercial B2C Lobauto' AND IsActive = TRUE
+            LIMIT 1
+        ];
+    }
+
+    /** Uma viatura em stock que o stand possa mesmo vender. */
+    private static PricebookEntry modeloComStock() {
+        Set<Id> comStock = new Set<Id>();
+        for (Asset viatura : [SELECT Product2Id FROM Asset WHERE Estado_de_Stock__c = 'Em Stock']) {
+            comStock.add(viatura.Product2Id);
+        }
+        for (PricebookEntry entrada : [
+            SELECT Id, UnitPrice, Product2Id
+            FROM PricebookEntry
+            WHERE Pricebook2.Name = :CATALOGO_DO_STAND AND IsActive = TRUE AND Product2Id IN :comStock
+        ]) {
+            return entrada;
+        }
+        return null;
+    }
+
+    /** Um cliente particular com NIF, que o CPCV exige. */
+    private static Account clienteParticular() {
+        Account cliente = [SELECT Id, Name, NIF__c FROM Account WHERE IsPersonAccount = TRUE LIMIT 1];
+        if (String.isBlank(cliente.NIF__c)) {
+            cliente.NIF__c = '2' + String.valueOf(Math.abs(Crypto.getRandomInteger())).right(8);
+            update cliente;
+        }
+        return cliente;
+    }
+
+    private static Opportunity abrirNegocio(Account cliente, String nome) {
+        Id tipoB2C = [
+            SELECT Id
+            FROM RecordType
+            WHERE SobjectType = 'Opportunity' AND DeveloperName = 'Venda_B2C'
+            LIMIT 1
+        ]
+        .Id;
+        Id catalogo = [SELECT Id FROM Pricebook2 WHERE Name = :CATALOGO_DO_STAND LIMIT 1].Id;
+        Opportunity negocio = new Opportunity(
+            Name = nome,
+            AccountId = cliente.Id,
+            RecordTypeId = tipoB2C,
+            Pricebook2Id = catalogo,
+            StageName = 'Prospecting',
+            CloseDate = Date.today().addDays(30)
+        );
+        insert negocio;
+        return negocio;
+    }
+
+    @IsTest
+    static void veOsClientesParticularesEOStock() {
+        System.runAs(comercialB2C()) {
+            Integer particulares = [SELECT COUNT() FROM Account WHERE IsPersonAccount = TRUE];
+            System.assert(particulares > 0, 'A comercial B2C tem de ver os clientes particulares');
+
+            Integer viaturas = [SELECT COUNT() FROM Asset WHERE Estado_de_Stock__c = 'Em Stock'];
+            System.assert(viaturas > 0, 'Tem de ver o stock para escolher o carro do cliente');
+        }
+    }
+
+    @IsTest
+    static void naoVeOsNegociosDeFrota() {
+        System.runAs(comercialB2C()) {
+            Integer frotas = [
+                SELECT COUNT()
+                FROM Opportunity
+                WHERE RecordType.DeveloperName = 'Frota_B2B' AND OwnerId != :UserInfo.getUserId()
+            ];
+            System.assertEquals(0, frotas, 'O funil das frotas dos outros nao lhe diz respeito');
+        }
+    }
+
+    @IsTest
+    static void levaUmaVendaAParticularAteGanho() {
+        System.runAs(comercialB2C()) {
+            Account cliente = clienteParticular();
+            Opportunity negocio = abrirNegocio(cliente, 'Teste de permissoes - venda ganha');
+
+            PricebookEntry entrada = modeloComStock();
+            System.assertNotEquals(null, entrada, 'Faltam viaturas em stock no catalogo do stand');
+            Asset viatura = [
+                SELECT Id
+                FROM Asset
+                WHERE Product2Id = :entrada.Product2Id AND Estado_de_Stock__c = 'Em Stock'
+                LIMIT 1
+            ];
+
+            insert new OpportunityLineItem(
+                OpportunityId = negocio.Id,
+                PricebookEntryId = entrada.Id,
+                Quantity = 1,
+                UnitPrice = entrada.UnitPrice,
+                Viatura__c = viatura.Id
+            );
+
+            // Em proposta a viatura fica reservada para este cliente.
+            update new Opportunity(Id = negocio.Id, StageName = 'Proposal/Price Quote');
+            Asset reservada = [SELECT Estado_de_Stock__c FROM Asset WHERE Id = :viatura.Id];
+            System.assertEquals('Reservado', reservada.Estado_de_Stock__c, 'A viatura tem de ficar reservada');
+
+            Date dataDoCpcv = Date.today();
+            update new Opportunity(
+                Id = negocio.Id,
+                StageName = 'CPCV',
+                Data_CPCV__c = dataDoCpcv,
+                Data_Prevista_de_Entrega__c = dataDoCpcv.addDays(30),
+                Desconto_Comercial__c = 3
+            );
+
+            update new Opportunity(Id = negocio.Id, StageName = 'Closed Won');
+
+            Opportunity ganho = [SELECT StageName, CloseDate FROM Opportunity WHERE Id = :negocio.Id];
+            System.assertEquals('Closed Won', ganho.StageName, 'A comercial tem de conseguir fechar a venda');
+            System.assertEquals(dataDoCpcv, ganho.CloseDate, 'A data de fecho e a da assinatura do CPCV');
+
+            Asset vendida = [
+                SELECT Estado_de_Stock__c, AccountId, PurchaseDate
+                FROM Asset
+                WHERE Id = :viatura.Id
+            ];
+            System.assertEquals('Vendido', vendida.Estado_de_Stock__c, 'A viatura tem de ficar vendida');
+            System.assertEquals(cliente.Id, vendida.AccountId, 'A viatura passa para o cliente');
+            System.assertEquals(dataDoCpcv, vendida.PurchaseDate, 'A data de compra e a do CPCV');
+        }
+    }
+
+    @IsTest
+    static void naoFechaUmaVendaSemViatura() {
+        System.runAs(comercialB2C()) {
+            Account cliente = clienteParticular();
+            Opportunity negocio = abrirNegocio(cliente, 'Teste de permissoes - venda sem carro');
+            Date dataDoCpcv = Date.today();
+            update new Opportunity(
+                Id = negocio.Id,
+                StageName = 'CPCV',
+                Data_CPCV__c = dataDoCpcv,
+                Data_Prevista_de_Entrega__c = dataDoCpcv.addDays(30)
+            );
+
+            Boolean recusado = false;
+            try {
+                update new Opportunity(Id = negocio.Id, StageName = 'Closed Won');
+            } catch (DmlException erro) {
+                recusado = true;
+            }
+            System.assert(recusado, 'Uma venda a particular nao pode ser ganha sem viatura');
+        }
+    }
+
+    @IsTest
+    static void oCpcvExigeONifDoComprador() {
+        System.runAs(comercialB2C()) {
+            Account semNif = [SELECT Id, Name FROM Account WHERE IsPersonAccount = TRUE LIMIT 1];
+            semNif.NIF__c = null;
+            update semNif;
+
+            Opportunity negocio = abrirNegocio(semNif, 'Teste de permissoes - sem NIF');
+            Boolean recusado = false;
+            try {
+                update new Opportunity(
+                    Id = negocio.Id,
+                    StageName = 'CPCV',
+                    Data_CPCV__c = Date.today(),
+                    Data_Prevista_de_Entrega__c = Date.today().addDays(30)
+                );
+            } catch (DmlException erro) {
+                recusado = true;
+            }
+            System.assert(recusado, 'O CPCV nao pode ser gerado sem o NIF do comprador');
+        }
+    }
+
+    @IsTest
+    static void umaVendaTemDeSerAUmParticular() {
+        System.runAs(comercialB2C()) {
+            Id tipoB2C = [
+                SELECT Id
+                FROM RecordType
+                WHERE SobjectType = 'Opportunity' AND DeveloperName = 'Venda_B2C'
+                LIMIT 1
+            ]
+            .Id;
+            Boolean recusado = false;
+            try {
+                insert new Opportunity(
+                    Name = 'Teste de permissoes - sem cliente',
+                    RecordTypeId = tipoB2C,
+                    StageName = 'Prospecting',
+                    CloseDate = Date.today().addDays(30)
+                );
+            } catch (DmlException erro) {
+                recusado = true;
+            }
+            System.assert(recusado, 'Uma venda a particular tem de ter um cliente');
+        }
+    }
+}

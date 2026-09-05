@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Venda_exige_conta_particular</fullName>
+    <active>true</active>
+    <description
+    >Sem isto abria-se uma venda de particulares sobre uma conta de empresa, ou sem conta nenhuma, e a viatura ganha era transferida para o sitio errado ou para lado nenhum.</description>
+    <errorConditionFormula>AND(
+  RecordType.DeveloperName = &quot;Venda_B2C&quot;,
+  OR(
+    ISBLANK(AccountId),
+    NOT(Account.IsPersonAccount)
+  )
+)</errorConditionFormula>
+    <errorDisplayField>AccountId</errorDisplayField>
+    <errorMessage>Uma venda a particular tem de estar numa conta de particular.</errorMessage>
+</ValidationRule>

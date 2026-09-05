@@ -152,6 +152,10 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
+                <field>Matricula_Retoma__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
                 <field>Valor_de_Retoma__c</field>
             </layoutItems>
             <layoutItems>

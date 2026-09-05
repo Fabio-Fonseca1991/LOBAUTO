@@ -8,6 +8,7 @@
   ISPICKVAL(StageName, &quot;Closed Won&quot;),
   OR(
     Desconto_de_Volume__c &gt; 0.05,
+    Desconto_Comercial__c &gt; 0.05,
     Amount &gt; 1500000
   ),
   NOT(ISPICKVAL(Estado_da_Aprovacao__c, &quot;Aprovada&quot;))

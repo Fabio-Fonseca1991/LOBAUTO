@@ -249,8 +249,18 @@
                 <tr>
                     <td class="k">Morada</td>
                     <td class="v">
-                        {!BLANKVALUE(Opportunity.Account.BillingStreet, "—")}, {!Opportunity.Account.BillingPostalCode}
-                        {!Opportunity.Account.BillingCity}, {!BLANKVALUE(Opportunity.Account.BillingCountry, "—")}
+                        <!-- Num particular a morada esta nos campos Person*; numa empresa
+                             esta na morada de facturacao. -->
+                        <apex:outputPanel layout="none" rendered="{!Opportunity.Account.IsPersonAccount}">
+                            {!BLANKVALUE(Opportunity.Account.PersonMailingStreet, "—")},
+                            {!Opportunity.Account.PersonMailingPostalCode} {!Opportunity.Account.PersonMailingCity},
+                            {!BLANKVALUE(Opportunity.Account.PersonMailingCountry, "—")}
+                        </apex:outputPanel>
+                        <apex:outputPanel layout="none" rendered="{!NOT(Opportunity.Account.IsPersonAccount)}">
+                            {!BLANKVALUE(Opportunity.Account.BillingStreet, "—")},
+                            {!Opportunity.Account.BillingPostalCode} {!Opportunity.Account.BillingCity},
+                            {!BLANKVALUE(Opportunity.Account.BillingCountry, "—")}
+                        </apex:outputPanel>
                     </td>
                 </tr>
             </table>
@@ -264,15 +274,36 @@
                             </tr>
                             <tr>
                                 <td class="k">Telefone</td>
-                                <td class="v">{!BLANKVALUE(Opportunity.Account.Phone, "—")}</td>
+                                <td class="v">
+                                    {!BLANKVALUE(Opportunity.Account.Phone,
+                                    BLANKVALUE(Opportunity.Account.PersonMobilePhone, "—"))}
+                                </td>
                             </tr>
                         </table>
                     </td>
                     <td class="half half-right">
                         <table class="kv">
                             <tr>
-                                <td class="k">Sector</td>
-                                <td class="v">{!BLANKVALUE(Opportunity.Account.Industry, "—")}</td>
+                                <td class="k">
+                                    <apex:outputPanel
+                                        layout="none"
+                                        rendered="{!NOT(Opportunity.Account.IsPersonAccount)}"
+                                        >Sector</apex:outputPanel
+                                    >
+                                    <apex:outputPanel layout="none" rendered="{!Opportunity.Account.IsPersonAccount}"
+                                        >E-mail</apex:outputPanel
+                                    >
+                                </td>
+                                <td class="v">
+                                    <apex:outputPanel
+                                        layout="none"
+                                        rendered="{!NOT(Opportunity.Account.IsPersonAccount)}"
+                                        >{!BLANKVALUE(Opportunity.Account.Industry, "—")}</apex:outputPanel
+                                    >
+                                    <apex:outputPanel layout="none" rendered="{!Opportunity.Account.IsPersonAccount}"
+                                        >{!BLANKVALUE(Opportunity.Account.PersonEmail, "—")}</apex:outputPanel
+                                    >
+                                </td>
                             </tr>
                             <tr>
                                 <td class="k">Gestor de conta</td>
@@ -358,13 +389,22 @@
             <h2 class="sec">Condições financeiras</h2>
             <table class="totals">
                 <tr>
-                    <td class="tk" style="width: 60%">Desconto de volume</td>
+                    <td class="tk" style="width: 60%">Desconto</td>
                     <td class="tv">
+                        <!-- Nas frotas chama-se desconto de volume; numa venda a
+                             particular e o desconto comercial. So um deles vem preenchido. -->
                         <apex:outputField
                             value="{!Opportunity.Desconto_de_Volume__c}"
                             rendered="{!NOT(ISBLANK(Opportunity.Desconto_de_Volume__c))}"
                         />
-                        <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.Desconto_de_Volume__c)}" />
+                        <apex:outputField
+                            value="{!Opportunity.Desconto_Comercial__c}"
+                            rendered="{!NOT(ISBLANK(Opportunity.Desconto_Comercial__c))}"
+                        />
+                        <apex:outputText
+                            value="—"
+                            rendered="{!AND(ISBLANK(Opportunity.Desconto_de_Volume__c), ISBLANK(Opportunity.Desconto_Comercial__c))}"
+                        />
                     </td>
                 </tr>
                 <tr>
@@ -377,16 +417,14 @@
                         <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.Valor_do_Sinal__c)}" />
                     </td>
                 </tr>
-                <tr>
-                    <td class="tk">Valor residual</td>
-                    <td class="tv">
-                        <apex:outputField
-                            value="{!Opportunity.Valor_Residual__c}"
-                            rendered="{!NOT(ISBLANK(Opportunity.Valor_Residual__c))}"
-                        />
-                        <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.Valor_Residual__c)}" />
-                    </td>
-                </tr>
+                <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(Opportunity.Valor_Residual__c))}">
+                    <tr>
+                        <td class="tk">Valor residual</td>
+                        <td class="tv">
+                            <apex:outputField value="{!Opportunity.Valor_Residual__c}" />
+                        </td>
+                    </tr>
+                </apex:outputPanel>
                 <apex:outputPanel layout="none" rendered="{!Opportunity.Retoma__c}">
                     <tr>
                         <td class="tk">Valor de retoma</td>
