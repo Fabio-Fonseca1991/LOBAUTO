@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Desconto_entre_0_e_100</fullName>
+    <active>true</active>
+    <description
+    >Trava descontos impossiveis, como -25% ou 99%. Atencao: o campo e do tipo Percent, e numa formula 100% vale 1 e nao 100. Quem aprova cada escalao e o processo de aprovacao; isto e so a sanidade do numero.</description>
+    <errorConditionFormula>OR(
+  Desconto_de_Volume__c &lt; 0,
+  Desconto_de_Volume__c &gt; 1
+)</errorConditionFormula>
+    <errorDisplayField>Desconto_de_Volume__c</errorDisplayField>
+    <errorMessage>O desconto de volume tem de estar entre 0% e 100%.</errorMessage>
+</ValidationRule>

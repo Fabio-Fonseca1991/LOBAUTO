@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_do_CPCV_obrigatoria</fullName>
+    <active>true</active>
+    <description
+    >A partir do CPCV a data de assinatura tem de estar preenchida: é ela que fecha o negócio e que fica na data de compra da viatura. Não se exige em Closed Lost porque um negócio pode perder-se antes de haver CPCV.</description>
+    <errorConditionFormula>AND(
+  OR(
+    ISPICKVAL(StageName, &quot;CPCV&quot;),
+    ISPICKVAL(StageName, &quot;Closed Won&quot;)
+  ),
+  ISBLANK(Data_CPCV__c)
+)</errorConditionFormula>
+    <errorDisplayField>Data_CPCV__c</errorDisplayField>
+    <errorMessage
+    >Indique a Data do CPCV. É a data em que o contrato promessa foi assinado, e é ela que fecha o negócio — não o dia em que o registo é gravado.</errorMessage>
+</ValidationRule>

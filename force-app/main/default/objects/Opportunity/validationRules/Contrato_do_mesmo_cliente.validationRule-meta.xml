@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contrato_do_mesmo_cliente</fullName>
+    <active>true</active>
+    <description
+    >O contrato de servico tem de ser do mesmo cliente do negocio. Sem esta verificacao as viaturas de um cliente acabavam cobertas pelo contrato de outro, e a facturacao da manutencao seguia para a conta errada.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Contrato_de_Servi_o__c)),
+  NOT(ISBLANK(AccountId)),
+  Contrato_de_Servi_o__r.AccountId &lt;&gt; AccountId
+)</errorConditionFormula>
+    <errorDisplayField>Contrato_de_Servi_o__c</errorDisplayField>
+    <errorMessage
+    >O Contrato de Serviço pertence a outro cliente. Escolha um contrato da conta deste negócio.</errorMessage>
+</ValidationRule>

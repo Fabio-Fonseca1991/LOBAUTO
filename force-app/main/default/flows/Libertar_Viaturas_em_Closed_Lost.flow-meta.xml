@@ -1,13 +1,89 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>62.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
-    <description>Devolve as viaturas reservadas ao estado que tinham antes da reserva. Viaturas já entregues não são tocadas.</description>
+    <assignments>
+        <description
+        >O primeiro ciclo não toca na base de dados: só junta os Ids das viaturas numa lista, para depois as ir buscar todas de uma vez.</description>
+        <name>Juntar_Id_da_Viatura</name>
+        <label>Juntar o Id da viatura à lista</label>
+        <locationX>264</locationX>
+        <locationY>539</locationY>
+        <assignmentItems>
+            <assignToReference>Ids_das_Viaturas</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Cada_Linha.Viatura__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Cada_Linha</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description
+        >A ordem conta. Repõe-se primeiro o estado guardado, porque a fórmula lê a memória da reserva; só depois se limpa essa memória.</description>
+        <name>Repor_Estado</name>
+        <label>Repor o estado anterior</label>
+        <locationX>264</locationX>
+        <locationY>863</locationY>
+        <assignmentItems>
+            <assignToReference>Cada_Viatura.Estado_de_Stock__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Estado_a_Repor</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Cada_Viatura.Estado_Antes_Reserva__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue />
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Viaturas_a_Gravar</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Cada_Viatura</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Cada_Viatura</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description
+        >Guarda indispensável: sem viaturas na lista, o filtro Id Em lista deixaria de restringir alguma coisa e o fluxo arriscava-se a apanhar viaturas que nada têm a ver com este negócio.</description>
+        <name>Ha_Viaturas</name>
+        <label>Há viaturas para libertar?</label>
+        <locationX>176</locationX>
+        <locationY>647</locationY>
+        <defaultConnectorLabel>Não há</defaultConnectorLabel>
+        <rules>
+            <name>Ha</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Ids_das_Viaturas</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Obter_Viaturas</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description
+    >Devolve as viaturas reservadas ao estado que tinham antes da reserva. Viaturas já entregues não são tocadas. Trabalha por lotes e não viatura a viatura: lê as linhas, junta os Ids, lê todas as viaturas de uma vez e grava-as todas de uma vez, gastando sempre duas leituras e uma escrita seja qual for o tamanho da frota.</description>
     <environments>Default</environments>
     <formulas>
         <name>Estado_a_Repor</name>
         <dataType>String</dataType>
-        <expression>IF(ISBLANK({!Obter_Viatura.Estado_Antes_Reserva__c}), &quot;Em Stock&quot;, {!Obter_Viatura.Estado_Antes_Reserva__c})</expression>
+        <expression
+        >IF(ISBLANK({!Cada_Viatura.Estado_Antes_Reserva__c}), &quot;Em Stock&quot;, {!Cada_Viatura.Estado_Antes_Reserva__c})</expression>
     </formulas>
     <interviewLabel>Libertar Viaturas em Closed Lost {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Libertar Viaturas em Closed Lost</label>
@@ -15,19 +91,48 @@
         <name>Cada_Linha</name>
         <label>Para cada linha</label>
         <locationX>176</locationX>
-        <locationY>407</locationY>
+        <locationY>431</locationY>
         <collectionReference>Obter_Linhas</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
-            <targetReference>Obter_Viatura</targetReference>
+            <targetReference>Juntar_Id_da_Viatura</targetReference>
         </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Ha_Viaturas</targetReference>
+        </noMoreValuesConnector>
     </loops>
+    <loops>
+        <name>Cada_Viatura</name>
+        <label>Para cada viatura</label>
+        <locationX>176</locationX>
+        <locationY>863</locationY>
+        <collectionReference>Obter_Viaturas</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Repor_Estado</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Gravar_Viaturas</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
         <name>Obter_Linhas</name>
         <label>Obter linhas com viatura</label>
         <locationX>176</locationX>
-        <locationY>287</locationY>
+        <locationY>323</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Cada_Linha</targetReference>
@@ -52,20 +157,22 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Obter_Viatura</name>
-        <label>Obter viatura</label>
-        <locationX>352</locationX>
-        <locationY>407</locationY>
+        <description
+        >Só as que estão mesmo Reservadas. Uma viatura já vendida não volta ao stock por o negócio ter sido dado como perdido.</description>
+        <name>Obter_Viaturas</name>
+        <label>Obter as viaturas reservadas</label>
+        <locationX>176</locationX>
+        <locationY>755</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Actualizar_Viatura</targetReference>
+            <targetReference>Cada_Viatura</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
-            <operator>EqualTo</operator>
+            <operator>In</operator>
             <value>
-                <elementReference>Cada_Linha.Viatura__c</elementReference>
+                <elementReference>Ids_das_Viaturas</elementReference>
             </value>
         </filters>
         <filters>
@@ -75,40 +182,17 @@
                 <stringValue>Reservado</stringValue>
             </value>
         </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>Asset</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
-        <name>Actualizar_Viatura</name>
-        <label>Actualizar viatura</label>
-        <locationX>528</locationX>
-        <locationY>407</locationY>
-        <connector>
-            <targetReference>Cada_Linha</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Cada_Linha.Viatura__c</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>Estado_de_Stock__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Reservado</stringValue>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Estado_de_Stock__c</field>
-            <value>
-                <elementReference>Estado_a_Repor</elementReference>
-            </value>
-        </inputAssignments>
-        <object>Asset</object>
+        <description>Uma escrita só, com todas as viaturas de uma vez.</description>
+        <name>Gravar_Viaturas</name>
+        <label>Gravar as viaturas</label>
+        <locationX>176</locationX>
+        <locationY>971</locationY>
+        <inputReference>Viaturas_a_Gravar</inputReference>
     </recordUpdates>
     <start>
         <locationX>50</locationX>
@@ -130,4 +214,19 @@
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
+    <variables>
+        <name>Ids_das_Viaturas</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Viaturas_a_Gravar</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Asset</objectType>
+    </variables>
 </Flow>

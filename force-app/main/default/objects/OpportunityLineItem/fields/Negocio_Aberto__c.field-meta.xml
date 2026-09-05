@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Negocio_Aberto__c</fullName>
+    <description
+    >Diz se o negócio a que esta linha pertence ainda está em aberto. Existe por causa de uma limitação do Flow: o elemento Obter Registos só consegue filtrar por campos do próprio objecto, não por campos do pai. Sem este campo não era possível perguntar "esta viatura já está prometida a outro negócio a decorrer?", que é o que o fluxo Impedir Viatura em Dois Negócios precisa de saber.</description>
+    <externalId>false</externalId>
+    <formula>NOT(Opportunity.IsClosed)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Negócio Aberto</label>
+    <type>Checkbox</type>
+</CustomField>

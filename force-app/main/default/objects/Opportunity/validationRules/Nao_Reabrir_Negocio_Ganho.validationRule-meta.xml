@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nao_Reabrir_Negocio_Ganho</fullName>
+    <active>true</active>
+    <description
+    >Sela o negócio depois de ganho: recuar de Closed Won não desfaz a venda das viaturas nem o contrato, e voltar a ganhar duplicava linhas. Compara-se a fase anterior, não a actual, para deixar passar edições normais. Administradores ficam de fora.</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(PRIORVALUE(StageName), &quot;Closed Won&quot;),
+  NOT(ISPICKVAL(StageName, &quot;Closed Won&quot;)),
+  $Profile.Name &lt;&gt; &quot;System Administrator&quot;
+)</errorConditionFormula>
+    <errorDisplayField>StageName</errorDisplayField>
+    <errorMessage
+    >Um negócio ganho não pode ser reaberto: as viaturas já foram entregues ao cliente e o contrato já as cobre. Se houve um engano, peça a um administrador para o corrigir.</errorMessage>
+</ValidationRule>

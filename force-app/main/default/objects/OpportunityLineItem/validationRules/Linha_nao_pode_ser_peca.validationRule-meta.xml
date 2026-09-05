@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Linha_nao_pode_ser_peca</fullName>
+    <active>true</active>
+    <description
+    >Nas oportunidades vendem-se viaturas e planos; peças e mão de obra consomem-se nas ordens de trabalho, com o catálogo da Oficina. Os price books já separam os dois lados; esta regra tapa quem troque o price book à mão para o Standard.</description>
+    <errorConditionFormula>ISPICKVAL(Product2.Family, &quot;Peças e Serviços&quot;)</errorConditionFormula>
+    <errorMessage
+    >Peças e mão de obra não se vendem numa oportunidade. Registe-as numa ordem de trabalho, que usa o catálogo da Oficina. Aqui só entram viaturas e planos de manutenção.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Retoma_com_valor</fullName>
+    <active>true</active>
+    <description
+    >Se ha viatura de retoma tem de haver quanto vale, porque esse valor entra na conta do negocio. Marcar a caixa e deixar o valor vazio da um desconto invisivel.</description>
+    <errorConditionFormula>AND(
+  Retoma__c,
+  OR(
+    ISBLANK(Valor_de_Retoma__c),
+    Valor_de_Retoma__c &lt;= 0
+  )
+)</errorConditionFormula>
+    <errorDisplayField>Valor_de_Retoma__c</errorDisplayField>
+    <errorMessage>Indique o Valor de Retoma da viatura que o cliente entrega.</errorMessage>
+</ValidationRule>

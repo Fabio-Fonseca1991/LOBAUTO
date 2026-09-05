@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Entrega_depois_do_CPCV</fullName>
+    <active>true</active>
+    <description
+    >A viatura entrega-se depois de o contrato promessa estar assinado, nunca antes. Sao duas datas distintas de proposito: o negocio fecha na assinatura e a viatura entrega-se mais tarde.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Data_Prevista_de_Entrega__c)),
+  NOT(ISBLANK(Data_CPCV__c)),
+  Data_Prevista_de_Entrega__c &lt; Data_CPCV__c
+)</errorConditionFormula>
+    <errorDisplayField>Data_Prevista_de_Entrega__c</errorDisplayField>
+    <errorMessage>A data prevista de entrega não pode ser anterior à data do CPCV.</errorMessage>
+</ValidationRule>

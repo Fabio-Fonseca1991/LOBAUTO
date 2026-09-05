@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Viatura_do_modelo_da_linha</fullName>
+    <active>true</active>
+    <description
+    >A viatura associada tem de ser do mesmo modelo que a linha esta a vender. Sem isto vendia-se um Vito e entregava-se um Citan, com o preco do primeiro e a matricula do segundo.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Viatura__c)),
+  Viatura__r.Product2Id &lt;&gt; Product2Id
+)</errorConditionFormula>
+    <errorDisplayField>Viatura__c</errorDisplayField>
+    <errorMessage>A viatura escolhida não é do modelo desta linha. Escolha uma viatura do mesmo modelo.</errorMessage>
+</ValidationRule>

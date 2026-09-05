@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Catalogo_da_Oficina_nao_e_de_venda</fullName>
+    <active>true</active>
+    <description
+    >A Oficina e o catalogo de pecas e mao de obra das ordens de trabalho. Num negocio vendem-se viaturas e planos de manutencao, por isso este catalogo nao tem aqui nada que fazer.</description>
+    <errorConditionFormula>Pricebook2.Name = &quot;Oficina&quot;</errorConditionFormula>
+    <errorDisplayField>Pricebook2Id</errorDisplayField>
+    <errorMessage
+    >O catálogo da Oficina serve as ordens de trabalho, não os negócios. Escolha o catálogo de viaturas do funil.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description
+        >Manda o negócio para a aprovação da direcção comercial. Usa a acção normal da plataforma, a mesma do botão Submeter para Aprovação.</description>
+        <name>Submeter_para_Aprovacao</name>
+        <label>Submeter para aprovação</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <actionName>submit</actionName>
+        <actionType>submit</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>objectId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>submit</nameSegment>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description
+    >Manda para aprovação, sozinho, os negócios que passam dos limiares da direcção comercial. Sem isto o processo de aprovação existia mas nunca era usado: ninguém carregava no botão e os negócios fechavam à mesma. Submete-se no CPCV e não antes, por duas razões: é aí que o desconto já está fechado, e enquanto a aprovação corre o registo fica bloqueado para o comercial, o que a meio da negociação seria um estorvo. Os limiares são os mesmos do processo de aprovação: acima de 5% de desconto ou de 1,5 milhões. Só submete quando o estado da aprovação está vazio, por isso nunca submete duas vezes.</description>
+    <environments>Default</environments>
+    <interviewLabel>Submeter Aprovação no CPCV {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Submeter Aprovação no CPCV</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Submeter_para_Aprovacao</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterFormula>AND(
+  ISPICKVAL({!$Record.StageName}, &quot;CPCV&quot;),
+  ISPICKVAL({!$Record.Estado_da_Aprovacao__c}, &quot;&quot;),
+  OR(
+    {!$Record.Desconto_de_Volume__c} &gt; 0.05,
+    {!$Record.Amount} &gt; 1500000
+  )
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

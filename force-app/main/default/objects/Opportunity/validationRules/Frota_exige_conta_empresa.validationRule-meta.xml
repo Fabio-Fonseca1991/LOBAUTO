@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Frota_exige_conta_empresa</fullName>
+    <active>true</active>
+    <description
+    >Uma frota vende-se a uma empresa. Sem isto abria-se um negocio de frota sobre uma conta de particular, ou sem conta nenhuma, e as viaturas ganhas eram transferidas para o sitio errado ou para lado nenhum.</description>
+    <errorConditionFormula>AND(
+  RecordType.DeveloperName = &quot;Frota_B2B&quot;,
+  OR(
+    ISBLANK(AccountId),
+    Account.IsPersonAccount
+  )
+)</errorConditionFormula>
+    <errorDisplayField>AccountId</errorDisplayField>
+    <errorMessage>Um negócio de frota tem de estar numa conta de empresa.</errorMessage>
+</ValidationRule>

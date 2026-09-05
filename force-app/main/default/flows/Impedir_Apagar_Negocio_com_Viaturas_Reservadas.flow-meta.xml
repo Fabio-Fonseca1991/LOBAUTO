@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customErrors>
+        <name>Erro_Negocio_com_Viaturas</name>
+        <label>Erro: negócio com viaturas reservadas</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <customErrorMessages>
+            <errorMessage
+            >Este negócio tem viaturas reservadas. Ponha-o em Closed Lost primeiro: isso devolve as viaturas ao stock e guarda o motivo da perda. Só depois o pode apagar.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>Tem_Viaturas</name>
+        <label>Tem viaturas nas linhas?</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Tem</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_Linha_com_Viatura</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Erro_Negocio_com_Viaturas</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description
+    >Impede apagar um negócio que ainda tem viaturas reservadas, e manda pô-lo em Closed Lost primeiro. Apagar um negócio não devolve as viaturas ao stock: o apagar em cascata das linhas não dispara os fluxos das linhas, por isso as viaturas ficavam Reservadas para sempre, sem nada nem ninguém atrás delas. Pôr o negócio em Closed Lost devolve as viaturas pelo caminho que já existe e obriga a registar o motivo da perda, que numa frota é informação que vale ouro. Actua em qualquer negócio ainda em aberto que tenha viaturas nas linhas, e não apenas nas fases em que a reserva é feita: um negócio pode ser recuado de Proposta para Qualificação com as viaturas ainda reservadas, e nessa altura apagá-lo voltaria a prendê-las. Um negócio já fechado pode ser apagado à mesma, porque aí as viaturas estão vendidas e pertencem ao cliente.</description>
+    <environments>Default</environments>
+    <interviewLabel>Impedir Apagar Negócio com Viaturas Reservadas {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Impedir Apagar Negócio com Viaturas Reservadas</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description
+        >Basta encontrar uma linha com viatura. Não se verifica o estado de stock de cada viatura para manter o fluxo simples: num negócio ainda em aberto, uma viatura numa linha ou já está reservada ou está prestes a estar.</description>
+        <name>Obter_Linha_com_Viatura</name>
+        <label>Obter uma linha com viatura</label>
+        <locationX>176</locationX>
+        <locationY>215</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Tem_Viaturas</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>OpportunityId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Viatura__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>OpportunityLineItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Obter_Linha_com_Viatura</targetReference>
+        </connector>
+        <filterFormula>NOT({!$Record.IsClosed})</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>Delete</recordTriggerType>
+        <triggerType>RecordBeforeDelete</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

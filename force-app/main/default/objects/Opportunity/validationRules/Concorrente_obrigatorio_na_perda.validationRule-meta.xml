@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Concorrente_obrigatorio_na_perda</fullName>
+    <active>true</active>
+    <description
+    >Se o negocio se perdeu para a concorrencia, saber para quem e metade da informacao. Sem isto fica-se a saber que se perdeu, mas nao contra quem.</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(Motivo_de_Perda__c, &quot;Escolheu concorrente&quot;),
+  ISBLANK(MainCompetitors__c)
+)</errorConditionFormula>
+    <errorDisplayField>MainCompetitors__c</errorDisplayField>
+    <errorMessage>Indique o concorrente que ganhou o negócio.</errorMessage>
+</ValidationRule>

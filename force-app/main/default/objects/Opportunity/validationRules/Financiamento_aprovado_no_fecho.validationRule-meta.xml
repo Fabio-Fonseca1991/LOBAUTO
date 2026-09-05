@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Financiamento_aprovado_no_fecho</fullName>
+    <active>true</active>
+    <description
+    >Ganhar um negocio financiado sem o financiamento aprovado e contar com dinheiro que o banco ainda nao deu. So se exige quando ha modalidade escolhida e ela nao e pronto pagamento.</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(StageName, &quot;Closed Won&quot;),
+  NOT(ISPICKVAL(Modalidade_de_Financiamento__c, &quot;&quot;)),
+  NOT(ISPICKVAL(Modalidade_de_Financiamento__c, &quot;Pronto pagamento&quot;)),
+  NOT(Financiamento_Aprovado__c)
+)</errorConditionFormula>
+    <errorDisplayField>Financiamento_Aprovado__c</errorDisplayField>
+    <errorMessage
+    >O financiamento ainda não está aprovado. Confirme a aprovação antes de ganhar o negócio.</errorMessage>
+</ValidationRule>

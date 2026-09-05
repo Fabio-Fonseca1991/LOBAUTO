@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NIF__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description
+    >Número de identificação fiscal do cliente, empresa ou particular. É o identificador legal que tem de constar do contrato promessa de compra e venda e da facturação. Fica único para que o mesmo contribuinte não apareça em duas contas.</description>
+    <externalId>true</externalId>
+    <inlineHelpText>Nove dígitos, sem espaços nem pontos.</inlineHelpText>
+    <label>NIF</label>
+    <length>9</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

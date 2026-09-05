@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nao_mudar_funil_com_produtos</fullName>
+    <active>true</active>
+    <description
+    >A plataforma nao deixa trocar o catalogo de um negocio que ja tem produtos, por isso mudar de funil deixava-o com o catalogo antigo e os precos errados. Sem produtos, o fluxo Definir Price Book por Funil corrige o catalogo sozinho.</description>
+    <errorConditionFormula>AND(
+  ISCHANGED(RecordTypeId),
+  Numero_de_Linhas__c &gt; 0
+)</errorConditionFormula>
+    <errorDisplayField>RecordTypeId</errorDisplayField>
+    <errorMessage
+    >Não é possível mudar o funil de um negócio que já tem produtos, porque o catálogo de preços teria de mudar com ele. Retire os produtos primeiro.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description
+    >Quando alguém troca a viatura de uma linha, devolve ao stock a viatura que lá estava antes. Sem isto a viatura antiga ficava Reservada para sempre, sem negócio nenhum atrás dela. Quem reserva a viatura nova é o fluxo Reservar Viatura ao Entrar na Linha; este só trata de largar a antiga, para cada fluxo ter um trabalho só.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description
+        >O mesmo critério do fluxo Libertar Viaturas em Closed Lost: repõe-se o estado guardado antes da reserva e, se não houver nenhum guardado, assume-se Em Stock.</description>
+        <name>Estado_a_Repor</name>
+        <dataType>String</dataType>
+        <expression
+        >IF(ISBLANK({!Obter_Viatura_Anterior.Estado_Antes_Reserva__c}), &quot;Em Stock&quot;, {!Obter_Viatura_Anterior.Estado_Antes_Reserva__c})</expression>
+    </formulas>
+    <interviewLabel>Libertar Viatura ao Trocar na Linha {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Libertar Viatura ao Trocar na Linha</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description
+        >A viatura que estava na linha antes da troca. Precisa-se do estado guardado antes da reserva para saber ao que se há-de voltar.</description>
+        <name>Obter_Viatura_Anterior</name>
+        <label>Obter a viatura anterior</label>
+        <locationX>176</locationX>
+        <locationY>215</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Libertar_Viatura_Anterior</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record__Prior.Viatura__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Asset</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Estado_de_Stock__c</queriedFields>
+        <queriedFields>Estado_Antes_Reserva__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description
+        >Só mexe em viaturas que estejam mesmo Reservadas. Uma viatura já vendida não volta ao stock só porque a linha mudou.</description>
+        <name>Libertar_Viatura_Anterior</name>
+        <label>Libertar a viatura anterior</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record__Prior.Viatura__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Estado_de_Stock__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Reservado</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Estado_Antes_Reserva__c</field>
+            <value>
+                <stringValue />
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Estado_de_Stock__c</field>
+            <value>
+                <elementReference>Estado_a_Repor</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Asset</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Obter_Viatura_Anterior</targetReference>
+        </connector>
+        <filterFormula>AND(
+  ISCHANGED({!$Record.Viatura__c}),
+  NOT(ISBLANK({!$Record__Prior.Viatura__c}))
+)</filterFormula>
+        <object>OpportunityLineItem</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

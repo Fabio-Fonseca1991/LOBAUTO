@@ -1,69 +1,240 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>62.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
-    <description>Ao ganhar um negócio de frota, cria uma linha de contrato por viatura, que é a forma standard de dizer que o contrato cobre aquele Asset e a base para os Entitlements de SLA.</description>
+    <assignments>
+        <description
+        >Junta numa lista as viaturas que este contrato já cobre, para depois se saber quais é que ainda faltam sem ter de perguntar à base de dados uma vez por viatura.</description>
+        <name>Juntar_Id_Ja_Coberto</name>
+        <label>Juntar viatura já coberta à lista</label>
+        <locationX>264</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>Ids_Ja_Cobertos</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Cada_Linha_de_Contrato.AssetId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Cada_Linha_de_Contrato</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description
+        >Monta em memória as duas coisas que esta viatura precisa: a linha de contrato e a ligação da própria viatura ao contrato. Nada é gravado aqui; as gravações são duas, ambas depois do ciclo.</description>
+        <name>Preparar_Linha_de_Contrato</name>
+        <label>Preparar a linha de contrato</label>
+        <locationX>352</locationX>
+        <locationY>863</locationY>
+        <assignmentItems>
+            <assignToReference>Nova_Linha.AssetId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Cada_Linha.Viatura__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Nova_Linha.PricebookEntryId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Cada_Linha.PricebookEntryId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Nova_Linha.Quantity</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Cada_Linha.Quantity</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Nova_Linha.ServiceContractId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Contrato_de_Servi_o__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Nova_Linha.UnitPrice</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Cada_Linha.UnitPrice</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Linhas_a_Criar</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Nova_Linha</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Viatura_a_Ligar.Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Cada_Linha.Viatura__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Viatura_a_Ligar.Contrato_Frota__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Contrato_de_Servi_o__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Viaturas_a_Ligar</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Viatura_a_Ligar</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Cada_Linha</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description
+        >A verificação que torna o fluxo repetível sem estragar nada: uma viatura que já tem linha neste contrato é saltada em vez de duplicada. A comparação é feita contra a lista lida no início, e não com uma consulta por viatura, para o fluxo não crescer em consultas com o tamanho da frota.</description>
+        <name>Ja_Coberta</name>
+        <label>A viatura já está coberta?</label>
+        <locationX>264</locationX>
+        <locationY>755</locationY>
+        <defaultConnector>
+            <targetReference>Preparar_Linha_de_Contrato</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Ainda não</defaultConnectorLabel>
+        <rules>
+            <name>Ja_Tem_Linha</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Ids_Ja_Cobertos</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <elementReference>Cada_Linha.Viatura__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Cada_Linha</targetReference>
+            </connector>
+            <label>Sim, saltar</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Criar uma lista vazia dava erro; se não há nada a acrescentar, o fluxo termina aqui.</description>
+        <name>Ha_Linhas_a_Criar</name>
+        <label>Há linhas a criar?</label>
+        <locationX>176</locationX>
+        <locationY>971</locationY>
+        <defaultConnectorLabel>Não há</defaultConnectorLabel>
+        <rules>
+            <name>Ha</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Linhas_a_Criar</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Criar_Linhas_de_Contrato</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description
+    >Ao ganhar um negócio de frota, cria uma linha de contrato por viatura, que é a forma standard de dizer que o contrato cobre aquele Asset e a base para os Entitlements de SLA. Lê de uma vez as linhas que o contrato já tem, para saltar as viaturas já cobertas e poder correr mais do que uma vez sobre o mesmo negócio sem duplicar nada. Monta as linhas novas em memória e grava-as todas de uma só vez, e na mesma passagem liga cada viatura ao contrato pelo campo Contrato de Frota, que é o que os relatórios de frota lêem. Gasta sempre duas leituras e duas escritas, seja qual for o tamanho da frota.</description>
     <environments>Default</environments>
     <interviewLabel>Cobrir Viaturas no Contrato de Servico {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Cobrir Viaturas no Contrato de Serviço</label>
     <loops>
-        <name>Cada_Linha</name>
-        <label>Para cada linha</label>
+        <name>Cada_Linha_de_Contrato</name>
+        <label>Para cada linha de contrato existente</label>
         <locationX>176</locationX>
-        <locationY>407</locationY>
+        <locationY>323</locationY>
+        <collectionReference>Obter_Linhas_de_Contrato</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Juntar_Id_Ja_Coberto</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Obter_Linhas</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Cada_Linha</name>
+        <label>Para cada linha do negócio</label>
+        <locationX>176</locationX>
+        <locationY>647</locationY>
         <collectionReference>Obter_Linhas</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
-            <targetReference>Criar_Linha_Contrato</targetReference>
+            <targetReference>Ja_Coberta</targetReference>
         </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Ha_Linhas_a_Criar</targetReference>
+        </noMoreValuesConnector>
     </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordCreates>
-        <name>Criar_Linha_Contrato</name>
-        <label>Criar linha de contrato</label>
-        <locationX>352</locationX>
-        <locationY>407</locationY>
+        <description>Uma escrita só, com todas as linhas de contrato de uma vez.</description>
+        <name>Criar_Linhas_de_Contrato</name>
+        <label>Criar as linhas de contrato</label>
+        <locationX>176</locationX>
+        <locationY>1079</locationY>
         <connector>
-            <targetReference>Cada_Linha</targetReference>
+            <targetReference>Ligar_Viaturas_ao_Contrato</targetReference>
         </connector>
-        <inputAssignments>
-            <field>AssetId</field>
-            <value>
-                <elementReference>Cada_Linha.Viatura__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>PricebookEntryId</field>
-            <value>
-                <elementReference>Cada_Linha.PricebookEntryId</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Quantity</field>
-            <value>
-                <elementReference>Cada_Linha.Quantity</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
+        <inputReference>Linhas_a_Criar</inputReference>
+    </recordCreates>
+    <recordLookups>
+        <description>As linhas que este contrato já tem. Lidas uma só vez, no início.</description>
+        <name>Obter_Linhas_de_Contrato</name>
+        <label>Obter linhas de contrato já existentes</label>
+        <locationX>176</locationX>
+        <locationY>215</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Cada_Linha_de_Contrato</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
             <field>ServiceContractId</field>
+            <operator>EqualTo</operator>
             <value>
                 <elementReference>$Record.Contrato_de_Servi_o__c</elementReference>
             </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>UnitPrice</field>
+        </filters>
+        <filters>
+            <field>AssetId</field>
+            <operator>IsNull</operator>
             <value>
-                <elementReference>Cada_Linha.UnitPrice</elementReference>
+                <booleanValue>false</booleanValue>
             </value>
-        </inputAssignments>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>ContractLineItem</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordCreates>
+    </recordLookups>
     <recordLookups>
         <name>Obter_Linhas</name>
         <label>Obter linhas com viatura</label>
         <locationX>176</locationX>
-        <locationY>287</locationY>
+        <locationY>539</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Cada_Linha</targetReference>
@@ -87,11 +258,20 @@
         <object>OpportunityLineItem</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordUpdates>
+        <description
+        >Escreve o contrato na propria viatura, numa escrita so. A linha de contrato e a forma standard de dizer que o contrato cobre o Asset, mas os relatorios com o grao frota x viatura leem o campo na viatura; sem isto ficavam vazios para tudo o que fosse ganho de agora em diante. E tambem o que da vida a regra Fabrico anterior ao contrato, que sem este campo nunca chegava a disparar.</description>
+        <name>Ligar_Viaturas_ao_Contrato</name>
+        <label>Ligar as viaturas ao contrato</label>
+        <locationX>176</locationX>
+        <locationY>1187</locationY>
+        <inputReference>Viaturas_a_Ligar</inputReference>
+    </recordUpdates>
     <start>
         <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Obter_Linhas</targetReference>
+            <targetReference>Obter_Linhas_de_Contrato</targetReference>
         </connector>
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
         <filterLogic>1 AND 2</filterLogic>
@@ -114,4 +294,43 @@
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
+    <variables>
+        <name>Ids_Ja_Cobertos</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Linhas_a_Criar</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ContractLineItem</objectType>
+    </variables>
+    <variables>
+        <name>Viatura_a_Ligar</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Asset</objectType>
+    </variables>
+    <variables>
+        <name>Viaturas_a_Ligar</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Asset</objectType>
+    </variables>
+    <variables>
+        <name>Nova_Linha</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ContractLineItem</objectType>
+    </variables>
 </Flow>

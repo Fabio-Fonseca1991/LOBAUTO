@@ -1,23 +1,142 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>62.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
-    <description>Ao converter uma lead, a oportunidade nasce com o record type por omissão do perfil e sem os campos recolhidos na lead. Este fluxo corrige as duas coisas: põe a oportunidade no funil certo (Frota B2B ou Venda B2C, conforme o tipo de lead) e transporta o tipo de frota, a dimensão e o modelo de interesse. O record type não é mapeável em Setup, por isso tem de ser aqui; os campos vêm juntos para haver um único sítio a manter em vez de dois.</description>
+    <decisions>
+        <description
+        >A conversao de uma lead pode criar uma oportunidade nova ou encaixar-se numa que ja existe. No primeiro caso nada se perde ao escrever por cima, porque o registo acabou de nascer. No segundo, reescrever o funil e o catalogo de um negocio em curso estragava-o: as linhas ja lancadas foram cotadas noutro catalogo. Ter produtos e o sinal de que o negocio ja e de alguem, e por isso a partir dai nao se lhe toca.</description>
+        <name>Ja_Tem_Produtos</name>
+        <label>O negócio já tem produtos?</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Obter_Price_Book</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Ainda não</defaultConnectorLabel>
+        <rules>
+            <name>Ja_Tem</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_Oportunidade.Numero_de_Linhas__c</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <label>Sim, deixar como está</label>
+        </rules>
+    </decisions>
+    <description
+    >Ao converter uma lead, a oportunidade nasce com o record type por omissão do perfil, com o Standard Price Book posto pela própria conversão e sem os campos recolhidos na lead. Este fluxo corrige as três coisas: põe a oportunidade no funil certo (Frota B2B ou Venda B2C, conforme o tipo de lead), põe a lista de preços desse funil e transporta o tipo de frota, a dimensão e o modelo de interesse. O record type não é mapeável em Setup, por isso tem de ser aqui; os campos vêm juntos para haver um único sítio a manter em vez de dois.</description>
     <environments>Default</environments>
     <formulas>
-        <description>Uma lead de empresa dá um negócio de frota; tudo o resto é venda a particular. Os Ids são os dos record types de Opportunity nesta org.</description>
-        <name>Record_Type_da_Oportunidade</name>
+        <description
+        >O nome do record type, nao o Id. Os Ids sao diferentes em cada org e um Id fixo aqui obrigava a reescrever o fluxo ao leva-lo para outro lado. O price book ao lado ja era procurado pelo nome; isto poe as duas coisas a seguir a mesma regra.</description>
+        <name>Nome_do_Record_Type</name>
         <dataType>String</dataType>
-        <expression>IF({!$Record.RecordType.DeveloperName} = &quot;Empresa_B2B&quot;, &quot;012gK000005i8GjQAI&quot;, &quot;012gK000005i8GkQAI&quot;)</expression>
+        <expression
+        >IF({!$Record.RecordType.DeveloperName} = &quot;Empresa_B2B&quot;, &quot;Frota_B2B&quot;, &quot;Venda_B2C&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description
+        >O mesmo nome que o fluxo Definir Price Book por Funil usa, decidido aqui pelo tipo de lead. Procura-se pelo nome e não pelo Id, para o fluxo continuar a funcionar noutra org sem reescrever nada.</description>
+        <name>Nome_do_Price_Book</name>
+        <dataType>String</dataType>
+        <expression
+        >IF({!$Record.RecordType.DeveloperName} = &quot;Empresa_B2B&quot;, &quot;Pricebook B2B Grandes Frotas&quot;, &quot;Stand Viaturas&quot;)</expression>
     </formulas>
     <interviewLabel>Herdar Dados da Lead Convertida {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Herdar Dados da Lead Convertida</label>
     <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Precisa-se de saber se a oportunidade ja tem produtos antes de lhe mexer no funil.</description>
+        <name>Obter_Oportunidade</name>
+        <label>Obter a oportunidade convertida</label>
+        <locationX>176</locationX>
+        <locationY>215</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Ja_Tem_Produtos</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ConvertedOpportunityId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Numero_de_Linhas__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Obter_Price_Book</name>
+        <label>Obter o price book do funil</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Obter_Record_Type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Nome_do_Price_Book</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Pricebook2</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description
+        >Procura-se o record type pelo nome interno, tal como se procura o price book, para o fluxo continuar a funcionar noutra org sem reescrever nada.</description>
+        <name>Obter_Record_Type</name>
+        <label>Obter o record type do funil</label>
+        <locationX>176</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Actualizar_Oportunidade</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Opportunity</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Nome_do_Record_Type</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordUpdates>
+        <description
+        >A lista de preços é reescrita sem condição, mas só se chega aqui quando a oportunidade ainda não tem produtos: a que lá está foi posta pela conversão e não por uma escolha do comercial, porque o ecrã de conversão nem sequer a deixa escolher.</description>
         <name>Actualizar_Oportunidade</name>
         <label>Actualizar a oportunidade criada</label>
         <locationX>176</locationX>
-        <locationY>287</locationY>
+        <locationY>407</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -39,9 +158,15 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>Pricebook2Id</field>
+            <value>
+                <elementReference>Obter_Price_Book.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>RecordTypeId</field>
             <value>
-                <elementReference>Record_Type_da_Oportunidade</elementReference>
+                <elementReference>Obter_Record_Type.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -56,7 +181,7 @@
         <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Actualizar_Oportunidade</targetReference>
+            <targetReference>Obter_Oportunidade</targetReference>
         </connector>
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
         <filterLogic>and</filterLogic>

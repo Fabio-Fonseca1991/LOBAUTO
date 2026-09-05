@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>true</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Amount</field>
+        <field>Desconto_de_Volume__c</field>
+        <field>StageName</field>
+        <field>CloseDate</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>fonsecafabio1337.b5b93a59c496@agentforce.com</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <description
+        >Todos os negócios que entram neste processo passam pela direcção comercial, seja por causa do desconto, seja por causa do valor.</description>
+        <label>Direcção Comercial</label>
+        <name>Direccao_Comercial</name>
+        <rejectBehavior>
+            <type>RejectRequest</type>
+        </rejectBehavior>
+    </approvalStep>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>fonsecafabio1337.b5b93a59c496@agentforce.com</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <description
+        >O segundo patamar. Só é usado nos casos graves: desconto acima de 10% ou valor acima de 5 milhões. Quando não se aplica, o negócio fica aprovado logo no passo anterior.</description>
+        <entryCriteria>
+            <formula>OR(
+  Desconto_de_Volume__c &gt; 0.10,
+  Amount &gt; 5000000
+)</formula>
+        </entryCriteria>
+        <label>CEO</label>
+        <name>CEO</name>
+        <rejectBehavior>
+            <type>RejectRequest</type>
+        </rejectBehavior>
+    </approvalStep>
+    <description
+    >Trava os negócios que a direcção não quer que saiam sem ser vistos. Entra no processo quem tiver desconto acima de 5% ou valor acima de 1,5 milhões; desses, os que passarem de 10% de desconto ou de 5 milhões de valor precisam ainda do CEO. O negócio fica bloqueado para edição enquanto a aprovação estiver pendente. Atenção ao desconto nas fórmulas: o campo é do tipo Percent, e um valor mostrado como 5% vale 5 em Apex e em SOQL mas vale 0,05 dentro de uma fórmula. Por isso os limiares aqui escrevem-se 0.05 e 0.10, e não 5 e 10.</description>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <formula>OR(
+  Desconto_de_Volume__c &gt; 0.05,
+  Amount &gt; 1500000
+)</formula>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>Aprovacao_Aprovada</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>Aprovacao_Rejeitada</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <initialSubmissionActions>
+        <action>
+            <name>Aprovacao_Pendente</name>
+            <type>FieldUpdate</type>
+        </action>
+    </initialSubmissionActions>
+    <label>Aprovação de Desconto e Valor</label>
+    <processOrder>1</processOrder>
+    <recallActions>
+        <action>
+            <name>Aprovacao_Limpar</name>
+            <type>FieldUpdate</type>
+        </action>
+    </recallActions>
+    <recordEditability>AdminOnly</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

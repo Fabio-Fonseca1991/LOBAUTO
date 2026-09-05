@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>Aprovacao_Aprovada</fullName>
+        <description
+        >Marca o negócio como aprovado quando o último aprovador dá o sim. É o que a regra de validação lê para deixar fechar.</description>
+        <field>Estado_da_Aprovacao__c</field>
+        <literalValue>Aprovada</literalValue>
+        <name>Aprovacao Aprovada</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Aprovacao_Limpar</fullName>
+        <description
+        >Limpa o estado quando o negócio é retirado da aprovação, para poder voltar a ser submetido.</description>
+        <field>Estado_da_Aprovacao__c</field>
+        <name>Aprovacao Limpar</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Aprovacao_Pendente</fullName>
+        <description
+        >Marca o negócio como estando à espera de decisão logo na submissão. É o que impede o fluxo de o submeter outra vez.</description>
+        <field>Estado_da_Aprovacao__c</field>
+        <literalValue>Pendente</literalValue>
+        <name>Aprovacao Pendente</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Aprovacao_Rejeitada</fullName>
+        <description
+        >Marca o negócio como recusado. Não deixa fechar e deixa o registo a dizer porquê a quem o abrir.</description>
+        <field>Estado_da_Aprovacao__c</field>
+        <literalValue>Rejeitada</literalValue>
+        <name>Aprovacao Rejeitada</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

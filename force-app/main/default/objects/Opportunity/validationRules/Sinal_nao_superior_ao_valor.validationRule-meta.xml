@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sinal_nao_superior_ao_valor</fullName>
+    <active>true</active>
+    <description
+    >O sinal e uma parte do preco, por isso nunca pode ser maior do que o negocio inteiro. Apanha enganos de digitacao, como um sinal de 500.000 EUR num negocio de 50.000 EUR.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Valor_do_Sinal__c)),
+  NOT(ISBLANK(Amount)),
+  Valor_do_Sinal__c &gt; Amount
+)</errorConditionFormula>
+    <errorDisplayField>Valor_do_Sinal__c</errorDisplayField>
+    <errorMessage>O valor do sinal não pode ser superior ao valor total do negócio.</errorMessage>
+</ValidationRule>

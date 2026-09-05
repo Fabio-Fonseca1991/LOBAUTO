@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>62.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
@@ -15,13 +15,16 @@
             </value>
         </assignmentItems>
     </assignments>
-    <description>Ao criar uma oportunidade, preenche a lista de preços conforme o funil: as frotas empresariais usam o Pricebook B2B Grandes Frotas, com os preços negociados para volume, e as vendas a particulares usam o Standard Price Book. Sem isto o comercial tem de escolher à mão e um engano custa margem. Só actua quando o campo vem vazio, para nunca sobrepor uma escolha deliberada.</description>
+    <description
+    >Ao criar uma oportunidade, preenche a lista de preços conforme o funil: as frotas empresariais usam o Pricebook B2B Grandes Frotas, com os preços negociados para volume, e as vendas a particulares usam o Standard Price Book. Sem isto o comercial tem de escolher à mão e um engano custa margem. Corre na criação, quando a lista vem vazia, e também quando alguém muda o funil de um negócio que ainda não tem produtos: aí o catálogo antigo deixou de servir e é corrigido em silêncio. Com produtos já lançados a plataforma não deixa trocar de catálogo, e por isso essa mudança de funil é travada por uma regra em vez de ser corrigida aqui.</description>
     <environments>Default</environments>
     <formulas>
-        <description>Procura-se o price book pelo nome e não pelo Id, para o fluxo continuar a funcionar noutra org sem reescrever nada.</description>
+        <description
+        >Procura-se o price book pelo nome e não pelo Id, para o fluxo continuar a funcionar noutra org sem reescrever nada.</description>
         <name>Nome_do_Price_Book</name>
         <dataType>String</dataType>
-        <expression>IF({!$Record.RecordType.DeveloperName} = &quot;Frota_B2B&quot;, &quot;Pricebook B2B Grandes Frotas&quot;, &quot;Standard Price Book&quot;)</expression>
+        <expression
+        >IF({!$Record.RecordType.DeveloperName} = &quot;Frota_B2B&quot;, &quot;Pricebook B2B Grandes Frotas&quot;, &quot;Stand Viaturas&quot;)</expression>
     </formulas>
     <interviewLabel>Definir Price Book por Funil {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Definir Price Book por Funil</label>
@@ -60,16 +63,18 @@
         <connector>
             <targetReference>Obter_Price_Book</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Pricebook2Id</field>
-            <operator>IsNull</operator>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </filters>
+        <filterFormula>OR(
+  AND(
+    ISNEW(),
+    ISBLANK({!$Record.Pricebook2Id})
+  ),
+  AND(
+    ISCHANGED({!$Record.RecordTypeId}),
+    {!$Record.Numero_de_Linhas__c} = 0
+  )
+)</filterFormula>
         <object>Opportunity</object>
-        <recordTriggerType>Create</recordTriggerType>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>
     </start>
     <status>Active</status>

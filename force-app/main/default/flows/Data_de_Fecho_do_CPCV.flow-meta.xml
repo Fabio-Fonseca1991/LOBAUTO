@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description
+    >A data de fecho de um negócio é a data em que o CPCV foi assinado, e não o dia em que alguém carregou no botão: a viatura pode ser vendida hoje e entregue amanhã. Ao ganhar um negócio, a plataforma reescreve a data de fecho para hoje; este fluxo corre a seguir e repõe a data do CPCV. Só actua quando há data de CPCV preenchida e quando ela difere da data de fecho, por isso não faz nada de repetido nem entra em ciclo.</description>
+    <environments>Default</environments>
+    <interviewLabel>Data de Fecho do CPCV {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Data de Fecho do CPCV</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description
+        >Actualiza o próprio negócio que despoletou o fluxo. Tem de ser depois da gravação: uma alteração feita antes é sobreposta pela plataforma.</description>
+        <name>Por_a_Data_do_CPCV</name>
+        <label>Pôr a data do CPCV na data de fecho</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <inputAssignments>
+            <field>CloseDate</field>
+            <value>
+                <elementReference>$Record.Data_CPCV__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Por_a_Data_do_CPCV</targetReference>
+        </connector>
+        <filterFormula>AND(
+  ISPICKVAL({!$Record.StageName}, &quot;Closed Won&quot;),
+  NOT(ISBLANK({!$Record.Data_CPCV__c})),
+  {!$Record.CloseDate} &lt;&gt; {!$Record.Data_CPCV__c}
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

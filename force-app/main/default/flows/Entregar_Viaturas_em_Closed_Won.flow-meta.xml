@@ -1,28 +1,93 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>62.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
-    <description>Ao ganhar o negócio, transfere cada viatura para o cliente, marca-a como Vendido e regista a data de compra.</description>
+    <assignments>
+        <description
+        >O ciclo não toca na base de dados: só junta os Ids das viaturas numa lista, para a entrega poder ser feita numa única escrita.</description>
+        <name>Juntar_Id_da_Viatura</name>
+        <label>Juntar o Id da viatura à lista</label>
+        <locationX>264</locationX>
+        <locationY>539</locationY>
+        <assignmentItems>
+            <assignToReference>Ids_das_Viaturas</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Cada_Linha.Viatura__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Cada_Linha</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description
+        >Guarda indispensável: sem viaturas na lista, o filtro Id Em lista deixaria de restringir alguma coisa e o fluxo arriscava-se a entregar viaturas que nada têm a ver com este negócio.</description>
+        <name>Ha_Viaturas</name>
+        <label>Há viaturas para entregar?</label>
+        <locationX>176</locationX>
+        <locationY>647</locationY>
+        <defaultConnectorLabel>Não há</defaultConnectorLabel>
+        <rules>
+            <name>Ha</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Ids_das_Viaturas</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Entregar_Viaturas</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description
+    >Ao ganhar o negócio, transfere cada viatura para o cliente, marca-a como Vendido e regista a data de compra. Todos os valores escritos são iguais para todas as viaturas do negócio, por isso não é preciso ler as viaturas nem percorrê-las: junta-se a lista de Ids e faz-se uma única escrita por condições. Gasta sempre uma leitura e uma escrita, seja qual for o tamanho da frota.</description>
     <environments>Default</environments>
+    <formulas>
+        <description
+        >A viatura foi comprada na data em que o CPCV foi assinado. Não se usa a data de fecho directamente porque, ao ganhar o negócio, a plataforma reescreve-a para hoje e só depois o fluxo Data de Fecho do CPCV a repõe — quando este fluxo corre, ela ainda está errada. Sem data de CPCV fica a data de fecho, que é o melhor que há.</description>
+        <name>Data_da_Compra</name>
+        <dataType>Date</dataType>
+        <expression>IF(ISBLANK({!$Record.Data_CPCV__c}), {!$Record.CloseDate}, {!$Record.Data_CPCV__c})</expression>
+    </formulas>
     <interviewLabel>Entregar Viaturas em Closed Won {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Entregar Viaturas em Closed Won</label>
     <loops>
         <name>Cada_Linha</name>
         <label>Para cada linha</label>
         <locationX>176</locationX>
-        <locationY>407</locationY>
+        <locationY>431</locationY>
         <collectionReference>Obter_Linhas</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
-            <targetReference>Actualizar_Viatura</targetReference>
+            <targetReference>Juntar_Id_da_Viatura</targetReference>
         </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Ha_Viaturas</targetReference>
+        </noMoreValuesConnector>
     </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
         <name>Obter_Linhas</name>
         <label>Obter linhas com viatura</label>
         <locationX>176</locationX>
-        <locationY>287</locationY>
+        <locationY>323</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Cada_Linha</targetReference>
@@ -47,19 +112,21 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
-        <name>Actualizar_Viatura</name>
-        <label>Actualizar viatura</label>
-        <locationX>352</locationX>
-        <locationY>407</locationY>
+        <description
+        >Uma escrita só, para todas as viaturas do negócio. Não se mexe em viaturas já vendidas, para não reescrever a venda de outro cliente.</description>
+        <name>Entregar_Viaturas</name>
+        <label>Entregar as viaturas</label>
+        <locationX>176</locationX>
+        <locationY>755</locationY>
         <connector>
-            <targetReference>Cada_Linha</targetReference>
+            <targetReference>Completar_Data_de_Compra</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
-            <operator>EqualTo</operator>
+            <operator>In</operator>
             <value>
-                <elementReference>Cada_Linha.Viatura__c</elementReference>
+                <elementReference>Ids_das_Viaturas</elementReference>
             </value>
         </filters>
         <filters>
@@ -76,6 +143,12 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>Estado_Antes_Reserva__c</field>
+            <value>
+                <stringValue />
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Estado_de_Stock__c</field>
             <value>
                 <stringValue>Vendido</stringValue>
@@ -84,13 +157,57 @@
         <inputAssignments>
             <field>PurchaseDate</field>
             <value>
-                <elementReference>$Record.CloseDate</elementReference>
+                <elementReference>Data_da_Compra</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Status</field>
             <value>
                 <stringValue>Registered</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Asset</object>
+    </recordUpdates>
+    <recordUpdates>
+        <description
+        >A entrega acima nao toca em viaturas ja Vendidas, e bem: nao se reescreve a venda de outro cliente. So que assim uma viatura que ja estava Vendida nunca chegava a receber data de compra. Esta segunda escrita tapa apenas esse buraco: preenche a data em falta, e so quando a viatura ja e deste cliente. Nunca sobrepoe uma data existente nem muda de dono.</description>
+        <name>Completar_Data_de_Compra</name>
+        <label>Completar a data de compra em falta</label>
+        <locationX>176</locationX>
+        <locationY>863</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>In</operator>
+            <value>
+                <elementReference>Ids_das_Viaturas</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Estado_de_Stock__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Vendido</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>PurchaseDate</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>PurchaseDate</field>
+            <value>
+                <elementReference>Data_da_Compra</elementReference>
             </value>
         </inputAssignments>
         <object>Asset</object>
@@ -115,4 +232,11 @@
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
+    <variables>
+        <name>Ids_das_Viaturas</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
 </Flow>

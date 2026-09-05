@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description
+    >Devolve a viatura ao stock quando a linha que a segurava é apagada. Sem isto a viatura ficava Reservada para sempre: o fluxo Libertar Viaturas em Closed Lost só corre quando o negócio é dado como perdido, e apagar uma linha não é perder o negócio. Repõe o estado que a viatura tinha antes da reserva, tal como o fluxo da perda.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description
+        >O mesmo critério do fluxo Libertar Viaturas em Closed Lost: repõe-se o estado guardado antes da reserva e, se não houver nenhum guardado, assume-se Em Stock.</description>
+        <name>Estado_a_Repor</name>
+        <dataType>String</dataType>
+        <expression
+        >IF(ISBLANK({!Obter_Viatura.Estado_Antes_Reserva__c}), &quot;Em Stock&quot;, {!Obter_Viatura.Estado_Antes_Reserva__c})</expression>
+    </formulas>
+    <interviewLabel>Libertar Viatura ao Apagar a Linha {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Libertar Viatura ao Apagar a Linha</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Precisa-se do estado guardado antes da reserva para saber ao que se há-de voltar.</description>
+        <name>Obter_Viatura</name>
+        <label>Obter a viatura da linha</label>
+        <locationX>176</locationX>
+        <locationY>215</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Libertar_Viatura</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Viatura__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Asset</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Estado_de_Stock__c</queriedFields>
+        <queriedFields>Estado_Antes_Reserva__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description
+        >Só mexe em viaturas que estejam mesmo Reservadas. Uma viatura já vendida não pode voltar ao stock só porque alguém apagou uma linha.</description>
+        <name>Libertar_Viatura</name>
+        <label>Libertar a viatura</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Viatura__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Estado_de_Stock__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Reservado</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Estado_Antes_Reserva__c</field>
+            <value>
+                <stringValue />
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Estado_de_Stock__c</field>
+            <value>
+                <elementReference>Estado_a_Repor</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Asset</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Obter_Viatura</targetReference>
+        </connector>
+        <filterFormula>NOT(ISBLANK({!$Record.Viatura__c}))</filterFormula>
+        <object>OpportunityLineItem</object>
+        <recordTriggerType>Delete</recordTriggerType>
+        <triggerType>RecordBeforeDelete</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

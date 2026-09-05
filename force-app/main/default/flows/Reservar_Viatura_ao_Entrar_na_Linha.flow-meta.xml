@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description
+        >Antes da proposta ainda não se reserva nada: o negócio está só a ser estudado. A partir da proposta a viatura fica comprometida com o cliente.</description>
+        <name>Negocio_Ja_Reserva</name>
+        <label>O negócio já reserva viaturas?</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Ainda não</defaultConnectorLabel>
+        <rules>
+            <name>Ja_Reserva</name>
+            <conditionLogic>1 OR 2 OR 3</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_Negocio.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Proposal/Price Quote</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Obter_Negocio.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Negotiation/Review</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Obter_Negocio.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CPCV</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Obter_Viatura</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description
+    >Reserva a viatura assim que ela entra numa linha de um negócio que já vai na fase de proposta ou adiante. O fluxo Reservar Viaturas em Negociação só corre quando o negócio muda de fase, por isso uma viatura acrescentada depois dessa mudança — ou trocada numa linha — ficava a constar como disponível no stand quando já estava prometida a um cliente.</description>
+    <environments>Default</environments>
+    <interviewLabel>Reservar Viatura ao Entrar na Linha {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Reservar Viatura ao Entrar na Linha</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>A fase do negócio decide se a viatura já deve ficar reservada.</description>
+        <name>Obter_Negocio</name>
+        <label>Obter o negócio da linha</label>
+        <locationX>176</locationX>
+        <locationY>215</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Negocio_Ja_Reserva</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.OpportunityId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>StageName</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Guarda-se o estado actual da viatura para o poder repor caso o negócio se perca.</description>
+        <name>Obter_Viatura</name>
+        <label>Obter a viatura da linha</label>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Reservar_Viatura</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Viatura__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Asset</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Estado_de_Stock__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description
+        >Os mesmos filtros do fluxo Reservar Viaturas em Negociação: não se mexe numa viatura já vendida nem se volta a reservar uma que já está reservada, para não apagar a memória do estado anterior.</description>
+        <name>Reservar_Viatura</name>
+        <label>Reservar a viatura</label>
+        <locationX>176</locationX>
+        <locationY>539</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Viatura__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Estado_de_Stock__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Vendido</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Estado_de_Stock__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Reservado</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Estado_Antes_Reserva__c</field>
+            <value>
+                <elementReference>Obter_Viatura.Estado_de_Stock__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Estado_de_Stock__c</field>
+            <value>
+                <stringValue>Reservado</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Asset</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Obter_Negocio</targetReference>
+        </connector>
+        <filterFormula>AND(
+  NOT(ISBLANK({!$Record.Viatura__c})),
+  OR(
+    ISNEW(),
+    ISCHANGED({!$Record.Viatura__c})
+  )
+)</filterFormula>
+        <object>OpportunityLineItem</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

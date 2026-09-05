@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prazo_do_contrato_realista</fullName>
+    <active>true</active>
+    <description
+    >Os contratos de frota da casa vao de 36 a 60 meses. Aceita-se de 12 a 72 para dar folga, mas um prazo de zero meses ou de vinte anos e engano de digitacao.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Prazo_Contrato_Meses__c)),
+  OR(
+    Prazo_Contrato_Meses__c &lt; 12,
+    Prazo_Contrato_Meses__c &gt; 72
+  )
+)</errorConditionFormula>
+    <errorDisplayField>Prazo_Contrato_Meses__c</errorDisplayField>
+    <errorMessage>O prazo do contrato tem de estar entre 12 e 72 meses.</errorMessage>
+</ValidationRule>

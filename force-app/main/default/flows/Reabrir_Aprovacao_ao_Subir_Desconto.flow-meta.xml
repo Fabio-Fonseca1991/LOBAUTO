@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description
+        >Limpar o estado faz duas coisas de uma vez: a regra de validação deixa de ver o negócio como aprovado, e o fluxo que submete volta a poder submetê-lo.</description>
+        <name>Limpar_Estado_da_Aprovacao</name>
+        <label>Limpar o estado da aprovação</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Estado_da_Aprovacao__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue />
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description
+    >Uma aprovação vale para os números que foram aprovados. O registo não fica bloqueado depois de aprovado, por isso alguém podia obter luz verde com 6% de desconto e subir para 20% antes de fechar. Quando o desconto ou o valor sobem acima do que foi aprovado, este fluxo apaga o estado da aprovação: o negócio deixa de contar como aprovado e volta a ser submetido no CPCV. Descer o desconto não obriga a nova aprovação, porque o que foi aprovado continua a cobrir.</description>
+    <environments>Default</environments>
+    <interviewLabel>Reabrir Aprovação ao Subir Desconto {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Reabrir Aprovação ao Subir Desconto</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Limpar_Estado_da_Aprovacao</targetReference>
+        </connector>
+        <filterFormula>AND(
+  ISPICKVAL({!$Record.Estado_da_Aprovacao__c}, &quot;Aprovada&quot;),
+  OR(
+    {!$Record.Desconto_de_Volume__c} &gt; {!$Record__Prior.Desconto_de_Volume__c},
+    {!$Record.Amount} &gt; {!$Record__Prior.Amount}
+  )
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>
