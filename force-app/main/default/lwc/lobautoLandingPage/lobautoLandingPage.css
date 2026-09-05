@@ -1,0 +1,375 @@
+/*
+ * Pagina de entrada do site Lobauto.
+ *
+ * Quatro faixas empilhadas: a fotografia do stand com o titulo por cima, quem
+ * somos, o que fazemos e o convite final. A paleta e so preto, cinzento, prata
+ * e branco - a "cor" vem dos gradientes metalicos, nunca de um tom.
+ */
+
+:host {
+    display: block;
+
+    --lp-black: #08090a;
+    --lp-surface: #0e1012;
+    --lp-steel: #8d9298;
+    --lp-silver: #c4c8cc;
+    --lp-text: #f4f6f7;
+    --lp-muted: rgba(244, 246, 247, 0.7);
+    --lp-line: rgba(255, 255, 255, 0.14);
+
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    color: var(--lp-text);
+    background: var(--lp-black);
+}
+
+/* ====================== Peças usadas em varias faixas ==================== */
+
+.band__inner {
+    width: min(1280px, 100%);
+    margin: 0 auto;
+}
+
+.eyebrow {
+    margin: 0 0 0.9rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lp-muted);
+}
+
+.heading {
+    margin: 0;
+    font-size: clamp(1.7rem, 3vw, 2.7rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+}
+
+.prose {
+    margin: 1.1rem 0 0;
+    max-width: 60ch;
+    line-height: 1.65;
+    color: var(--lp-muted);
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.95rem 1.9rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.btn--primary {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: linear-gradient(100deg, #ffffff 0%, #d5d9dc 45%, #a9aeb3 100%);
+    color: var(--lp-black);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+}
+
+.btn--ghost {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--lp-text);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.btn:hover,
+.btn:focus-visible {
+    transform: translateY(-2px);
+}
+
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+/* ========================= Entrada (fotografia) ========================= */
+
+.hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    box-sizing: border-box;
+    min-height: clamp(520px, 76vh, 820px);
+    overflow: hidden;
+    padding: clamp(3rem, 8vh, 6rem) clamp(1.2rem, 4vw, 4rem);
+    background: var(--lp-black);
+}
+
+.hero__photo {
+    position: absolute;
+    inset: 0;
+    background-image: var(--lp-image);
+    background-size: cover;
+    background-position: center;
+    /* Aproximacao muito lenta, para a fotografia nao ficar parada. */
+    transform: scale(1.04);
+    animation: lp-drift 26s ease-in-out infinite alternate;
+}
+
+/* Preto do lado do texto, prata do outro, como no resto da marca. */
+.hero__photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(100deg, rgba(8, 9, 10, 0.9) 0%, rgba(8, 9, 10, 0.58) 48%, rgba(141, 146, 152, 0.16) 100%),
+        linear-gradient(0deg, rgba(8, 9, 10, 0.92) 0%, rgba(8, 9, 10, 0) 55%);
+}
+
+@keyframes lp-drift {
+    from {
+        transform: scale(1.04);
+    }
+    to {
+        transform: scale(1.12);
+    }
+}
+
+.hero__inner {
+    position: relative;
+    z-index: 1;
+    width: min(1280px, 100%);
+    margin: 0 auto;
+}
+
+.hero__eyebrow {
+    margin: 0 0 1rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lp-silver);
+}
+
+.hero__headline {
+    margin: 0;
+    max-width: 18ch;
+    font-size: clamp(2.3rem, 5.5vw, 4.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    font-weight: 700;
+    color: var(--lp-text);
+}
+
+/* Brilho metalico no titulo. Fica em @supports porque sem background-clip o
+   texto ficaria invisivel. */
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+    .hero__headline {
+        background: linear-gradient(100deg, #ffffff 0%, #c4c8cc 30%, #ffffff 50%, #8d9298 72%, #ffffff 100%);
+        background-size: 220% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        animation: lp-sweep 9s ease-in-out infinite;
+    }
+}
+
+@keyframes lp-sweep {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.hero__lede {
+    margin: 1.3rem 0 0;
+    max-width: 46ch;
+    font-size: clamp(1rem, 1.2vw, 1.15rem);
+    line-height: 1.6;
+    color: rgba(244, 246, 247, 0.86);
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: clamp(1.6rem, 3vh, 2.4rem);
+}
+
+/* ============================== Faixas ================================== */
+
+.band {
+    padding: clamp(3rem, 8vh, 6rem) clamp(1.2rem, 4vw, 4rem);
+    background: var(--lp-black);
+}
+
+.band--alt {
+    position: relative;
+    background: var(--lp-surface);
+}
+
+/* Fio metalico a separar as duas faixas escuras. */
+.band--alt::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        var(--lp-steel) 25%,
+        #ffffff 50%,
+        var(--lp-steel) 75%,
+        rgba(255, 255, 255, 0) 100%
+    );
+}
+
+/* ============================= Quem somos =============================== */
+
+.about {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+}
+
+.reasons {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--lp-line);
+    border: 1px solid var(--lp-line);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.reason {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.1rem 1.3rem;
+    background: var(--lp-black);
+}
+
+.reason__title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.reason__text {
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--lp-muted);
+}
+
+/* ============================ O que fazemos ============================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: clamp(1rem, 2vw, 1.6rem);
+    margin-top: clamp(1.8rem, 4vh, 2.8rem);
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.4rem, 2vw, 1.9rem);
+    border: 1px solid var(--lp-line);
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.36);
+}
+
+.card__kicker {
+    margin: 0 0 0.7rem;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--lp-steel);
+}
+
+.card__title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.card__text {
+    margin: 0.7rem 0 1.4rem;
+    line-height: 1.6;
+    font-size: 0.92rem;
+    color: var(--lp-muted);
+}
+
+.card__link {
+    margin-top: auto;
+    align-self: flex-start;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--lp-steel);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    color: var(--lp-text);
+    transition: border-color 0.2s ease;
+}
+
+.card__link:hover,
+.card__link:focus-visible {
+    border-color: #ffffff;
+}
+
+/* ============================= Adaptacao =============================== */
+
+@media (max-width: 900px) {
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .hero__headline {
+        max-width: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero__actions .btn {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero__photo,
+    .hero__headline {
+        animation: none;
+    }
+
+    .btn:hover,
+    .btn:focus-visible,
+    .card:hover {
+        transform: none;
+    }
+}

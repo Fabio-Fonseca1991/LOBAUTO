@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Lobauto Landing Page</masterLabel>
+    <description
+    >Página de entrada do site: fotografia do stand com o título por cima, quem somos e os três serviços (Stand, Frotas, Oficina). Só apresentação — não lê dados do org.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property
+                name="backgroundImageUrl"
+                type="String"
+                label="Imagem de fundo (URL)"
+                description="URL externo da fotografia, para não gastar armazenamento do org. Também aceita um recurso estático escrito como /sfsites/c/resource/NomeDoRecurso. Em branco usa a fotografia da frota."
+            />
+
+            <property
+                name="heroEyebrow"
+                type="String"
+                label="Entrada — Texto acima do título"
+                default="Concessionário e oficina Mercedes-Benz"
+            />
+            <property
+                name="heroHeadline"
+                type="String"
+                label="Entrada — Título"
+                default="Tudo Mercedes-Benz, no mesmo sítio."
+            />
+            <property
+                name="heroLede"
+                type="String"
+                label="Entrada — Subtítulo"
+                default="Stand, oficina e gestão de frotas na mesma morada. Da escolha da viatura ao último quilómetro, é sempre a mesma equipa."
+            />
+            <property name="heroPrimaryLabel" type="String" label="Entrada — Botão principal" default="Ver viaturas" />
+            <property
+                name="heroPrimaryUrl"
+                type="String"
+                label="Entrada — Destino do botão principal"
+                default="/veiculos"
+            />
+            <property
+                name="heroSecondaryLabel"
+                type="String"
+                label="Entrada — Botão secundário"
+                default="Falar connosco"
+            />
+            <property
+                name="heroSecondaryUrl"
+                type="String"
+                label="Entrada — Destino do botão secundário"
+                default="/contacto"
+            />
+
+            <property name="standUrl" type="String" label="Cartões — Destino do Stand" default="/stand" />
+            <property name="empresasUrl" type="String" label="Cartões — Destino das Frotas" default="/empresas" />
+            <property name="oficinaUrl" type="String" label="Cartões — Destino da Oficina" default="/contacto" />
+
+            <!-- A faixa final saiu da página. Estas três não fazem nada; ficam
+                 aqui porque o Salesforce não deixa remover uma propriedade que
+                 uma instância publicada do site ainda refira. Ver o bloco
+                 "Propriedades obsoletas" no lobautoLandingPage.js. -->
+            <property name="closingHeadline" type="String" label="(sem efeito) Fecho — Título" />
+            <property name="closingLabel" type="String" label="(sem efeito) Fecho — Botão" />
+            <property name="closingUrl" type="String" label="(sem efeito) Fecho — Destino do botão" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -5,5 +5,12 @@
     "**/.sf": true,
     "**/.sfdx": true
   },
-  "xml.preferences.showSchemaDocumentationType": "none"
+  "xml.preferences.showSchemaDocumentationType": "none",
+
+  // Os templates LWC passam variaveis ao CSS com style={heroStyle}. O validador
+  // de HTML do VS Code tenta ler o conteudo de style="" como CSS, encontra a
+  // chaveta e acusa "} expected" / "at-rule or selector expected". Sao erros
+  // falsos: o LWC compila e faz deploy sem problema. Desligar a validacao de
+  // estilos embutidos cala-os sem esconder erros a serio de HTML.
+  "html.validate.styles": false
 }

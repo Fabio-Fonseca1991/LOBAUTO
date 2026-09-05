@@ -1,150 +1,237 @@
 <template>
-    <section class="lead-shell">
-        <div class="lead-shell__visual" aria-hidden="true">
-            <div class="lead-shell__media"></div>
-            <div class="lead-shell__content-box">
-                <p class="lead-shell__eyebrow">Mercedes-Benz commercial mobility</p>
-                <h1 class="lead-shell__headline">Mobilidade para o seu negócio.</h1>
-                <p class="lead-shell__text">
-                    Soluções premium para empresas, frotas e profissionais que exigem eficiência, performance e
-                    confiabilidade.
-                </p>
+    <section class="w2l" style={hostStyle}>
+        <!-- Fotografia a toda a largura. O formulario assenta por cima dela. -->
+        <div class="w2l__photo" aria-hidden="true"></div>
 
-                <div class="lead-shell__stats">
-                    <div class="lead-shell__stat">
-                        <span class="lead-shell__stat-value">+15</span>
-                        <span class="lead-shell__stat-label">anos de experiência</span>
-                    </div>
-                    <div class="lead-shell__stat">
-                        <span class="lead-shell__stat-value">24/7</span>
-                        <span class="lead-shell__stat-label">apoio personalizado</span>
-                    </div>
+        <div class="w2l__inner">
+            <header class="w2l__head">
+                <div class="w2l__titles">
+                    <p class="w2l__eyebrow">{eyebrow}</p>
+                    <h1 class="w2l__headline">{headline}</h1>
+                    <p class="w2l__lede">{subheadline}</p>
                 </div>
-            </div>
-            <div class="lead-shell__badge">Frota &amp; mobilidade</div>
-        </div>
 
-        <div class="lead-shell__content">
-            <form
-                class="webtolead"
-                action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DgK00000VcU2D"
-                method="POST"
-                novalidate
-            >
-                <input type="hidden" name="oid" value="00DgK00000VcU2D" />
-                <input type="hidden" name="recordType" value="012gK000005lcN7" />
-                <input type="hidden" name="retURL" value="/" />
+                <div class="progress">
+                    <div class="progress__track">
+                        <div class="progress__fill" style={progressStyle}></div>
+                    </div>
+                    <p class="progress__label">{progressLabel}</p>
+                </div>
+            </header>
+
+            <form class="card" action={formAction} method="POST" oninput={handleFormChange} onchange={handleFormChange}>
+                <!-- Campos tecnicos do Web-to-Lead: nunca aparecem ao visitante. -->
+                <input type="hidden" name="oid" value={orgId} />
+                <input type="hidden" name="recordType" value={recordTypeId} />
+                <input type="hidden" name="retURL" value={returnUrl} />
                 <input type="hidden" name="lead_source" value="Web" />
+                <!-- Lead.Interesse_Comercial__c. Esta pagina e so de particulares,
+                     por isso a gama vai sempre como Cars e nao se pergunta. -->
+                <input type="hidden" name="00NgK00004oQQ04" value="Mercedes-Benz Cars" />
 
-                <header class="webtolead__header">
-                    <p class="webtolead__eyebrow">Lobauto</p>
-                    <h2 class="webtolead__title">Solicite o seu orçamento</h2>
-                    <p class="webtolead__subtitle">
-                        Soluções para frota corporativa, mobilidade empresarial e gestão eficiente de veículos.
-                    </p>
-                </header>
+                <div class="card__sheen" aria-hidden="true"></div>
 
-                <div class="webtolead__grid">
-                    <div class="webtolead__field">
-                        <label class="webtolead__label" for="first_name">Primeiro Nome</label>
-                        <input
-                            class="webtolead__input"
-                            id="first_name"
-                            maxlength="40"
-                            name="first_name"
-                            type="text"
-                            required
-                        />
+                <div class="card__columns">
+                    <!-- ===== 01. Contactos ===== -->
+                    <div class="col">
+                        <p class="step">01 — Sobre si</p>
+
+                        <div class="grid">
+                            <div class="field">
+                                <label class="field__label" for="firstName">Nome</label>
+                                <input
+                                    class="field__control"
+                                    id="firstName"
+                                    name="first_name"
+                                    type="text"
+                                    maxlength="40"
+                                    autocomplete="given-name"
+                                    required
+                                />
+                            </div>
+
+                            <div class="field">
+                                <label class="field__label" for="lastName">Apelido</label>
+                                <input
+                                    class="field__control"
+                                    id="lastName"
+                                    name="last_name"
+                                    type="text"
+                                    maxlength="80"
+                                    autocomplete="family-name"
+                                    required
+                                />
+                            </div>
+
+                            <div class="field field--full">
+                                <label class="field__label" for="email">E-mail</label>
+                                <input
+                                    class="field__control"
+                                    id="email"
+                                    name="email"
+                                    type="email"
+                                    maxlength="80"
+                                    autocomplete="email"
+                                    required
+                                />
+                            </div>
+
+                            <div class="field">
+                                <label class="field__label" for="mobile">Telemóvel</label>
+                                <input
+                                    class="field__control"
+                                    id="mobile"
+                                    name="mobile"
+                                    type="tel"
+                                    maxlength="20"
+                                    inputmode="tel"
+                                    autocomplete="tel"
+                                    required
+                                />
+                            </div>
+
+                            <div class="field">
+                                <label class="field__label" for="city">Cidade</label>
+                                <input
+                                    class="field__control"
+                                    id="city"
+                                    name="city"
+                                    type="text"
+                                    maxlength="40"
+                                    autocomplete="address-level2"
+                                    placeholder="Onde o vamos receber"
+                                />
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="webtolead__field">
-                        <label class="webtolead__label" for="last_name">Apelido</label>
-                        <input
-                            class="webtolead__input"
-                            id="last_name"
-                            maxlength="80"
-                            name="last_name"
-                            type="text"
-                            required
-                        />
+                    <!-- ===== 02. Interesse ===== -->
+                    <div class="col">
+                        <p class="step">02 — O que procura</p>
+
+                        <!-- Lead.Prazo_de_Decisao__c -->
+                        <fieldset class="choice">
+                            <legend class="field__label">Quando pensa decidir</legend>
+                            <div class="pills">
+                                <label class="pill">
+                                    <input class="pill__input" type="radio" name="00NgK00004oQQ0B" value="Imediato" />
+                                    <span class="pill__box">Já</span>
+                                </label>
+                                <label class="pill">
+                                    <input
+                                        class="pill__input"
+                                        type="radio"
+                                        name="00NgK00004oQQ0B"
+                                        value="1 a 3 meses"
+                                    />
+                                    <span class="pill__box">1 a 3 meses</span>
+                                </label>
+                                <label class="pill">
+                                    <input
+                                        class="pill__input"
+                                        type="radio"
+                                        name="00NgK00004oQQ0B"
+                                        value="3 a 6 meses"
+                                    />
+                                    <span class="pill__box">3 a 6 meses</span>
+                                </label>
+                                <label class="pill">
+                                    <input
+                                        class="pill__input"
+                                        type="radio"
+                                        name="00NgK00004oQQ0B"
+                                        value="Mais de 6 meses"
+                                    />
+                                    <span class="pill__box">Só estou a ver</span>
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <!-- Lead.Modalidade_de_Financiamento__c -->
+                        <div class="field">
+                            <label class="field__label" for="financing">Como quer pagar</label>
+                            <select class="field__control" id="financing" name="00NgK00004oQQ06">
+                                <option value="">Ainda não sei</option>
+                                <option value="Pronto pagamento">Pronto pagamento</option>
+                                <option value="Crédito">Crédito</option>
+                                <option value="Leasing">Leasing</option>
+                                <option value="Renting">Renting</option>
+                            </select>
+                        </div>
+
+                        <!-- Lead.Orcamento_Estimado__c: fica vazio enquanto o cursor estiver a zero. -->
+                        <div class="field">
+                            <span class="field__label">Orçamento <b class="field__value">{budgetLabel}</b></span>
+                            <input
+                                class="slider"
+                                type="range"
+                                min="0"
+                                max={budgetMax}
+                                step={budgetStep}
+                                value="0"
+                                aria-label="Orçamento estimado"
+                                oninput={handleBudgetInput}
+                            />
+                            <input type="hidden" name="00NgK00004oQQ09" value={budgetValue} />
+                        </div>
                     </div>
 
-                    <div class="webtolead__field webtolead__field--full">
-                        <label class="webtolead__label" for="email">E-mail</label>
-                        <input class="webtolead__input" id="email" maxlength="80" name="email" type="email" required />
-                    </div>
+                    <!-- ===== 03. Retoma e mensagem ===== -->
+                    <div class="col">
+                        <p class="step">03 — Retoma e mensagem</p>
 
-                    <div class="webtolead__field webtolead__field--full">
-                        <label class="webtolead__label" for="company">Empresa</label>
-                        <input
-                            class="webtolead__input"
-                            id="company"
-                            maxlength="40"
-                            name="company"
-                            type="text"
-                            required
-                        />
-                    </div>
+                        <!-- Lead.Retoma__c e Lead.Matricula_Retoma__c -->
+                        <div class="trade">
+                            <label class="switch">
+                                <input
+                                    class="switch__input"
+                                    type="checkbox"
+                                    name="00NgK00004oQQ0C"
+                                    value="1"
+                                    onchange={handleTradeInToggle}
+                                />
+                                <span class="switch__track"></span>
+                                <span class="switch__text">Tenho viatura para retoma</span>
+                            </label>
 
-                    <div class="webtolead__field">
-                        <label class="webtolead__label" for="city">Cidade</label>
-                        <input class="webtolead__input" id="city" maxlength="40" name="city" type="text" required />
-                    </div>
+                            <template lwc:if={hasTradeIn}>
+                                <div class="field">
+                                    <label class="field__label" for="plate">Matrícula da retoma</label>
+                                    <input
+                                        class="field__control"
+                                        id="plate"
+                                        name="00NgK00004oQQ05"
+                                        type="text"
+                                        maxlength="10"
+                                        placeholder="AA-00-AA"
+                                    />
+                                </div>
+                            </template>
+                        </div>
 
-                    <div class="webtolead__field">
-                        <label class="webtolead__label" for="00NgK00004oQQ03">Dimensão da Frota</label>
-                        <input class="webtolead__input" id="00NgK00004oQQ03" name="00NgK00004oQQ03" type="text" />
-                    </div>
-
-                    <div class="webtolead__field">
-                        <label class="webtolead__label" for="00NgK00004oQQ09">Orçamento Estimado</label>
-                        <input class="webtolead__input" id="00NgK00004oQQ09" name="00NgK00004oQQ09" type="text" />
-                    </div>
-
-                    <div class="webtolead__field">
-                        <label class="webtolead__label" for="00NgK00004oQQ0D">Tipo de Frota</label>
-                        <select
-                            class="webtolead__select"
-                            id="00NgK00004oQQ0D"
-                            name="00NgK00004oQQ0D"
-                            title="Tipo de Frota Pretendido"
-                        >
-                            <option value="">Seleccionar</option>
-                            <option value="Ligeiros">Ligeiros</option>
-                            <option value="Comerciais Ligeiros">Comerciais Ligeiros</option>
-                            <option value="Pesados">Pesados</option>
-                            <option value="Mista">Mista</option>
-                        </select>
-                    </div>
-
-                    <div class="webtolead__field">
-                        <label class="webtolead__label" for="00NgK00004oQQ04">Interesse Comercial</label>
-                        <select
-                            class="webtolead__select"
-                            id="00NgK00004oQQ04"
-                            name="00NgK00004oQQ04"
-                            title="Interesse Comercial"
-                        >
-                            <option value="">Seleccionar</option>
-                            <option value="Mercedes-Benz Cars">Mercedes-Benz Cars</option>
-                            <option value="Mercedes-Benz Vans">Mercedes-Benz Vans</option>
-                            <option value="Mercedes-Benz Trucks">Mercedes-Benz Trucks</option>
-                        </select>
-                    </div>
-
-                    <div class="webtolead__field webtolead__field--full">
-                        <label class="webtolead__label" for="description">Mensagem</label>
-                        <textarea
-                            class="webtolead__textarea"
-                            id="description"
-                            name="description"
-                            placeholder="Descreva as suas necessidades, orçamento ou tipo de frota..."
-                        ></textarea>
+                        <div class="field">
+                            <label class="field__label" for="description">Mensagem (opcional)</label>
+                            <textarea
+                                class="field__control field__control--area"
+                                id="description"
+                                name="description"
+                                maxlength="500"
+                                placeholder="Um modelo em mente, uma cor, um extra..."
+                            ></textarea>
+                        </div>
                     </div>
                 </div>
 
-                <div class="webtolead__actions">
-                    <button class="webtolead__submit" type="submit">Enviar pedido</button>
+                <!-- ===== Fecho ===== -->
+                <div class="card__footer">
+                    <!-- Consentimento: fica so no navegador, nao segue para o Lead. -->
+                    <label class="consent">
+                        <input class="consent__input" type="checkbox" required />
+                        <span class="consent__mark" aria-hidden="true"></span>
+                        <span class="consent__text">Autorizo a Lobauto a contactar-me sobre este pedido.</span>
+                    </label>
+
+                    <button class="submit" type="submit">Quero ser contactado</button>
                 </div>
             </form>
         </div>

@@ -1,92 +1,75 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Report xmlns="http://soap.sforce.com/2006/04/metadata">
     <chart>
         <backgroundColor1>#FFFFFF</backgroundColor1>
         <backgroundColor2>#FFFFFF</backgroundColor2>
         <backgroundFadeDir>Diagonal</backgroundFadeDir>
         <chartSummaries>
-            <aggregate>Average</aggregate>
-            <axisBinding>y</axisBinding>
-            <column>Asset.Retorno_sobre_Capital__c</column>
+            <aggregate>Sum</aggregate>
+            <axisBinding>x</axisBinding>
+            <column>Asset$Custo_Manutencao__c</column>
         </chartSummaries>
-        <chartType>HorizontalBar</chartType>
-        <enableHoverLabels>true</enableHoverLabels>
+        <chartSummaries>
+            <aggregate>Sum</aggregate>
+            <axisBinding>y</axisBinding>
+            <column>Asset$Quilometragem__c</column>
+        </chartSummaries>
+        <chartType>ScatterGrouped</chartType>
+        <enableHoverLabels>false</enableHoverLabels>
         <expandOthers>true</expandOthers>
-        <groupingColumn>Asset.Modelo__c</groupingColumn>
-        <location>CHART_TOP</location>
+        <groupingColumn>Asset$Name</groupingColumn>
+        <legendPosition>Right</legendPosition>
+        <location>CHART_BOTTOM</location>
+        <secondaryGroupingColumn>Asset$Matricula__c</secondaryGroupingColumn>
         <showAxisLabels>true</showAxisLabels>
         <showPercentage>false</showPercentage>
         <showTotal>false</showTotal>
-        <showValues>true</showValues>
+        <showValues>false</showValues>
         <size>Medium</size>
         <summaryAxisRange>Auto</summaryAxisRange>
         <textColor>#000000</textColor>
         <textSize>12</textSize>
-        <title>Retorno sobre o capital, por modelo</title>
         <titleColor>#000000</titleColor>
         <titleSize>18</titleSize>
     </chart>
     <columns>
-        <field>Asset.Matricula__c</field>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Asset$Quilometragem__c</field>
     </columns>
     <columns>
-        <aggregateTypes>Average</aggregateTypes>
-        <field>Asset.Quilometragem__c</field>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Asset$Custo_Manutencao__c</field>
     </columns>
-    <columns>
-        <aggregateTypes>Average</aggregateTypes>
-        <field>Asset.Custo_Manutencao__c</field>
-    </columns>
-    <columns>
-        <aggregateTypes>Average</aggregateTypes>
-        <field>Asset.Custo_por_1000km__c</field>
-    </columns>
-    <columns>
-        <aggregateTypes>Average</aggregateTypes>
-        <field>Asset.Receita_Imputada__c</field>
-    </columns>
-    <columns>
-        <aggregateTypes>Average</aggregateTypes>
-        <field>Asset.Margem_Ciclo_por_Viatura__c</field>
-    </columns>
-    <columns>
-        <aggregateTypes>Average</aggregateTypes>
-        <field>Asset.Retorno_sobre_Capital__c</field>
-    </columns>
-    <description>Ranking das viaturas de frota pelo que cada euro investido nelas devolve. A barra é o retorno sobre o capital no ciclo completo, já descontada a manutenção de cada viatura. Ao lado ficam as duas metades da conta: o que rende e o que custa manter.</description>
-    <filter>
-        <criteriaItems>
-            <column>Asset.Contrato_Frota__c</column>
-            <columnToColumn>false</columnToColumn>
-            <isUnlocked>false</isUnlocked>
-            <operator>notEqual</operator>
-            <value></value>
-        </criteriaItems>
-        <language>en_US</language>
-    </filter>
-    <format>Summary</format>
+    <description
+    >Uma linha por viatura: quantas intervencoes teve e quanto custaram. O eixo X e a contagem de ordens de trabalho, o eixo Y a soma do Grand Total.</description>
+    <format>Matrix</format>
+    <groupingsAcross>
+        <dateGranularity>Day</dateGranularity>
+        <field>Asset.WorkOrders$GrandTotal</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsAcross>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
-        <field>Asset.Segmento__c</field>
+        <field>Asset$Matricula__c</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
-        <field>Asset.Modelo__c</field>
+        <field>Asset$Name</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
-    <name>Ranking de Viaturas por Retorno</name>
+    <name>Intervencoes vs Custo por Viatura</name>
     <params>
         <name>co</name>
-        <value>1</value>
+        <value>0</value>
     </params>
-    <reportType>AccountAsset</reportType>
+    <reportType>Viaturas_com_Ordens__c</reportType>
     <scope>organization</scope>
     <showDetails>false</showDetails>
     <showGrandTotal>true</showGrandTotal>
     <showSubTotals>true</showSubTotals>
     <timeFrameFilter>
-        <dateColumn>DUE_DATE</dateColumn>
+        <dateColumn>Asset.WorkOrders$StartDate</dateColumn>
         <interval>INTERVAL_CUSTOM</interval>
     </timeFrameFilter>
 </Report>

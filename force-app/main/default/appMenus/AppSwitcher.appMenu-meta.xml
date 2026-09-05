@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <AppMenu xmlns="http://soap.sforce.com/2006/04/metadata">
     <appMenuItems>
         <name>devedapp__Developer_Edition</name>
@@ -155,5 +155,13 @@
     <appMenuItems>
         <name>Salesforce_Chatterbox</name>
         <type>ConnectedApp</type>
+    </appMenuItems>
+    <appMenuItems>
+        <name>Lobauto</name>
+        <type>Network</type>
+    </appMenuItems>
+    <appMenuItems>
+        <name>ClaudeConnect</name>
+        <type>ExternalClientApplication</type>
     </appMenuItems>
 </AppMenu>

@@ -3,9 +3,42 @@
     <apiVersion>67.0</apiVersion>
     <isExposed>true</isExposed>
     <masterLabel>Lobauto Web to Lead</masterLabel>
-    <description>Dark metallic lead capture form for the Lobauto Experience Cloud site.</description>
+    <description
+    >Formulário de contacto para particulares (B2C). Vidro fosco sobre a fotografia da frota, com escolhas rápidas em vez de campos longos. Faz POST directo para o Web-to-Lead e cria uma Lead do tipo Particular B2C.</description>
     <targets>
         <target>lightningCommunity__Page</target>
         <target>lightningCommunity__Default</target>
     </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="eyebrow" type="String" label="Texto acima do título" default="Lobauto · Particulares" />
+            <property name="headline" type="String" label="Título" default="O seu próximo Mercedes começa aqui." />
+            <property
+                name="subheadline"
+                type="String"
+                label="Subtítulo"
+                default="Diga-nos o que procura e um consultor trata do resto."
+            />
+            <property
+                name="backgroundImageUrl"
+                type="String"
+                label="Imagem de fundo (URL)"
+                description="URL externo opcional, para não gastar armazenamento do org. Em branco usa a fotografia por omissão."
+            />
+            <property
+                name="glassOpacity"
+                type="String"
+                label="Transparência do vidro"
+                default="0.36"
+                description="De 0 a 1. Perto de 0 vê-se quase toda a fotografia através do formulário; perto de 1 o cartão fica opaco. Acima de ~0.6 a fotografia deixa de se notar."
+            />
+            <property
+                name="returnUrl"
+                type="String"
+                label="Página de agradecimento"
+                default="/"
+                description="Para onde o visitante segue depois de enviar o formulário."
+            />
+        </targetConfig>
+    </targetConfigs>
 </LightningComponentBundle>

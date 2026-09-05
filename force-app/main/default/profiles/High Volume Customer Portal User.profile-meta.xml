@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Profile xmlns="http://soap.sforce.com/2006/04/metadata">
     <applicationVisibilities>
         <application>LOBAUTO</application>
@@ -3607,6 +3607,11 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
+        <field>Product2.Imagem_URL__c</field>
+        <readable>false</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>Product2.N_de_Eixos__c</field>
         <readable>false</readable>
     </fieldPermissions>
@@ -5242,31 +5247,45 @@
     </fieldPermissions>
     <flowAccesses>
         <enabled>false</enabled>
-        <flow>Cobrir_Viaturas_no_Contrato</flow>
+        <flow>
+Cobrir_Viaturas_no_Contrato;
+        </flow>
     </flowAccesses>
     <flowAccesses>
         <enabled>false</enabled>
-        <flow>Definir_Price_Book_por_Funil</flow>
+        <flow>
+Definir_Price_Book_por_Funil;
+        </flow>
     </flowAccesses>
     <flowAccesses>
         <enabled>false</enabled>
-        <flow>Entregar_Viaturas_em_Closed_Won</flow>
+        <flow>
+Entregar_Viaturas_em_Closed_Won;
+        </flow>
     </flowAccesses>
     <flowAccesses>
         <enabled>false</enabled>
-        <flow>Herdar_Dados_da_Lead_Convertida</flow>
+        <flow>
+Herdar_Dados_da_Lead_Convertida;
+        </flow>
     </flowAccesses>
     <flowAccesses>
         <enabled>false</enabled>
-        <flow>Libertar_Viaturas_em_Closed_Lost</flow>
+        <flow>
+Libertar_Viaturas_em_Closed_Lost;
+        </flow>
     </flowAccesses>
     <flowAccesses>
         <enabled>false</enabled>
-        <flow>Reservar_Viaturas_em_Negociacao</flow>
+        <flow>
+Reservar_Viaturas_em_Negociacao;
+        </flow>
     </flowAccesses>
     <flowAccesses>
         <enabled>false</enabled>
-        <flow>sfdc_default_ReportExport_Protection_Flow</flow>
+        <flow>
+sfdc_default_ReportExport_Protection_Flow;
+        </flow>
     </flowAccesses>
     <layoutAssignments>
         <layout>Account-Account Layout</layout>
@@ -5731,7 +5750,8 @@
         <layout>UserProvisioningRequest-User Provisioning Request Layout</layout>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Waitlist-%5F%5FMISSING LABEL%5F%5F PropertyFile - val Waitlist not found in section StandardLayouts</layout>
+        <layout
+        >Waitlist-%5F%5FMISSING LABEL%5F%5F PropertyFile - val Waitlist not found in section StandardLayouts</layout>
     </layoutAssignments>
     <layoutAssignments>
         <layout>WebCart-Cart Layout</layout>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Dashboard xmlns="http://soap.sforce.com/2006/04/metadata">
     <backgroundEndColor>#FFFFFF</backgroundEndColor>
     <backgroundFadeDirection>Diagonal</backgroundFadeDirection>
@@ -16,7 +16,7 @@
                 <enableHover>false</enableHover>
                 <expandOthers>false</expandOthers>
                 <footer>Dias medios por etapa, B2C vs B2B</footer>
-                <groupingSortProperties/>
+                <groupingSortProperties />
                 <header>Eficiencia Comercial - Duracao por Fase</header>
                 <report>Lobauto/Eficiencia_Comercial</report>
                 <showPercentage>false</showPercentage>
@@ -40,7 +40,7 @@
                 <enableHover>false</enableHover>
                 <expandOthers>false</expandOthers>
                 <footer>Viaturas por estado de stock</footer>
-                <groupingSortProperties/>
+                <groupingSortProperties />
                 <header>Stock de Viaturas</header>
                 <report>Lobauto/Stock_de_Viaturas</report>
                 <showPercentage>false</showPercentage>
@@ -64,9 +64,9 @@
                 <drillToDetailEnabled>false</drillToDetailEnabled>
                 <enableHover>false</enableHover>
                 <expandOthers>false</expandOthers>
-                <footer>Margem do ciclo sobre o capital investido, por tipo de frota</footer>
-                <groupingSortProperties/>
-                <header>Rentabilidade por Tipo de Frota</header>
+                <footer>Leasing acumulado menos manutencao, so frotas de pesados</footer>
+                <groupingSortProperties />
+                <header>Margem Operacional por Frota Pesada</header>
                 <report>Lobauto/Rentabilidade_Frotas</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
@@ -90,19 +90,18 @@
                 <drillToDetailEnabled>false</drillToDetailEnabled>
                 <enableHover>false</enableHover>
                 <expandOthers>false</expandOthers>
-                <footer>Retorno sobre o capital de cada modelo, ja descontada a manutencao</footer>
-                <groupingSortProperties/>
-                <header>Ranking de Viaturas por Retorno</header>
+                <groupingSortProperties />
+                <header>Intervencoes vs Custo por Viatura</header>
                 <report>Lobauto/Intervencoes_vs_Custo</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
-                <showValues>true</showValues>
-                <sortBy>RowValueDescending</sortBy>
+                <showValues>false</showValues>
+                <sortBy>RowLabelAscending</sortBy>
                 <sortLegendValues>false</sortLegendValues>
                 <useReportChart>true</useReportChart>
             </dashboardComponent>
             <rowIndex>8</rowIndex>
-            <rowSpan>15</rowSpan>
+            <rowSpan>23</rowSpan>
         </dashboardGridComponents>
         <numberOfColumns>12</numberOfColumns>
         <rowHeight>36</rowHeight>

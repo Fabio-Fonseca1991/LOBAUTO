@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Imagem_URL__c</fullName>
+    <description
+    >Link externo para a fotografia do veículo (media Mercedes-Benz, GitHub raw, Cloudinary, etc.). É usado pela grelha de catálogo (LWC lobautoVehicleCatalog). Guardar imagens por URL evita consumir o storage da Org (Developer Edition ~5 MB). Máx. 255 caracteres: para links maiores usar o caminho raw do repositório ou um encurtador. Se ficar em branco o catálogo desenha um placeholder gráfico.</description>
+    <label>Imagem (URL)</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Url</type>
+</CustomField>
