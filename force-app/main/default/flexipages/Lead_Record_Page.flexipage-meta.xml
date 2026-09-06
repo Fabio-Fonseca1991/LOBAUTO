@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
     <flexiPageRegions>
         <itemInstances>
@@ -220,7 +220,7 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Interesse_Comercial__c</fieldItem>
+                <fieldItem>Record.InteresseComercial__c</fieldItem>
                 <identifier>RecordInteresse_Comercial_cField</identifier>
             </fieldInstance>
         </itemInstances>
@@ -230,7 +230,7 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Modelo_de_Interesse__c</fieldItem>
+                <fieldItem>Record.ModeloDeInteresse__c</fieldItem>
                 <identifier>RecordModelo_de_Interesse_cField</identifier>
             </fieldInstance>
         </itemInstances>
@@ -240,7 +240,7 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Orcamento_Estimado__c</fieldItem>
+                <fieldItem>Record.OrcamentoEstimado__c</fieldItem>
                 <identifier>RecordOrcamento_Estimado_cField</identifier>
             </fieldInstance>
         </itemInstances>
@@ -254,7 +254,7 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Modalidade_de_Financiamento__c</fieldItem>
+                <fieldItem>Record.ModalidadeDeFinanciamento__c</fieldItem>
                 <identifier>RecordModalidade_de_Financiamento_cField</identifier>
             </fieldInstance>
         </itemInstances>
@@ -264,7 +264,7 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Prazo_de_Decisao__c</fieldItem>
+                <fieldItem>Record.PrazoDeDecisao__c</fieldItem>
                 <identifier>RecordPrazo_de_Decisao_cField</identifier>
             </fieldInstance>
         </itemInstances>
@@ -274,7 +274,7 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Data_Test_Drive__c</fieldItem>
+                <fieldItem>Record.DataTestDrive__c</fieldItem>
                 <identifier>RecordData_Test_Drive_cField</identifier>
             </fieldInstance>
         </itemInstances>
@@ -326,7 +326,7 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Matricula_Retoma__c</fieldItem>
+                <fieldItem>Record.MatriculaRetoma__c</fieldItem>
                 <identifier>RecordMatricula_Retoma_cField</identifier>
             </fieldInstance>
         </itemInstances>
@@ -677,7 +677,8 @@
         <name>flexipage:recordHomeWithSubheaderTemplateDesktop</name>
         <properties>
             <name>saveOptions</name>
-            <value>[{&quot;name&quot;:&quot;UseDefaultAssignmentRule&quot;,&quot;value&quot;:&quot;SHOW_CHECKBOX_WITH_DEFAULT_OFF&quot;}]</value>
+            <value
+            >[{&quot;name&quot;:&quot;UseDefaultAssignmentRule&quot;,&quot;value&quot;:&quot;SHOW_CHECKBOX_WITH_DEFAULT_OFF&quot;}]</value>
         </properties>
     </template>
     <type>RecordPage</type>

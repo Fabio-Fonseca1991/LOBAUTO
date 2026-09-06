@@ -7,12 +7,12 @@
         <chartSummaries>
             <aggregate>Average</aggregate>
             <axisBinding>y</axisBinding>
-            <column>ServiceContract$Retorno_sobre_Capital__c</column>
+            <column>ServiceContract$RetornoSobreCapital__c</column>
         </chartSummaries>
         <chartType>HorizontalBar</chartType>
         <enableHoverLabels>true</enableHoverLabels>
         <expandOthers>true</expandOthers>
-        <groupingColumn>ServiceContract$Tipo_de_Frota__c</groupingColumn>
+        <groupingColumn>ServiceContract$TipoDeFrota__c</groupingColumn>
         <location>CHART_TOP</location>
         <showAxisLabels>true</showAxisLabels>
         <showPercentage>false</showPercentage>
@@ -28,48 +28,48 @@
     </chart>
     <columns>
         <aggregateTypes>Sum</aggregateTypes>
-        <field>ServiceContract$N_de_Viaturas__c</field>
+        <field>ServiceContract$NumeroDeViaturas__c</field>
     </columns>
     <columns>
         <field>ServiceContract$Term</field>
     </columns>
     <columns>
-        <field>ServiceContract$Meses_Decorridos__c</field>
+        <field>ServiceContract$MesesDecorridos__c</field>
     </columns>
     <columns>
         <aggregateTypes>Sum</aggregateTypes>
-        <field>ServiceContract$Custo_Aquisicao_Frota__c</field>
+        <field>ServiceContract$CustoAquisicaoFrota__c</field>
     </columns>
     <columns>
         <aggregateTypes>Sum</aggregateTypes>
-        <field>ServiceContract$Receita_Leasing_Acumulada__c</field>
+        <field>ServiceContract$ReceitaLeasingAcumulada__c</field>
     </columns>
     <columns>
         <aggregateTypes>Sum</aggregateTypes>
-        <field>ServiceContract$Custo_Total_Manuten_o__c</field>
+        <field>ServiceContract$CustoTotalDeManutencao__c</field>
     </columns>
     <columns>
         <aggregateTypes>Average</aggregateTypes>
-        <field>ServiceContract$Custo_Manutencao_por_Viatura__c</field>
+        <field>ServiceContract$CustoManutencaoPorViatura__c</field>
     </columns>
     <columns>
         <aggregateTypes>Average</aggregateTypes>
-        <field>ServiceContract$Margem_por_Viatura_Mes__c</field>
+        <field>ServiceContract$MargemPorViaturaMes__c</field>
     </columns>
     <columns>
         <aggregateTypes>Average</aggregateTypes>
-        <field>ServiceContract$Margem_Proj_por_Viatura_Mes__c</field>
+        <field>ServiceContract$MargemProjectadaPorViaturaEPorMes__c</field>
     </columns>
     <columns>
         <aggregateTypes>Average</aggregateTypes>
-        <field>ServiceContract$Retorno_sobre_Capital__c</field>
+        <field>ServiceContract$RetornoSobreCapital__c</field>
     </columns>
     <description
     >Compara os dois tipos de frota pelo retorno sobre o capital investido, sem filtro de tipo e normalizado por viatura. Complementa a Rentabilidade de Frotas, que compara contratos individuais de pesados em euros absolutos.</description>
     <format>Summary</format>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
-        <field>ServiceContract$Tipo_de_Frota__c</field>
+        <field>ServiceContract$TipoDeFrota__c</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <groupingsDown>

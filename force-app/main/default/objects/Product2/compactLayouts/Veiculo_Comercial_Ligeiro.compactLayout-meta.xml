@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Veiculo_Comercial_Ligeiro</fullName>
     <fields>Name</fields>
-    <fields>S_rie_Modelo_Mercedes__c</fields>
-    <fields>Volume_de_Carga_m__c</fields>
-    <fields>Capacidade_de_Carga_kg__c</fields>
-    <fields>Pre_o_de_Custo__c</fields>
+    <fields>SerieModeloMercedes__c</fields>
+    <fields>VolumeDeCargaM3__c</fields>
+    <fields>CapacidadeDeCargaKg__c</fields>
+    <fields>PrecoDeCusto__c</fields>
     <label>Veículo Comercial Ligeiro</label>
 </CompactLayout>

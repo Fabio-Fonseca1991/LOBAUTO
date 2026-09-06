@@ -7,7 +7,7 @@
         <chartSummaries>
             <aggregate>Sum</aggregate>
             <axisBinding>x</axisBinding>
-            <column>Asset$Custo_Manutencao__c</column>
+            <column>Asset$CustoManutencao__c</column>
         </chartSummaries>
         <chartSummaries>
             <aggregate>Sum</aggregate>
@@ -38,7 +38,7 @@
     </columns>
     <columns>
         <aggregateTypes>Sum</aggregateTypes>
-        <field>Asset$Custo_Manutencao__c</field>
+        <field>Asset$CustoManutencao__c</field>
     </columns>
     <description
     >Uma linha por viatura: quantas intervencoes teve e quanto custaram. O eixo X e a contagem de ordens de trabalho, o eixo Y a soma do Grand Total.</description>

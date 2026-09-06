@@ -11,7 +11,7 @@
         <name>Estado_a_Repor</name>
         <dataType>String</dataType>
         <expression
-        >IF(ISBLANK({!Obter_Viatura_Anterior.Estado_Antes_Reserva__c}), &quot;Em Stock&quot;, {!Obter_Viatura_Anterior.Estado_Antes_Reserva__c})</expression>
+        >IF(ISBLANK({!Obter_Viatura_Anterior.EstadoAntesReserva__c}), &quot;Em Stock&quot;, {!Obter_Viatura_Anterior.EstadoAntesReserva__c})</expression>
     </formulas>
     <interviewLabel>Libertar Viatura ao Trocar na Linha {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Libertar Viatura ao Trocar na Linha</label>
@@ -50,8 +50,8 @@
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Asset</object>
         <queriedFields>Id</queriedFields>
-        <queriedFields>Estado_de_Stock__c</queriedFields>
-        <queriedFields>Estado_Antes_Reserva__c</queriedFields>
+        <queriedFields>EstadoDeStock__c</queriedFields>
+        <queriedFields>EstadoAntesReserva__c</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
@@ -70,20 +70,20 @@
             </value>
         </filters>
         <filters>
-            <field>Estado_de_Stock__c</field>
+            <field>EstadoDeStock__c</field>
             <operator>EqualTo</operator>
             <value>
                 <stringValue>Reservado</stringValue>
             </value>
         </filters>
         <inputAssignments>
-            <field>Estado_Antes_Reserva__c</field>
+            <field>EstadoAntesReserva__c</field>
             <value>
                 <stringValue />
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Estado_de_Stock__c</field>
+            <field>EstadoDeStock__c</field>
             <value>
                 <elementReference>Estado_a_Repor</elementReference>
             </value>

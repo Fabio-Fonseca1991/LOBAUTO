@@ -5,16 +5,16 @@
     <description
     >Um test drive marcado para daqui a um ano nao e um test drive, e um engano de escrita. E experimentar o carro depois de assinar o contrato nao faz sentido. So corre quando uma das datas muda, para nao travar os negocios antigos.</description>
     <errorConditionFormula>AND(
-  NOT(ISBLANK(Data_Test_Drive__c)),
-  OR( ISNEW(), ISCHANGED(Data_Test_Drive__c), ISCHANGED(Data_CPCV__c) ),
+  NOT(ISBLANK(DataTestDrive__c)),
+  OR( ISNEW(), ISCHANGED(DataTestDrive__c), ISCHANGED(DataCPCV__c) ),
   OR(
-    Data_Test_Drive__c &gt; TODAY() + 90,
+    DataTestDrive__c &gt; TODAY() + 90,
     AND(
-      NOT(ISBLANK(Data_CPCV__c)),
-      Data_Test_Drive__c &gt; Data_CPCV__c
+      NOT(ISBLANK(DataCPCV__c)),
+      DataTestDrive__c &gt; DataCPCV__c
     )
   )
 )</errorConditionFormula>
-    <errorDisplayField>Data_Test_Drive__c</errorDisplayField>
+    <errorDisplayField>DataTestDrive__c</errorDisplayField>
     <errorMessage>O test drive tem de ser nos próximos três meses e nunca depois da assinatura do CPCV.</errorMessage>
 </ValidationRule>

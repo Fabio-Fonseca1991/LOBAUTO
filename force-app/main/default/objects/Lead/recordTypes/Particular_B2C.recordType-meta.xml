@@ -1,9 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Particular_B2C</fullName>
     <active>true</active>
     <businessProcess>Leads_Particulares</businessProcess>
-    <description>Contacto individual. Deixar a Empresa vazia: na conversao o Salesforce cria uma Person Account.</description>
+    <description
+    >Contacto individual. Deixar a Empresa vazia: na conversao o Salesforce cria uma Person Account.</description>
     <label>Particular B2C</label>
     <picklistValues>
         <picklist>GenderIdentity</picklist>
@@ -156,7 +157,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Interesse_Comercial__c</picklist>
+        <picklist>InteresseComercial__c</picklist>
         <values>
             <fullName>Mercedes-Benz Cars</fullName>
             <default>false</default>
@@ -194,7 +195,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Modalidade_de_Financiamento__c</picklist>
+        <picklist>ModalidadeDeFinanciamento__c</picklist>
         <values>
             <fullName>Crédito</fullName>
             <default>false</default>
@@ -240,7 +241,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Prazo_de_Decisao__c</picklist>
+        <picklist>PrazoDeDecisao__c</picklist>
         <values>
             <fullName>1 a 3 meses</fullName>
             <default>false</default>
@@ -327,7 +328,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Tipo_de_Frota_Pretendido__c</picklist>
+        <picklist>TipoDeFrotaPretendido__c</picklist>
         <values>
             <fullName>Comerciais Ligeiros</fullName>
             <default>false</default>

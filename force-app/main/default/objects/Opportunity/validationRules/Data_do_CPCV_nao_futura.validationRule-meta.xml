@@ -5,10 +5,10 @@
     <description
     >O CPCV é um contrato já assinado, por isso a data não pode estar no futuro. Sem este travão aceitava-se uma assinatura a 400 dias de distância. A data no futuro é a da entrega, que é um campo à parte.</description>
     <errorConditionFormula>AND(
-  NOT(ISBLANK(Data_CPCV__c)),
-  Data_CPCV__c &gt; TODAY()
+  NOT(ISBLANK(DataCPCV__c)),
+  DataCPCV__c &gt; TODAY()
 )</errorConditionFormula>
-    <errorDisplayField>Data_CPCV__c</errorDisplayField>
+    <errorDisplayField>DataCPCV__c</errorDisplayField>
     <errorMessage
     >A Data do CPCV não pode estar no futuro: o contrato promessa ou já foi assinado ou ainda não tem data. Para a entrega use a Data Prevista de Entrega.</errorMessage>
 </ValidationRule>

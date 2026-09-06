@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Comercial_Pesado</fullName>
     <active>true</active>
@@ -6,7 +6,7 @@
     <description>Camiões e veículos comerciais pesados</description>
     <label>Comercial Pesado</label>
     <picklistValues>
-        <picklist>Altura_do_Teto__c</picklist>
+        <picklist>AlturaDoTeto__c</picklist>
         <values>
             <fullName>Normal</fullName>
             <default>false</default>
@@ -21,7 +21,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Categoria_de_Carta_Exigida__c</picklist>
+        <picklist>CategoriaDeCartaExigida__c</picklist>
         <values>
             <fullName>C</fullName>
             <default>false</default>
@@ -32,7 +32,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Combust_vel__c</picklist>
+        <picklist>Combustivel__c</picklist>
         <values>
             <fullName>Diesel</fullName>
             <default>false</default>
@@ -59,7 +59,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Comprimento_da_Caixa__c</picklist>
+        <picklist>ComprimentoDaCaixa__c</picklist>
         <values>
             <fullName>Curta</fullName>
             <default>false</default>
@@ -89,7 +89,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>N_de_Eixos__c</picklist>
+        <picklist>NumeroDeEixos__c</picklist>
         <values>
             <fullName>2</fullName>
             <default>false</default>
@@ -108,7 +108,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>N_de_Portas__c</picklist>
+        <picklist>NumeroDePortas__c</picklist>
         <values>
             <fullName>2</fullName>
             <default>false</default>
@@ -134,7 +134,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>S_rie_Modelo_Mercedes__c</picklist>
+        <picklist>SerieModeloMercedes__c</picklist>
         <values>
             <fullName>Actros</fullName>
             <default>false</default>
@@ -244,7 +244,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Suspens_o__c</picklist>
+        <picklist>Suspensao__c</picklist>
         <values>
             <fullName>Mecânica</fullName>
             <default>false</default>
@@ -255,7 +255,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Tipo_de_Cabine__c</picklist>
+        <picklist>TipoDeCabine__c</picklist>
         <values>
             <fullName>Dia</fullName>
             <default>false</default>
@@ -270,7 +270,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Tipo_de_Carro_aria__c</picklist>
+        <picklist>TipoDeCarrocaria__c</picklist>
         <values>
             <fullName>Basculante</fullName>
             <default>false</default>
@@ -297,7 +297,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Tra_o__c</picklist>
+        <picklist>Tracao__c</picklist>
         <values>
             <fullName>Dianteira</fullName>
             <default>false</default>
@@ -312,7 +312,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Transmiss_o__c</picklist>
+        <picklist>Transmissao__c</picklist>
         <values>
             <fullName>Automática</fullName>
             <default>false</default>

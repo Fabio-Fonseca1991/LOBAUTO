@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NumeroDeLinhas__c</fullName>
+    <description
+    >Quantas linhas de produto o negocio tem. E um roll-up summary porque a linha esta em master-detail com o negocio: a contagem e feita pela plataforma, sem codigo nem consultas, e fica disponivel a regras de validacao, relatorios e vistas de lista. Conta todas as linhas e nao so as que tem viatura, porque um roll-up nao consegue filtrar nem somar por um campo de pesquisa.</description>
+    <label>Nº de Linhas</label>
+    <summaryForeignKey>OpportunityLineItem.OpportunityId</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

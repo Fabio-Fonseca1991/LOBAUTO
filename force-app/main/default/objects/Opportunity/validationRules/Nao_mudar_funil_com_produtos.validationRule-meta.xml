@@ -6,7 +6,7 @@
     >A plataforma nao deixa trocar o catalogo de um negocio que ja tem produtos, por isso mudar de funil deixava-o com o catalogo antigo e os precos errados. Sem produtos, o fluxo Definir Price Book por Funil corrige o catalogo sozinho.</description>
     <errorConditionFormula>AND(
   ISCHANGED(RecordTypeId),
-  Numero_de_Linhas__c &gt; 0
+  NumeroDeLinhas__c &gt; 0
 )</errorConditionFormula>
     <errorDisplayField>RecordTypeId</errorDisplayField>
     <errorMessage

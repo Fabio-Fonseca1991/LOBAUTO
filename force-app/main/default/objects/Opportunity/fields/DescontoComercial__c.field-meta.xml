@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DescontoComercial__c</fullName>
+    <description
+    >Desconto dado numa venda a particular. Acima de 5% exige aprovação, tal como o desconto de volume nas frotas.</description>
+    <inlineHelpText>Em percentagem. Acima de 5% o negócio vai a aprovação sozinho ao chegar ao CPCV.</inlineHelpText>
+    <label>Desconto Comercial (%)</label>
+    <precision>4</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

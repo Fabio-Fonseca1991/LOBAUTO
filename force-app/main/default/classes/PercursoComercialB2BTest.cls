@@ -26,7 +26,7 @@ private with sharing class PercursoComercialB2BTest {
     /** Um modelo que esteja ao mesmo tempo no catalogo e com viaturas em stock. */
     private static PricebookEntry modeloComStock(Id catalogoId) {
         Set<Id> comStock = new Set<Id>();
-        for (Asset viatura : [SELECT Product2Id FROM Asset WHERE Estado_de_Stock__c = 'Em Stock']) {
+        for (Asset viatura : [SELECT Product2Id FROM Asset WHERE EstadoDeStock__c = 'Em Stock']) {
             comStock.add(viatura.Product2Id);
         }
         for (PricebookEntry entrada : [
@@ -37,7 +37,7 @@ private with sharing class PercursoComercialB2BTest {
             Integer quantas = [
                 SELECT COUNT()
                 FROM Asset
-                WHERE Product2Id = :entrada.Product2Id AND Estado_de_Stock__c = 'Em Stock'
+                WHERE Product2Id = :entrada.Product2Id AND EstadoDeStock__c = 'Em Stock'
             ];
             if (quantas >= 2) {
                 return entrada;
@@ -62,7 +62,7 @@ private with sharing class PercursoComercialB2BTest {
             }
             System.assert(pessoas > 0, 'Tem de ver os contactos das contas de empresa');
 
-            Integer viaturas = [SELECT COUNT() FROM Asset WHERE Estado_de_Stock__c = 'Em Stock'];
+            Integer viaturas = [SELECT COUNT() FROM Asset WHERE EstadoDeStock__c = 'Em Stock'];
             System.assert(viaturas > 0, 'Tem de ver o stock para escolher a viatura de cada linha');
         }
     }
@@ -109,7 +109,7 @@ private with sharing class PercursoComercialB2BTest {
             List<Asset> viaturas = [
                 SELECT Id
                 FROM Asset
-                WHERE Product2Id = :entrada.Product2Id AND Estado_de_Stock__c = 'Em Stock'
+                WHERE Product2Id = :entrada.Product2Id AND EstadoDeStock__c = 'Em Stock'
                 LIMIT 2
             ];
 
@@ -128,11 +128,11 @@ private with sharing class PercursoComercialB2BTest {
             insert linhas;
 
             // Em proposta as viaturas ficam reservadas para este negocio.
-            update new Opportunity(Id = negocioId, StageName = 'Proposal/Price Quote', Desconto_de_Volume__c = 3);
+            update new Opportunity(Id = negocioId, StageName = 'Proposal/Price Quote', DescontoDeVolume__c = 3);
             Integer reservadas = [
                 SELECT COUNT()
                 FROM Asset
-                WHERE Id IN :viaturas AND Estado_de_Stock__c = 'Reservado'
+                WHERE Id IN :viaturas AND EstadoDeStock__c = 'Reservado'
             ];
             System.assertEquals(viaturas.size(), reservadas, 'Em proposta o stock tem de ficar reservado');
 
@@ -140,8 +140,8 @@ private with sharing class PercursoComercialB2BTest {
             update new Opportunity(
                 Id = negocioId,
                 StageName = 'CPCV',
-                Data_CPCV__c = dataDoCpcv,
-                Data_Prevista_de_Entrega__c = dataDoCpcv.addDays(45)
+                DataCPCV__c = dataDoCpcv,
+                DataPrevistaDeEntrega__c = dataDoCpcv.addDays(45)
             );
 
             // O contrato de manutencao e criado pelo proprio comercial.
@@ -154,21 +154,21 @@ private with sharing class PercursoComercialB2BTest {
             );
             insert contrato;
 
-            update new Opportunity(Id = negocioId, Contrato_de_Servi_o__c = contrato.Id, StageName = 'Closed Won');
+            update new Opportunity(Id = negocioId, ContratoDeServico__c = contrato.Id, StageName = 'Closed Won');
 
             Opportunity ganho = [SELECT StageName, CloseDate FROM Opportunity WHERE Id = :negocioId];
             System.assertEquals('Closed Won', ganho.StageName, 'O comercial tem de conseguir fechar o negocio');
             System.assertEquals(dataDoCpcv, ganho.CloseDate, 'A data de fecho e a da assinatura do CPCV');
 
             for (Asset vendida : [
-                SELECT Estado_de_Stock__c, AccountId, PurchaseDate, Contrato_Frota__c
+                SELECT EstadoDeStock__c, AccountId, PurchaseDate, ContratoFrota__c
                 FROM Asset
                 WHERE Id IN :viaturas
             ]) {
-                System.assertEquals('Vendido', vendida.Estado_de_Stock__c, 'A viatura tem de ficar vendida');
+                System.assertEquals('Vendido', vendida.EstadoDeStock__c, 'A viatura tem de ficar vendida');
                 System.assertEquals(conta.Id, vendida.AccountId, 'A viatura passa para o cliente');
                 System.assertEquals(dataDoCpcv, vendida.PurchaseDate, 'A data de compra e a do CPCV');
-                System.assertEquals(contrato.Id, vendida.Contrato_Frota__c, 'A viatura entra no contrato');
+                System.assertEquals(contrato.Id, vendida.ContratoFrota__c, 'A viatura entra no contrato');
             }
 
             Integer linhasDoContrato = [
@@ -196,7 +196,7 @@ private with sharing class PercursoComercialB2BTest {
             Asset viatura = [
                 SELECT Id
                 FROM Asset
-                WHERE Product2Id = :entrada.Product2Id AND Estado_de_Stock__c = 'Em Stock'
+                WHERE Product2Id = :entrada.Product2Id AND EstadoDeStock__c = 'Em Stock'
                 LIMIT 1
             ];
             insert new OpportunityLineItem(
@@ -211,9 +211,9 @@ private with sharing class PercursoComercialB2BTest {
             update new Opportunity(
                 Id = negocioId,
                 StageName = 'CPCV',
-                Data_CPCV__c = dataDoCpcv,
-                Data_Prevista_de_Entrega__c = dataDoCpcv.addDays(45),
-                Desconto_de_Volume__c = 7
+                DataCPCV__c = dataDoCpcv,
+                DataPrevistaDeEntrega__c = dataDoCpcv.addDays(45),
+                DescontoDeVolume__c = 7
             );
 
             ServiceContract contrato = new ServiceContract(
@@ -227,7 +227,7 @@ private with sharing class PercursoComercialB2BTest {
 
             Boolean recusado = false;
             try {
-                update new Opportunity(Id = negocioId, Contrato_de_Servi_o__c = contrato.Id, StageName = 'Closed Won');
+                update new Opportunity(Id = negocioId, ContratoDeServico__c = contrato.Id, StageName = 'Closed Won');
             } catch (DmlException erro) {
                 recusado = true;
             }

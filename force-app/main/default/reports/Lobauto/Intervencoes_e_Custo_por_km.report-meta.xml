@@ -7,7 +7,7 @@
         <chartSummaries>
             <aggregate>Average</aggregate>
             <axisBinding>y</axisBinding>
-            <column>Asset$Custo_por_1000km__c</column>
+            <column>Asset$CustoPor1000km__c</column>
         </chartSummaries>
         <chartType>HorizontalBar</chartType>
         <enableHoverLabels>true</enableHoverLabels>
@@ -30,7 +30,7 @@
         <field>Asset$Matricula__c</field>
     </columns>
     <columns>
-        <field>Asset$Escalao_Km__c</field>
+        <field>Asset$EscalaoDeQuilometragem__c</field>
     </columns>
     <columns>
         <aggregateTypes>Average</aggregateTypes>
@@ -38,11 +38,11 @@
     </columns>
     <columns>
         <aggregateTypes>Average</aggregateTypes>
-        <field>Asset$Custo_Manutencao__c</field>
+        <field>Asset$CustoManutencao__c</field>
     </columns>
     <columns>
         <aggregateTypes>Average</aggregateTypes>
-        <field>Asset$Custo_por_1000km__c</field>
+        <field>Asset$CustoPor1000km__c</field>
     </columns>
     <columns>
         <aggregateTypes>Sum</aggregateTypes>
@@ -64,7 +64,7 @@
         <aggregateType>Average</aggregateType>
         <dateGranularity>Day</dateGranularity>
         <field>Asset$Name</field>
-        <sortByName>Asset$Custo_por_1000km__c</sortByName>
+        <sortByName>Asset$CustoPor1000km__c</sortByName>
         <sortOrder>Desc</sortOrder>
         <sortType>Aggregate</sortType>
     </groupingsDown>

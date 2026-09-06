@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Report xmlns="http://soap.sforce.com/2006/04/metadata">
     <chart>
         <backgroundColor1>#FFFFFF</backgroundColor1>
@@ -11,7 +11,7 @@
         <chartType>VerticalColumn</chartType>
         <enableHoverLabels>false</enableHoverLabels>
         <expandOthers>true</expandOthers>
-        <groupingColumn>Asset.Data_Pr_xima_Inspe_o__c</groupingColumn>
+        <groupingColumn>Asset.DataDaProximaInspecaoIPO__c</groupingColumn>
         <location>CHART_TOP</location>
         <showAxisLabels>true</showAxisLabels>
         <showPercentage>false</showPercentage>
@@ -36,7 +36,7 @@
     <format>Summary</format>
     <groupingsDown>
         <dateGranularity>Month</dateGranularity>
-        <field>Asset.Data_Pr_xima_Inspe_o__c</field>
+        <field>Asset.DataDaProximaInspecaoIPO__c</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>Proximas Inspecoes (IPO)</name>

@@ -5,9 +5,9 @@
     <description
     >O valor residual e a percentagem do preco que a viatura vale no fim do contrato, por isso nao pode ser negativo nem passar dos 100%. Numa formula 100% vale 1 e nao 100.</description>
     <errorConditionFormula>OR(
-  Valor_Residual__c &lt; 0,
-  Valor_Residual__c &gt; 1
+  ValorResidual__c &lt; 0,
+  ValorResidual__c &gt; 1
 )</errorConditionFormula>
-    <errorDisplayField>Valor_Residual__c</errorDisplayField>
+    <errorDisplayField>ValorResidual__c</errorDisplayField>
     <errorMessage>O valor residual tem de estar entre 0% e 100%.</errorMessage>
 </ValidationRule>

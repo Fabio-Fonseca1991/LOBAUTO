@@ -10,7 +10,7 @@
         <locationX>176</locationX>
         <locationY>287</locationY>
         <assignmentItems>
-            <assignToReference>$Record.Estado_da_Aprovacao__c</assignToReference>
+            <assignToReference>$Record.EstadoDaAprovacao__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <stringValue />
@@ -42,10 +42,10 @@
             <targetReference>Limpar_Estado_da_Aprovacao</targetReference>
         </connector>
         <filterFormula>AND(
-  ISPICKVAL({!$Record.Estado_da_Aprovacao__c}, &quot;Aprovada&quot;),
+  ISPICKVAL({!$Record.EstadoDaAprovacao__c}, &quot;Aprovada&quot;),
   OR(
-    {!$Record.Desconto_de_Volume__c} &gt; {!$Record__Prior.Desconto_de_Volume__c},
-    {!$Record.Desconto_Comercial__c} &gt; {!$Record__Prior.Desconto_Comercial__c},
+    {!$Record.DescontoDeVolume__c} &gt; {!$Record__Prior.DescontoDeVolume__c},
+    {!$Record.DescontoComercial__c} &gt; {!$Record__Prior.DescontoComercial__c},
     {!$Record.Amount} &gt; {!$Record__Prior.Amount}
   )
 )</filterFormula>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>InteresseComercial__c</fullName>
+    <description>Gama de interesse. Usa os mesmos valores de Product2.Family.</description>
+    <inlineHelpText>Que gama Mercedes-Benz interessa a este contacto.</inlineHelpText>
+    <label>Interesse Comercial</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Mercedes-Benz Cars</fullName>
+                <default>false</default>
+                <label>Mercedes-Benz Cars</label>
+            </value>
+            <value>
+                <fullName>Mercedes-Benz Vans</fullName>
+                <default>false</default>
+                <label>Mercedes-Benz Vans</label>
+            </value>
+            <value>
+                <fullName>Mercedes-Benz Trucks</fullName>
+                <default>false</default>
+                <label>Mercedes-Benz Trucks</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

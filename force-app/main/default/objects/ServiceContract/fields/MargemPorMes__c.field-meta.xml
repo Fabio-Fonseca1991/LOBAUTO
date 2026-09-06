@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MargemPorMes__c</fullName>
+    <description>Margem do ciclo dividida pelos meses de capital empatado. O KPI de decisao.</description>
+    <formula>IF(MesesDecorridos__c = 0, 0, MargemCiclo__c / MesesDecorridos__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Margem por Mes de Capital</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

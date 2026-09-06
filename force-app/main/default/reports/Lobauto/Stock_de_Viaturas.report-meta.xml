@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Report xmlns="http://soap.sforce.com/2006/04/metadata">
     <chart>
         <backgroundColor1>#FFFFFF</backgroundColor1>
@@ -11,7 +11,7 @@
         <chartType>Donut</chartType>
         <enableHoverLabels>false</enableHoverLabels>
         <expandOthers>false</expandOthers>
-        <groupingColumn>Asset.Estado_de_Stock__c</groupingColumn>
+        <groupingColumn>Asset.EstadoDeStock__c</groupingColumn>
         <legendPosition>Right</legendPosition>
         <location>CHART_TOP</location>
         <showAxisLabels>true</showAxisLabels>
@@ -32,11 +32,11 @@
         <field>Asset.Matricula__c</field>
     </columns>
     <columns>
-        <field>Asset.Localiza_o_Stand__c</field>
+        <field>Asset.LocalizacaoStand__c</field>
     </columns>
     <filter>
         <criteriaItems>
-            <column>Asset.Estado_de_Stock__c</column>
+            <column>Asset.EstadoDeStock__c</column>
             <columnToColumn>false</columnToColumn>
             <isUnlocked>false</isUnlocked>
             <operator>notEqual</operator>
@@ -47,7 +47,7 @@
     <format>Summary</format>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
-        <field>Asset.Estado_de_Stock__c</field>
+        <field>Asset.EstadoDeStock__c</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>Stock de Viaturas</name>

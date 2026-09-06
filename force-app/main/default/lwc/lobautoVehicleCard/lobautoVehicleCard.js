@@ -4,7 +4,7 @@ import { NavigationMixin } from 'lightning/navigation';
 /**
  * A single vehicle tile for the Lobauto catalogue grid.
  *
- * Images are always external links (Product2.Imagem_URL__c / DisplayUrl) so the
+ * Images are always external links (Product2.ImagemURL__c / DisplayUrl) so the
  * Developer Edition file-storage quota is never touched. When the link is absent
  * or fails to load we fall back to an inline SVG silhouette keyed off the record
  * type (car / van / truck) and tinted by fuel type.

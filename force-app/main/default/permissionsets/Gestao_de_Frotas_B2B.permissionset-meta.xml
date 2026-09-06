@@ -3,97 +3,97 @@
     <description>Acesso a Contratos de Servico, Linhas de Contrato e Entitlements, mais os tipos de registo empresariais. So para comerciais de frota - e a ausencia deste conjunto que impede o comercial B2C de ver frotas.</description>
     <fieldPermissions>
         <editable>false</editable>
-        <field>Asset.Margem_Ciclo_por_Viatura__c</field>
+        <field>Asset.MargemCicloPorViatura__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>Asset.Margem_Operacional__c</field>
+        <field>Asset.MargemOperacional__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>Asset.Receita_Imputada__c</field>
+        <field>Asset.ReceitaImputada__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>Asset.Retorno_sobre_Capital__c</field>
+        <field>Asset.RetornoSobreCapital__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Lead.Centro_Logistico__c</field>
+        <field>Lead.CentroLogistico__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Lead.Dimensao_da_Frota__c</field>
+        <field>Lead.DimensaoDaFrota__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Lead.Operador_Actual__c</field>
+        <field>Lead.OperadorActual__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Lead.Prazo_Contrato_Meses__c</field>
+        <field>Lead.PrazoPretendidoMeses__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Lead.Tipo_de_Frota_Pretendido__c</field>
+        <field>Lead.TipoDeFrotaPretendido__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.Contrato_Actual_Termina_Em__c</field>
+        <field>Opportunity.FimDoContratoActual__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.Contrato_de_Servi_o__c</field>
+        <field>Opportunity.ContratoDeServico__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.Custo_Anual_da_Frota_Actual__c</field>
+        <field>Opportunity.CustoAnualDaFrotaActual__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.Desconto_de_Volume__c</field>
+        <field>Opportunity.DescontoDeVolume__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.Dimensao_da_Frota__c</field>
+        <field>Opportunity.DimensaoDaFrota__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.Poupanca_Estimada_48M__c</field>
+        <field>Opportunity.PoupancaEstimadaA48Meses__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.Prazo_Contrato_Meses__c</field>
+        <field>Opportunity.PrazoContratoMeses__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.Processo_de_Decisao__c</field>
+        <field>Opportunity.ProcessoDeDecisao__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.Tipo_de_Frota_Pretendido__c</field>
+        <field>Opportunity.TipoDeFrotaPretendido__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.Valor_Residual__c</field>
+        <field>Opportunity.ValorResidual__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -108,7 +108,7 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>ServiceContract.Centro_Log_stico__c</field>
+        <field>ServiceContract.CentroLogisticoDeposito__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -118,17 +118,17 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>ServiceContract.Custo_Aquisicao_Frota__c</field>
+        <field>ServiceContract.CustoAquisicaoFrota__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>ServiceContract.Custo_Manutencao_por_Viatura__c</field>
+        <field>ServiceContract.CustoManutencaoPorViatura__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>ServiceContract.Custo_Total_Manuten_o__c</field>
+        <field>ServiceContract.CustoTotalDeManutencao__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -138,7 +138,7 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>ServiceContract.Dias_Medios_Revenda__c</field>
+        <field>ServiceContract.DiasMediosRevenda__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -158,77 +158,77 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>ServiceContract.Manutencao_sobre_Receita__c</field>
+        <field>ServiceContract.ManutencaoSobreReceita__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>ServiceContract.Margem_Bruta__c</field>
+        <field>ServiceContract.MargemBruta__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>ServiceContract.Margem_Ciclo__c</field>
+        <field>ServiceContract.MargemCiclo__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>ServiceContract.Margem_Proj_por_Viatura_Mes__c</field>
+        <field>ServiceContract.MargemProjectadaPorViaturaEPorMes__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>ServiceContract.Margem_Projectada__c</field>
+        <field>ServiceContract.MargemProjectada__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>ServiceContract.Margem_Projectada_por_Mes__c</field>
+        <field>ServiceContract.MargemProjectadaPorMes__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>ServiceContract.Margem_por_Mes__c</field>
+        <field>ServiceContract.MargemPorMes__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>ServiceContract.Margem_por_Viatura_Mes__c</field>
+        <field>ServiceContract.MargemPorViaturaMes__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>ServiceContract.Meses_Decorridos__c</field>
+        <field>ServiceContract.MesesDecorridos__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>ServiceContract.N_de_Viaturas__c</field>
+        <field>ServiceContract.NumeroDeViaturas__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>ServiceContract.Receita_Leasing_Acumulada__c</field>
+        <field>ServiceContract.ReceitaLeasingAcumulada__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>ServiceContract.Receita_Revenda__c</field>
+        <field>ServiceContract.ReceitaRevenda__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>ServiceContract.Receita_Total__c</field>
+        <field>ServiceContract.ReceitaTotal__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>ServiceContract.Residual_Estimado_Frota__c</field>
+        <field>ServiceContract.ResidualEstimadoFrota__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>ServiceContract.Retorno_sobre_Capital__c</field>
+        <field>ServiceContract.RetornoSobreCapital__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -268,7 +268,7 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>ServiceContract.Tipo_de_Frota__c</field>
+        <field>ServiceContract.TipoDeFrota__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -278,12 +278,12 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>ServiceContract.Valor_Entrada__c</field>
+        <field>ServiceContract.ValorEntrada__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>ServiceContract.Valor_Mensal_Leasing__c</field>
+        <field>ServiceContract.ValorMensalLeasing__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <hasActivationRequired>false</hasActivationRequired>

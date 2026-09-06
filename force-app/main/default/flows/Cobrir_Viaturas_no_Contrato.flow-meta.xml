@@ -52,7 +52,7 @@
             <assignToReference>Nova_Linha.ServiceContractId</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>$Record.Contrato_de_Servi_o__c</elementReference>
+                <elementReference>$Record.ContratoDeServico__c</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -77,10 +77,10 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>Viatura_a_Ligar.Contrato_Frota__c</assignToReference>
+            <assignToReference>Viatura_a_Ligar.ContratoFrota__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>$Record.Contrato_de_Servi_o__c</elementReference>
+                <elementReference>$Record.ContratoDeServico__c</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -216,7 +216,7 @@
             <field>ServiceContractId</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>$Record.Contrato_de_Servi_o__c</elementReference>
+                <elementReference>$Record.ContratoDeServico__c</elementReference>
             </value>
         </filters>
         <filters>
@@ -283,7 +283,7 @@
             </value>
         </filters>
         <filters>
-            <field>Contrato_de_Servi_o__c</field>
+            <field>ContratoDeServico__c</field>
             <operator>IsNull</operator>
             <value>
                 <booleanValue>false</booleanValue>

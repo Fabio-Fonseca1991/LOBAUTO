@@ -103,7 +103,7 @@
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Asset</object>
         <queriedFields>Id</queriedFields>
-        <queriedFields>Estado_de_Stock__c</queriedFields>
+        <queriedFields>EstadoDeStock__c</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
@@ -122,27 +122,27 @@
             </value>
         </filters>
         <filters>
-            <field>Estado_de_Stock__c</field>
+            <field>EstadoDeStock__c</field>
             <operator>NotEqualTo</operator>
             <value>
                 <stringValue>Vendido</stringValue>
             </value>
         </filters>
         <filters>
-            <field>Estado_de_Stock__c</field>
+            <field>EstadoDeStock__c</field>
             <operator>NotEqualTo</operator>
             <value>
                 <stringValue>Reservado</stringValue>
             </value>
         </filters>
         <inputAssignments>
-            <field>Estado_Antes_Reserva__c</field>
+            <field>EstadoAntesReserva__c</field>
             <value>
-                <elementReference>Obter_Viatura.Estado_de_Stock__c</elementReference>
+                <elementReference>Obter_Viatura.EstadoDeStock__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Estado_de_Stock__c</field>
+            <field>EstadoDeStock__c</field>
             <value>
                 <stringValue>Reservado</stringValue>
             </value>

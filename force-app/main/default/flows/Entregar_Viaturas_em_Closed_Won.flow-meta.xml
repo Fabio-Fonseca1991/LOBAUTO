@@ -52,7 +52,7 @@
         >A viatura foi comprada na data em que o CPCV foi assinado. Não se usa a data de fecho directamente porque, ao ganhar o negócio, a plataforma reescreve-a para hoje e só depois o fluxo Data de Fecho do CPCV a repõe — quando este fluxo corre, ela ainda está errada. Sem data de CPCV fica a data de fecho, que é o melhor que há.</description>
         <name>Data_da_Compra</name>
         <dataType>Date</dataType>
-        <expression>IF(ISBLANK({!$Record.Data_CPCV__c}), {!$Record.CloseDate}, {!$Record.Data_CPCV__c})</expression>
+        <expression>IF(ISBLANK({!$Record.DataCPCV__c}), {!$Record.CloseDate}, {!$Record.DataCPCV__c})</expression>
     </formulas>
     <interviewLabel>Entregar Viaturas em Closed Won {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Entregar Viaturas em Closed Won</label>
@@ -130,7 +130,7 @@
             </value>
         </filters>
         <filters>
-            <field>Estado_de_Stock__c</field>
+            <field>EstadoDeStock__c</field>
             <operator>NotEqualTo</operator>
             <value>
                 <stringValue>Vendido</stringValue>
@@ -143,13 +143,13 @@
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Estado_Antes_Reserva__c</field>
+            <field>EstadoAntesReserva__c</field>
             <value>
                 <stringValue />
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Estado_de_Stock__c</field>
+            <field>EstadoDeStock__c</field>
             <value>
                 <stringValue>Vendido</stringValue>
             </value>
@@ -184,7 +184,7 @@
             </value>
         </filters>
         <filters>
-            <field>Estado_de_Stock__c</field>
+            <field>EstadoDeStock__c</field>
             <operator>EqualTo</operator>
             <value>
                 <stringValue>Vendido</stringValue>

@@ -9,9 +9,9 @@ private class LobautoVehicleCatalogControllerTest {
 
     @TestSetup
     static void seed() {
-        // Image fields (Imagem_URL__c / DisplayUrl) are intentionally NOT written
+        // Image fields (ImagemURL__c / DisplayUrl) are intentionally NOT written
         // through DML here: when this class is deployed together with the new
-        // Imagem_URL__c field the running user may not yet hold field-level
+        // ImagemURL__c field the running user may not yet hold field-level
         // access to it, which makes an all-or-none insert fail. The image
         // coalescing logic is covered by the in-memory unit test below instead.
         List<Product2> records = new List<Product2>();
@@ -22,19 +22,19 @@ private class LobautoVehicleCatalogControllerTest {
                 RecordTypeId = recordTypeId('Ligeiro'),
                 IsActive = true,
                 ProductCode = 'C220D',
-                S_rie_Modelo_Mercedes__c = 'Classe C',
+                SerieModeloMercedes__c = 'Classe C',
                 Segmento__c = 'Sedan',
-                Combust_vel__c = 'Diesel',
-                Transmiss_o__c = 'Automática',
-                Tra_o__c = 'Traseira',
-                Pot_ncia_cv__c = 200,
-                Preco_PVP_Fabrica__c = 52000,
-                Ano_do_Modelo__c = 2025,
-                N_de_Lugares__c = 5,
-                N_de_Portas__c = '4',
-                Emiss_es_CO2_g_km__c = 128,
-                Consumo_Combinado_l_100km__c = 4.9,
-                Garantia_meses__c = 24
+                Combustivel__c = 'Diesel',
+                Transmissao__c = 'Automática',
+                Tracao__c = 'Traseira',
+                PotenciaCv__c = 200,
+                PrecoPVPFabrica__c = 52000,
+                AnoDoModelo__c = 2025,
+                NumeroDeLugares__c = 5,
+                NumeroDePortas__c = '4',
+                EmissoesCO2GKm__c = 128,
+                ConsumoCombinadoL100km__c = 4.9,
+                GarantiaMeses__c = 24
             )
         );
 
@@ -43,11 +43,11 @@ private class LobautoVehicleCatalogControllerTest {
                 Name = 'Mercedes-Benz Vito Tourer',
                 RecordTypeId = recordTypeId('Comercial_Ligeiro'),
                 IsActive = true,
-                S_rie_Modelo_Mercedes__c = 'Vito',
-                Combust_vel__c = 'Diesel',
-                Pot_ncia_cv__c = 163,
-                Preco_PVP_Fabrica__c = 48000,
-                Ano_do_Modelo__c = 2024
+                SerieModeloMercedes__c = 'Vito',
+                Combustivel__c = 'Diesel',
+                PotenciaCv__c = 163,
+                PrecoPVPFabrica__c = 48000,
+                AnoDoModelo__c = 2024
             )
         );
 
@@ -56,12 +56,12 @@ private class LobautoVehicleCatalogControllerTest {
                 Name = 'Mercedes-Benz Actros 1845',
                 RecordTypeId = recordTypeId('Comercial_Pesado'),
                 IsActive = true,
-                S_rie_Modelo_Mercedes__c = 'Actros',
-                Tipo_de_Carro_aria__c = 'Caixa Aberta',
-                Combust_vel__c = 'Diesel',
-                Pot_ncia_cv__c = 449,
-                Preco_PVP_Fabrica__c = 110000,
-                Ano_do_Modelo__c = 2023
+                SerieModeloMercedes__c = 'Actros',
+                TipoDeCarrocaria__c = 'Caixa Aberta',
+                Combustivel__c = 'Diesel',
+                PotenciaCv__c = 449,
+                PrecoPVPFabrica__c = 110000,
+                AnoDoModelo__c = 2023
             )
         );
 
@@ -71,8 +71,8 @@ private class LobautoVehicleCatalogControllerTest {
                 Name = 'Mercedes-Benz A 180 (descontinuado)',
                 RecordTypeId = recordTypeId('Ligeiro'),
                 IsActive = false,
-                S_rie_Modelo_Mercedes__c = 'Classe A',
-                Preco_PVP_Fabrica__c = 34000
+                SerieModeloMercedes__c = 'Classe A',
+                PrecoPVPFabrica__c = 34000
             )
         );
 
@@ -194,7 +194,7 @@ private class LobautoVehicleCatalogControllerTest {
     static void dtoCoalescesImageUrl() {
         Product2 withCustom = new Product2(
             Name = 'x',
-            Imagem_URL__c = 'https://img.example.com/custom.jpg',
+            ImagemURL__c = 'https://img.example.com/custom.jpg',
             DisplayUrl = 'https://img.example.com/display.jpg'
         );
         Product2 withDisplayOnly = new Product2(Name = 'y', DisplayUrl = 'https://img.example.com/display.jpg');

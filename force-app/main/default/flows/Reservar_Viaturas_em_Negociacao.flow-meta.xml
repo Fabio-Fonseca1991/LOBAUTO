@@ -28,14 +28,14 @@
         <locationX>264</locationX>
         <locationY>863</locationY>
         <assignmentItems>
-            <assignToReference>Cada_Viatura.Estado_Antes_Reserva__c</assignToReference>
+            <assignToReference>Cada_Viatura.EstadoAntesReserva__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Cada_Viatura.Estado_de_Stock__c</elementReference>
+                <elementReference>Cada_Viatura.EstadoDeStock__c</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>Cada_Viatura.Estado_de_Stock__c</assignToReference>
+            <assignToReference>Cada_Viatura.EstadoDeStock__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <stringValue>Reservado</stringValue>
@@ -170,14 +170,14 @@
             </value>
         </filters>
         <filters>
-            <field>Estado_de_Stock__c</field>
+            <field>EstadoDeStock__c</field>
             <operator>NotEqualTo</operator>
             <value>
                 <stringValue>Vendido</stringValue>
             </value>
         </filters>
         <filters>
-            <field>Estado_de_Stock__c</field>
+            <field>EstadoDeStock__c</field>
             <operator>NotEqualTo</operator>
             <value>
                 <stringValue>Reservado</stringValue>

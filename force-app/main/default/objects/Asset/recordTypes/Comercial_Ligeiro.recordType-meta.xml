@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Comercial_Ligeiro</fullName>
     <active>true</active>
     <description>Furgões e comerciais ligeiros pertencentes a um cliente</description>
     <label>Comercial Ligeiro</label>
     <picklistValues>
-        <picklist>Condi_o__c</picklist>
+        <picklist>Condicao__c</picklist>
         <values>
             <fullName>Novo</fullName>
             <default>false</default>
@@ -62,7 +62,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Estado_de_Stock__c</picklist>
+        <picklist>EstadoDeStock__c</picklist>
         <values>
             <fullName>Em Preparação</fullName>
             <default>false</default>

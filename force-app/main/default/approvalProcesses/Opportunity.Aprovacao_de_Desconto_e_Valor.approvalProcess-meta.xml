@@ -8,7 +8,7 @@
     <approvalPageFields>
         <field>Name</field>
         <field>Amount</field>
-        <field>Desconto_de_Volume__c</field>
+        <field>DescontoDeVolume__c</field>
         <field>StageName</field>
         <field>CloseDate</field>
     </approvalPageFields>
@@ -42,8 +42,8 @@
         >O segundo patamar. Só é usado nos casos graves: desconto acima de 10% ou valor acima de 5 milhões. Quando não se aplica, o negócio fica aprovado logo no passo anterior.</description>
         <entryCriteria>
             <formula>OR(
-  Desconto_de_Volume__c &gt; 0.10,
-  Desconto_Comercial__c &gt; 0.10,
+  DescontoDeVolume__c &gt; 0.10,
+  DescontoComercial__c &gt; 0.10,
   Amount &gt; 5000000
 )</formula>
         </entryCriteria>
@@ -58,8 +58,8 @@
     <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
     <entryCriteria>
         <formula>OR(
-  Desconto_de_Volume__c &gt; 0.05,
-  Desconto_Comercial__c &gt; 0.05,
+  DescontoDeVolume__c &gt; 0.05,
+  DescontoComercial__c &gt; 0.05,
   Amount &gt; 1500000
 )</formula>
     </entryCriteria>

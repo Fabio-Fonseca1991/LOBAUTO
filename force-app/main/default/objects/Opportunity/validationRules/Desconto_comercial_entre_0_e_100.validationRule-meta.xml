@@ -5,9 +5,9 @@
     <description
     >Numa formula uma percentagem vale a fraccao, por isso 100% escreve-se 1. Apanha o engano de escrever 50 a pensar em 50%.</description>
     <errorConditionFormula>OR(
-  Desconto_Comercial__c &lt; 0,
-  Desconto_Comercial__c &gt; 1
+  DescontoComercial__c &lt; 0,
+  DescontoComercial__c &gt; 1
 )</errorConditionFormula>
-    <errorDisplayField>Desconto_Comercial__c</errorDisplayField>
+    <errorDisplayField>DescontoComercial__c</errorDisplayField>
     <errorMessage>O desconto comercial tem de estar entre 0% e 100%.</errorMessage>
 </ValidationRule>

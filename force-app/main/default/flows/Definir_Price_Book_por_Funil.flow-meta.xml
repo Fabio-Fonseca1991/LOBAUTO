@@ -70,7 +70,7 @@
   ),
   AND(
     ISCHANGED({!$Record.RecordTypeId}),
-    {!$Record.Numero_de_Linhas__c} = 0
+    {!$Record.NumeroDeLinhas__c} = 0
   )
 )</filterFormula>
         <object>Opportunity</object>

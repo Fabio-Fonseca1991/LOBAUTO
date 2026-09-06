@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tracao__c</fullName>
+    <description>Tipo de tração do veículo.</description>
+    <label>Tração</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Dianteira</fullName>
+                <default>false</default>
+                <label>Dianteira</label>
+            </value>
+            <value>
+                <fullName>Traseira</fullName>
+                <default>false</default>
+                <label>Traseira</label>
+            </value>
+            <value>
+                <fullName>Integral (4MATIC)</fullName>
+                <default>false</default>
+                <label>Integral (4MATIC)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

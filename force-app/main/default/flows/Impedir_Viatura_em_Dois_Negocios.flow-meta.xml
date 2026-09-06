@@ -37,7 +37,7 @@
             <name>Esta_Vendida</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Obter_Viatura.Estado_de_Stock__c</leftValueReference>
+                <leftValueReference>Obter_Viatura.EstadoDeStock__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Vendido</stringValue>
@@ -111,7 +111,7 @@
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Asset</object>
         <queriedFields>Id</queriedFields>
-        <queriedFields>Estado_de_Stock__c</queriedFields>
+        <queriedFields>EstadoDeStock__c</queriedFields>
         <queriedFields>Matricula__c</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
@@ -135,7 +135,7 @@
             </value>
         </filters>
         <filters>
-            <field>Negocio_Aberto__c</field>
+            <field>NegocioAberto__c</field>
             <operator>EqualTo</operator>
             <value>
                 <booleanValue>true</booleanValue>

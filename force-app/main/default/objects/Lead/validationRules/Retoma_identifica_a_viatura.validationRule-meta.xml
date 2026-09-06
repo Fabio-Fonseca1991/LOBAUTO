@@ -6,9 +6,9 @@
     >Sem a matricula nao se avalia a retoma nem se sabe o que entra no stand. Pede-se na lead porque e ai que o cliente diz que tem um carro para entregar, e assim a conversao ja leva a informacao completa.</description>
     <errorConditionFormula>AND(
   Retoma__c,
-  ISBLANK(Matricula_Retoma__c)
+  ISBLANK(MatriculaRetoma__c)
 )</errorConditionFormula>
-    <errorDisplayField>Matricula_Retoma__c</errorDisplayField>
+    <errorDisplayField>MatriculaRetoma__c</errorDisplayField>
     <errorMessage
     >Diga qual &#233; a viatura de retoma: preencha a matr&#237;cula do carro que o cliente vai entregar.</errorMessage>
 </ValidationRule>

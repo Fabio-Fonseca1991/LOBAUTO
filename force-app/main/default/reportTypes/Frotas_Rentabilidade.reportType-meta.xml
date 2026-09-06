@@ -1,9 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
     <baseObject>ServiceContract</baseObject>
     <category>other</category>
     <deployed>true</deployed>
-    <description>Economia completa de uma frota: aquisicao, manutencao, leasing, revenda em usado e margem por mes de capital empatado.</description>
+    <description
+    >Economia completa de uma frota: aquisicao, manutencao, leasing, revenda em usado e margem por mes de capital empatado.</description>
     <label>Frotas e Rentabilidade</label>
     <sections>
         <columns>
@@ -33,117 +34,117 @@
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Tipo_de_Frota__c</field>
+            <field>TipoDeFrota__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Centro_Log_stico__c</field>
+            <field>CentroLogisticoDeposito__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Valor_Mensal_Leasing__c</field>
+            <field>ValorMensalLeasing__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Meses_Decorridos__c</field>
+            <field>MesesDecorridos__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Receita_Leasing_Acumulada__c</field>
+            <field>ReceitaLeasingAcumulada__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Custo_Aquisicao_Frota__c</field>
+            <field>CustoAquisicaoFrota__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Custo_Total_Manuten_o__c</field>
+            <field>CustoTotalDeManutencao__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Residual_Estimado_Frota__c</field>
+            <field>ResidualEstimadoFrota__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Receita_Revenda__c</field>
+            <field>ReceitaRevenda__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Dias_Medios_Revenda__c</field>
+            <field>DiasMediosRevenda__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Margem_Bruta__c</field>
+            <field>MargemBruta__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Margem_Ciclo__c</field>
+            <field>MargemCiclo__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Margem_por_Mes__c</field>
+            <field>MargemPorMes__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Margem_Projectada__c</field>
+            <field>MargemProjectada__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Margem_Projectada_por_Mes__c</field>
+            <field>MargemProjectadaPorMes__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Valor_Entrada__c</field>
+            <field>ValorEntrada__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Receita_Total__c</field>
+            <field>ReceitaTotal__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Manutencao_sobre_Receita__c</field>
+            <field>ManutencaoSobreReceita__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>N_de_Viaturas__c</field>
+            <field>NumeroDeViaturas__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Custo_Manutencao_por_Viatura__c</field>
+            <field>CustoManutencaoPorViatura__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Margem_por_Viatura_Mes__c</field>
+            <field>MargemPorViaturaMes__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Margem_Proj_por_Viatura_Mes__c</field>
+            <field>MargemProjectadaPorViaturaEPorMes__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Retorno_sobre_Capital__c</field>
+            <field>RetornoSobreCapital__c</field>
             <table>ServiceContract</table>
         </columns>
         <masterLabel>Frotas e Rentabilidade</masterLabel>

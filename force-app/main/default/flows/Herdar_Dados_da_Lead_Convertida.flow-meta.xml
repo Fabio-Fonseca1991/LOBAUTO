@@ -17,7 +17,7 @@
             <name>Ja_Tem</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Obter_Oportunidade.Numero_de_Linhas__c</leftValueReference>
+                <leftValueReference>Obter_Oportunidade.NumeroDeLinhas__c</leftValueReference>
                 <operator>GreaterThan</operator>
                 <rightValue>
                     <numberValue>0.0</numberValue>
@@ -69,7 +69,7 @@
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Opportunity</object>
         <queriedFields>Id</queriedFields>
-        <queriedFields>Numero_de_Linhas__c</queriedFields>
+        <queriedFields>NumeroDeLinhas__c</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
@@ -146,15 +146,15 @@
             </value>
         </filters>
         <inputAssignments>
-            <field>Dimensao_da_Frota__c</field>
+            <field>DimensaoDaFrota__c</field>
             <value>
-                <elementReference>$Record.Dimensao_da_Frota__c</elementReference>
+                <elementReference>$Record.DimensaoDaFrota__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Modelo_de_Interesse__c</field>
+            <field>ModeloDeInteresse__c</field>
             <value>
-                <elementReference>$Record.Modelo_de_Interesse__c</elementReference>
+                <elementReference>$Record.ModeloDeInteresse__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -170,9 +170,9 @@
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Tipo_de_Frota_Pretendido__c</field>
+            <field>TipoDeFrotaPretendido__c</field>
             <value>
-                <elementReference>$Record.Tipo_de_Frota_Pretendido__c</elementReference>
+                <elementReference>$Record.TipoDeFrotaPretendido__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -182,21 +182,21 @@
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Matricula_Retoma__c</field>
+            <field>MatriculaRetoma__c</field>
             <value>
-                <elementReference>$Record.Matricula_Retoma__c</elementReference>
+                <elementReference>$Record.MatriculaRetoma__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Modalidade_de_Financiamento__c</field>
+            <field>ModalidadeDeFinanciamento__c</field>
             <value>
-                <elementReference>$Record.Modalidade_de_Financiamento__c</elementReference>
+                <elementReference>$Record.ModalidadeDeFinanciamento__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Data_Test_Drive__c</field>
+            <field>DataTestDrive__c</field>
             <value>
-                <elementReference>$Record.Data_Test_Drive__c</elementReference>
+                <elementReference>$Record.DataTestDrive__c</elementReference>
             </value>
         </inputAssignments>
         <object>Opportunity</object>

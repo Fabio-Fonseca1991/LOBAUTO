@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EstadoDeStock__c</fullName>
+    <label>Estado de Stock</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Em Stock</fullName>
+                <default>false</default>
+                <label>Em Stock</label>
+            </value>
+            <value>
+                <fullName>Reservado</fullName>
+                <default>false</default>
+                <label>Reservado</label>
+            </value>
+            <value>
+                <fullName>Vendido</fullName>
+                <default>false</default>
+                <label>Vendido</label>
+            </value>
+            <value>
+                <fullName>Em Trânsito</fullName>
+                <default>false</default>
+                <label>Em Trânsito</label>
+            </value>
+            <value>
+                <fullName>Em Preparação</fullName>
+                <default>false</default>
+                <label>Em Preparação</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

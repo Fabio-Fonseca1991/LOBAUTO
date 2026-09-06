@@ -2,7 +2,7 @@
 <Report xmlns="http://soap.sforce.com/2006/04/metadata">
     <aggregates>
         <calculatedFormula
-        >ServiceContract.Receita_Leasing_Acumulada__c:SUM - ServiceContract.Custo_Total_Manuten_o__c:SUM</calculatedFormula>
+        >ServiceContract.ReceitaLeasingAcumulada__c:SUM - ServiceContract.CustoTotalDeManutencao__c:SUM</calculatedFormula>
         <datatype>number</datatype>
         <developerName>FORMULA1</developerName>
         <downGroupingContext>ServiceContract$Name</downGroupingContext>
@@ -40,31 +40,31 @@
     </columns>
     <columns>
         <aggregateTypes>Sum</aggregateTypes>
-        <field>ServiceContract$Custo_Aquisicao_Frota__c</field>
+        <field>ServiceContract$CustoAquisicaoFrota__c</field>
     </columns>
     <columns>
         <aggregateTypes>Sum</aggregateTypes>
-        <field>ServiceContract$Custo_Total_Manuten_o__c</field>
+        <field>ServiceContract$CustoTotalDeManutencao__c</field>
     </columns>
     <columns>
-        <field>ServiceContract$Margem_Ciclo__c</field>
+        <field>ServiceContract$MargemCiclo__c</field>
     </columns>
     <columns>
-        <field>ServiceContract$Margem_por_Mes__c</field>
+        <field>ServiceContract$MargemPorMes__c</field>
     </columns>
     <columns>
-        <field>ServiceContract$Margem_Projectada_por_Mes__c</field>
+        <field>ServiceContract$MargemProjectadaPorMes__c</field>
     </columns>
     <columns>
-        <field>ServiceContract$Dias_Medios_Revenda__c</field>
+        <field>ServiceContract$DiasMediosRevenda__c</field>
     </columns>
     <columns>
         <aggregateTypes>Sum</aggregateTypes>
-        <field>ServiceContract$Valor_Mensal_Leasing__c</field>
+        <field>ServiceContract$ValorMensalLeasing__c</field>
     </columns>
     <filter>
         <criteriaItems>
-            <column>ServiceContract$Tipo_de_Frota__c</column>
+            <column>ServiceContract$TipoDeFrota__c</column>
             <columnToColumn>false</columnToColumn>
             <isUnlocked>false</isUnlocked>
             <operator>equals</operator>
@@ -88,7 +88,7 @@
     <showDetails>true</showDetails>
     <showGrandTotal>true</showGrandTotal>
     <showSubTotals>true</showSubTotals>
-    <sortColumn>ServiceContract$Custo_Total_Manuten_o__c</sortColumn>
+    <sortColumn>ServiceContract$CustoTotalDeManutencao__c</sortColumn>
     <sortOrder>Desc</sortOrder>
     <timeFrameFilter>
         <dateColumn>ServiceContract$StartDate</dateColumn>

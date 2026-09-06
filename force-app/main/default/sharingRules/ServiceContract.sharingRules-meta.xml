@@ -1,17 +1,18 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
     <sharingCriteriaRules>
         <fullName>Contratos_de_Frota_para_B2B</fullName>
         <accessLevel>Edit</accessLevel>
-        <description>Abrange o objecto inteiro atraves do tipo de frota, que esta preenchido em todos os contratos, porque este objecto nao tem record types.</description>
+        <description
+        >Abrange o objecto inteiro atraves do tipo de frota, que esta preenchido em todos os contratos, porque este objecto nao tem record types.</description>
         <label>Contratos de Frota para o Comercial B2B</label>
         <sharedTo>
             <role>Standard_B2B_User</role>
         </sharedTo>
         <criteriaItems>
-            <field>Tipo_de_Frota__c</field>
+            <field>TipoDeFrota__c</field>
             <operation>notEqual</operation>
-            <value></value>
+            <value />
         </criteriaItems>
         <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
     </sharingCriteriaRules>

@@ -5,7 +5,7 @@
     <description
     >Uma viatura vendida tem de dizer quando foi vendida. A data e a do CPCV do negocio e, sem ela, a data de fecho; e o fluxo Entregar Viaturas em Closed Won que a poe. Sem esta regra ficavam viaturas vendidas sem data e a margem do ciclo deixava de fechar.</description>
     <errorConditionFormula>AND(
-  ISPICKVAL(Estado_de_Stock__c, &quot;Vendido&quot;),
+  ISPICKVAL(EstadoDeStock__c, &quot;Vendido&quot;),
   ISBLANK(PurchaseDate)
 )</errorConditionFormula>
     <errorDisplayField>PurchaseDate</errorDisplayField>

@@ -39,7 +39,7 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
-                <field>Numero_de_Linhas__c</field>
+                <field>NumeroDeLinhas__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
@@ -56,33 +56,33 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Tipo_de_Frota_Pretendido__c</field>
+                <field>TipoDeFrotaPretendido__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Dimensao_da_Frota__c</field>
+                <field>DimensaoDaFrota__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Modelo_de_Interesse__c</field>
+                <field>ModeloDeInteresse__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Custo_Anual_da_Frota_Actual__c</field>
+                <field>CustoAnualDaFrotaActual__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Contrato_Actual_Termina_Em__c</field>
+                <field>FimDoContratoActual__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Poupanca_Estimada_48M__c</field>
+                <field>PoupancaEstimadaA48Meses__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Processo_de_Decisao__c</field>
+                <field>ProcessoDeDecisao__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
@@ -99,21 +99,21 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Prazo_Contrato_Meses__c</field>
+                <field>PrazoContratoMeses__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Valor_Residual__c</field>
+                <field>ValorResidual__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Desconto_de_Volume__c</field>
+                <field>DescontoDeVolume__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
-                <field>Estado_da_Aprovacao__c</field>
+                <field>EstadoDaAprovacao__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
@@ -126,25 +126,25 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Data_CPCV__c</field>
+                <field>DataCPCV__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Valor_do_Sinal__c</field>
+                <field>ValorDoSinal__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Data_Prevista_de_Entrega__c</field>
+                <field>DataPrevistaDeEntrega__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Modalidade_de_Financiamento__c</field>
+                <field>ModalidadeDeFinanciamento__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Financiamento_Aprovado__c</field>
+                <field>FinanciamentoAprovado__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
@@ -152,15 +152,15 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Matricula_Retoma__c</field>
+                <field>MatriculaRetoma__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Valor_de_Retoma__c</field>
+                <field>ValorDeRetoma__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Contrato_de_Servi_o__c</field>
+                <field>ContratoDeServico__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
@@ -191,7 +191,7 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Motivo_de_Perda__c</field>
+                <field>MotivoDePerda__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsTopToBottom</style>

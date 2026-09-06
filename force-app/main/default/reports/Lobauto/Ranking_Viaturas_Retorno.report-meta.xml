@@ -7,7 +7,7 @@
         <chartSummaries>
             <aggregate>Average</aggregate>
             <axisBinding>y</axisBinding>
-            <column>Asset.Retorno_sobre_Capital__c</column>
+            <column>Asset.RetornoSobreCapital__c</column>
         </chartSummaries>
         <chartType>HorizontalBar</chartType>
         <enableHoverLabels>true</enableHoverLabels>
@@ -35,29 +35,29 @@
     </columns>
     <columns>
         <aggregateTypes>Average</aggregateTypes>
-        <field>Asset.Custo_Manutencao__c</field>
+        <field>Asset.CustoManutencao__c</field>
     </columns>
     <columns>
         <aggregateTypes>Average</aggregateTypes>
-        <field>Asset.Custo_por_1000km__c</field>
+        <field>Asset.CustoPor1000km__c</field>
     </columns>
     <columns>
         <aggregateTypes>Average</aggregateTypes>
-        <field>Asset.Receita_Imputada__c</field>
+        <field>Asset.ReceitaImputada__c</field>
     </columns>
     <columns>
         <aggregateTypes>Average</aggregateTypes>
-        <field>Asset.Margem_Ciclo_por_Viatura__c</field>
+        <field>Asset.MargemCicloPorViatura__c</field>
     </columns>
     <columns>
         <aggregateTypes>Average</aggregateTypes>
-        <field>Asset.Retorno_sobre_Capital__c</field>
+        <field>Asset.RetornoSobreCapital__c</field>
     </columns>
     <description
     >Ranking das viaturas de frota pelo que cada euro investido nelas devolve, ja descontada a manutencao de cada uma. Complementa o Intervencoes vs Custo por Viatura, que mostra a despesa; este mostra a despesa e o retorno na mesma conta.</description>
     <filter>
         <criteriaItems>
-            <column>Asset.Contrato_Frota__c</column>
+            <column>Asset.ContratoFrota__c</column>
             <columnToColumn>false</columnToColumn>
             <isUnlocked>false</isUnlocked>
             <operator>notEqual</operator>

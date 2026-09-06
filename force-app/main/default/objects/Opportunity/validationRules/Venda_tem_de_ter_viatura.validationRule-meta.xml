@@ -7,7 +7,7 @@
     <errorConditionFormula>AND(
   ISPICKVAL(StageName, &quot;Closed Won&quot;),
   RecordType.DeveloperName = &quot;Venda_B2C&quot;,
-  Numero_de_Linhas__c = 0
+  NumeroDeLinhas__c = 0
 )</errorConditionFormula>
     <errorDisplayField>StageName</errorDisplayField>
     <errorMessage

@@ -6,9 +6,9 @@
     >Havia valor de retoma mas nao se sabia que carro era. A matricula so existia na lead e perdia-se na conversao, por isso o negocio ficava a dever dinheiro por um carro sem identificacao.</description>
     <errorConditionFormula>AND(
   Retoma__c,
-  ISBLANK(Matricula_Retoma__c)
+  ISBLANK(MatriculaRetoma__c)
 )</errorConditionFormula>
-    <errorDisplayField>Matricula_Retoma__c</errorDisplayField>
+    <errorDisplayField>MatriculaRetoma__c</errorDisplayField>
     <errorMessage
     >Diga qual é a viatura de retoma: preencha a matrícula do carro que o cliente vai entregar.</errorMessage>
 </ValidationRule>

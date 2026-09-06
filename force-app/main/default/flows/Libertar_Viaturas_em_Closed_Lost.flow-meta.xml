@@ -28,14 +28,14 @@
         <locationX>264</locationX>
         <locationY>863</locationY>
         <assignmentItems>
-            <assignToReference>Cada_Viatura.Estado_de_Stock__c</assignToReference>
+            <assignToReference>Cada_Viatura.EstadoDeStock__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>Estado_a_Repor</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>Cada_Viatura.Estado_Antes_Reserva__c</assignToReference>
+            <assignToReference>Cada_Viatura.EstadoAntesReserva__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <stringValue />
@@ -83,7 +83,7 @@
         <name>Estado_a_Repor</name>
         <dataType>String</dataType>
         <expression
-        >IF(ISBLANK({!Cada_Viatura.Estado_Antes_Reserva__c}), &quot;Em Stock&quot;, {!Cada_Viatura.Estado_Antes_Reserva__c})</expression>
+        >IF(ISBLANK({!Cada_Viatura.EstadoAntesReserva__c}), &quot;Em Stock&quot;, {!Cada_Viatura.EstadoAntesReserva__c})</expression>
     </formulas>
     <interviewLabel>Libertar Viaturas em Closed Lost {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Libertar Viaturas em Closed Lost</label>
@@ -176,7 +176,7 @@
             </value>
         </filters>
         <filters>
-            <field>Estado_de_Stock__c</field>
+            <field>EstadoDeStock__c</field>
             <operator>EqualTo</operator>
             <value>
                 <stringValue>Reservado</stringValue>

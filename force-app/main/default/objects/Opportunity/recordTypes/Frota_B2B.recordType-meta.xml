@@ -1,9 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Frota_B2B</fullName>
     <active>true</active>
     <businessProcess>Frota_B2B</businessProcess>
-    <description>Negociação de frota com cliente empresarial, ligada a uma Frota e a um contrato de leasing.</description>
+    <description
+    >Negociação de frota com cliente empresarial, ligada a uma Frota e a um contrato de leasing.</description>
     <label>Frota B2B</label>
     <picklistValues>
         <picklist>DeliveryInstallationStatus__c</picklist>
@@ -67,7 +68,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Modalidade_de_Financiamento__c</picklist>
+        <picklist>ModalidadeDeFinanciamento__c</picklist>
         <values>
             <fullName>Credito automovel</fullName>
             <default>false</default>
@@ -86,7 +87,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Motivo_de_Perda__c</picklist>
+        <picklist>MotivoDePerda__c</picklist>
         <values>
             <fullName>Adiou a decisao</fullName>
             <default>false</default>
@@ -117,7 +118,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Processo_de_Decisao__c</picklist>
+        <picklist>ProcessoDeDecisao__c</picklist>
         <values>
             <fullName>Administracao aprova</fullName>
             <default>false</default>
@@ -136,7 +137,7 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Tipo_de_Frota_Pretendido__c</picklist>
+        <picklist>TipoDeFrotaPretendido__c</picklist>
         <values>
             <fullName>Comerciais Ligeiros</fullName>
             <default>false</default>

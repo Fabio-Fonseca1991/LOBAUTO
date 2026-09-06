@@ -25,7 +25,7 @@
                 <input type="hidden" name="recordType" value={recordTypeId} />
                 <input type="hidden" name="retURL" value={returnUrl} />
                 <input type="hidden" name="lead_source" value="Web" />
-                <!-- Lead.Interesse_Comercial__c. Esta pagina e so de particulares,
+                <!-- Lead.InteresseComercial__c. Esta pagina e so de particulares,
                      por isso a gama vai sempre como Cars e nao se pergunta. -->
                 <input type="hidden" name="00NgK00004oQQ04" value="Mercedes-Benz Cars" />
 
@@ -109,7 +109,7 @@
                     <div class="col">
                         <p class="step">02 — O que procura</p>
 
-                        <!-- Lead.Prazo_de_Decisao__c -->
+                        <!-- Lead.PrazoDeDecisao__c -->
                         <fieldset class="choice">
                             <legend class="field__label">Quando pensa decidir</legend>
                             <div class="pills">
@@ -147,7 +147,7 @@
                             </div>
                         </fieldset>
 
-                        <!-- Lead.Modalidade_de_Financiamento__c -->
+                        <!-- Lead.ModalidadeDeFinanciamento__c -->
                         <div class="field">
                             <label class="field__label" for="financing">Como quer pagar</label>
                             <select class="field__control" id="financing" name="00NgK00004oQQ06">
@@ -159,7 +159,7 @@
                             </select>
                         </div>
 
-                        <!-- Lead.Orcamento_Estimado__c: fica vazio enquanto o cursor estiver a zero. -->
+                        <!-- Lead.OrcamentoEstimado__c: fica vazio enquanto o cursor estiver a zero. -->
                         <div class="field">
                             <span class="field__label">Orçamento <b class="field__value">{budgetLabel}</b></span>
                             <input
@@ -180,7 +180,7 @@
                     <div class="col">
                         <p class="step">03 — Retoma e mensagem</p>
 
-                        <!-- Lead.Retoma__c e Lead.Matricula_Retoma__c -->
+                        <!-- Lead.Retoma__c e Lead.MatriculaRetoma__c -->
                         <div class="trade">
                             <label class="switch">
                                 <input

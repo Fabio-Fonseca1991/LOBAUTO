@@ -9,9 +9,9 @@
     ISPICKVAL(StageName, &quot;CPCV&quot;),
     ISPICKVAL(StageName, &quot;Closed Won&quot;)
   ),
-  ISBLANK(Data_CPCV__c)
+  ISBLANK(DataCPCV__c)
 )</errorConditionFormula>
-    <errorDisplayField>Data_CPCV__c</errorDisplayField>
+    <errorDisplayField>DataCPCV__c</errorDisplayField>
     <errorMessage
     >Indique a Data do CPCV. É a data em que o contrato promessa foi assinado, e é ela que fecha o negócio — não o dia em que o registo é gravado.</errorMessage>
 </ValidationRule>

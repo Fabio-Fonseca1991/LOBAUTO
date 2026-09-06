@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Layout xmlns="http://soap.sforce.com/2006/04/metadata">
     <layoutSections>
         <customLabel>true</customLabel>
@@ -16,7 +16,7 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>S_rie_Modelo_Mercedes__c</field>
+                <field>SerieModeloMercedes__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
@@ -39,29 +39,29 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Combust_vel__c</field>
+                <field>Combustivel__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Transmiss_o__c</field>
+                <field>Transmissao__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Pot_ncia_cv__c</field>
+                <field>PotenciaCv__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Consumo_Combinado_l_100km__c</field>
+                <field>ConsumoCombinadoL100km__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Emiss_es_CO2_g_km__c</field>
+                <field>EmissoesCO2GKm__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Suspens_o__c</field>
+                <field>Suspensao__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
@@ -74,29 +74,29 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>N_de_Eixos__c</field>
+                <field>NumeroDeEixos__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Tipo_de_Cabine__c</field>
+                <field>TipoDeCabine__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Tipo_de_Carro_aria__c</field>
+                <field>TipoDeCarrocaria__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>PBT_GVWR_kg__c</field>
+                <field>PBTGVWRKg__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Capacidade_de_Reboque_kg__c</field>
+                <field>CapacidadeDeReboqueKg__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Categoria_de_Carta_Exigida__c</field>
+                <field>CategoriaDeCartaExigida__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
@@ -109,25 +109,25 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Pre_o_de_Custo__c</field>
+                <field>PrecoDeCusto__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Preco_PVP_Fabrica__c</field>
+                <field>PrecoPVPFabrica__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Eleg_vel_para_Leasing__c</field>
+                <field>ElegivelParaLeasing__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Ano_do_Modelo__c</field>
+                <field>AnoDoModelo__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Garantia_meses__c</field>
+                <field>GarantiaMeses__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
@@ -169,9 +169,9 @@
         <detailHeading>false</detailHeading>
         <editHeading>false</editHeading>
         <label>Custom Links</label>
-        <layoutColumns/>
-        <layoutColumns/>
-        <layoutColumns/>
+        <layoutColumns />
+        <layoutColumns />
+        <layoutColumns />
         <style>CustomLinks</style>
     </layoutSections>
     <relatedLists>

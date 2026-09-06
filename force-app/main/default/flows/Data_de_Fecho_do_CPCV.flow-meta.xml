@@ -18,7 +18,7 @@
         <inputAssignments>
             <field>CloseDate</field>
             <value>
-                <elementReference>$Record.Data_CPCV__c</elementReference>
+                <elementReference>$Record.DataCPCV__c</elementReference>
             </value>
         </inputAssignments>
         <inputReference>$Record</inputReference>
@@ -31,8 +31,8 @@
         </connector>
         <filterFormula>AND(
   ISPICKVAL({!$Record.StageName}, &quot;Closed Won&quot;),
-  NOT(ISBLANK({!$Record.Data_CPCV__c})),
-  {!$Record.CloseDate} &lt;&gt; {!$Record.Data_CPCV__c}
+  NOT(ISBLANK({!$Record.DataCPCV__c})),
+  {!$Record.CloseDate} &lt;&gt; {!$Record.DataCPCV__c}
 )</filterFormula>
         <object>Opportunity</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>

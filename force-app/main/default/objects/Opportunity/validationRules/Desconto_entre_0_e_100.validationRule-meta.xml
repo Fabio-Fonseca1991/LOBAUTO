@@ -5,9 +5,9 @@
     <description
     >Trava descontos impossiveis, como -25% ou 99%. Atencao: o campo e do tipo Percent, e numa formula 100% vale 1 e nao 100. Quem aprova cada escalao e o processo de aprovacao; isto e so a sanidade do numero.</description>
     <errorConditionFormula>OR(
-  Desconto_de_Volume__c &lt; 0,
-  Desconto_de_Volume__c &gt; 1
+  DescontoDeVolume__c &lt; 0,
+  DescontoDeVolume__c &gt; 1
 )</errorConditionFormula>
-    <errorDisplayField>Desconto_de_Volume__c</errorDisplayField>
+    <errorDisplayField>DescontoDeVolume__c</errorDisplayField>
     <errorMessage>O desconto de volume tem de estar entre 0% e 100%.</errorMessage>
 </ValidationRule>

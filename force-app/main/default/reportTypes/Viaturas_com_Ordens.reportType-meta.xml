@@ -28,27 +28,27 @@
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Escalao_Km__c</field>
+            <field>EscalaoDeQuilometragem__c</field>
             <table>Asset</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Custo_Manutencao__c</field>
+            <field>CustoManutencao__c</field>
             <table>Asset</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Custo_por_1000km__c</field>
+            <field>CustoPor1000km__c</field>
             <table>Asset</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Condi_o__c</field>
+            <field>Condicao__c</field>
             <table>Asset</table>
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>Estado_de_Stock__c</field>
+            <field>EstadoDeStock__c</field>
             <table>Asset</table>
         </columns>
         <columns>

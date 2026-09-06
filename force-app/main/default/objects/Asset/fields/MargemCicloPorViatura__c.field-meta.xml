@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MargemCicloPorViatura__c</fullName>
+    <description
+    >Retorno da viatura ao longo do ciclo completo do contrato: a receita e o residual da frota repartidos por viatura, menos o custo de aquisicao, menos a manutencao que esta viatura deu extrapolada ate ao fim do prazo. E o numero que coloca uma viatura de um contrato com um ano e outra de um contrato com quatro na mesma regua.</description>
+    <formula
+    >IF(OR(ISBLANK(ContratoFrota__c), ContratoFrota__r.NumeroDeViaturas__c = 0, ContratoFrota__r.MesesDecorridos__c = 0), 0, (ContratoFrota__r.ValorEntrada__c + ContratoFrota__r.ValorMensalLeasing__c * ContratoFrota__r.Term + ContratoFrota__r.ResidualEstimadoFrota__c - ContratoFrota__r.CustoAquisicaoFrota__c) / ContratoFrota__r.NumeroDeViaturas__c - (BLANKVALUE(CustoManutencao__c, 0) / ContratoFrota__r.MesesDecorridos__c) * ContratoFrota__r.Term)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Margem do Ciclo por Viatura</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

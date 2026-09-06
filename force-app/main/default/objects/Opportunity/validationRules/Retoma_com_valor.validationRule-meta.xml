@@ -7,10 +7,10 @@
     <errorConditionFormula>AND(
   Retoma__c,
   OR(
-    ISBLANK(Valor_de_Retoma__c),
-    Valor_de_Retoma__c &lt;= 0
+    ISBLANK(ValorDeRetoma__c),
+    ValorDeRetoma__c &lt;= 0
   )
 )</errorConditionFormula>
-    <errorDisplayField>Valor_de_Retoma__c</errorDisplayField>
+    <errorDisplayField>ValorDeRetoma__c</errorDisplayField>
     <errorMessage>Indique o Valor de Retoma da viatura que o cliente entrega.</errorMessage>
 </ValidationRule>

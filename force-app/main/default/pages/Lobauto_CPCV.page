@@ -321,18 +321,18 @@
                     <td class="k" style="width: 19%">Assinatura do CPCV</td>
                     <td class="v">
                         <apex:outputField
-                            value="{!Opportunity.Data_CPCV__c}"
-                            rendered="{!NOT(ISBLANK(Opportunity.Data_CPCV__c))}"
+                            value="{!Opportunity.DataCPCV__c}"
+                            rendered="{!NOT(ISBLANK(Opportunity.DataCPCV__c))}"
                         />
-                        <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.Data_CPCV__c)}" />
+                        <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.DataCPCV__c)}" />
                     </td>
                     <td class="k" style="width: 19%">Entrega prevista</td>
                     <td class="v">
                         <apex:outputField
-                            value="{!Opportunity.Data_Prevista_de_Entrega__c}"
-                            rendered="{!NOT(ISBLANK(Opportunity.Data_Prevista_de_Entrega__c))}"
+                            value="{!Opportunity.DataPrevistaDeEntrega__c}"
+                            rendered="{!NOT(ISBLANK(Opportunity.DataPrevistaDeEntrega__c))}"
                         />
-                        <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.Data_Prevista_de_Entrega__c)}" />
+                        <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.DataPrevistaDeEntrega__c)}" />
                     </td>
                 </tr>
                 <tr>
@@ -340,14 +340,14 @@
                     <td class="v">
                         <apex:outputText
                             value="{0, number, 0} meses"
-                            rendered="{!NOT(ISBLANK(Opportunity.Prazo_Contrato_Meses__c))}"
+                            rendered="{!NOT(ISBLANK(Opportunity.PrazoContratoMeses__c))}"
                         >
-                            <apex:param value="{!Opportunity.Prazo_Contrato_Meses__c}" />
+                            <apex:param value="{!Opportunity.PrazoContratoMeses__c}" />
                         </apex:outputText>
-                        <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.Prazo_Contrato_Meses__c)}" />
+                        <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.PrazoContratoMeses__c)}" />
                     </td>
                     <td class="k">Financiamento</td>
-                    <td class="v">{!BLANKVALUE(Opportunity.Modalidade_de_Financiamento__c, "—")}</td>
+                    <td class="v">{!BLANKVALUE(Opportunity.ModalidadeDeFinanciamento__c, "—")}</td>
                 </tr>
             </table>
 
@@ -369,7 +369,7 @@
                             <td>{!item.Product2.Name}</td>
                             <td>{!BLANKVALUE(item.Viatura__r.Matricula__c, "—")}</td>
                             <td>{!BLANKVALUE(item.Viatura__r.VIN__c, "—")}</td>
-                            <td>{!BLANKVALUE(item.Viatura__r.Cor_Exterior__c, "—")}</td>
+                            <td>{!BLANKVALUE(item.Viatura__r.CorExterior__c, "—")}</td>
                             <td class="num">
                                 <apex:outputText value="{0, number, 0}"
                                     ><apex:param value="{!item.Quantity}"
@@ -394,16 +394,16 @@
                         <!-- Nas frotas chama-se desconto de volume; numa venda a
                              particular e o desconto comercial. So um deles vem preenchido. -->
                         <apex:outputField
-                            value="{!Opportunity.Desconto_de_Volume__c}"
-                            rendered="{!NOT(ISBLANK(Opportunity.Desconto_de_Volume__c))}"
+                            value="{!Opportunity.DescontoDeVolume__c}"
+                            rendered="{!NOT(ISBLANK(Opportunity.DescontoDeVolume__c))}"
                         />
                         <apex:outputField
-                            value="{!Opportunity.Desconto_Comercial__c}"
-                            rendered="{!NOT(ISBLANK(Opportunity.Desconto_Comercial__c))}"
+                            value="{!Opportunity.DescontoComercial__c}"
+                            rendered="{!NOT(ISBLANK(Opportunity.DescontoComercial__c))}"
                         />
                         <apex:outputText
                             value="—"
-                            rendered="{!AND(ISBLANK(Opportunity.Desconto_de_Volume__c), ISBLANK(Opportunity.Desconto_Comercial__c))}"
+                            rendered="{!AND(ISBLANK(Opportunity.DescontoDeVolume__c), ISBLANK(Opportunity.DescontoComercial__c))}"
                         />
                     </td>
                 </tr>
@@ -411,24 +411,24 @@
                     <td class="tk">Valor do sinal</td>
                     <td class="tv">
                         <apex:outputField
-                            value="{!Opportunity.Valor_do_Sinal__c}"
-                            rendered="{!NOT(ISBLANK(Opportunity.Valor_do_Sinal__c))}"
+                            value="{!Opportunity.ValorDoSinal__c}"
+                            rendered="{!NOT(ISBLANK(Opportunity.ValorDoSinal__c))}"
                         />
-                        <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.Valor_do_Sinal__c)}" />
+                        <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.ValorDoSinal__c)}" />
                     </td>
                 </tr>
-                <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(Opportunity.Valor_Residual__c))}">
+                <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(Opportunity.ValorResidual__c))}">
                     <tr>
                         <td class="tk">Valor residual</td>
                         <td class="tv">
-                            <apex:outputField value="{!Opportunity.Valor_Residual__c}" />
+                            <apex:outputField value="{!Opportunity.ValorResidual__c}" />
                         </td>
                     </tr>
                 </apex:outputPanel>
                 <apex:outputPanel layout="none" rendered="{!Opportunity.Retoma__c}">
                     <tr>
                         <td class="tk">Valor de retoma</td>
-                        <td class="tv"><apex:outputField value="{!Opportunity.Valor_de_Retoma__c}" /></td>
+                        <td class="tv"><apex:outputField value="{!Opportunity.ValorDeRetoma__c}" /></td>
                     </tr>
                 </apex:outputPanel>
                 <tr class="grand">

@@ -7,8 +7,8 @@
     <errorConditionFormula>AND(
   ISPICKVAL(StageName, &quot;Closed Won&quot;),
   RecordType.DeveloperName = &quot;Frota_B2B&quot;,
-  ISBLANK(Contrato_de_Servi_o__c)
+  ISBLANK(ContratoDeServico__c)
 )</errorConditionFormula>
-    <errorDisplayField>Contrato_de_Servi_o__c</errorDisplayField>
+    <errorDisplayField>ContratoDeServico__c</errorDisplayField>
     <errorMessage>Indique o Contrato de Serviço que vai cobrir estas viaturas antes de ganhar o negócio.</errorMessage>
 </ValidationRule>

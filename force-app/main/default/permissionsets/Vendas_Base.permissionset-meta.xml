@@ -158,7 +158,7 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Asset.Condi_o__c</field>
+        <field>Asset.Condicao__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -168,52 +168,52 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Asset.Contrato_Frota__c</field>
+        <field>Asset.ContratoFrota__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Asset.Cor_Exterior__c</field>
+        <field>Asset.CorExterior__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Asset.Cor_Interior__c</field>
+        <field>Asset.CorInterior__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Asset.Custo_Manutencao__c</field>
+        <field>Asset.CustoManutencao__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>Asset.Custo_por_1000km__c</field>
+        <field>Asset.CustoPor1000km__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Asset.Data_Entrada_Stock_Usado__c</field>
+        <field>Asset.DataEntradaStockUsado__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Asset.Data_Pr_xima_Inspe_o__c</field>
+        <field>Asset.DataDaProximaInspecaoIPO__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Asset.Data_Venda_Usado__c</field>
+        <field>Asset.DataVendaUsado__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Asset.Data_de_Fabrico__c</field>
+        <field>Asset.DataDeFabrico__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>Asset.Depreciacao_Real__c</field>
+        <field>Asset.DepreciacaoReal__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -223,27 +223,27 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>Asset.Desvio_Residual__c</field>
+        <field>Asset.DesvioResidual__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>Asset.Dias_em_Stock_Usado__c</field>
+        <field>Asset.DiasEmStockUsado__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>Asset.Escalao_Km__c</field>
+        <field>Asset.EscalaoDeQuilometragem__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Asset.Estado_Antes_Reserva__c</field>
+        <field>Asset.EstadoAntesReserva__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Asset.Estado_de_Stock__c</field>
+        <field>Asset.EstadoDeStock__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -253,7 +253,7 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Asset.Localiza_o_Stand__c</field>
+        <field>Asset.LocalizacaoStand__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -268,12 +268,12 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Asset.N_de_Propriet_rios_Anteriores__c</field>
+        <field>Asset.NumeroDeProprietariosAnteriores__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>Asset.Precisao_Residual__c</field>
+        <field>Asset.PrecisaoResidual__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -323,12 +323,12 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Asset.Valor_Residual_Estimado__c</field>
+        <field>Asset.ValorResidualEstimado__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Asset.Valor_Venda_Usado__c</field>
+        <field>Asset.ValorVendaUsado__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -488,7 +488,7 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Lead.Interesse_Comercial__c</field>
+        <field>Lead.InteresseComercial__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -498,7 +498,7 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Lead.Matricula_Retoma__c</field>
+        <field>Lead.MatriculaRetoma__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -518,7 +518,7 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Lead.Orcamento_Estimado__c</field>
+        <field>Lead.OrcamentoEstimado__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -528,7 +528,7 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Lead.Prazo_de_Decisao__c</field>
+        <field>Lead.PrazoDeDecisao__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -578,12 +578,12 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.Data_CPCV__c</field>
+        <field>Opportunity.DataCPCV__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.Data_Prevista_de_Entrega__c</field>
+        <field>Opportunity.DataPrevistaDeEntrega__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -598,12 +598,12 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>Opportunity.Estado_da_Aprovacao__c</field>
+        <field>Opportunity.EstadoDaAprovacao__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.Financiamento_Aprovado__c</field>
+        <field>Opportunity.FinanciamentoAprovado__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -618,22 +618,22 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.Matricula_Retoma__c</field>
+        <field>Opportunity.MatriculaRetoma__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.Modalidade_de_Financiamento__c</field>
+        <field>Opportunity.ModalidadeDeFinanciamento__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.Modelo_de_Interesse__c</field>
+        <field>Opportunity.ModeloDeInteresse__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.Motivo_de_Perda__c</field>
+        <field>Opportunity.MotivoDePerda__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -643,7 +643,7 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>Opportunity.Numero_de_Linhas__c</field>
+        <field>Opportunity.NumeroDeLinhas__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -673,12 +673,12 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.Valor_de_Retoma__c</field>
+        <field>Opportunity.ValorDeRetoma__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.Valor_do_Sinal__c</field>
+        <field>Opportunity.ValorDoSinal__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -713,107 +713,107 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Altura_do_Teto__c</field>
+        <field>Product2.AlturaDoTeto__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Ano_do_Modelo__c</field>
+        <field>Product2.AnoDoModelo__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Capacidade_da_Bagageira_L__c</field>
+        <field>Product2.CapacidadeDaBagageiraL__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Capacidade_de_Carga_kg__c</field>
+        <field>Product2.CapacidadeDeCargaKg__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Capacidade_de_Reboque_kg__c</field>
+        <field>Product2.CapacidadeDeReboqueKg__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Categoria_de_Carta_Exigida__c</field>
+        <field>Product2.CategoriaDeCartaExigida__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Combust_vel__c</field>
+        <field>Product2.Combustivel__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Comprimento_da_Caixa__c</field>
+        <field>Product2.ComprimentoDaCaixa__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Consumo_Combinado_l_100km__c</field>
+        <field>Product2.ConsumoCombinadoL100km__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Eleg_vel_para_Leasing__c</field>
+        <field>Product2.ElegivelParaLeasing__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Emiss_es_CO2_g_km__c</field>
+        <field>Product2.EmissoesCO2GKm__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Garantia_meses__c</field>
+        <field>Product2.GarantiaMeses__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Imagem_URL__c</field>
+        <field>Product2.ImagemURL__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.N_de_Eixos__c</field>
+        <field>Product2.NumeroDeEixos__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.N_de_Lugares__c</field>
+        <field>Product2.NumeroDeLugares__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.N_de_Portas__c</field>
+        <field>Product2.NumeroDePortas__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.PBT_GVWR_kg__c</field>
+        <field>Product2.PBTGVWRKg__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Pot_ncia_cv__c</field>
+        <field>Product2.PotenciaCv__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Pre_o_de_Custo__c</field>
+        <field>Product2.PrecoDeCusto__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Preco_PVP_Fabrica__c</field>
+        <field>Product2.PrecoPVPFabrica__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.S_rie_Modelo_Mercedes__c</field>
+        <field>Product2.SerieModeloMercedes__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -823,32 +823,32 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Suspens_o__c</field>
+        <field>Product2.Suspensao__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Tipo_de_Cabine__c</field>
+        <field>Product2.TipoDeCabine__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Tipo_de_Carro_aria__c</field>
+        <field>Product2.TipoDeCarrocaria__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Tra_o__c</field>
+        <field>Product2.Tracao__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Transmiss_o__c</field>
+        <field>Product2.Transmissao__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Product2.Volume_de_Carga_m__c</field>
+        <field>Product2.VolumeDeCargaM3__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <hasActivationRequired>false</hasActivationRequired>

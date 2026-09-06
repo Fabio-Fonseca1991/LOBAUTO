@@ -24,7 +24,7 @@ private with sharing class PercursoComercialB2CTest {
     /** Uma viatura em stock que o stand possa mesmo vender. */
     private static PricebookEntry modeloComStock() {
         Set<Id> comStock = new Set<Id>();
-        for (Asset viatura : [SELECT Product2Id FROM Asset WHERE Estado_de_Stock__c = 'Em Stock']) {
+        for (Asset viatura : [SELECT Product2Id FROM Asset WHERE EstadoDeStock__c = 'Em Stock']) {
             comStock.add(viatura.Product2Id);
         }
         for (PricebookEntry entrada : [
@@ -76,7 +76,7 @@ private with sharing class PercursoComercialB2CTest {
             Integer particulares = [SELECT COUNT() FROM Account WHERE IsPersonAccount = TRUE];
             System.assert(particulares > 0, 'A comercial B2C tem de ver os clientes particulares');
 
-            Integer viaturas = [SELECT COUNT() FROM Asset WHERE Estado_de_Stock__c = 'Em Stock'];
+            Integer viaturas = [SELECT COUNT() FROM Asset WHERE EstadoDeStock__c = 'Em Stock'];
             System.assert(viaturas > 0, 'Tem de ver o stock para escolher o carro do cliente');
 
             // Os dados de uma pessoa nao levam permissao propria: seguem os campos
@@ -117,7 +117,7 @@ private with sharing class PercursoComercialB2CTest {
             Asset viatura = [
                 SELECT Id
                 FROM Asset
-                WHERE Product2Id = :entrada.Product2Id AND Estado_de_Stock__c = 'Em Stock'
+                WHERE Product2Id = :entrada.Product2Id AND EstadoDeStock__c = 'Em Stock'
                 LIMIT 1
             ];
 
@@ -131,16 +131,16 @@ private with sharing class PercursoComercialB2CTest {
 
             // Em proposta a viatura fica reservada para este cliente.
             update new Opportunity(Id = negocio.Id, StageName = 'Proposal/Price Quote');
-            Asset reservada = [SELECT Estado_de_Stock__c FROM Asset WHERE Id = :viatura.Id];
-            System.assertEquals('Reservado', reservada.Estado_de_Stock__c, 'A viatura tem de ficar reservada');
+            Asset reservada = [SELECT EstadoDeStock__c FROM Asset WHERE Id = :viatura.Id];
+            System.assertEquals('Reservado', reservada.EstadoDeStock__c, 'A viatura tem de ficar reservada');
 
             Date dataDoCpcv = Date.today();
             update new Opportunity(
                 Id = negocio.Id,
                 StageName = 'CPCV',
-                Data_CPCV__c = dataDoCpcv,
-                Data_Prevista_de_Entrega__c = dataDoCpcv.addDays(30),
-                Desconto_Comercial__c = 3
+                DataCPCV__c = dataDoCpcv,
+                DataPrevistaDeEntrega__c = dataDoCpcv.addDays(30),
+                DescontoComercial__c = 3
             );
 
             update new Opportunity(Id = negocio.Id, StageName = 'Closed Won');
@@ -150,11 +150,11 @@ private with sharing class PercursoComercialB2CTest {
             System.assertEquals(dataDoCpcv, ganho.CloseDate, 'A data de fecho e a da assinatura do CPCV');
 
             Asset vendida = [
-                SELECT Estado_de_Stock__c, AccountId, PurchaseDate
+                SELECT EstadoDeStock__c, AccountId, PurchaseDate
                 FROM Asset
                 WHERE Id = :viatura.Id
             ];
-            System.assertEquals('Vendido', vendida.Estado_de_Stock__c, 'A viatura tem de ficar vendida');
+            System.assertEquals('Vendido', vendida.EstadoDeStock__c, 'A viatura tem de ficar vendida');
             System.assertEquals(cliente.Id, vendida.AccountId, 'A viatura passa para o cliente');
             System.assertEquals(dataDoCpcv, vendida.PurchaseDate, 'A data de compra e a do CPCV');
         }
@@ -169,8 +169,8 @@ private with sharing class PercursoComercialB2CTest {
             update new Opportunity(
                 Id = negocio.Id,
                 StageName = 'CPCV',
-                Data_CPCV__c = dataDoCpcv,
-                Data_Prevista_de_Entrega__c = dataDoCpcv.addDays(30)
+                DataCPCV__c = dataDoCpcv,
+                DataPrevistaDeEntrega__c = dataDoCpcv.addDays(30)
             );
 
             Boolean recusado = false;
@@ -195,8 +195,8 @@ private with sharing class PercursoComercialB2CTest {
                 update new Opportunity(
                     Id = negocio.Id,
                     StageName = 'CPCV',
-                    Data_CPCV__c = Date.today(),
-                    Data_Prevista_de_Entrega__c = Date.today().addDays(30)
+                    DataCPCV__c = Date.today(),
+                    DataPrevistaDeEntrega__c = Date.today().addDays(30)
                 );
             } catch (DmlException erro) {
                 recusado = true;

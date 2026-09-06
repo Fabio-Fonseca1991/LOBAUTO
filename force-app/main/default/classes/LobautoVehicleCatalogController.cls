@@ -4,7 +4,7 @@
  * sellable vehicles held as Product2 records.
  *
  * Only actual vehicles are returned: Product2 rows without a Mercedes model
- * series (S_rie_Modelo_Mercedes__c) are spare parts / labour / consumables
+ * series (SerieModeloMercedes__c) are spare parts / labour / consumables
  * (ProductCode SRV-*) and are always filtered out.
  *
  * The `filter` argument selects the audience:
@@ -15,7 +15,7 @@
  *
  * The org is a Developer Edition with a tiny file-storage quota, so vehicle
  * photos are never stored in Salesforce: each Product2 carries an external image
- * link in Imagem_URL__c (falling back to the standard DisplayUrl field). When
+ * link in ImagemURL__c (falling back to the standard DisplayUrl field). When
  * both are blank the LWC renders a generated placeholder.
  *
  * Guest / member access: the site's user profile or permission set needs Read on
@@ -40,24 +40,24 @@ public with sharing class LobautoVehicleCatalogController {
                 ProductCode,
                 Family,
                 DisplayUrl,
-                Imagem_URL__c,
-                S_rie_Modelo_Mercedes__c,
+                ImagemURL__c,
+                SerieModeloMercedes__c,
                 Segmento__c,
-                Combust_vel__c,
-                Transmiss_o__c,
-                Tra_o__c,
-                Tipo_de_Carro_aria__c,
-                Pot_ncia_cv__c,
-                Preco_PVP_Fabrica__c,
-                Ano_do_Modelo__c,
-                N_de_Lugares__c,
-                N_de_Portas__c,
-                Emiss_es_CO2_g_km__c,
-                Consumo_Combinado_l_100km__c,
-                Garantia_meses__c,
+                Combustivel__c,
+                Transmissao__c,
+                Tracao__c,
+                TipoDeCarrocaria__c,
+                PotenciaCv__c,
+                PrecoPVPFabrica__c,
+                AnoDoModelo__c,
+                NumeroDeLugares__c,
+                NumeroDePortas__c,
+                EmissoesCO2GKm__c,
+                ConsumoCombinadoL100km__c,
+                GarantiaMeses__c,
                 RecordType.DeveloperName
             FROM Product2
-            WHERE IsActive = TRUE AND S_rie_Modelo_Mercedes__c != NULL AND RecordType.DeveloperName IN :types
+            WHERE IsActive = TRUE AND SerieModeloMercedes__c != NULL AND RecordType.DeveloperName IN :types
             ORDER BY Name
             LIMIT 2000
         ];
@@ -87,14 +87,14 @@ public with sharing class LobautoVehicleCatalogController {
         String pattern = '%' + escapeLikeWildcards(trimmed) + '%';
 
         List<Product2> rows = [
-            SELECT Id, Name, S_rie_Modelo_Mercedes__c, Segmento__c
+            SELECT Id, Name, SerieModeloMercedes__c, Segmento__c
             FROM Product2
             WHERE
                 IsActive = TRUE
-                AND S_rie_Modelo_Mercedes__c != NULL
+                AND SerieModeloMercedes__c != NULL
                 AND RecordType.DeveloperName IN :ALL_VEHICLE_RT
                 AND (Name LIKE :pattern
-                OR S_rie_Modelo_Mercedes__c LIKE :pattern
+                OR SerieModeloMercedes__c LIKE :pattern
                 OR Segmento__c LIKE :pattern)
             ORDER BY Name
             LIMIT 8
@@ -107,7 +107,7 @@ public with sharing class LobautoVehicleCatalogController {
             Suggestion s = new Suggestion();
             s.id = p.Id;
             s.label = p.Name;
-            s.sublabel = String.isNotBlank(p.Segmento__c) ? p.Segmento__c : p.S_rie_Modelo_Mercedes__c;
+            s.sublabel = String.isNotBlank(p.Segmento__c) ? p.Segmento__c : p.SerieModeloMercedes__c;
             results.add(s);
         }
         return results;
@@ -197,21 +197,21 @@ public with sharing class LobautoVehicleCatalogController {
             this.id = p.Id;
             this.name = p.Name;
             this.productCode = p.ProductCode;
-            this.modelo = p.S_rie_Modelo_Mercedes__c;
+            this.modelo = p.SerieModeloMercedes__c;
             this.segmento = p.Segmento__c;
-            this.carrocaria = p.Tipo_de_Carro_aria__c;
-            this.combustivel = p.Combust_vel__c;
-            this.transmissao = p.Transmiss_o__c;
-            this.tracao = p.Tra_o__c;
-            this.potenciaCv = p.Pot_ncia_cv__c;
-            this.precoPvp = p.Preco_PVP_Fabrica__c;
-            this.anoModelo = p.Ano_do_Modelo__c == null ? null : p.Ano_do_Modelo__c.intValue();
-            this.lugares = p.N_de_Lugares__c == null ? null : p.N_de_Lugares__c.intValue();
-            this.portas = p.N_de_Portas__c;
-            this.emissoesCo2 = p.Emiss_es_CO2_g_km__c;
-            this.consumo = p.Consumo_Combinado_l_100km__c;
-            this.garantiaMeses = p.Garantia_meses__c == null ? null : p.Garantia_meses__c.intValue();
-            this.imageUrl = String.isNotBlank(p.Imagem_URL__c) ? p.Imagem_URL__c : p.DisplayUrl;
+            this.carrocaria = p.TipoDeCarrocaria__c;
+            this.combustivel = p.Combustivel__c;
+            this.transmissao = p.Transmissao__c;
+            this.tracao = p.Tracao__c;
+            this.potenciaCv = p.PotenciaCv__c;
+            this.precoPvp = p.PrecoPVPFabrica__c;
+            this.anoModelo = p.AnoDoModelo__c == null ? null : p.AnoDoModelo__c.intValue();
+            this.lugares = p.NumeroDeLugares__c == null ? null : p.NumeroDeLugares__c.intValue();
+            this.portas = p.NumeroDePortas__c;
+            this.emissoesCo2 = p.EmissoesCO2GKm__c;
+            this.consumo = p.ConsumoCombinadoL100km__c;
+            this.garantiaMeses = p.GarantiaMeses__c == null ? null : p.GarantiaMeses__c.intValue();
+            this.imageUrl = String.isNotBlank(p.ImagemURL__c) ? p.ImagemURL__c : p.DisplayUrl;
             this.recordType = p.RecordType == null ? null : p.RecordType.DeveloperName;
             this.vehicleType = toVehicleType(this.recordType);
         }

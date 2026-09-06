@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Particular_B2C</fullName>
     <fields>Name</fields>
     <fields>Status</fields>
-    <fields>Modelo_de_Interesse__c</fields>
-    <fields>Prazo_de_Decisao__c</fields>
+    <fields>ModeloDeInteresse__c</fields>
+    <fields>PrazoDeDecisao__c</fields>
     <fields>Phone</fields>
     <label>Particular B2C</label>
 </CompactLayout>

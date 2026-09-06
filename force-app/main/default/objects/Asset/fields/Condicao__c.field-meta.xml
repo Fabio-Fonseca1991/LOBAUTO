@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Condicao__c</fullName>
+    <label>Condição</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Novo</fullName>
+                <default>false</default>
+                <label>Novo</label>
+            </value>
+            <value>
+                <fullName>Usado</fullName>
+                <default>false</default>
+                <label>Usado</label>
+            </value>
+            <value>
+                <fullName>Seminovo (Demonstração)</fullName>
+                <default>false</default>
+                <label>Seminovo (Demonstração)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
