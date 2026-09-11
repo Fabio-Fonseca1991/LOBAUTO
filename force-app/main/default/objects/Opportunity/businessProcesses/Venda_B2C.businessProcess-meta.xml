@@ -1,7 +1,8 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <BusinessProcess xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Venda_B2C</fullName>
-    <description>Ciclo curto de venda a cliente particular, do contacto no stand ao financiamento e entrega.</description>
+    <description
+    >Ciclo curto de venda a cliente particular, do contacto no stand ao financiamento e entrega.</description>
     <isActive>true</isActive>
     <values>
         <fullName>CPCV</fullName>
@@ -17,10 +18,6 @@
     </values>
     <values>
         <fullName>Negotiation%2FReview</fullName>
-        <default>false</default>
-    </values>
-    <values>
-        <fullName>Proposal%2FPrice Quote</fullName>
         <default>false</default>
     </values>
     <values>

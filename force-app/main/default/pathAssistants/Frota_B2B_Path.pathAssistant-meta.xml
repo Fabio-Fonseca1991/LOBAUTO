@@ -32,7 +32,6 @@
     <pathAssistantSteps>
         <fieldNames>ProcessoDeDecisao__c</fieldNames>
         <fieldNames>CloseDate</fieldNames>
-        <fieldNames>NextStep</fieldNames>
         <info
         >&lt;p&gt;Mapear o gestor de frota, a direcção financeira e quem assina. As pessoas ficam nos Contact Roles do negócio; aqui regista-se apenas a que nível sobe a decisão, porque isso muda o calendário e a abordagem.&lt;/p&gt;</info>
         <picklistValueName>Id. Decision Makers</picklistValueName>
@@ -41,7 +40,6 @@
         <fieldNames>DimensaoDaFrota__c</fieldNames>
         <fieldNames>TipoDeFrotaPretendido__c</fieldNames>
         <fieldNames>CustoAnualDaFrotaActual__c</fieldNames>
-        <fieldNames>NextStep</fieldNames>
         <info
         >&lt;p&gt;Levantar a frota actual: número de viaturas, idade média, quilometragem anual e custos de manutenção. É deste custo anual que sai todo o argumento de TCO na etapa seguinte.&lt;/p&gt;</info>
         <picklistValueName>Needs Analysis</picklistValueName>
@@ -70,7 +68,6 @@
         <fieldNames>LeadSource</fieldNames>
         <fieldNames>TipoDeFrotaPretendido__c</fieldNames>
         <fieldNames>DimensaoDaFrota__c</fieldNames>
-        <fieldNames>NextStep</fieldNames>
         <info
         >&lt;p&gt;Identificar o operador e a dimensão da frota actual. Perceber o tipo de operação: longo curso, distribuição, obra ou cadeia de frio.&lt;/p&gt;</info>
         <picklistValueName>Prospecting</picklistValueName>
@@ -79,7 +76,6 @@
         <fieldNames>FimDoContratoActual__c</fieldNames>
         <fieldNames>CustoAnualDaFrotaActual__c</fieldNames>
         <fieldNames>CloseDate</fieldNames>
-        <fieldNames>NextStep</fieldNames>
         <info
         >&lt;p&gt;Confirmar orçamento, ciclo de renovação e quando termina o contrato actual. Um contrato a expirar é a melhor janela de entrada e é ele que define a data de fecho realista, não o optimismo do comercial.&lt;/p&gt;</info>
         <picklistValueName>Qualification</picklistValueName>
@@ -88,7 +84,6 @@
         <fieldNames>PoupancaEstimadaA48Meses__c</fieldNames>
         <fieldNames>PrazoContratoMeses__c</fieldNames>
         <fieldNames>Amount</fieldNames>
-        <fieldNames>NextStep</fieldNames>
         <info
         >&lt;p&gt;Apresentar o custo total de propriedade a 48 meses: leasing mais manutenção contra o custo actual da frota. Incluir consumos e emissões, e deixar a poupança estimada no negócio.&lt;/p&gt;</info>
         <picklistValueName>Value Proposition</picklistValueName>

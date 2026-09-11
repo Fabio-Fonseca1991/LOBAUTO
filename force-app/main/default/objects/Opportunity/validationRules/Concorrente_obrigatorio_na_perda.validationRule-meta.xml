@@ -3,8 +3,9 @@
     <fullName>Concorrente_obrigatorio_na_perda</fullName>
     <active>true</active>
     <description
-    >Se o negocio se perdeu para a concorrencia, saber para quem e metade da informacao. Sem isto fica-se a saber que se perdeu, mas nao contra quem.</description>
+    >Se o negocio se perdeu para a concorrencia, saber para quem e metade da informacao. Sem isto fica-se a saber que se perdeu, mas nao contra quem. So nas frotas: o funil dos particulares nao regista concorrentes, por isso nao lhes pode exigir o campo.</description>
     <errorConditionFormula>AND(
+  RecordType.DeveloperName = &quot;Frota_B2B&quot;,
   ISPICKVAL(MotivoDePerda__c, &quot;Escolheu concorrente&quot;),
   ISBLANK(MainCompetitors__c)
 )</errorConditionFormula>

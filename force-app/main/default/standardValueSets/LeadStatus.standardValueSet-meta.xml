@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <sorted>false</sorted>
     <standardValue>
@@ -11,6 +11,12 @@
         <fullName>Working - Contacted</fullName>
         <default>false</default>
         <label>Contactado</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Qualificado</fullName>
+        <default>false</default>
+        <label>Qualificado</label>
         <converted>false</converted>
     </standardValue>
     <standardValue>
@@ -29,12 +35,6 @@
         <fullName>Proposta Enviada</fullName>
         <default>false</default>
         <label>Proposta Enviada</label>
-        <converted>false</converted>
-    </standardValue>
-    <standardValue>
-        <fullName>Qualificado</fullName>
-        <default>false</default>
-        <label>Qualificado</label>
         <converted>false</converted>
     </standardValue>
     <standardValue>

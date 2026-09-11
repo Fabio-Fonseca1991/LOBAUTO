@@ -129,8 +129,8 @@ private with sharing class PercursoComercialB2CTest {
                 Viatura__c = viatura.Id
             );
 
-            // Em proposta a viatura fica reservada para este cliente.
-            update new Opportunity(Id = negocio.Id, StageName = 'Proposal/Price Quote');
+            // Em negociação a viatura fica reservada para este cliente.
+            update new Opportunity(Id = negocio.Id, StageName = 'Negotiation/Review');
             Asset reservada = [SELECT EstadoDeStock__c FROM Asset WHERE Id = :viatura.Id];
             System.assertEquals('Reservado', reservada.EstadoDeStock__c, 'A viatura tem de ficar reservada');
 
@@ -157,6 +157,77 @@ private with sharing class PercursoComercialB2CTest {
             System.assertEquals('Vendido', vendida.EstadoDeStock__c, 'A viatura tem de ficar vendida');
             System.assertEquals(cliente.Id, vendida.AccountId, 'A viatura passa para o cliente');
             System.assertEquals(dataDoCpcv, vendida.PurchaseDate, 'A data de compra e a do CPCV');
+        }
+    }
+
+    @IsTest
+    static void converteUmaLeadParticularEmNegocio() {
+        System.runAs(comercialB2C()) {
+            Id tipoParticular = [
+                SELECT Id
+                FROM RecordType
+                WHERE SobjectType = 'Lead' AND DeveloperName = 'Particular_B2C'
+                LIMIT 1
+            ]
+            .Id;
+            // A lead vem do site com a retoma assinalada. Antes, a conversao
+            // copiava a retoma para o negocio sem valor e a regra de validacao
+            // do negocio recusava a conversao toda.
+            Lead lead = new Lead(
+                RecordTypeId = tipoParticular,
+                FirstName = 'Teste',
+                LastName = 'Conversao B2C',
+                Email = 'teste.conversao@example.com',
+                Retoma__c = true,
+                MatriculaRetoma__c = 'AA-00-BB',
+                DataTestDrive__c = Date.today().addDays(2)
+            );
+            insert lead;
+
+            Database.LeadConvert conversao = new Database.LeadConvert();
+            conversao.setLeadId(lead.Id);
+            conversao.setConvertedStatus('Closed - Converted');
+            Database.LeadConvertResult resultado = Database.convertLead(conversao);
+            System.assert(resultado.isSuccess(), 'A comercial tem de conseguir converter a lead');
+
+            Opportunity negocio = [
+                SELECT RecordType.DeveloperName, Pricebook2.Name, DataTestDrive__c, Retoma__c
+                FROM Opportunity
+                WHERE Id = :resultado.getOpportunityId()
+            ];
+            System.assertEquals('Venda_B2C', negocio.RecordType.DeveloperName, 'O negocio entra no funil B2C');
+            System.assertEquals(CATALOGO_DO_STAND, negocio.Pricebook2.Name, 'O negocio usa o catalogo do stand');
+            System.assertEquals(
+                lead.DataTestDrive__c,
+                negocio.DataTestDrive__c,
+                'A data do test drive passa para o negocio'
+            );
+            System.assertEquals(false, negocio.Retoma__c, 'A retoma nao passa da lead: trata-se no negocio');
+        }
+    }
+
+    @IsTest
+    static void marcaOTestDriveNoCalendario() {
+        System.runAs(comercialB2C()) {
+            Account cliente = clienteParticular();
+            Opportunity negocio = abrirNegocio(cliente, 'Teste de permissoes - test drive');
+
+            Date primeiraData = Date.today().addDays(3);
+            update new Opportunity(Id = negocio.Id, DataTestDrive__c = primeiraData);
+
+            List<Event> eventos = [SELECT ActivityDate, IsAllDayEvent, OwnerId FROM Event WHERE WhatId = :negocio.Id];
+            System.assertEquals(1, eventos.size(), 'A data do test drive cria um evento no calendario');
+            System.assertEquals(primeiraData, eventos[0].ActivityDate, 'O evento fica no dia do test drive');
+            System.assert(eventos[0].IsAllDayEvent, 'Sem hora marcada, o evento e de dia inteiro');
+            System.assertEquals(UserInfo.getUserId(), eventos[0].OwnerId, 'O evento e do comercial dono do negocio');
+
+            // Remarcar muda a data do mesmo evento em vez de criar outro.
+            Date segundaData = Date.today().addDays(5);
+            update new Opportunity(Id = negocio.Id, DataTestDrive__c = segundaData);
+
+            eventos = [SELECT ActivityDate FROM Event WHERE WhatId = :negocio.Id];
+            System.assertEquals(1, eventos.size(), 'Remarcar nao pode deixar dois eventos');
+            System.assertEquals(segundaData, eventos[0].ActivityDate, 'O evento passa para a nova data');
         }
     }
 

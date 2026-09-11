@@ -27,16 +27,8 @@
         </rules>
     </decisions>
     <description
-    >Ao converter uma lead, a oportunidade nasce com o record type por omissão do perfil, com o Standard Price Book posto pela própria conversão e sem os campos recolhidos na lead. Este fluxo corrige as três coisas: põe a oportunidade no funil certo (Frota B2B ou Venda B2C, conforme o tipo de lead), põe a lista de preços desse funil e transporta o tipo de frota, a dimensão e o modelo de interesse. O record type não é mapeável em Setup, por isso tem de ser aqui; os campos vêm juntos para haver um único sítio a manter em vez de dois.</description>
+    >Ao converter uma lead, a oportunidade nasce com o record type por omissão do perfil, com o Standard Price Book posto pela própria conversão e sem os campos recolhidos na lead. Este fluxo corrige as três coisas: põe a oportunidade no funil certo (Frota B2B ou Venda B2C, conforme o tipo de lead), põe a lista de preços desse funil e transporta o tipo de frota, a dimensão, o modelo de interesse, o financiamento e a data do test drive. A retoma não passa daqui: trata-se no negócio, porque a lead não tem o valor da retoma e o negócio exige-o assim que a retoma é assinalada. O record type não é mapeável em Setup, por isso tem de ser aqui; os campos vêm juntos para haver um único sítio a manter em vez de dois.</description>
     <environments>Default</environments>
-    <formulas>
-        <description
-        >O nome do record type, nao o Id. Os Ids sao diferentes em cada org e um Id fixo aqui obrigava a reescrever o fluxo ao leva-lo para outro lado. O price book ao lado ja era procurado pelo nome; isto poe as duas coisas a seguir a mesma regra.</description>
-        <name>Nome_do_Record_Type</name>
-        <dataType>String</dataType>
-        <expression
-        >IF({!$Record.RecordType.DeveloperName} = &quot;Empresa_B2B&quot;, &quot;Frota_B2B&quot;, &quot;Venda_B2C&quot;)</expression>
-    </formulas>
     <formulas>
         <description
         >O mesmo nome que o fluxo Definir Price Book por Funil usa, decidido aqui pelo tipo de lead. Procura-se pelo nome e não pelo Id, para o fluxo continuar a funcionar noutra org sem reescrever nada.</description>
@@ -44,6 +36,14 @@
         <dataType>String</dataType>
         <expression
         >IF({!$Record.RecordType.DeveloperName} = &quot;Empresa_B2B&quot;, &quot;Pricebook B2B Grandes Frotas&quot;, &quot;Stand Viaturas&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description
+        >O nome do record type, nao o Id. Os Ids sao diferentes em cada org e um Id fixo aqui obrigava a reescrever o fluxo ao leva-lo para outro lado. O price book ao lado ja era procurado pelo nome; isto poe as duas coisas a seguir a mesma regra.</description>
+        <name>Nome_do_Record_Type</name>
+        <dataType>String</dataType>
+        <expression
+        >IF({!$Record.RecordType.DeveloperName} = &quot;Empresa_B2B&quot;, &quot;Frota_B2B&quot;, &quot;Venda_B2C&quot;)</expression>
     </formulas>
     <interviewLabel>Herdar Dados da Lead Convertida {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Herdar Dados da Lead Convertida</label>
@@ -146,9 +146,21 @@
             </value>
         </filters>
         <inputAssignments>
+            <field>DataTestDrive__c</field>
+            <value>
+                <elementReference>$Record.DataTestDrive__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>DimensaoDaFrota__c</field>
             <value>
                 <elementReference>$Record.DimensaoDaFrota__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ModalidadeDeFinanciamento__c</field>
+            <value>
+                <elementReference>$Record.ModalidadeDeFinanciamento__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -173,30 +185,6 @@
             <field>TipoDeFrotaPretendido__c</field>
             <value>
                 <elementReference>$Record.TipoDeFrotaPretendido__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Retoma__c</field>
-            <value>
-                <elementReference>$Record.Retoma__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>MatriculaRetoma__c</field>
-            <value>
-                <elementReference>$Record.MatriculaRetoma__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>ModalidadeDeFinanciamento__c</field>
-            <value>
-                <elementReference>$Record.ModalidadeDeFinanciamento__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>DataTestDrive__c</field>
-            <value>
-                <elementReference>$Record.DataTestDrive__c</elementReference>
             </value>
         </inputAssignments>
         <object>Opportunity</object>

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description
+        >Se o negócio já tem um evento de test drive, muda-se a data desse em vez de criar outro. Assim, remarcar o test drive não deixa dois eventos no calendário.</description>
+        <name>Ja_Ha_Evento</name>
+        <label>Já há evento de test drive?</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Criar_Evento</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Ainda não</defaultConnectorLabel>
+        <rules>
+            <name>Ja_Ha</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_Evento</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Mudar_Data_do_Evento</targetReference>
+            </connector>
+            <label>Sim, mudar a data</label>
+        </rules>
+    </decisions>
+    <description
+    >Quando se preenche (ou muda) a Data do Test Drive num negócio, põe o test drive no calendário do comercial: um evento de dia inteiro nessa data, ligado ao negócio e ao cliente. A data é só um dia, sem hora, por isso o evento é de dia inteiro. Se o negócio já tem um evento de test drive, é a data desse que muda.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description
+        >O texto que aparece no evento: o negócio e o cliente, para o comercial saber de quem é o test drive sem abrir o negócio.</description>
+        <name>Descricao_do_Evento</name>
+        <dataType>String</dataType>
+        <expression
+        >&quot;Test drive marcado no negócio &quot; &amp; {!$Record.Name} &amp; &quot;. Cliente: &quot; &amp; {!$Record.Account.Name}</expression>
+    </formulas>
+    <interviewLabel>Agendar Test Drive no Calendário {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Agendar Test Drive no Calendário</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <description
+        >O evento fica com o dono do negócio, para aparecer no calendário do comercial certo, e ligado ao cliente através do contacto da Person Account.</description>
+        <name>Criar_Evento</name>
+        <label>Criar o evento no calendário</label>
+        <locationX>264</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value>
+                <elementReference>$Record.DataTestDrive__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>Descricao_do_Evento</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>IsAllDayEvent</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>Test Drive</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhoId</field>
+            <value>
+                <elementReference>$Record.Account.PersonContactId</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Event</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <description
+        >Procura-se pelo assunto fixo "Test Drive" e pelo negócio, que é o que o próprio fluxo escreve ao criar o evento.</description>
+        <name>Obter_Evento</name>
+        <label>Obter o evento de test drive deste negócio</label>
+        <locationX>176</locationX>
+        <locationY>215</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Ja_Ha_Evento</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>WhatId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Subject</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Test Drive</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Event</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Mudar_Data_do_Evento</name>
+        <label>Mudar a data do evento</label>
+        <locationX>88</locationX>
+        <locationY>431</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Obter_Evento.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value>
+                <elementReference>$Record.DataTestDrive__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Event</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Obter_Evento</targetReference>
+        </connector>
+        <filterFormula>AND(
+  NOT(ISBLANK({!$Record.DataTestDrive__c})),
+  OR(ISNEW(), ISCHANGED({!$Record.DataTestDrive__c}))
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

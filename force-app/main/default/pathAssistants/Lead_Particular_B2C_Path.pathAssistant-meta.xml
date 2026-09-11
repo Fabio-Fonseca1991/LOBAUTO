@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Lead</entityName>
+    <fieldName>Status</fieldName>
+    <masterLabel>Lead Particular B2C</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Phone</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>LeadSource</fieldNames>
+        <fieldNames>InteresseComercial__c</fieldNames>
+        <info
+        >&lt;p&gt;Lead acabada de chegar. Confirmar o telefone e o e-mail e fazer o primeiro contacto nas 24 horas seguintes: uma lead do site arrefece num dia.&lt;/p&gt;</info>
+        <picklistValueName>Open - Not Contacted</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>ModeloDeInteresse__c</fieldNames>
+        <fieldNames>OrcamentoEstimado__c</fieldNames>
+        <fieldNames>PrazoDeDecisao__c</fieldNames>
+        <info
+        >&lt;p&gt;Primeiro contacto feito. Perceber que modelo procura, com que orçamento e quando pensa decidir.&lt;/p&gt;</info>
+        <picklistValueName>Working - Contacted</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>ModalidadeDeFinanciamento__c</fieldNames>
+        <fieldNames>Rating</fieldNames>
+        <info
+        >&lt;p&gt;Há intenção real de compra e forma de pagar. Marcar o test drive: quem conduz a viatura fecha muito mais do que quem só a vê.&lt;/p&gt;</info>
+        <picklistValueName>Qualificado</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>DataTestDrive__c</fieldNames>
+        <info
+        >&lt;p&gt;Test drive marcado. Depois do ensaio a lead converte-se em negócio (o cliente e o negócio nascem na conversão) ou dá-se como perdida. A proposta, a retoma e o financiamento tratam-se já no negócio.&lt;/p&gt;</info>
+        <picklistValueName>Test Drive Agendado</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Description</fieldNames>
+        <info
+        >&lt;p&gt;Registar porque se perdeu, para se saber se foi o preço, o prazo ou a falta do modelo pretendido.&lt;/p&gt;</info>
+        <picklistValueName>Closed - Not Converted</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>Particular_B2C</recordTypeName>
+</PathAssistant>
