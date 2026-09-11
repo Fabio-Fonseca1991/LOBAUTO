@@ -27,7 +27,7 @@
         </rules>
     </decisions>
     <description
-    >Ao converter uma lead, a oportunidade nasce com o record type por omissão do perfil, com o Standard Price Book posto pela própria conversão e sem os campos recolhidos na lead. Este fluxo corrige as três coisas: põe a oportunidade no funil certo (Frota B2B ou Venda B2C, conforme o tipo de lead), põe a lista de preços desse funil e transporta o tipo de frota, a dimensão, o modelo de interesse, o financiamento e a data do test drive. A retoma não passa daqui: trata-se no negócio, porque a lead não tem o valor da retoma e o negócio exige-o assim que a retoma é assinalada. O record type não é mapeável em Setup, por isso tem de ser aqui; os campos vêm juntos para haver um único sítio a manter em vez de dois.</description>
+    >Ao converter uma lead, a oportunidade nasce com o record type por omissão do perfil, com o Standard Price Book posto pela própria conversão e sem os campos recolhidos na lead. Este fluxo corrige as três coisas: põe a oportunidade no funil certo (Frota B2B ou Venda B2C, conforme o tipo de lead), põe a lista de preços desse funil e transporta o tipo de frota, a dimensão, o modelo de interesse, o financiamento, a data do test drive e a retoma que o cliente indicou no site (a caixa e a matrícula). O valor da retoma só se apura na negociação, e é só a partir daí que o negócio o exige. O record type não é mapeável em Setup, por isso tem de ser aqui; os campos vêm juntos para haver um único sítio a manter em vez de dois.</description>
     <environments>Default</environments>
     <formulas>
         <description
@@ -158,6 +158,12 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>MatriculaRetoma__c</field>
+            <value>
+                <elementReference>$Record.MatriculaRetoma__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>ModalidadeDeFinanciamento__c</field>
             <value>
                 <elementReference>$Record.ModalidadeDeFinanciamento__c</elementReference>
@@ -179,6 +185,12 @@
             <field>RecordTypeId</field>
             <value>
                 <elementReference>Obter_Record_Type.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Retoma__c</field>
+            <value>
+                <elementReference>$Record.Retoma__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>

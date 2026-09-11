@@ -3,10 +3,15 @@
     <fullName>Retoma_identifica_a_viatura</fullName>
     <active>true</active>
     <description
-    >Havia valor de retoma mas nao se sabia que carro era. A matricula so existia na lead e perdia-se na conversao, por isso o negocio ficava a dever dinheiro por um carro sem identificacao.</description>
+    >Havia valor de retoma mas nao se sabia que carro era. A matricula vem da lead, mas o site nao a obriga, por isso so se exige a partir da negociacao, quando o carro e avaliado. Assim a lead converte-se na mesma.</description>
     <errorConditionFormula>AND(
   Retoma__c,
-  ISBLANK(MatriculaRetoma__c)
+  ISBLANK(MatriculaRetoma__c),
+  OR(
+    ISPICKVAL(StageName, &quot;Negotiation/Review&quot;),
+    ISPICKVAL(StageName, &quot;CPCV&quot;),
+    ISPICKVAL(StageName, &quot;Closed Won&quot;)
+  )
 )</errorConditionFormula>
     <errorDisplayField>MatriculaRetoma__c</errorDisplayField>
     <errorMessage

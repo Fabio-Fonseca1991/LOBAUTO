@@ -3,12 +3,17 @@
     <fullName>Retoma_com_valor</fullName>
     <active>true</active>
     <description
-    >Se ha viatura de retoma tem de haver quanto vale, porque esse valor entra na conta do negocio. Marcar a caixa e deixar o valor vazio da um desconto invisivel.</description>
+    >Se ha retoma tem de haver quanto vale, senao e um desconto invisivel. So se exige a partir da negociacao: a caixa vem muitas vezes da lead (o cliente disse no site que tem carro) e o valor apura-se quando o carro e avaliado.</description>
     <errorConditionFormula>AND(
   Retoma__c,
   OR(
     ISBLANK(ValorDeRetoma__c),
     ValorDeRetoma__c &lt;= 0
+  ),
+  OR(
+    ISPICKVAL(StageName, &quot;Negotiation/Review&quot;),
+    ISPICKVAL(StageName, &quot;CPCV&quot;),
+    ISPICKVAL(StageName, &quot;Closed Won&quot;)
   )
 )</errorConditionFormula>
     <errorDisplayField>ValorDeRetoma__c</errorDisplayField>

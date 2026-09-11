@@ -29,8 +29,8 @@
         <picklistValueName>Closed Won</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
-        <fieldNames>Pricebook2Id</fieldNames>
         <fieldNames>Amount</fieldNames>
+        <fieldNames>MatriculaRetoma__c</fieldNames>
         <fieldNames>ValorDeRetoma__c</fieldNames>
         <fieldNames>FinanciamentoAprovado__c</fieldNames>
         <fieldNames>CloseDate</fieldNames>

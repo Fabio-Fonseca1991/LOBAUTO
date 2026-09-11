@@ -170,9 +170,9 @@ private with sharing class PercursoComercialB2CTest {
                 LIMIT 1
             ]
             .Id;
-            // A lead vem do site com a retoma assinalada. Antes, a conversao
-            // copiava a retoma para o negocio sem valor e a regra de validacao
-            // do negocio recusava a conversao toda.
+            // A lead vem do site com a retoma assinalada mas sem valor, porque o
+            // valor so se apura quando o carro e avaliado. Antes, o negocio exigia
+            // o valor assim que a caixa vinha marcada e recusava a conversao toda.
             Lead lead = new Lead(
                 RecordTypeId = tipoParticular,
                 FirstName = 'Teste',
@@ -191,7 +191,7 @@ private with sharing class PercursoComercialB2CTest {
             System.assert(resultado.isSuccess(), 'A comercial tem de conseguir converter a lead');
 
             Opportunity negocio = [
-                SELECT RecordType.DeveloperName, Pricebook2.Name, DataTestDrive__c, Retoma__c
+                SELECT RecordType.DeveloperName, Pricebook2.Name, DataTestDrive__c, Retoma__c, MatriculaRetoma__c
                 FROM Opportunity
                 WHERE Id = :resultado.getOpportunityId()
             ];
@@ -202,7 +202,25 @@ private with sharing class PercursoComercialB2CTest {
                 negocio.DataTestDrive__c,
                 'A data do test drive passa para o negocio'
             );
-            System.assertEquals(false, negocio.Retoma__c, 'A retoma nao passa da lead: trata-se no negocio');
+            System.assertEquals(true, negocio.Retoma__c, 'A retoma indicada no site passa para o negocio');
+            System.assertEquals(
+                lead.MatriculaRetoma__c,
+                negocio.MatriculaRetoma__c,
+                'A matricula da retoma passa para o negocio'
+            );
+
+            // O valor da retoma so e exigido quando o negocio chega a negociacao.
+            Boolean recusado = false;
+            try {
+                update new Opportunity(Id = negocio.Id, StageName = 'Negotiation/Review');
+            } catch (DmlException erro) {
+                recusado = true;
+            }
+            System.assert(recusado, 'Em negociacao a retoma tem de ter valor');
+
+            update new Opportunity(Id = negocio.Id, StageName = 'Negotiation/Review', ValorDeRetoma__c = 8500);
+            Opportunity emNegociacao = [SELECT StageName FROM Opportunity WHERE Id = :negocio.Id];
+            System.assertEquals('Negotiation/Review', emNegociacao.StageName, 'Com valor de retoma o negocio avanca');
         }
     }
 
