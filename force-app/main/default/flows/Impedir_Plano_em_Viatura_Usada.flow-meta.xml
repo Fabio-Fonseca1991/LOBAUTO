@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customErrors>
+        <name>Erro_Plano_em_Usado</name>
+        <label>Erro: plano em viatura usada</label>
+        <locationX>50</locationX>
+        <locationY>755</locationY>
+        <customErrorMessages>
+            <errorMessage
+            >Um plano de manutenção só se vende com viatura nova, e a viatura deste negócio não é nova. Retire o plano dos produtos ou escolha uma viatura nova.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <description
+        >As duas portas de entrada: a linha que está a ser gravada é o plano, ou é a viatura. Qualquer das duas pode ser a segunda a chegar, e é por isso que o fluxo olha para as duas.</description>
+        <name>Que_Linha_E</name>
+        <label>Que linha está a ser gravada?</label>
+        <locationX>176</locationX>
+        <locationY>107</locationY>
+        <defaultConnector>
+            <targetReference>Obter_Viatura_da_Linha</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>A viatura</defaultConnectorLabel>
+        <rules>
+            <name>E_o_Plano</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.PricebookEntry.Product2.Family</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Planos de Manutenção</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Obter_Linha_da_Viatura</targetReference>
+            </connector>
+            <label>O plano</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Ha_Viatura_no_Negocio</name>
+        <label>O negócio já tem viatura?</label>
+        <locationX>50</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Ainda não, nada a verificar</defaultConnectorLabel>
+        <rules>
+            <name>Ha_Viatura</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_Linha_da_Viatura</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Obter_Viatura_do_Negocio</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Viatura_do_Negocio_E_Nova</name>
+        <label>A viatura do negócio é nova?</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Erro_Plano_em_Usado</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não, é usada</defaultConnectorLabel>
+        <rules>
+            <name>E_Nova</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_Viatura_do_Negocio.Condicao__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Novo</stringValue>
+                </rightValue>
+            </conditions>
+            <label>Sim, pode levar plano</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description
+        >Só há problema se a viatura não for nova e o negócio já tiver plano. O número de planos é o roll-up do negócio, lido através da linha.</description>
+        <name>Usada_com_Plano</name>
+        <label>Viatura usada num negócio que já tem plano?</label>
+        <locationX>302</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Não, está tudo bem</defaultConnectorLabel>
+        <rules>
+            <name>Usada_e_Tem_Plano</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_Viatura_da_Linha.Condicao__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Novo</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Opportunity.PlanosDeManutencao__c</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Erro_Plano_em_Usado</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description
+    >Um plano de manutenção só se vende com viatura nova. Nas vendas a particulares, recusa gravar um plano quando a viatura do negócio é usada, e recusa pôr uma viatura usada num negócio que já tem plano. Olha para as duas linhas porque qualquer delas pode ser a segunda a ser gravada. Não toca nas frotas, que têm o seu próprio contrato.</description>
+    <environments>Default</environments>
+    <interviewLabel>Impedir Plano em Viatura Usada {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Impedir Plano em Viatura Usada</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description
+        >A linha do mesmo negócio que leva a viatura, para se saber que carro se está a vender.</description>
+        <name>Obter_Linha_da_Viatura</name>
+        <label>Obter a linha da viatura deste negócio</label>
+        <locationX>50</locationX>
+        <locationY>215</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Ha_Viatura_no_Negocio</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>OpportunityId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.OpportunityId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Viatura__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>OpportunityLineItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Obter_Viatura_do_Negocio</name>
+        <label>Obter a viatura do negócio</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Viatura_do_Negocio_E_Nova</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Obter_Linha_da_Viatura.Viatura__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Asset</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Condicao__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Obter_Viatura_da_Linha</name>
+        <label>Obter a viatura desta linha</label>
+        <locationX>302</locationX>
+        <locationY>215</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Usada_com_Plano</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Viatura__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Asset</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Condicao__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Que_Linha_E</targetReference>
+        </connector>
+        <filterFormula>AND(
+  {!$Record.Opportunity.RecordType.DeveloperName} = &quot;Venda_B2C&quot;,
+  OR(
+    TEXT({!$Record.PricebookEntry.Product2.Family}) = &quot;Planos de Manutenção&quot;,
+    AND(
+      NOT(ISBLANK({!$Record.Viatura__c})),
+      OR(ISNEW(), ISCHANGED({!$Record.Viatura__c}))
+    )
+  )
+)</filterFormula>
+        <object>OpportunityLineItem</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

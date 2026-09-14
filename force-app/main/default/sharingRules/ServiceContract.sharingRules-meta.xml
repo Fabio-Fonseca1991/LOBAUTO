@@ -16,4 +16,20 @@
         </criteriaItems>
         <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
     </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Planos_de_Manutencao_para_B2C</fullName>
+        <accessLevel>Read</accessLevel>
+        <description
+        >O espelho da regra das frotas: um contrato sem tipo de frota e um plano de manutencao vendido a um particular, e a equipa B2C tem de o ver na conta do cliente. A equipa de frotas continua sem ver estes.</description>
+        <label>Planos de Manutenção para o Comercial B2C</label>
+        <sharedTo>
+            <role>Standard_B2C_User</role>
+        </sharedTo>
+        <criteriaItems>
+            <field>TipoDeFrota__c</field>
+            <operation>equals</operation>
+            <value />
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
 </SharingRules>

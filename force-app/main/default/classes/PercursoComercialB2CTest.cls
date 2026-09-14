@@ -23,9 +23,16 @@ private with sharing class PercursoComercialB2CTest {
 
     /** Uma viatura em stock que o stand possa mesmo vender. */
     private static PricebookEntry modeloComStock() {
+        return modeloComStock(null);
+    }
+
+    /** Uma viatura em stock com a condicao pedida (Novo, Usado...), ou qualquer uma se a condicao vier vazia. */
+    private static PricebookEntry modeloComStock(String condicao) {
         Set<Id> comStock = new Set<Id>();
-        for (Asset viatura : [SELECT Product2Id FROM Asset WHERE EstadoDeStock__c = 'Em Stock']) {
-            comStock.add(viatura.Product2Id);
+        for (Asset viatura : [SELECT Product2Id, Condicao__c FROM Asset WHERE EstadoDeStock__c = 'Em Stock']) {
+            if (condicao == null || viatura.Condicao__c == condicao) {
+                comStock.add(viatura.Product2Id);
+            }
         }
         for (PricebookEntry entrada : [
             SELECT Id, UnitPrice, Product2Id
@@ -35,6 +42,36 @@ private with sharing class PercursoComercialB2CTest {
             return entrada;
         }
         return null;
+    }
+
+    /** A viatura em stock do modelo dado, com a condicao pedida. */
+    private static Asset viaturaEmStock(Id modelo, String condicao) {
+        return [
+            SELECT Id, Name
+            FROM Asset
+            WHERE Product2Id = :modelo AND EstadoDeStock__c = 'Em Stock' AND Condicao__c = :condicao
+            LIMIT 1
+        ];
+    }
+
+    /** O plano de manutencao de 36 meses, no catalogo do stand. */
+    private static PricebookEntry planoDeManutencao() {
+        return [
+            SELECT Id, UnitPrice, Product2Id, Product2.DuracaoDoPlanoMeses__c
+            FROM PricebookEntry
+            WHERE Pricebook2.Name = :CATALOGO_DO_STAND AND Product2.ProductCode = 'PLN-036' AND IsActive = TRUE
+            LIMIT 1
+        ];
+    }
+
+    private static OpportunityLineItem linha(Opportunity negocio, PricebookEntry entrada, Id viatura) {
+        return new OpportunityLineItem(
+            OpportunityId = negocio.Id,
+            PricebookEntryId = entrada.Id,
+            Quantity = 1,
+            UnitPrice = entrada.UnitPrice,
+            Viatura__c = viatura
+        );
     }
 
     /** Um cliente particular com NIF, que o CPCV exige. */
@@ -429,6 +466,138 @@ private with sharing class PercursoComercialB2CTest {
         System.assertEquals(null, deVolta.ContratoFrota__c, 'Deixa de estar coberta por um contrato de frota');
         System.assertEquals(donosAntes + 1, deVolta.NumeroDeProprietariosAnteriores__c, 'Mais um proprietario');
         System.assertEquals(negocio.Id, deVolta.NegocioDeRetoma__c, 'A viatura sabe de que negocio veio');
+    }
+
+    @IsTest
+    static void activaOPlanoDeManutencaoAoGanhar() {
+        Account cliente;
+        Opportunity negocio;
+        Asset viatura;
+        PricebookEntry plano = planoDeManutencao();
+        Date dataDoCpcv = Date.today();
+        Date dataDeEntrega = dataDoCpcv.addDays(30);
+
+        System.runAs(comercialB2C()) {
+            cliente = clienteParticular();
+            negocio = abrirNegocio(cliente, 'Teste de plano - carro novo com plano');
+            PricebookEntry carro = modeloComStock('Novo');
+            System.assertNotEquals(null, carro, 'Faltam carros novos em stock no catalogo do stand');
+            viatura = viaturaEmStock(carro.Product2Id, 'Novo');
+
+            // O carro e o plano entram como produtos, como em qualquer venda.
+            insert linha(negocio, carro, viatura.Id);
+            insert linha(negocio, plano, null);
+            Opportunity comPlano = [SELECT PlanosDeManutencao__c FROM Opportunity WHERE Id = :negocio.Id];
+            System.assertEquals(1, comPlano.PlanosDeManutencao__c, 'O negocio conta a linha do plano');
+
+            update new Opportunity(Id = negocio.Id, StageName = 'Negotiation/Review');
+            update new Opportunity(
+                Id = negocio.Id,
+                StageName = 'CPCV',
+                DataCPCV__c = dataDoCpcv,
+                DataPrevistaDeEntrega__c = dataDeEntrega,
+                DescontoComercial__c = 3
+            );
+            update new Opportunity(Id = negocio.Id, StageName = 'Closed Won');
+
+            // A comercial ve o contrato que a venda dela criou.
+            Opportunity ganho = [SELECT ContratoDeServico__r.Name FROM Opportunity WHERE Id = :negocio.Id];
+            System.assertNotEquals(null, ganho.ContratoDeServico__r.Name, 'O negocio ganho aponta para o contrato');
+        }
+
+        Opportunity ganho = [SELECT ContratoDeServico__c FROM Opportunity WHERE Id = :negocio.Id];
+        ServiceContract contrato = [
+            SELECT Name, AccountId, Status, StartDate, EndDate, Term
+            FROM ServiceContract
+            WHERE Id = :ganho.ContratoDeServico__c
+        ];
+        System.assertEquals(cliente.Id, contrato.AccountId, 'O contrato e do cliente');
+        // O estado e calculado pela plataforma a partir das datas: com a
+        // entrega daqui a 30 dias, o plano ainda nao comecou.
+        System.assertEquals('Inactive', contrato.Status, 'Antes da entrega o plano ainda nao esta activo');
+        System.assertEquals(dataDeEntrega, contrato.StartDate, 'O plano comeca na entrega do carro');
+        System.assertEquals(
+            dataDeEntrega.addMonths(36).addDays(-1),
+            contrato.EndDate,
+            'Um plano de 36 meses acaba na vespera do aniversario'
+        );
+        System.assertEquals(36, contrato.Term, 'O prazo e o do produto');
+
+        List<ContractLineItem> linhas = [
+            SELECT Id, AssetId, Product2Id, UnitPrice
+            FROM ContractLineItem
+            WHERE ServiceContractId = :contrato.Id
+        ];
+        System.assertEquals(1, linhas.size(), 'O contrato tem uma linha: o plano');
+        System.assertEquals(viatura.Id, linhas[0].AssetId, 'A linha do plano esta ligada ao carro vendido');
+        System.assertEquals(plano.Product2Id, linhas[0].Product2Id, 'A linha do contrato e o produto do plano');
+        System.assertEquals(plano.UnitPrice, linhas[0].UnitPrice, 'Ao preco a que foi vendido');
+
+        List<Entitlement> direitos = [
+            SELECT Type, AssetId, ContractLineItemId, StartDate, EndDate
+            FROM Entitlement
+            WHERE ServiceContractId = :contrato.Id
+        ];
+        System.assertEquals(1, direitos.size(), 'O carro fica com um entitlement');
+        System.assertEquals('Plano de Manutenção', direitos[0].Type, 'Do tipo plano de manutencao');
+        System.assertEquals(viatura.Id, direitos[0].AssetId, 'Ligado ao carro vendido');
+        System.assertEquals(linhas[0].Id, direitos[0].ContractLineItemId, 'E a linha do plano');
+        System.assertEquals(dataDeEntrega, direitos[0].StartDate, 'Com o inicio do plano');
+        System.assertEquals(contrato.EndDate, direitos[0].EndDate, 'E o fim do plano');
+
+        Asset coberta = [SELECT ContratoFrota__c FROM Asset WHERE Id = :viatura.Id];
+        System.assertEquals(contrato.Id, coberta.ContratoFrota__c, 'O carro sabe que contrato o cobre');
+
+        // Gravar o negocio outra vez depois de ganho nao cria um segundo contrato.
+        update new Opportunity(Id = negocio.Id, Description = 'Gravado outra vez depois de ganho');
+        System.assertEquals(
+            1,
+            [SELECT COUNT() FROM ContractLineItem WHERE AssetId = :viatura.Id],
+            'O mesmo negocio nao pode criar o plano duas vezes'
+        );
+    }
+
+    @IsTest
+    static void naoVendePlanoEmViaturaUsada() {
+        System.runAs(comercialB2C()) {
+            PricebookEntry usado = modeloComStock('Usado');
+            System.assertNotEquals(null, usado, 'Faltam viaturas usadas em stock no catalogo do stand');
+            Asset viatura = viaturaEmStock(usado.Product2Id, 'Usado');
+            PricebookEntry plano = planoDeManutencao();
+
+            // Primeiro a viatura usada, depois o plano: o plano e recusado.
+            Opportunity negocio = abrirNegocio(clienteParticular(), 'Teste de plano - usado, plano depois');
+            OpportunityLineItem linhaDoUsado = linha(negocio, usado, viatura.Id);
+            insert linhaDoUsado;
+            String mensagem = '';
+            try {
+                insert linha(negocio, plano, null);
+            } catch (DmlException erro) {
+                mensagem = erro.getMessage();
+            }
+            System.assert(
+                mensagem.contains('viatura nova'),
+                'O plano num usado tem de ser recusado. Erro: ' + mensagem
+            );
+
+            // Liberta-se a viatura, senao o segundo negocio era recusado por ela
+            // estar prometida ao primeiro, e nao pelo plano.
+            update new OpportunityLineItem(Id = linhaDoUsado.Id, Viatura__c = null);
+
+            // Primeiro o plano, depois a viatura usada: a viatura e recusada.
+            Opportunity outro = abrirNegocio(clienteParticular(), 'Teste de plano - plano, usado depois');
+            insert linha(outro, plano, null);
+            mensagem = '';
+            try {
+                insert linha(outro, usado, viatura.Id);
+            } catch (DmlException erro) {
+                mensagem = erro.getMessage();
+            }
+            System.assert(
+                mensagem.contains('viatura nova'),
+                'Um usado num negocio que ja tem plano tem de ser recusado. Erro: ' + mensagem
+            );
+        }
     }
 
     @IsTest

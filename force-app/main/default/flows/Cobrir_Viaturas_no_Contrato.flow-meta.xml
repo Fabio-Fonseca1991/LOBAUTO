@@ -95,6 +95,29 @@
         </connector>
     </assignments>
     <decisions>
+        <description>Criar uma lista vazia dava erro; se não há nada a acrescentar, o fluxo termina aqui.</description>
+        <name>Ha_Linhas_a_Criar</name>
+        <label>Há linhas a criar?</label>
+        <locationX>176</locationX>
+        <locationY>971</locationY>
+        <defaultConnectorLabel>Não há</defaultConnectorLabel>
+        <rules>
+            <name>Ha</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Linhas_a_Criar</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Criar_Linhas_de_Contrato</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <description
         >A verificação que torna o fluxo repetível sem estragar nada: uma viatura que já tem linha neste contrato é saltada em vez de duplicada. A comparação é feita contra a lista lida no início, e não com uma consulta por viatura, para o fluxo não crescer em consultas com o tamanho da frota.</description>
         <name>Ja_Coberta</name>
@@ -121,48 +144,11 @@
             <label>Sim, saltar</label>
         </rules>
     </decisions>
-    <decisions>
-        <description>Criar uma lista vazia dava erro; se não há nada a acrescentar, o fluxo termina aqui.</description>
-        <name>Ha_Linhas_a_Criar</name>
-        <label>Há linhas a criar?</label>
-        <locationX>176</locationX>
-        <locationY>971</locationY>
-        <defaultConnectorLabel>Não há</defaultConnectorLabel>
-        <rules>
-            <name>Ha</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Linhas_a_Criar</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Criar_Linhas_de_Contrato</targetReference>
-            </connector>
-            <label>Sim</label>
-        </rules>
-    </decisions>
     <description
-    >Ao ganhar um negócio de frota, cria uma linha de contrato por viatura, que é a forma standard de dizer que o contrato cobre aquele Asset e a base para os Entitlements de SLA. Lê de uma vez as linhas que o contrato já tem, para saltar as viaturas já cobertas e poder correr mais do que uma vez sobre o mesmo negócio sem duplicar nada. Monta as linhas novas em memória e grava-as todas de uma só vez, e na mesma passagem liga cada viatura ao contrato pelo campo Contrato de Frota, que é o que os relatórios de frota lêem. Gasta sempre duas leituras e duas escritas, seja qual for o tamanho da frota.</description>
+    >Ao ganhar um negócio de frota, cria uma linha de contrato por viatura, que é a forma standard de dizer que o contrato cobre aquele Asset e a base para os Entitlements de SLA. Lê de uma vez as linhas que o contrato já tem, para saltar as viaturas já cobertas e poder correr mais do que uma vez sobre o mesmo negócio sem duplicar nada. Monta as linhas novas em memória e grava-as todas de uma só vez, e na mesma passagem liga cada viatura ao contrato pelo campo Contrato de Frota, que é o que os relatórios de frota lêem. Gasta sempre duas leituras e duas escritas, seja qual for o tamanho da frota. Corre só no funil de frotas: nas vendas a particulares o contrato é o plano de manutenção, criado pelo fluxo Activar o Plano de Manutenção em Closed Won, e a viatura vendida não deve entrar como linha desse contrato.</description>
     <environments>Default</environments>
     <interviewLabel>Cobrir Viaturas no Contrato de Servico {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Cobrir Viaturas no Contrato de Serviço</label>
-    <loops>
-        <name>Cada_Linha_de_Contrato</name>
-        <label>Para cada linha de contrato existente</label>
-        <locationX>176</locationX>
-        <locationY>323</locationY>
-        <collectionReference>Obter_Linhas_de_Contrato</collectionReference>
-        <iterationOrder>Asc</iterationOrder>
-        <nextValueConnector>
-            <targetReference>Juntar_Id_Ja_Coberto</targetReference>
-        </nextValueConnector>
-        <noMoreValuesConnector>
-            <targetReference>Obter_Linhas</targetReference>
-        </noMoreValuesConnector>
-    </loops>
     <loops>
         <name>Cada_Linha</name>
         <label>Para cada linha do negócio</label>
@@ -175,6 +161,20 @@
         </nextValueConnector>
         <noMoreValuesConnector>
             <targetReference>Ha_Linhas_a_Criar</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Cada_Linha_de_Contrato</name>
+        <label>Para cada linha de contrato existente</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <collectionReference>Obter_Linhas_de_Contrato</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Juntar_Id_Ja_Coberto</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Obter_Linhas</targetReference>
         </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
@@ -201,6 +201,34 @@
         </connector>
         <inputReference>Linhas_a_Criar</inputReference>
     </recordCreates>
+    <recordLookups>
+        <name>Obter_Linhas</name>
+        <label>Obter linhas com viatura</label>
+        <locationX>176</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Cada_Linha</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>OpportunityId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Viatura__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>OpportunityLineItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordLookups>
         <description>As linhas que este contrato já tem. Lidas uma só vez, no início.</description>
         <name>Obter_Linhas_de_Contrato</name>
@@ -230,34 +258,6 @@
         <object>ContractLineItem</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
-    <recordLookups>
-        <name>Obter_Linhas</name>
-        <label>Obter linhas com viatura</label>
-        <locationX>176</locationX>
-        <locationY>539</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Cada_Linha</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>OpportunityId</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>Viatura__c</field>
-            <operator>IsNull</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>false</getFirstRecordOnly>
-        <object>OpportunityLineItem</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
     <recordUpdates>
         <description
         >Escreve o contrato na propria viatura, numa escrita so. A linha de contrato e a forma standard de dizer que o contrato cobre o Asset, mas os relatorios com o grao frota x viatura leem o campo na viatura; sem isto ficavam vazios para tudo o que fosse ganho de agora em diante. E tambem o que da vida a regra Fabrico anterior ao contrato, que sem este campo nunca chegava a disparar.</description>
@@ -274,21 +274,11 @@
             <targetReference>Obter_Linhas_de_Contrato</targetReference>
         </connector>
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
-        <filterLogic>1 AND 2</filterLogic>
-        <filters>
-            <field>StageName</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Closed Won</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>ContratoDeServico__c</field>
-            <operator>IsNull</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </filters>
+        <filterFormula>AND(
+  ISPICKVAL({!$Record.StageName}, &quot;Closed Won&quot;),
+  NOT(ISBLANK({!$Record.ContratoDeServico__c})),
+  {!$Record.RecordType.DeveloperName} = &quot;Frota_B2B&quot;
+)</filterFormula>
         <object>Opportunity</object>
         <recordTriggerType>Update</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
@@ -310,6 +300,14 @@
         <objectType>ContractLineItem</objectType>
     </variables>
     <variables>
+        <name>Nova_Linha</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ContractLineItem</objectType>
+    </variables>
+    <variables>
         <name>Viatura_a_Ligar</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
@@ -324,13 +322,5 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Asset</objectType>
-    </variables>
-    <variables>
-        <name>Nova_Linha</name>
-        <dataType>SObject</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <objectType>ContractLineItem</objectType>
     </variables>
 </Flow>

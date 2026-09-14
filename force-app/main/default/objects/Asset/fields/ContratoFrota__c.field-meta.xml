@@ -3,8 +3,8 @@
     <fullName>ContratoFrota__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <description
-    >Contrato que cobre esta viatura. Desnormalizado a partir de ContractLineItem para permitir relatorios com o grao frota x viatura.</description>
-    <label>Contrato de Frota</label>
+    >Contrato de serviço que cobre esta viatura: o contrato da frota, ou o plano de manutenção vendido com um carro novo a um particular. Desnormalizado a partir de ContractLineItem para permitir relatorios com o grao frota x viatura. O nome interno ficou ContratoFrota porque os relatorios de frota o leem.</description>
+    <label>Contrato de Serviço</label>
     <referenceTo>ServiceContract</referenceTo>
     <relationshipLabel>Viaturas da Frota</relationshipLabel>
     <relationshipName>Viaturas_da_Frota</relationshipName>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PlanosDeManutencao__c</fullName>
+    <description
+    >Quantas linhas de plano de manutenção o negócio tem. É um roll-up porque é a única forma de o negócio "ver" as suas linhas sem código. Conta as linhas marcadas como plano pelo campo É Plano de Manutenção da linha. Alimenta o contador no caminho e o fluxo que activa o plano ao ganhar.</description>
+    <label>Planos de Manutenção (linhas)</label>
+    <summaryFilterItems>
+        <field>OpportunityLineItem.EhPlanoDeManutencao__c</field>
+        <operation>equals</operation>
+        <value>True</value>
+    </summaryFilterItems>
+    <summaryForeignKey>OpportunityLineItem.OpportunityId</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

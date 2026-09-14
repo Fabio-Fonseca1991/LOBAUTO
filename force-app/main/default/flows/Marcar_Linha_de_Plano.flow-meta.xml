@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description
+        >Escreve a caixa na própria linha antes de ela ser gravada, por isso não gasta nenhuma escrita extra.</description>
+        <name>Marcar_a_Linha</name>
+        <label>Marcar a linha como plano (ou não)</label>
+        <locationX>176</locationX>
+        <locationY>107</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.EhPlanoDeManutencao__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>E_Plano</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description
+    >Ao criar uma linha de produto, marca a caixa É Plano de Manutenção quando o produto é da família Planos de Manutenção. A caixa existe para o roll-up Planos de Manutenção no negócio poder contar as linhas de plano: um roll-up só filtra por campos próprios da linha e não consegue olhar para a família do produto. O produto de uma linha não muda depois de criada, por isso basta correr na criação.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description
+        >A família é o classificador do catálogo: Planos de Manutenção é plano, tudo o resto não é.</description>
+        <name>E_Plano</name>
+        <dataType>Boolean</dataType>
+        <expression>TEXT({!$Record.PricebookEntry.Product2.Family}) = &quot;Planos de Manutenção&quot;</expression>
+    </formulas>
+    <interviewLabel>Marcar Linha de Plano {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Marcar Linha de Plano</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Marcar_a_Linha</targetReference>
+        </connector>
+        <object>OpportunityLineItem</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

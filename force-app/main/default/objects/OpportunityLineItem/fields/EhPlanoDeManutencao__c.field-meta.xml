@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EhPlanoDeManutencao__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description
+    >Diz se esta linha vende um plano de manutenção. É uma caixa real, preenchida pelo fluxo Marcar Linha de Plano a partir da família do produto, e não uma fórmula: o roll-up Planos de Manutenção no negócio só filtra por campos próprios da linha, e uma fórmula que lesse o produto não servia lá.</description>
+    <externalId>false</externalId>
+    <label>É Plano de Manutenção</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

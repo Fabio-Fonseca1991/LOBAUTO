@@ -352,7 +352,7 @@
             </table>
 
             <!-- ============ VIATURAS ============ -->
-            <h2 class="sec">Viaturas objecto do contrato</h2>
+            <h2 class="sec">Viaturas e serviços objecto do contrato</h2>
             <table class="items">
                 <tr>
                     <th style="width: 30%">Modelo</th>
