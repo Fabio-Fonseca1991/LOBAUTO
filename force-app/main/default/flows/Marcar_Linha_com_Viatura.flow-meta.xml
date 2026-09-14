@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description
+        >Escreve a caixa na própria linha antes de ela ser gravada, por isso não gasta nenhuma escrita extra.</description>
+        <name>Marcar_a_Linha</name>
+        <label>Marcar se a linha já tem viatura</label>
+        <locationX>176</locationX>
+        <locationY>107</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.TemViatura__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Tem_Viatura</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description
+    >Marca a caixa Tem Viatura sempre que a linha é criada ou a viatura muda. A caixa existe para o roll-up Viaturas no Negócio poder contar as linhas que já têm carro escolhido: um roll-up não consegue filtrar por um campo de pesquisa preenchido, e é essa contagem que impede um negócio de ser ganho sem carro. Corre também na actualização porque a viatura de uma linha troca-se, ao contrário do produto.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Tem carro escolhido quando o campo Viatura está preenchido. Nada mais.</description>
+        <name>Tem_Viatura</name>
+        <dataType>Boolean</dataType>
+        <expression>NOT(ISBLANK({!$Record.Viatura__c}))</expression>
+    </formulas>
+    <interviewLabel>Marcar Linha com Viatura {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Marcar Linha com Viatura</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Marcar_a_Linha</targetReference>
+        </connector>
+        <filterFormula>OR(ISNEW(), ISCHANGED({!$Record.Viatura__c}))</filterFormula>
+        <object>OpportunityLineItem</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

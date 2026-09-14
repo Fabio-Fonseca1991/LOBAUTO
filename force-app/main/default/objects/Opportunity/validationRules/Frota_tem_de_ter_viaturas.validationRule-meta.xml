@@ -3,13 +3,14 @@
     <fullName>Frota_tem_de_ter_viaturas</fullName>
     <active>true</active>
     <description
-    >Um negócio de frota ganho sem viaturas não entrega nada nem gera linhas de contrato, mas conta na receita. Usa o roll-up Nº de Linhas porque uma regra não sabe contar filhos. Só no funil B2B: no B2C a venda pode ser só de serviço.</description>
+    >Conta viaturas escolhidas e nao linhas: a linha vende um modelo do catalogo, so o campo Viatura diz que carros saem do stand. Sem isto uma frota podia ser ganha com linhas de modelos e nenhuma viatura, e o contrato de servico nao cobria nada.</description>
     <errorConditionFormula>AND(
   ISPICKVAL(StageName, &quot;Closed Won&quot;),
+  ISCHANGED(StageName),
   RecordType.DeveloperName = &quot;Frota_B2B&quot;,
-  NumeroDeLinhas__c = 0
+  ViaturasNoNegocio__c = 0
 )</errorConditionFormula>
     <errorDisplayField>StageName</errorDisplayField>
     <errorMessage
-    >Um negócio de frota não pode ser ganho sem nada em cima. Acrescente ao negócio as viaturas que vão ser entregues antes de o fechar.</errorMessage>
+    >Um negócio de frota não pode ser ganho sem viaturas concretas. Em cada linha, preencha o campo Viatura com o carro que vai ser entregue: são eles que o contrato passa a cobrir.</errorMessage>
 </ValidationRule>

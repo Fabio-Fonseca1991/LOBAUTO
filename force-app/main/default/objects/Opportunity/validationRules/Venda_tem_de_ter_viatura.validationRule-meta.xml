@@ -3,13 +3,14 @@
     <fullName>Venda_tem_de_ter_viatura</fullName>
     <active>true</active>
     <description
-    >Espelho da regra das frotas, agora para os particulares. Sem isto uma venda fechava ganha sem nada em cima: nao entregava viatura nenhuma mas contava na receita.</description>
+    >Conta viaturas escolhidas e nao linhas: a linha vende um modelo do catalogo, so o campo Viatura diz que carro sai do stand. Antes contava linhas, e por isso uma venda fechava com o modelo escolhido mas sem carro nenhum, e o cliente ficava sem viatura.</description>
     <errorConditionFormula>AND(
   ISPICKVAL(StageName, &quot;Closed Won&quot;),
+  ISCHANGED(StageName),
   RecordType.DeveloperName = &quot;Venda_B2C&quot;,
-  NumeroDeLinhas__c = 0
+  ViaturasNoNegocio__c = 0
 )</errorConditionFormula>
     <errorDisplayField>StageName</errorDisplayField>
     <errorMessage
-    >Uma venda a particular não pode ser ganha sem viatura. Acrescente ao negócio o carro que vai ser entregue antes de o fechar.</errorMessage>
+    >Uma venda a particular não pode ser ganha sem a viatura concreta. Na linha do negócio, preencha o campo Viatura com o carro que vai ser entregue: é ele que passa para o cliente ao fechar.</errorMessage>
 </ValidationRule>

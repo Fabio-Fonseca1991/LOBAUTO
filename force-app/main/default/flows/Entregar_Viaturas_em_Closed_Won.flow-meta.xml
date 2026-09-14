@@ -44,8 +44,35 @@
             <label>Sim</label>
         </rules>
     </decisions>
+    <decisions>
+        <description
+        >O contacto só se escreve nas vendas a particulares. Uma conta de empresa não tem contacto de pessoa, e escrever o vazio apagaria o contacto das viaturas de frota.</description>
+        <name>E_Venda_a_Particular</name>
+        <label>É uma venda a particular?</label>
+        <locationX>176</locationX>
+        <locationY>863</locationY>
+        <defaultConnector>
+            <targetReference>Completar_Data_de_Compra</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não, é frota</defaultConnectorLabel>
+        <rules>
+            <name>E_Particular</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Venda_B2C</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Ligar_Contacto_do_Cliente</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
     <description
-    >Ao ganhar o negócio, transfere cada viatura para o cliente, marca-a como Vendido e regista a data de compra. Todos os valores escritos são iguais para todas as viaturas do negócio, por isso não é preciso ler as viaturas nem percorrê-las: junta-se a lista de Ids e faz-se uma única escrita por condições. Gasta sempre uma leitura e uma escrita, seja qual for o tamanho da frota.</description>
+    >Ao ganhar o negócio, transfere cada viatura para o cliente, marca-a como Vendido e regista as datas de compra e de entrega. Numa venda a particular liga também a viatura ao contacto do cliente, para a oficina saber a quem telefonar. Todos os valores escritos são iguais para todas as viaturas do negócio, por isso não é preciso ler as viaturas nem percorrê-las: junta-se a lista de Ids e faz-se uma única escrita por condições. Gasta sempre uma leitura e poucas escritas, seja qual for o tamanho da frota.</description>
     <environments>Default</environments>
     <formulas>
         <description
@@ -53,6 +80,14 @@
         <name>Data_da_Compra</name>
         <dataType>Date</dataType>
         <expression>IF(ISBLANK({!$Record.DataCPCV__c}), {!$Record.CloseDate}, {!$Record.DataCPCV__c})</expression>
+    </formulas>
+    <formulas>
+        <description
+        >O dia em que o cliente recebe mesmo o carro, que é o combinado no CPCV e não o da assinatura. Sem data de entrega combinada fica a data da compra.</description>
+        <name>Data_de_Entrega</name>
+        <dataType>Date</dataType>
+        <expression
+        >IF(ISBLANK({!$Record.DataPrevistaDeEntrega__c}), {!Data_da_Compra}, {!$Record.DataPrevistaDeEntrega__c})</expression>
     </formulas>
     <interviewLabel>Entregar Viaturas em Closed Won {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Entregar Viaturas em Closed Won</label>
@@ -113,11 +148,11 @@
     </recordLookups>
     <recordUpdates>
         <description
-        >Uma escrita só, para todas as viaturas do negócio. Não se mexe em viaturas já vendidas, para não reescrever a venda de outro cliente.</description>
-        <name>Entregar_Viaturas</name>
-        <label>Entregar as viaturas</label>
-        <locationX>176</locationX>
-        <locationY>755</locationY>
+        >Liga a viatura ao contacto da pessoa que a comprou, para quem abre um caso ou uma ordem de trabalho ter logo a quem telefonar. Só nas vendas a particulares, e só nas viaturas deste cliente.</description>
+        <name>Ligar_Contacto_do_Cliente</name>
+        <label>Ligar as viaturas ao contacto do cliente</label>
+        <locationX>88</locationX>
+        <locationY>971</locationY>
         <connector>
             <targetReference>Completar_Data_de_Compra</targetReference>
         </connector>
@@ -130,40 +165,16 @@
             </value>
         </filters>
         <filters>
-            <field>EstadoDeStock__c</field>
-            <operator>NotEqualTo</operator>
-            <value>
-                <stringValue>Vendido</stringValue>
-            </value>
-        </filters>
-        <inputAssignments>
             <field>AccountId</field>
+            <operator>EqualTo</operator>
             <value>
                 <elementReference>$Record.AccountId</elementReference>
             </value>
-        </inputAssignments>
+        </filters>
         <inputAssignments>
-            <field>EstadoAntesReserva__c</field>
+            <field>ContactId</field>
             <value>
-                <stringValue />
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>EstadoDeStock__c</field>
-            <value>
-                <stringValue>Vendido</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>PurchaseDate</field>
-            <value>
-                <elementReference>Data_da_Compra</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Status</field>
-            <value>
-                <stringValue>Registered</stringValue>
+                <elementReference>$Record.Account.PersonContactId</elementReference>
             </value>
         </inputAssignments>
         <object>Asset</object>
@@ -208,6 +219,69 @@
             <field>PurchaseDate</field>
             <value>
                 <elementReference>Data_da_Compra</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Asset</object>
+    </recordUpdates>
+    <recordUpdates>
+        <description
+        >Uma escrita só, para todas as viaturas do negócio. Não se mexe em viaturas já vendidas, para não reescrever a venda de outro cliente.</description>
+        <name>Entregar_Viaturas</name>
+        <label>Entregar as viaturas</label>
+        <locationX>176</locationX>
+        <locationY>755</locationY>
+        <connector>
+            <targetReference>E_Venda_a_Particular</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>In</operator>
+            <value>
+                <elementReference>Ids_das_Viaturas</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>EstadoDeStock__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Vendido</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>EstadoAntesReserva__c</field>
+            <value>
+                <stringValue />
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>InstallDate</field>
+            <value>
+                <elementReference>Data_de_Entrega</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>EstadoDeStock__c</field>
+            <value>
+                <stringValue>Vendido</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PurchaseDate</field>
+            <value>
+                <elementReference>Data_da_Compra</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Registered</stringValue>
             </value>
         </inputAssignments>
         <object>Asset</object>

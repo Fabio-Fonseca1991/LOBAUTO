@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TemViatura__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description
+    >Diz se esta linha já tem escolhida a viatura física que vai ser entregue. É uma caixa real, escrita pelo fluxo Marcar Linha com Viatura, e não uma fórmula: o roll-up Viaturas no Negócio precisa de a usar como filtro, e a plataforma recusa fórmulas nos filtros de um roll-up.</description>
+    <externalId>false</externalId>
+    <label>Tem Viatura</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

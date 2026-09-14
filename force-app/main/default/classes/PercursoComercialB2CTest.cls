@@ -229,13 +229,83 @@ private with sharing class PercursoComercialB2CTest {
             System.assertEquals(dataDoCpcv, ganho.CloseDate, 'A data de fecho e a da assinatura do CPCV');
 
             Asset vendida = [
-                SELECT EstadoDeStock__c, AccountId, PurchaseDate
+                SELECT EstadoDeStock__c, AccountId, ContactId, PurchaseDate, InstallDate
                 FROM Asset
                 WHERE Id = :viatura.Id
             ];
             System.assertEquals('Vendido', vendida.EstadoDeStock__c, 'A viatura tem de ficar vendida');
             System.assertEquals(cliente.Id, vendida.AccountId, 'A viatura passa para o cliente');
             System.assertEquals(dataDoCpcv, vendida.PurchaseDate, 'A data de compra e a do CPCV');
+            System.assertEquals(
+                dataDoCpcv.addDays(30),
+                vendida.InstallDate,
+                'A data de entrega da viatura e a combinada no CPCV'
+            );
+            Account comContacto = [SELECT PersonContactId FROM Account WHERE Id = :cliente.Id];
+            System.assertEquals(
+                comContacto.PersonContactId,
+                vendida.ContactId,
+                'A viatura fica ligada ao contacto do cliente, para a oficina saber a quem telefonar'
+            );
+        }
+    }
+
+    @IsTest
+    static void naoGanhaUmaVendaSemEscolherAViatura() {
+        System.runAs(comercialB2C()) {
+            // O erro que deixava o cliente sem carro: a linha traz o modelo do
+            // catalogo, mas enquanto o campo Viatura estiver vazio nao ha carro
+            // nenhum para entregar e o negocio nao pode ser ganho.
+            Opportunity negocio = abrirNegocio(clienteParticular(), 'Teste de venda - sem escolher a viatura');
+            PricebookEntry carro = modeloComStock('Novo');
+            System.assertNotEquals(null, carro, 'Faltam carros novos em stock no catalogo do stand');
+            insert linha(negocio, carro, null);
+
+            Date dataDoCpcv = Date.today();
+            update new Opportunity(Id = negocio.Id, StageName = 'Negotiation/Review');
+            update new Opportunity(
+                Id = negocio.Id,
+                StageName = 'CPCV',
+                DataCPCV__c = dataDoCpcv,
+                DataPrevistaDeEntrega__c = dataDoCpcv.addDays(30)
+            );
+            System.assertEquals(
+                0,
+                [SELECT ViaturasNoNegocio__c FROM Opportunity WHERE Id = :negocio.Id].ViaturasNoNegocio__c,
+                'Uma linha so com o modelo nao conta como viatura escolhida'
+            );
+
+            String mensagem = '';
+            try {
+                update new Opportunity(Id = negocio.Id, StageName = 'Closed Won');
+            } catch (DmlException erro) {
+                mensagem = erro.getMessage();
+            }
+            System.assert(
+                mensagem.contains('campo Viatura'),
+                'Ganhar sem viatura escolhida tem de ser recusado. Erro: ' + mensagem
+            );
+
+            // Com o carro escolhido, a mesma venda fecha e entrega.
+            Asset viatura = viaturaEmStock(carro.Product2Id, 'Novo');
+            OpportunityLineItem linhaDoCarro = [
+                SELECT Id
+                FROM OpportunityLineItem
+                WHERE OpportunityId = :negocio.Id
+                LIMIT 1
+            ];
+            update new OpportunityLineItem(Id = linhaDoCarro.Id, Viatura__c = viatura.Id);
+            System.assertEquals(
+                1,
+                [SELECT ViaturasNoNegocio__c FROM Opportunity WHERE Id = :negocio.Id].ViaturasNoNegocio__c,
+                'Escolhida a viatura, o negocio passa a contar uma'
+            );
+            update new Opportunity(Id = negocio.Id, StageName = 'Closed Won');
+            System.assertEquals(
+                'Vendido',
+                [SELECT EstadoDeStock__c FROM Asset WHERE Id = :viatura.Id].EstadoDeStock__c,
+                'Com a viatura escolhida, ganhar o negocio entrega-a ao cliente'
+            );
         }
     }
 
