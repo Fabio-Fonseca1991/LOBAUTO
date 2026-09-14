@@ -558,11 +558,55 @@ private with sharing class PercursoComercialB2CTest {
     }
 
     @IsTest
-    static void naoVendePlanoEmViaturaUsada() {
+    static void oStandSoVendeCarrosEPlanos() {
         System.runAs(comercialB2C()) {
-            PricebookEntry usado = modeloComStock('Usado');
-            System.assertNotEquals(null, usado, 'Faltam viaturas usadas em stock no catalogo do stand');
-            Asset viatura = viaturaEmStock(usado.Product2Id, 'Usado');
+            // O que a comercial ve ao adicionar produtos a uma venda e a lista de
+            // precos do stand: so carros de passageiros e planos, nunca vans nem
+            // camioes, que sao coisa de frotas.
+            Integer foraDoStand = [
+                SELECT COUNT()
+                FROM PricebookEntry
+                WHERE
+                    Pricebook2.Name = :CATALOGO_DO_STAND
+                    AND IsActive = TRUE
+                    AND Product2.Family NOT IN ('Mercedes-Benz Cars', 'Outras Marcas', 'Planos de Manutenção')
+            ];
+            System.assertEquals(0, foraDoStand, 'O catalogo do stand so pode ter carros e planos activos');
+            Integer carros = [
+                SELECT COUNT()
+                FROM PricebookEntry
+                WHERE
+                    Pricebook2.Name = :CATALOGO_DO_STAND
+                    AND IsActive = TRUE
+                    AND Product2.Family = 'Mercedes-Benz Cars'
+            ];
+            System.assert(carros > 0, 'O catalogo do stand tem de ter carros para vender');
+        }
+    }
+
+    @IsTest
+    static void naoVendePlanoEmViaturaUsada() {
+        // O stand so vende carros, e os usados em stock sao vans e camioes, por
+        // isso o carro usado deste teste e criado aqui (como administrador: a
+        // comercial nao cria viaturas). Fica num modelo que o stand vende.
+        PricebookEntry usado = modeloComStock('Novo');
+        System.assertNotEquals(null, usado, 'Faltam carros em stock no catalogo do stand');
+        String matricula = matriculaNova();
+        Asset viatura = new Asset(
+            Name = 'Teste usado — ' + matricula,
+            AccountId = [SELECT Id FROM Account WHERE Name = 'Lobauto — Stock' LIMIT 1]
+            .Id,
+            RecordTypeId = [SELECT Id FROM RecordType WHERE SobjectType = 'Asset' AND DeveloperName = 'Ligeiro' LIMIT 1]
+            .Id,
+            Product2Id = usado.Product2Id,
+            Matricula__c = matricula,
+            Condicao__c = 'Usado',
+            EstadoDeStock__c = 'Em Stock',
+            Quilometragem__c = 90000
+        );
+        insert viatura;
+
+        System.runAs(comercialB2C()) {
             PricebookEntry plano = planoDeManutencao();
 
             // Primeiro a viatura usada, depois o plano: o plano e recusado.

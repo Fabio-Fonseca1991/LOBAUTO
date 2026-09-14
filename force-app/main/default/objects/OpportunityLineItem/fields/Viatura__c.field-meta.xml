@@ -1,9 +1,21 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Viatura__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
-    <description>Viatura física (Asset) que esta linha vende. Sem isto não é possível saber que VIN saiu com o negócio.</description>
+    <description
+    >Viatura física (Asset) que esta linha vende. Sem isto não é possível saber que VIN saiu com o negócio. O filtro da pesquisa mostra só as viaturas em stock, para não obrigar a procurar entre as já vendidas; não consegue filtrar pelo modelo da linha, porque o produto da linha não está disponível em filtros de pesquisa, e por isso o modelo é garantido pela regra Viatura do modelo da linha.</description>
     <label>Viatura</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Asset.EstadoDeStock__c</field>
+            <operation>equals</operation>
+            <value>Em Stock</value>
+        </filterItems>
+        <infoMessage
+        >Só aparecem as viaturas em stock. Escolha uma do modelo desta linha; desligue o filtro para procurar noutras.</infoMessage>
+        <isOptional>true</isOptional>
+    </lookupFilter>
     <referenceTo>Asset</referenceTo>
     <relationshipLabel>Linhas de Oportunidade</relationshipLabel>
     <relationshipName>Linhas_de_Oportunidade</relationshipName>

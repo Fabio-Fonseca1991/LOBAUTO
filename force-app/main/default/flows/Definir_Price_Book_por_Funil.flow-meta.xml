@@ -16,7 +16,7 @@
         </assignmentItems>
     </assignments>
     <description
-    >Ao criar uma oportunidade, preenche a lista de preços conforme o funil: as frotas empresariais usam o Pricebook B2B Grandes Frotas, com os preços negociados para volume, e as vendas a particulares usam o Standard Price Book. Sem isto o comercial tem de escolher à mão e um engano custa margem. Corre na criação, quando a lista vem vazia, e também quando alguém muda o funil de um negócio que ainda não tem produtos: aí o catálogo antigo deixou de servir e é corrigido em silêncio. Com produtos já lançados a plataforma não deixa trocar de catálogo, e por isso essa mudança de funil é travada por uma regra em vez de ser corrigida aqui.</description>
+    >Ao criar uma oportunidade, preenche a lista de preços conforme o funil: as frotas empresariais usam o Pricebook B2B Grandes Frotas, com os preços negociados para volume, e as vendas a particulares usam o Stand Viaturas, onde só estão activos os carros de passageiros e os planos de manutenção: vans e camiões só se vendem a frotas. Sem isto o comercial tem de escolher à mão e um engano custa margem. Corre na criação, quando a lista vem vazia, e também quando alguém muda o funil de um negócio que ainda não tem produtos: aí o catálogo antigo deixou de servir e é corrigido em silêncio. Com produtos já lançados a plataforma não deixa trocar de catálogo, e por isso essa mudança de funil é travada por uma regra em vez de ser corrigida aqui.</description>
     <environments>Default</environments>
     <formulas>
         <description
