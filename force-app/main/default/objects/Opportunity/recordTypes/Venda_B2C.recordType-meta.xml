@@ -6,17 +6,17 @@
     <description>Venda directa a consumidor final (Person Account).</description>
     <label>Venda B2C</label>
     <picklistValues>
-        <picklist>DeliveryInstallationStatus__c</picklist>
+        <picklist>EstadoDaAprovacao__c</picklist>
         <values>
-            <fullName>Completed</fullName>
+            <fullName>Aprovada</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>In progress</fullName>
+            <fullName>Pendente</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Yet to begin</fullName>
+            <fullName>Rejeitada</fullName>
             <default>false</default>
         </values>
     </picklistValues>

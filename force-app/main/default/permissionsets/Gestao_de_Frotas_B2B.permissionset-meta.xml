@@ -48,11 +48,6 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.FimDoContratoActual__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable>
         <field>Opportunity.ContratoDeServico__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -69,6 +64,11 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>Opportunity.DimensaoDaFrota__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Opportunity.FimDoContratoActual__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -173,12 +173,12 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>ServiceContract.MargemProjectadaPorViaturaEPorMes__c</field>
+        <field>ServiceContract.MargemPorMes__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>ServiceContract.MargemProjectada__c</field>
+        <field>ServiceContract.MargemPorViaturaMes__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -188,12 +188,12 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>ServiceContract.MargemPorMes__c</field>
+        <field>ServiceContract.MargemProjectadaPorViaturaEPorMes__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>ServiceContract.MargemPorViaturaMes__c</field>
+        <field>ServiceContract.MargemProjectada__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

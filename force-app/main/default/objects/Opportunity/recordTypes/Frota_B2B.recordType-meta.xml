@@ -7,17 +7,17 @@
     >Negociação de frota com cliente empresarial, ligada a uma Frota e a um contrato de leasing.</description>
     <label>Frota B2B</label>
     <picklistValues>
-        <picklist>DeliveryInstallationStatus__c</picklist>
+        <picklist>EstadoDaAprovacao__c</picklist>
         <values>
-            <fullName>Completed</fullName>
+            <fullName>Aprovada</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>In progress</fullName>
+            <fullName>Pendente</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Yet to begin</fullName>
+            <fullName>Rejeitada</fullName>
             <default>false</default>
         </values>
     </picklistValues>
