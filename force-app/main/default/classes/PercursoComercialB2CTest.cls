@@ -70,6 +70,48 @@ private with sharing class PercursoComercialB2CTest {
         return negocio;
     }
 
+    /** Um modelo de carro do catalogo, para dizer que carro e a retoma. */
+    private static Product2 modeloDeCarro() {
+        return [SELECT Id, Name FROM Product2 WHERE Family = 'Mercedes-Benz Cars' AND IsActive = TRUE LIMIT 1];
+    }
+
+    /** Uma matricula que de certeza nao existe nas viaturas: nenhuma comeca por ZZ. */
+    private static String matriculaNova() {
+        Integer dois = Math.mod(Math.abs(Crypto.getRandomInteger()), 90) + 10;
+        return 'ZZ-' + dois + '-ZZ';
+    }
+
+    /**
+     * Leva um negocio ja aberto ate Closed Won pelo caminho normal: uma viatura
+     * em stock na linha, negociacao, CPCV e fecho. E o que qualquer venda faz.
+     */
+    private static void ganharComViatura(Opportunity negocio, Date dataDoCpcv, Date dataDeEntrega) {
+        PricebookEntry entrada = modeloComStock();
+        System.assertNotEquals(null, entrada, 'Faltam viaturas em stock no catalogo do stand');
+        Asset viatura = [
+            SELECT Id
+            FROM Asset
+            WHERE Product2Id = :entrada.Product2Id AND EstadoDeStock__c = 'Em Stock'
+            LIMIT 1
+        ];
+        insert new OpportunityLineItem(
+            OpportunityId = negocio.Id,
+            PricebookEntryId = entrada.Id,
+            Quantity = 1,
+            UnitPrice = entrada.UnitPrice,
+            Viatura__c = viatura.Id
+        );
+        update new Opportunity(Id = negocio.Id, StageName = 'Negotiation/Review');
+        update new Opportunity(
+            Id = negocio.Id,
+            StageName = 'CPCV',
+            DataCPCV__c = dataDoCpcv,
+            DataPrevistaDeEntrega__c = dataDeEntrega,
+            DescontoComercial__c = 3
+        );
+        update new Opportunity(Id = negocio.Id, StageName = 'Closed Won');
+    }
+
     @IsTest
     static void veOsClientesParticularesEOStock() {
         System.runAs(comercialB2C()) {
@@ -209,7 +251,8 @@ private with sharing class PercursoComercialB2CTest {
                 'A matricula da retoma passa para o negocio'
             );
 
-            // O valor da retoma so e exigido quando o negocio chega a negociacao.
+            // O valor e a identificacao da retoma so sao exigidos quando o negocio
+            // chega a negociacao, que e quando o carro e avaliado.
             Boolean recusado = false;
             try {
                 update new Opportunity(Id = negocio.Id, StageName = 'Negotiation/Review');
@@ -218,10 +261,174 @@ private with sharing class PercursoComercialB2CTest {
             }
             System.assert(recusado, 'Em negociacao a retoma tem de ter valor');
 
-            update new Opportunity(Id = negocio.Id, StageName = 'Negotiation/Review', ValorDeRetoma__c = 8500);
+            update new Opportunity(
+                Id = negocio.Id,
+                StageName = 'Negotiation/Review',
+                ModeloDaRetoma__c = modeloDeCarro().Id,
+                QuilometragemDaRetoma__c = 120000,
+                ValorDeRetoma__c = 8500
+            );
             Opportunity emNegociacao = [SELECT StageName FROM Opportunity WHERE Id = :negocio.Id];
-            System.assertEquals('Negotiation/Review', emNegociacao.StageName, 'Com valor de retoma o negocio avanca');
+            System.assertEquals('Negotiation/Review', emNegociacao.StageName, 'Com a retoma avaliada o negocio avanca');
         }
+    }
+
+    @IsTest
+    static void naoNegoceiaUmaRetomaSemIdentificarAViatura() {
+        System.runAs(comercialB2C()) {
+            Opportunity negocio = abrirNegocio(clienteParticular(), 'Teste de retoma - sem identificar o carro');
+            // Ha valor mas nao se sabe que carro e: sem modelo, matricula e
+            // quilometros a viatura nao pode entrar em stock quando o negocio for ganho.
+            String mensagem = '';
+            try {
+                update new Opportunity(
+                    Id = negocio.Id,
+                    StageName = 'Negotiation/Review',
+                    Retoma__c = true,
+                    ValorDeRetoma__c = 8500
+                );
+            } catch (DmlException erro) {
+                mensagem = erro.getMessage();
+            }
+            System.assert(
+                mensagem.contains('modelo, matrícula e quilometragem'),
+                'A negociacao tem de exigir a identificacao da retoma. Erro: ' + mensagem
+            );
+        }
+    }
+
+    @IsTest
+    static void recebeARetomaEmStockAoGanhar() {
+        System.runAs(comercialB2C()) {
+            Account cliente = clienteParticular();
+            Opportunity negocio = abrirNegocio(cliente, 'Teste de retoma - carro novo para nos');
+            Product2 modelo = modeloDeCarro();
+            String matricula = matriculaNova();
+            update new Opportunity(
+                Id = negocio.Id,
+                Retoma__c = true,
+                ModeloDaRetoma__c = modelo.Id,
+                // Escrita em minusculas de proposito: a viatura tem de ficar com a matricula limpa.
+                MatriculaRetoma__c = matricula.toLowerCase(),
+                QuilometragemDaRetoma__c = 85000,
+                ValorDeRetoma__c = 8500
+            );
+
+            Date dataDoCpcv = Date.today();
+            Date dataDeEntrega = dataDoCpcv.addDays(30);
+            ganharComViatura(negocio, dataDoCpcv, dataDeEntrega);
+
+            List<Asset> retomas = [
+                SELECT
+                    Name,
+                    Account.Name,
+                    RecordType.DeveloperName,
+                    Product2Id,
+                    Matricula__c,
+                    Condicao__c,
+                    EstadoDeStock__c,
+                    Quilometragem__c,
+                    Price,
+                    PurchaseDate,
+                    DataEntradaStockUsado__c,
+                    NumeroDeProprietariosAnteriores__c,
+                    NegocioDeRetoma__c
+                FROM Asset
+                WHERE Matricula__c = :matricula
+            ];
+            System.assertEquals(1, retomas.size(), 'A retoma entra em stock como uma viatura');
+            Asset retoma = retomas[0];
+            System.assertEquals('Lobauto — Stock', retoma.Account.Name, 'A retoma fica na conta de stock');
+            System.assertEquals('Ligeiro', retoma.RecordType.DeveloperName, 'Um carro do catalogo da um ligeiro');
+            System.assertEquals(modelo.Id, retoma.Product2Id, 'A viatura e do modelo escolhido no negocio');
+            System.assertEquals(
+                modelo.Name.replace('Mercedes-Benz ', '') + ' — ' + matricula,
+                retoma.Name,
+                'O nome segue a convencao das outras viaturas em stock'
+            );
+            System.assertEquals(matricula, retoma.Matricula__c, 'A matricula fica em maiusculas');
+            System.assertEquals('Usado', retoma.Condicao__c, 'Uma retoma e sempre um usado');
+            System.assertEquals('Em Preparação', retoma.EstadoDeStock__c, 'Entra em preparacao, ainda nao a venda');
+            System.assertEquals(85000, retoma.Quilometragem__c, 'Os quilometros vem do negocio');
+            System.assertEquals(8500, retoma.Price, 'O preco e o que a Lobauto pagou pela retoma');
+            System.assertEquals(dataDoCpcv, retoma.PurchaseDate, 'Comprada no dia do CPCV');
+            System.assertEquals(dataDeEntrega, retoma.DataEntradaStockUsado__c, 'Entra em stock no dia da entrega');
+            System.assertEquals(1, retoma.NumeroDeProprietariosAnteriores__c, 'O cliente conta como proprietario');
+            System.assertEquals(negocio.Id, retoma.NegocioDeRetoma__c, 'A viatura sabe de que negocio veio');
+
+            // Gravar o negocio outra vez depois de ganho nao cria uma segunda viatura.
+            update new Opportunity(Id = negocio.Id, Description = 'Gravado outra vez depois de ganho');
+            System.assertEquals(
+                1,
+                [SELECT COUNT() FROM Asset WHERE Matricula__c = :matricula],
+                'O mesmo negocio nao pode por a retoma em stock duas vezes'
+            );
+        }
+    }
+
+    @IsTest
+    static void recuperaUmaViaturaConhecidaNaRetoma() {
+        // Um carro que a Lobauto ja vendeu um dia volta como retoma: entra no
+        // mesmo registo, com a historia toda, em vez de se criar outro.
+        Asset conhecida = [
+            SELECT Id, Matricula__c, Product2Id, NumeroDeProprietariosAnteriores__c
+            FROM Asset
+            WHERE EstadoDeStock__c = 'Vendido' AND Matricula__c != NULL
+            LIMIT 1
+        ];
+        Decimal donosAntes = conhecida.NumeroDeProprietariosAnteriores__c == null
+            ? 0
+            : conhecida.NumeroDeProprietariosAnteriores__c;
+
+        Opportunity negocio;
+        System.runAs(comercialB2C()) {
+            negocio = abrirNegocio(clienteParticular(), 'Teste de retoma - carro que ja conhecemos');
+            update new Opportunity(
+                Id = negocio.Id,
+                Retoma__c = true,
+                ModeloDaRetoma__c = modeloDeCarro().Id,
+                MatriculaRetoma__c = conhecida.Matricula__c,
+                QuilometragemDaRetoma__c = 150000,
+                ValorDeRetoma__c = 6000
+            );
+            Date dataDoCpcv = Date.today();
+            ganharComViatura(negocio, dataDoCpcv, dataDoCpcv.addDays(15));
+        }
+
+        // As verificacoes ficam fora do runAs: o contrato de frota e coisa do
+        // lado B2B e a comercial de particulares nem sequer ve esse campo.
+        System.assertEquals(
+            1,
+            [SELECT COUNT() FROM Asset WHERE Matricula__c = :conhecida.Matricula__c],
+            'A matricula e unica: o carro volta ao mesmo registo, nao se cria outro'
+        );
+        Asset deVolta = [
+            SELECT
+                Account.Name,
+                Product2Id,
+                Condicao__c,
+                EstadoDeStock__c,
+                Quilometragem__c,
+                Price,
+                DataVendaUsado__c,
+                ValorVendaUsado__c,
+                ContratoFrota__c,
+                NumeroDeProprietariosAnteriores__c,
+                NegocioDeRetoma__c
+            FROM Asset
+            WHERE Id = :conhecida.Id
+        ];
+        System.assertEquals('Lobauto — Stock', deVolta.Account.Name, 'O carro volta para a conta de stock');
+        System.assertEquals('Em Preparação', deVolta.EstadoDeStock__c, 'Volta a entrar em preparacao');
+        System.assertEquals('Usado', deVolta.Condicao__c, 'Volta como usado');
+        System.assertEquals(conhecida.Product2Id, deVolta.Product2Id, 'O modelo que a viatura ja tinha fica');
+        System.assertEquals(150000, deVolta.Quilometragem__c, 'Os quilometros sao os de agora');
+        System.assertEquals(6000, deVolta.Price, 'O preco passa a ser o valor da retoma');
+        System.assertEquals(null, deVolta.DataVendaUsado__c, 'A venda anterior sai da viatura');
+        System.assertEquals(null, deVolta.ValorVendaUsado__c, 'O valor da venda anterior sai da viatura');
+        System.assertEquals(null, deVolta.ContratoFrota__c, 'Deixa de estar coberta por um contrato de frota');
+        System.assertEquals(donosAntes + 1, deVolta.NumeroDeProprietariosAnteriores__c, 'Mais um proprietario');
+        System.assertEquals(negocio.Id, deVolta.NegocioDeRetoma__c, 'A viatura sabe de que negocio veio');
     }
 
     @IsTest

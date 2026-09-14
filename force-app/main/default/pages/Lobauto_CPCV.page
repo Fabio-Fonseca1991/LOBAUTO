@@ -425,7 +425,39 @@
                         </td>
                     </tr>
                 </apex:outputPanel>
+                <!-- Um CPCV com retoma tem de identificar o carro que o cliente entrega,
+                     nao so quanto vale: e este carro que passa para a Lobauto. -->
                 <apex:outputPanel layout="none" rendered="{!Opportunity.Retoma__c}">
+                    <tr>
+                        <td class="tk">Viatura de retoma</td>
+                        <td class="tv">
+                            <apex:outputText
+                                value="{!Opportunity.ModeloDaRetoma__r.Name}"
+                                rendered="{!NOT(ISBLANK(Opportunity.ModeloDaRetoma__c))}"
+                            />
+                            <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.ModeloDaRetoma__c)}" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tk">Matrícula da retoma</td>
+                        <td class="tv">
+                            <apex:outputText
+                                value="{!Opportunity.MatriculaRetoma__c}"
+                                rendered="{!NOT(ISBLANK(Opportunity.MatriculaRetoma__c))}"
+                            />
+                            <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.MatriculaRetoma__c)}" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tk">Quilometragem da retoma</td>
+                        <td class="tv">
+                            <apex:outputField
+                                value="{!Opportunity.QuilometragemDaRetoma__c}"
+                                rendered="{!NOT(ISBLANK(Opportunity.QuilometragemDaRetoma__c))}"
+                            />
+                            <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.QuilometragemDaRetoma__c)}" />
+                        </td>
+                    </tr>
                     <tr>
                         <td class="tk">Valor de retoma</td>
                         <td class="tv"><apex:outputField value="{!Opportunity.ValorDeRetoma__c}" /></td>

@@ -31,4 +31,9 @@
         <default>false</default>
         <label>Planos de Manutenção</label>
     </standardValue>
+    <standardValue>
+        <fullName>Outras Marcas</fullName>
+        <default>false</default>
+        <label>Outras Marcas</label>
+    </standardValue>
 </StandardValueSet>

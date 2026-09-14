@@ -3,17 +3,20 @@
     <fullName>Retoma_identifica_a_viatura</fullName>
     <active>true</active>
     <description
-    >Havia valor de retoma mas nao se sabia que carro era. A matricula vem da lead, mas o site nao a obriga, por isso so se exige a partir da negociacao, quando o carro e avaliado. Assim a lead converte-se na mesma.</description>
+    >Uma retoma tem de dizer que carro e: modelo, matricula e quilometros. E com isto que a viatura entra em stock quando o negocio e ganho. So se exige a partir da negociacao, quando o carro e avaliado; a lead traz so a matricula e converte-se na mesma.</description>
     <errorConditionFormula>AND(
   Retoma__c,
-  ISBLANK(MatriculaRetoma__c),
+  OR(
+    ISBLANK(ModeloDaRetoma__c),
+    ISBLANK(MatriculaRetoma__c),
+    ISBLANK(QuilometragemDaRetoma__c)
+  ),
   OR(
     ISPICKVAL(StageName, &quot;Negotiation/Review&quot;),
     ISPICKVAL(StageName, &quot;CPCV&quot;),
     ISPICKVAL(StageName, &quot;Closed Won&quot;)
   )
 )</errorConditionFormula>
-    <errorDisplayField>MatriculaRetoma__c</errorDisplayField>
     <errorMessage
-    >Diga qual é a viatura de retoma: preencha a matrícula do carro que o cliente vai entregar.</errorMessage>
+    >Diga qual é a viatura de retoma: modelo, matrícula e quilometragem. É com estes dados que ela entra em stock quando o negócio for ganho.</errorMessage>
 </ValidationRule>

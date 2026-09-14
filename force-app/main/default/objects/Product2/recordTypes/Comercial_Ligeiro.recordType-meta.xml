@@ -87,6 +87,10 @@
             <fullName>None</fullName>
             <default>false</default>
         </values>
+        <values>
+            <fullName>Outras Marcas</fullName>
+            <default>false</default>
+        </values>
     </picklistValues>
     <picklistValues>
         <picklist>NumeroDeEixos__c</picklist>
@@ -130,6 +134,37 @@
         <picklist>QuantityUnitOfMeasure</picklist>
         <values>
             <fullName>Each</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Segmento__c</picklist>
+        <values>
+            <fullName>Cabrio</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Citadino</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Compacto</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Coupé</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Familiar %28Station Wagon%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SUV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sedan</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -209,37 +244,6 @@
         </values>
         <values>
             <fullName>Vito</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
-        <picklist>Segmento__c</picklist>
-        <values>
-            <fullName>Cabrio</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Citadino</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Compacto</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Coupé</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Familiar %28Station Wagon%29</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>SUV</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Sedan</fullName>
             <default>false</default>
         </values>
     </picklistValues>

@@ -35,7 +35,7 @@
         <fieldNames>FinanciamentoAprovado__c</fieldNames>
         <fieldNames>CloseDate</fieldNames>
         <info
-        >&lt;p&gt;Escolher a viatura concreta e ligá-la à linha do negócio no campo Viatura. Atenção: a partir desta etapa a viatura fica RESERVADA e deixa de aparecer como disponível para os outros comerciais. Fechar preço final e avaliação da retoma. Não avançar para o CPCV sem o financiamento aprovado: assinar um contrato promessa que o banco depois chumba é a forma mais cara de perder um negócio.&lt;/p&gt;</info>
+        >&lt;p&gt;Escolher a viatura concreta e ligá-la à linha do negócio no campo Viatura. Atenção: a partir desta etapa a viatura fica RESERVADA e deixa de aparecer como disponível para os outros comerciais. Fechar preço final e avaliação da retoma: modelo, matrícula, quilómetros e valor — é com estes dados que o carro do cliente entra sozinho em stock quando o negócio for ganho. Não avançar para o CPCV sem o financiamento aprovado: assinar um contrato promessa que o banco depois chumba é a forma mais cara de perder um negócio.&lt;/p&gt;</info>
         <picklistValueName>Negotiation/Review</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>

@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description
+        >Guarda que torna o fluxo repetível: se este negócio já pôs a sua retoma em stock, gravar o negócio outra vez em Closed Won não cria uma segunda viatura.</description>
+        <name>Ja_Foi_Recebida</name>
+        <label>A retoma deste negócio já entrou em stock?</label>
+        <locationX>176</locationX>
+        <locationY>215</locationY>
+        <defaultConnector>
+            <targetReference>Obter_Conta_de_Stock</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Ainda não</defaultConnectorLabel>
+        <rules>
+            <name>Ja_Entrou</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_Viatura_Ja_Recebida</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Sim, nada a fazer</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description
+        >A matrícula é única nas viaturas. Se o carro que o cliente entrega já existe (foi vendido pela Lobauto, ou veio de uma frota), volta a entrar em stock no mesmo registo, com a história toda; se não existe, é criado.</description>
+        <name>Ja_Conhecemos_o_Carro</name>
+        <label>Já conhecemos este carro?</label>
+        <locationX>176</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Obter_Tipo_de_Viatura</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não, é novo para nós</defaultConnectorLabel>
+        <rules>
+            <name>Ja_Conhecemos</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_Viatura_Conhecida</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Receber_de_Volta</targetReference>
+            </connector>
+            <label>Sim, volta ao stock</label>
+        </rules>
+    </decisions>
+    <description
+    >Ao ganhar um negócio com retoma, faz com a viatura do cliente o inverso do que o fluxo Entregar Viaturas em Closed Won faz com a viatura vendida: a que sai vai para o cliente, a que entra vem para a conta Lobauto — Stock, como usada e em preparação, com o modelo, a matrícula, os quilómetros e o valor que o comercial registou no negócio. A viatura fica ligada ao negócio que a trouxe. Se a matrícula já existir nas viaturas, o carro volta a entrar no mesmo registo em vez de se criar outro.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description
+        >A matrícula tal como o comercial a escreveu, mas em maiúsculas e sem espaços à volta, para que a viatura fique com a matrícula certa e a procura pela matrícula encontre o que deve.</description>
+        <name>Matricula_Limpa</name>
+        <dataType>String</dataType>
+        <expression>UPPER(TRIM({!$Record.MatriculaRetoma__c}))</expression>
+    </formulas>
+    <formulas>
+        <description
+        >A Lobauto compra a retoma no dia em que o CPCV é assinado, tal como o cliente compra a viatura nova nesse dia. Não se usa a data de fecho directamente porque, ao ganhar o negócio, a plataforma reescreve-a para hoje; sem data de CPCV fica a data de fecho, que é o melhor que há.</description>
+        <name>Data_da_Compra</name>
+        <dataType>Date</dataType>
+        <expression>IF(ISBLANK({!$Record.DataCPCV__c}), {!$Record.CloseDate}, {!$Record.DataCPCV__c})</expression>
+    </formulas>
+    <formulas>
+        <description
+        >O carro do cliente chega ao stand no dia da entrega da viatura nova, não no dia da assinatura. É a partir daqui que contam os dias em stock. Sem data de entrega fica a data da compra.</description>
+        <name>Data_de_Entrada</name>
+        <dataType>Date</dataType>
+        <expression
+        >IF(ISBLANK({!$Record.DataPrevistaDeEntrega__c}), {!Data_da_Compra}, {!$Record.DataPrevistaDeEntrega__c})</expression>
+    </formulas>
+    <formulas>
+        <description
+        >O nome segue a convenção das outras viaturas em stock: modelo, travessão, matrícula. O prefixo Mercedes-Benz sai porque as viaturas em stock não o têm no nome; um modelo de outra marca mantém a marca.</description>
+        <name>Nome_da_Viatura</name>
+        <dataType>String</dataType>
+        <expression
+        >SUBSTITUTE({!$Record.ModeloDaRetoma__r.Name}, &quot;Mercedes-Benz &quot;, &quot;&quot;) &amp; &quot; — &quot; &amp; {!Matricula_Limpa}</expression>
+    </formulas>
+    <formulas>
+        <description
+        >Os tipos de registo das viaturas têm os mesmos nomes dos tipos de registo dos modelos (Ligeiro, Comercial Ligeiro, Comercial Pesado), por isso a viatura fica do tipo do modelo escolhido. Um modelo sem tipo dá um ligeiro, que é o caso de quase todas as retomas.</description>
+        <name>Tipo_de_Viatura</name>
+        <dataType>String</dataType>
+        <expression
+        >IF(ISBLANK({!$Record.ModeloDaRetoma__r.RecordType.DeveloperName}), &quot;Ligeiro&quot;, {!$Record.ModeloDaRetoma__r.RecordType.DeveloperName})</expression>
+    </formulas>
+    <formulas>
+        <description
+        >Fica escrito na viatura de onde ela veio, para quem a for preparar saber sem ter de abrir o negócio.</description>
+        <name>Descricao_da_Viatura</name>
+        <dataType>String</dataType>
+        <expression
+        >&quot;Retoma do negócio &quot; &amp; {!$Record.Name} &amp; &quot; — cliente &quot; &amp; {!$Record.Account.Name} &amp; &quot;.&quot;</expression>
+    </formulas>
+    <formulas>
+        <description
+        >O cliente que entrega o carro conta como mais um proprietário anterior. Se a viatura ainda não tinha contagem, ele é o primeiro que conhecemos.</description>
+        <name>Proprietarios_Anteriores</name>
+        <dataType>Number</dataType>
+        <expression
+        >IF(ISBLANK({!Obter_Viatura_Conhecida.NumeroDeProprietariosAnteriores__c}), 1, {!Obter_Viatura_Conhecida.NumeroDeProprietariosAnteriores__c} + 1)</expression>
+        <scale>0</scale>
+    </formulas>
+    <interviewLabel>Receber a Retoma em Closed Won {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Receber a Retoma em Closed Won</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <description
+        >A viatura nasce na conta de stock, usada e em preparação: ainda vai ser inspeccionada e preparada e ainda não tem preço de venda, por isso não fica logo disponível. O preço registado é o valor da retoma, que é o que a Lobauto pagou por ela.</description>
+        <name>Criar_Viatura</name>
+        <label>Criar a viatura em stock</label>
+        <locationX>264</locationX>
+        <locationY>755</locationY>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>Obter_Conta_de_Stock.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Condicao__c</field>
+            <value>
+                <stringValue>Usado</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>DataEntradaStockUsado__c</field>
+            <value>
+                <elementReference>Data_de_Entrada</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>Descricao_da_Viatura</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>EstadoDeStock__c</field>
+            <value>
+                <stringValue>Em Preparação</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Matricula__c</field>
+            <value>
+                <elementReference>Matricula_Limpa</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>Nome_da_Viatura</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>NegocioDeRetoma__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>NumeroDeProprietariosAnteriores__c</field>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Price</field>
+            <value>
+                <elementReference>$Record.ValorDeRetoma__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Product2Id</field>
+            <value>
+                <elementReference>$Record.ModeloDaRetoma__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PurchaseDate</field>
+            <value>
+                <elementReference>Data_da_Compra</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Quilometragem__c</field>
+            <value>
+                <elementReference>$Record.QuilometragemDaRetoma__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Obter_Tipo_de_Viatura.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Registered</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Asset</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <description
+        >Procura uma viatura que este negócio já tenha posto em stock. É o próprio fluxo que escreve o negócio na viatura ao criá-la.</description>
+        <name>Obter_Viatura_Ja_Recebida</name>
+        <label>Obter a viatura que este negócio já recebeu</label>
+        <locationX>176</locationX>
+        <locationY>107</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Ja_Foi_Recebida</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>NegocioDeRetoma__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Asset</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description
+        >Procura-se a conta pelo nome e não pelo Id, para o fluxo continuar a funcionar noutra org sem reescrever nada. É a conta interna que detém as viaturas ainda não vendidas.</description>
+        <name>Obter_Conta_de_Stock</name>
+        <label>Obter a conta Lobauto — Stock</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Obter_Viatura_Conhecida</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Lobauto — Stock</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description
+        >Procura o carro do cliente pela matrícula, que é única nas viaturas. Encontra-o se a Lobauto já o vendeu um dia ou se ele veio de uma frota.</description>
+        <name>Obter_Viatura_Conhecida</name>
+        <label>Obter a viatura com esta matrícula</label>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Ja_Conhecemos_o_Carro</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Matricula__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Matricula_Limpa</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Asset</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description
+        >O tipo de registo da viatura, procurado pelo nome do tipo do modelo escolhido no negócio.</description>
+        <name>Obter_Tipo_de_Viatura</name>
+        <label>Obter o tipo de registo da viatura</label>
+        <locationX>264</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Criar_Viatura</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Asset</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Tipo_de_Viatura</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description
+        >O carro volta ao stock no registo que já tinha: muda de dono para a conta de stock, fica usado e em preparação, e começa um ciclo novo — a venda anterior é apagada da viatura (o dinheiro dessa venda continua no negócio antigo) e o cliente que o entrega conta como mais um proprietário. O modelo e o VIN ficam como estavam: a viatura já sabe o que é.</description>
+        <name>Receber_de_Volta</name>
+        <label>Receber o carro de volta no mesmo registo</label>
+        <locationX>88</locationX>
+        <locationY>647</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Obter_Viatura_Conhecida.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>Obter_Conta_de_Stock.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Condicao__c</field>
+            <value>
+                <stringValue>Usado</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <stringValue />
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ContratoFrota__c</field>
+            <value>
+                <stringValue />
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>DataEntradaStockUsado__c</field>
+            <value>
+                <elementReference>Data_de_Entrada</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>DataVendaUsado__c</field>
+            <value>
+                <elementReference>Data_Vazia</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>EstadoAntesReserva__c</field>
+            <value>
+                <stringValue />
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>EstadoDeStock__c</field>
+            <value>
+                <stringValue>Em Preparação</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>NegocioDeRetoma__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>NumeroDeProprietariosAnteriores__c</field>
+            <value>
+                <elementReference>Proprietarios_Anteriores</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Price</field>
+            <value>
+                <elementReference>$Record.ValorDeRetoma__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PurchaseDate</field>
+            <value>
+                <elementReference>Data_da_Compra</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Quilometragem__c</field>
+            <value>
+                <elementReference>$Record.QuilometragemDaRetoma__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Registered</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ValorVendaUsado__c</field>
+            <value>
+                <elementReference>Valor_Vazio</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Asset</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Obter_Viatura_Ja_Recebida</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>StageName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Closed Won</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Retoma__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description
+        >Variável de data sem valor. Serve só para apagar a data da venda anterior quando um carro volta ao stock: é a forma que o Flow tem de pôr uma data a vazio.</description>
+        <name>Data_Vazia</name>
+        <dataType>Date</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description
+        >Variável de moeda sem valor. Serve só para apagar o valor da venda anterior quando um carro volta ao stock.</description>
+        <name>Valor_Vazio</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+    </variables>
+</Flow>

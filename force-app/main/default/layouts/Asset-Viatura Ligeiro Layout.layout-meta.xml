@@ -115,6 +115,10 @@
                 <behavior>Edit</behavior>
                 <field>LocalizacaoStand__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>NegocioDeRetoma__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>

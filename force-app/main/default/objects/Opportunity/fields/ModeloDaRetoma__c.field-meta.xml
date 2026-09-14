@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ModeloDaRetoma__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description
+    >Modelo do catálogo a que a viatura de retoma corresponde. É o que permite criar a viatura em stock quando o negócio é ganho: sem modelo não há viatura. Modelos de outras marcas criam-se no catálogo com a família Outras Marcas.</description>
+    <inlineHelpText
+    >Escolha o modelo do catálogo. Se for de outra marca e ainda não existir, peça para o criar no catálogo (família Outras Marcas).</inlineHelpText>
+    <label>Modelo da Retoma</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage
+        >Escolha um modelo de viatura do catálogo (carros, vans, camiões ou outras marcas). Peças e planos de manutenção não são viaturas.</errorMessage>
+        <filterItems>
+            <field>Product2.Family</field>
+            <operation>equals</operation>
+            <value>Mercedes-Benz Cars, Mercedes-Benz Vans, Mercedes-Benz Trucks, Outras Marcas</value>
+        </filterItems>
+        <filterItems>
+            <field>Product2.IsActive</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Product2</referenceTo>
+    <relationshipLabel>Negócios com Retoma deste Modelo</relationshipLabel>
+    <relationshipName>Negocios_com_Retoma</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>
