@@ -132,6 +132,10 @@
                 <behavior>Edit</behavior>
                 <field>ValorDoSinal__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>ViaturasNoNegocio__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>

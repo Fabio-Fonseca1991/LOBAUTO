@@ -29,13 +29,13 @@
         <picklistValueName>Closed Won</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
+        <fieldNames>ViaturasNoNegocio__c</fieldNames>
         <fieldNames>Amount</fieldNames>
-        <fieldNames>PlanosDeManutencao__c</fieldNames>
-        <fieldNames>MatriculaRetoma__c</fieldNames>
-        <fieldNames>ValorDeRetoma__c</fieldNames>
-        <fieldNames>FinanciamentoAprovado__c</fieldNames>
+        <fieldNames>ModalidadeDeFinanciamento__c</fieldNames>
+        <fieldNames>ValorDoSinal__c</fieldNames>
+        <fieldNames>DataPrevistaDeEntrega__c</fieldNames>
         <info
-        >&lt;p&gt;Escolher a viatura concreta e ligá-la à linha do negócio no campo Viatura. Atenção: a partir desta etapa a viatura fica RESERVADA e deixa de aparecer como disponível para os outros comerciais. Viatura nova? Acrescentar aos produtos o Plano de Manutenção Integral (36, 48 ou 60 meses): um plano pré-pago é o que traz o cliente de volta à oficina da Lobauto em vez de a outra qualquer. O contador Planos de Manutenção mostra se já está. Não se vende plano com viatura usada. Fechar preço final e avaliação da retoma: modelo, matrícula, quilómetros e valor — é com estes dados que o carro do cliente entra sozinho em stock quando o negócio for ganho. Não avançar para o CPCV sem o financiamento aprovado: assinar um contrato promessa que o banco depois chumba é a forma mais cara de perder um negócio.&lt;/p&gt;</info>
+        >&lt;p&gt;&lt;b&gt;Para passar ao CPCV tem de estar tudo isto preenchido&lt;/b&gt; — o contrato é gerado sozinho ao entrar nessa etapa: (1) a viatura concreta, escolhida no campo Viatura da linha do negócio (o contador Viaturas no Negócio mostra se já está; a partir daqui a viatura fica RESERVADA); (2) o valor do negócio; (3) a modalidade de financiamento; (4) o valor do sinal; (5) a data de entrega. E no cliente: o NIF e a morada. Viatura nova? Acrescentar aos produtos o Plano de Manutenção Integral (36, 48 ou 60 meses) — é o que traz o cliente de volta à oficina da Lobauto. Se há retoma, fechar a avaliação: modelo, matrícula, quilómetros e valor, que é com isso que o carro do cliente entra sozinho em stock ao ganhar. Financiamento por aprovar? Não avançar: assinar um contrato promessa que o banco depois chumba é a forma mais cara de perder um negócio.&lt;/p&gt;</info>
         <picklistValueName>Negotiation/Review</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>

@@ -45,13 +45,13 @@
         <picklistValueName>Needs Analysis</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
-        <fieldNames>DescontoDeVolume__c</fieldNames>
-        <fieldNames>ValorResidual__c</fieldNames>
+        <fieldNames>ViaturasNoNegocio__c</fieldNames>
         <fieldNames>Amount</fieldNames>
-        <fieldNames>MainCompetitors__c</fieldNames>
-        <fieldNames>CloseDate</fieldNames>
+        <fieldNames>ModalidadeDeFinanciamento__c</fieldNames>
+        <fieldNames>ValorDoSinal__c</fieldNames>
+        <fieldNames>DataPrevistaDeEntrega__c</fieldNames>
         <info
-        >&lt;p&gt;Negociar desconto de volume, prazo e valor residual. Acima do desconto padrão exige aprovação da direcção comercial.&lt;/p&gt;</info>
+        >&lt;p&gt;&lt;b&gt;Para passar ao CPCV tem de estar tudo isto preenchido&lt;/b&gt; — o contrato é gerado sozinho ao entrar nessa etapa: (1) as viaturas concretas, escolhidas no campo Viatura de cada linha (o contador Viaturas no Negócio mostra quantas já estão); (2) o valor do negócio; (3) a modalidade de financiamento; (4) o valor do sinal; (5) a data de entrega da frota. E na empresa: o NIF e a morada de facturação. Negociar aqui o desconto de volume, o prazo e o valor residual; acima do desconto padrão exige aprovação da direcção comercial.&lt;/p&gt;</info>
         <picklistValueName>Negotiation/Review</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
