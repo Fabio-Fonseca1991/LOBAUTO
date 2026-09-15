@@ -3,7 +3,9 @@
     <fullName>ViaturasNoNegocio__c</fullName>
     <description
     >Quantas viaturas concretas o negócio já tem escolhidas, contadas nas linhas que têm o campo Viatura preenchido. Não é o mesmo que o número de linhas: uma linha vende um modelo do catálogo, e só a viatura diz que carro sai do stand. É esta contagem que impede um negócio de ser ganho sem carro escolhido, que era como uma venda fechava sem entregar nada.</description>
-    <label>Viaturas no Negócio</label>
+    <inlineHelpText
+    >Contador, não se escreve aqui. Conta as linhas do negócio que já têm o campo Viatura preenchido. Para o subir, abra a linha do produto na lista Veículos, carregue em Editar e escolha o carro no campo Viatura.</inlineHelpText>
+    <label>Viaturas Escolhidas (contador)</label>
     <summaryFilterItems>
         <field>OpportunityLineItem.TemViatura__c</field>
         <operation>equals</operation>

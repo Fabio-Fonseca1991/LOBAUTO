@@ -3,7 +3,9 @@
     <fullName>PlanosDeManutencao__c</fullName>
     <description
     >Quantas linhas de plano de manutenção o negócio tem. É um roll-up porque é a única forma de o negócio "ver" as suas linhas sem código. Conta as linhas marcadas como plano pelo campo É Plano de Manutenção da linha. Alimenta o contador no caminho e o fluxo que activa o plano ao ganhar.</description>
-    <label>Planos de Manutenção (linhas)</label>
+    <inlineHelpText
+    >Contador, não se escreve aqui. Conta as linhas de plano de manutenção do negócio. Para o subir, acrescente o plano em Adicionar Produtos, na lista Veículos.</inlineHelpText>
+    <label>Planos de Manutenção (contador)</label>
     <summaryFilterItems>
         <field>OpportunityLineItem.EhPlanoDeManutencao__c</field>
         <operation>equals</operation>
