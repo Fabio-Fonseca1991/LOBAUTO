@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CPCV_completo</fullName>
+    <active>true</active>
+    <description
+    >O CPCV e gerado sozinho ao entrar nesta fase, por isso tudo o que ele imprime tem de estar preenchido antes: o carro concreto, a entrega, o sinal, o financiamento, o valor, e o NIF e a morada do comprador. Sem isto saia um contrato com buracos.</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(StageName, &quot;CPCV&quot;),
+  ISCHANGED(StageName),
+  OR(
+    ViaturasNoNegocio__c = 0,
+    ISBLANK(DataPrevistaDeEntrega__c),
+    ISBLANK(ValorDoSinal__c),
+    ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;&quot;),
+    BLANKVALUE(Amount, 0) &lt;= 0,
+    ISBLANK(Account.NIF__c),
+    IF(
+      Account.IsPersonAccount,
+      OR(ISBLANK(Account.PersonMailingStreet), ISBLANK(Account.PersonMailingCity)),
+      OR(ISBLANK(Account.BillingStreet), ISBLANK(Account.BillingCity))
+    )
+  )
+)</errorConditionFormula>
+    <errorDisplayField>StageName</errorDisplayField>
+    <errorMessage
+    >Para gerar o CPCV falta preencher: a viatura na linha, a data de entrega, o valor do sinal, a modalidade de financiamento e o valor do negócio; e no cliente, o NIF e a morada.</errorMessage>
+</ValidationRule>

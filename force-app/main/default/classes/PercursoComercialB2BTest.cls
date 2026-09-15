@@ -23,6 +23,39 @@ private with sharing class PercursoComercialB2BTest {
         ];
     }
 
+    /** Uma empresa cliente com NIF e morada de facturacao, que o CPCV exige. A conta de stock nao serve. */
+    private static Account contaDeEmpresa() {
+        Account conta = [
+            SELECT Id, Name, NIF__c, BillingStreet, BillingCity
+            FROM Account
+            WHERE RecordType.DeveloperName = 'Business_Account' AND Name != 'Lobauto — Stock'
+            LIMIT 1
+        ];
+        if (String.isBlank(conta.NIF__c)) {
+            conta.NIF__c = '5' + String.valueOf(Math.abs(Crypto.getRandomInteger())).right(8);
+        }
+        if (String.isBlank(conta.BillingStreet)) {
+            conta.BillingStreet = 'Zona Industrial de Teste, Lote 1';
+        }
+        if (String.isBlank(conta.BillingCity)) {
+            conta.BillingCity = 'Braga';
+        }
+        update conta;
+        return conta;
+    }
+
+    /** O que o CPCV obriga a ter preenchido antes de o negocio chegar a essa fase. */
+    private static Opportunity prontoParaCpcv(Id negocio, Date dataDoCpcv, Date dataDeEntrega) {
+        return new Opportunity(
+            Id = negocio,
+            StageName = 'CPCV',
+            DataCPCV__c = dataDoCpcv,
+            DataPrevistaDeEntrega__c = dataDeEntrega,
+            ValorDoSinal__c = 20000,
+            ModalidadeDeFinanciamento__c = 'Pronto pagamento'
+        );
+    }
+
     /** Um modelo que esteja ao mesmo tempo no catalogo e com viaturas em stock. */
     private static PricebookEntry modeloComStock(Id catalogoId) {
         Set<Id> comStock = new Set<Id>();
@@ -85,12 +118,7 @@ private with sharing class PercursoComercialB2BTest {
     @IsTest
     static void levaUmNegocioDeFrotaAteGanho() {
         System.runAs(comercialB2B()) {
-            Account conta = [
-                SELECT Id, Name
-                FROM Account
-                WHERE RecordType.DeveloperName = 'Business_Account'
-                LIMIT 1
-            ];
+            Account conta = contaDeEmpresa();
 
             Id negocioId = converterUmaLead(conta, 'Teste de permissoes - frota ganha');
             Opportunity negocio = [
@@ -137,12 +165,7 @@ private with sharing class PercursoComercialB2BTest {
             System.assertEquals(viaturas.size(), reservadas, 'Em proposta o stock tem de ficar reservado');
 
             Date dataDoCpcv = Date.today();
-            update new Opportunity(
-                Id = negocioId,
-                StageName = 'CPCV',
-                DataCPCV__c = dataDoCpcv,
-                DataPrevistaDeEntrega__c = dataDoCpcv.addDays(45)
-            );
+            update prontoParaCpcv(negocioId, dataDoCpcv, dataDoCpcv.addDays(45));
 
             // O contrato de manutencao e criado pelo proprio comercial.
             ServiceContract contrato = new ServiceContract(
@@ -183,12 +206,7 @@ private with sharing class PercursoComercialB2BTest {
     @IsTest
     static void naoFechaComDescontoPorAprovar() {
         System.runAs(comercialB2B()) {
-            Account conta = [
-                SELECT Id, Name
-                FROM Account
-                WHERE RecordType.DeveloperName = 'Business_Account'
-                LIMIT 1
-            ];
+            Account conta = contaDeEmpresa();
             Id negocioId = converterUmaLead(conta, 'Teste de permissoes - desconto alto');
             Opportunity negocio = [SELECT Id, Pricebook2Id FROM Opportunity WHERE Id = :negocioId];
 
@@ -208,13 +226,9 @@ private with sharing class PercursoComercialB2BTest {
             );
 
             Date dataDoCpcv = Date.today();
-            update new Opportunity(
-                Id = negocioId,
-                StageName = 'CPCV',
-                DataCPCV__c = dataDoCpcv,
-                DataPrevistaDeEntrega__c = dataDoCpcv.addDays(45),
-                DescontoDeVolume__c = 7
-            );
+            Opportunity cpcv = prontoParaCpcv(negocioId, dataDoCpcv, dataDoCpcv.addDays(45));
+            cpcv.DescontoDeVolume__c = 7;
+            update cpcv;
 
             ServiceContract contrato = new ServiceContract(
                 Name = 'Teste de permissoes - contrato',

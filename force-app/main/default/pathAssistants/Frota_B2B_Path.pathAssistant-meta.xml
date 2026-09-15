@@ -10,7 +10,7 @@
         <fieldNames>DataPrevistaDeEntrega__c</fieldNames>
         <fieldNames>ContratoDeServico__c</fieldNames>
         <info
-        >&lt;p&gt;Contrato promessa assinado pela empresa. Registar a data, o sinal e a data de entrega da frota. É também aqui que se prepara o contrato de serviço que vai cobrir as viaturas, para que no fecho esteja pronto a activar.&lt;/p&gt;</info>
+        >&lt;p&gt;Ao passar para esta etapa o CPCV é gerado sozinho, em PDF, com a data de hoje, e fica nas Notas e Anexos do negócio. Antes de avançar tem de estar tudo preenchido: as viaturas concretas nas linhas, a data de entrega, o sinal, a modalidade de financiamento, e o NIF e a morada da empresa. É também aqui que se prepara o contrato de serviço que vai cobrir as viaturas, para que no fecho esteja pronto a activar.&lt;/p&gt;</info>
         <picklistValueName>CPCV</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>

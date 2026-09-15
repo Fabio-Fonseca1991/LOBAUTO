@@ -74,16 +74,39 @@ private with sharing class PercursoComercialB2CTest {
         );
     }
 
-    /** Um cliente particular com NIF, que o CPCV exige. */
+    /** Um cliente particular com NIF e morada, que o CPCV exige. */
     private static Account clienteParticular() {
-        Account cliente = [SELECT Id, Name, NIF__c FROM Account WHERE IsPersonAccount = TRUE LIMIT 1];
+        Account cliente = [
+            SELECT Id, Name, NIF__c, PersonMailingStreet, PersonMailingCity
+            FROM Account
+            WHERE IsPersonAccount = TRUE
+            LIMIT 1
+        ];
+        // Num Person Account o nome e calculado e nao se escreve, por isso
+        // grava-se so o que falta em vez do registo inteiro.
+        Account completar = new Account(Id = cliente.Id);
         if (String.isBlank(cliente.NIF__c)) {
-            // Num Person Account o nome e calculado e nao se escreve, por isso
-            // grava-se so o campo que muda em vez do registo inteiro.
-            cliente.NIF__c = '2' + String.valueOf(Math.abs(Crypto.getRandomInteger())).right(8);
-            update new Account(Id = cliente.Id, NIF__c = cliente.NIF__c);
+            completar.NIF__c = '2' + String.valueOf(Math.abs(Crypto.getRandomInteger())).right(8);
         }
+        if (String.isBlank(cliente.PersonMailingStreet)) {
+            completar.PersonMailingStreet = 'Rua de Teste, 1';
+        }
+        if (String.isBlank(cliente.PersonMailingCity)) {
+            completar.PersonMailingCity = 'Porto';
+        }
+        update completar;
         return cliente;
+    }
+
+    /** O que o CPCV obriga a ter preenchido antes de o negocio chegar a essa fase. */
+    private static Opportunity prontoParaCpcv(Id negocio, Date dataDeEntrega) {
+        return new Opportunity(
+            Id = negocio,
+            StageName = 'CPCV',
+            DataPrevistaDeEntrega__c = dataDeEntrega,
+            ValorDoSinal__c = 5000,
+            ModalidadeDeFinanciamento__c = 'Pronto pagamento'
+        );
     }
 
     private static Opportunity abrirNegocio(Account cliente, String nome) {
@@ -139,13 +162,10 @@ private with sharing class PercursoComercialB2CTest {
             Viatura__c = viatura.Id
         );
         update new Opportunity(Id = negocio.Id, StageName = 'Negotiation/Review');
-        update new Opportunity(
-            Id = negocio.Id,
-            StageName = 'CPCV',
-            DataCPCV__c = dataDoCpcv,
-            DataPrevistaDeEntrega__c = dataDeEntrega,
-            DescontoComercial__c = 3
-        );
+        Opportunity cpcv = prontoParaCpcv(negocio.Id, dataDeEntrega);
+        cpcv.DataCPCV__c = dataDoCpcv;
+        cpcv.DescontoComercial__c = 3;
+        update cpcv;
         update new Opportunity(Id = negocio.Id, StageName = 'Closed Won');
     }
 
@@ -214,13 +234,10 @@ private with sharing class PercursoComercialB2CTest {
             System.assertEquals('Reservado', reservada.EstadoDeStock__c, 'A viatura tem de ficar reservada');
 
             Date dataDoCpcv = Date.today();
-            update new Opportunity(
-                Id = negocio.Id,
-                StageName = 'CPCV',
-                DataCPCV__c = dataDoCpcv,
-                DataPrevistaDeEntrega__c = dataDoCpcv.addDays(30),
-                DescontoComercial__c = 3
-            );
+            Opportunity cpcv = prontoParaCpcv(negocio.Id, dataDoCpcv.addDays(30));
+            cpcv.DataCPCV__c = dataDoCpcv;
+            cpcv.DescontoComercial__c = 3;
+            update cpcv;
 
             update new Opportunity(Id = negocio.Id, StageName = 'Closed Won');
 
@@ -259,16 +276,17 @@ private with sharing class PercursoComercialB2CTest {
             Opportunity negocio = abrirNegocio(clienteParticular(), 'Teste de venda - sem escolher a viatura');
             PricebookEntry carro = modeloComStock('Novo');
             System.assertNotEquals(null, carro, 'Faltam carros novos em stock no catalogo do stand');
-            insert linha(negocio, carro, null);
-
-            Date dataDoCpcv = Date.today();
+            Asset viatura = viaturaEmStock(carro.Product2Id, 'Novo');
+            OpportunityLineItem linhaDoCarro = linha(negocio, carro, viatura.Id);
+            insert linhaDoCarro;
             update new Opportunity(Id = negocio.Id, StageName = 'Negotiation/Review');
-            update new Opportunity(
-                Id = negocio.Id,
-                StageName = 'CPCV',
-                DataCPCV__c = dataDoCpcv,
-                DataPrevistaDeEntrega__c = dataDoCpcv.addDays(30)
-            );
+            Opportunity cpcv = prontoParaCpcv(negocio.Id, Date.today().addDays(30));
+            cpcv.DataCPCV__c = Date.today();
+            update cpcv;
+
+            // Depois do CPCV alguem tira o carro da linha: o negocio volta a nao
+            // ter viatura escolhida e nao pode ser ganho.
+            update new OpportunityLineItem(Id = linhaDoCarro.Id, Viatura__c = null);
             System.assertEquals(
                 0,
                 [SELECT ViaturasNoNegocio__c FROM Opportunity WHERE Id = :negocio.Id].ViaturasNoNegocio__c,
@@ -286,14 +304,7 @@ private with sharing class PercursoComercialB2CTest {
                 'Ganhar sem viatura escolhida tem de ser recusado. Erro: ' + mensagem
             );
 
-            // Com o carro escolhido, a mesma venda fecha e entrega.
-            Asset viatura = viaturaEmStock(carro.Product2Id, 'Novo');
-            OpportunityLineItem linhaDoCarro = [
-                SELECT Id
-                FROM OpportunityLineItem
-                WHERE OpportunityId = :negocio.Id
-                LIMIT 1
-            ];
+            // Com o carro de volta na linha, a mesma venda fecha e entrega.
             update new OpportunityLineItem(Id = linhaDoCarro.Id, Viatura__c = viatura.Id);
             System.assertEquals(
                 1,
@@ -561,13 +572,10 @@ private with sharing class PercursoComercialB2CTest {
             System.assertEquals(1, comPlano.PlanosDeManutencao__c, 'O negocio conta a linha do plano');
 
             update new Opportunity(Id = negocio.Id, StageName = 'Negotiation/Review');
-            update new Opportunity(
-                Id = negocio.Id,
-                StageName = 'CPCV',
-                DataCPCV__c = dataDoCpcv,
-                DataPrevistaDeEntrega__c = dataDeEntrega,
-                DescontoComercial__c = 3
-            );
+            Opportunity cpcv = prontoParaCpcv(negocio.Id, dataDeEntrega);
+            cpcv.DataCPCV__c = dataDoCpcv;
+            cpcv.DescontoComercial__c = 3;
+            update cpcv;
             update new Opportunity(Id = negocio.Id, StageName = 'Closed Won');
 
             // A comercial ve o contrato que a venda dela criou.
@@ -744,21 +752,48 @@ private with sharing class PercursoComercialB2CTest {
         System.runAs(comercialB2C()) {
             Account cliente = clienteParticular();
             Opportunity negocio = abrirNegocio(cliente, 'Teste de permissoes - venda sem carro');
-            Date dataDoCpcv = Date.today();
-            update new Opportunity(
-                Id = negocio.Id,
-                StageName = 'CPCV',
-                DataCPCV__c = dataDoCpcv,
-                DataPrevistaDeEntrega__c = dataDoCpcv.addDays(30)
-            );
 
-            Boolean recusado = false;
+            // Sem carro nao se chega sequer ao CPCV: o contrato imprime a matricula.
+            String mensagem = '';
             try {
-                update new Opportunity(Id = negocio.Id, StageName = 'Closed Won');
+                update prontoParaCpcv(negocio.Id, Date.today().addDays(30));
             } catch (DmlException erro) {
-                recusado = true;
+                mensagem = erro.getMessage();
             }
-            System.assert(recusado, 'Uma venda a particular nao pode ser ganha sem viatura');
+            System.assert(
+                mensagem.contains('Para gerar o CPCV'),
+                'Uma venda sem viatura nao pode chegar ao CPCV. Erro: ' + mensagem
+            );
+        }
+    }
+
+    @IsTest
+    static void geraOCpcvAoChegarAoCpcv() {
+        System.runAs(comercialB2C()) {
+            Opportunity negocio = abrirNegocio(clienteParticular(), 'Teste de CPCV - gerado sozinho');
+            PricebookEntry carro = modeloComStock('Novo');
+            insert linha(negocio, carro, viaturaEmStock(carro.Product2Id, 'Novo').Id);
+            update new Opportunity(Id = negocio.Id, StageName = 'Negotiation/Review');
+
+            // Sem data do CPCV de proposito: ao entrar na fase fica com a de hoje,
+            // e o PDF e feito em fila, que so corre no stopTest.
+            Test.startTest();
+            update prontoParaCpcv(negocio.Id, Date.today().addDays(30));
+            Test.stopTest();
+
+            Opportunity emCpcv = [SELECT DataCPCV__c FROM Opportunity WHERE Id = :negocio.Id];
+            System.assertEquals(Date.today(), emCpcv.DataCPCV__c, 'O CPCV fica com a data de hoje');
+
+            List<ContentDocumentLink> ficheiros = [
+                SELECT ContentDocument.Title
+                FROM ContentDocumentLink
+                WHERE LinkedEntityId = :negocio.Id
+            ];
+            System.assertEquals(1, ficheiros.size(), 'O CPCV fica guardado nas Notas e Anexos do negocio');
+            System.assert(
+                ficheiros[0].ContentDocument.Title.startsWith('CPCV — '),
+                'O ficheiro chama-se CPCV. Nome: ' + ficheiros[0].ContentDocument.Title
+            );
         }
     }
 
@@ -771,12 +806,7 @@ private with sharing class PercursoComercialB2CTest {
             Opportunity negocio = abrirNegocio(semNif, 'Teste de permissoes - sem NIF');
             Boolean recusado = false;
             try {
-                update new Opportunity(
-                    Id = negocio.Id,
-                    StageName = 'CPCV',
-                    DataCPCV__c = Date.today(),
-                    DataPrevistaDeEntrega__c = Date.today().addDays(30)
-                );
+                update prontoParaCpcv(negocio.Id, Date.today().addDays(30));
             } catch (DmlException erro) {
                 recusado = true;
             }

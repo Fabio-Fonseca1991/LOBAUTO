@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description
+        >Escreve a data no próprio negócio antes de ele ser gravado, por isso não gasta nenhuma escrita extra.</description>
+        <name>Datar</name>
+        <label>Pôr a data de hoje no CPCV</label>
+        <locationX>176</locationX>
+        <locationY>107</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.DataCPCV__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description
+    >Quando o negócio passa para a fase CPCV sem data do CPCV, fica com a data de hoje: o contrato é gerado nesse momento, com essa data, para ser assinado. Se o comercial já tiver escrito uma data, essa fica. Corre antes de gravar, e por isso antes das regras que exigem a data.</description>
+    <environments>Default</environments>
+    <interviewLabel>Datar o CPCV ao Entrar {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Datar o CPCV ao Entrar</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Datar</targetReference>
+        </connector>
+        <filterFormula>AND(
+  ISPICKVAL({!$Record.StageName}, &quot;CPCV&quot;),
+  ISCHANGED({!$Record.StageName}),
+  ISBLANK({!$Record.DataCPCV__c})
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

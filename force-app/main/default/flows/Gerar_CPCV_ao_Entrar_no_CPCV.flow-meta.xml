@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description
+        >Só pede o trabalho; o PDF é feito logo a seguir, em fila, porque não pode ser gerado dentro da gravação do negócio.</description>
+        <name>Gerar_o_CPCV</name>
+        <label>Gerar o CPCV em ficheiro</label>
+        <locationX>176</locationX>
+        <locationY>107</locationY>
+        <actionName>CpcvAutomatico</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>negocios</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>CpcvAutomatico</nameSegment>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description
+    >Quando o negócio chega à fase CPCV, gera o contrato promessa em PDF e guarda-o nas Notas e Anexos do negócio, já com a data e todos os dados que a regra CPCV completo obrigou a preencher. O comercial deixa de ter de carregar no botão; o botão continua a existir para pré-visualizar ou refazer.</description>
+    <environments>Default</environments>
+    <interviewLabel>Gerar CPCV ao Entrar no CPCV {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Gerar CPCV ao Entrar no CPCV</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Gerar_o_CPCV</targetReference>
+        </connector>
+        <filterFormula>AND(
+  ISPICKVAL({!$Record.StageName}, &quot;CPCV&quot;),
+  ISCHANGED({!$Record.StageName})
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -10,7 +10,7 @@
         <fieldNames>DataPrevistaDeEntrega__c</fieldNames>
         <fieldNames>FinanciamentoAprovado__c</fieldNames>
         <info
-        >&lt;p&gt;Contrato promessa assinado e sinal recebido. Registar a data da assinatura, o valor entregue e a data de entrega acordada. A partir daqui o cliente está comprometido e a viatura sai definitivamente do stock disponível.&lt;/p&gt;</info>
+        >&lt;p&gt;Ao passar para esta etapa o CPCV é gerado sozinho, em PDF, com a data de hoje, e fica nas Notas e Anexos do negócio, pronto a imprimir e assinar. Para isso tem de estar tudo preenchido antes de avançar: a viatura concreta na linha, a data de entrega, o valor do sinal, a modalidade de financiamento, e o NIF e a morada do cliente. A partir daqui o cliente está comprometido e a viatura sai definitivamente do stock disponível.&lt;/p&gt;</info>
         <picklistValueName>CPCV</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
