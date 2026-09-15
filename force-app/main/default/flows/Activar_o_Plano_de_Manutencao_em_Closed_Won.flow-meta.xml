@@ -54,7 +54,15 @@
     <formulas>
         <name>Nome_do_Contrato</name>
         <dataType>String</dataType>
-        <expression>LEFT({!Obter_Plano.Name} &amp; &quot; — &quot; &amp; {!$Record.Account.Name}, 80)</expression>
+        <expression>LEFT({!Obter_Plano.Name} &amp; &quot; — &quot; &amp; {!Nome_do_Cliente}, 80)</expression>
+    </formulas>
+    <formulas>
+        <description
+        >Num cliente particular (Person Account) o nome da conta chega vazio às fórmulas do fluxo; junta-se então o primeiro e o último nome. Numa empresa o nome da conta serve.</description>
+        <name>Nome_do_Cliente</name>
+        <dataType>String</dataType>
+        <expression
+        >IF(ISBLANK({!$Record.Account.Name}), TRIM({!$Record.Account.FirstName} &amp; &quot; &quot; &amp; {!$Record.Account.LastName}), {!$Record.Account.Name})</expression>
     </formulas>
     <formulas>
         <name>Nome_do_Entitlement</name>

@@ -38,7 +38,15 @@
         <name>Descricao_do_Evento</name>
         <dataType>String</dataType>
         <expression
-        >&quot;Test drive marcado no negócio &quot; &amp; {!$Record.Name} &amp; &quot;. Cliente: &quot; &amp; {!$Record.Account.Name}</expression>
+        >&quot;Test drive marcado no negócio &quot; &amp; {!$Record.Name} &amp; &quot;. Cliente: &quot; &amp; {!Nome_do_Cliente}</expression>
+    </formulas>
+    <formulas>
+        <description
+        >Num cliente particular (Person Account) o nome da conta chega vazio às fórmulas do fluxo; junta-se então o primeiro e o último nome. Numa empresa o nome da conta serve.</description>
+        <name>Nome_do_Cliente</name>
+        <dataType>String</dataType>
+        <expression
+        >IF(ISBLANK({!$Record.Account.Name}), TRIM({!$Record.Account.FirstName} &amp; &quot; &quot; &amp; {!$Record.Account.LastName}), {!$Record.Account.Name})</expression>
     </formulas>
     <interviewLabel>Agendar Test Drive no Calendário {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Agendar Test Drive no Calendário</label>

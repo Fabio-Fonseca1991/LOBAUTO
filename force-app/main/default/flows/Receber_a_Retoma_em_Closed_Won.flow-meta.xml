@@ -100,7 +100,15 @@
         <name>Descricao_da_Viatura</name>
         <dataType>String</dataType>
         <expression
-        >&quot;Retoma do negócio &quot; &amp; {!$Record.Name} &amp; &quot; — cliente &quot; &amp; {!$Record.Account.Name} &amp; &quot;.&quot;</expression>
+        >&quot;Retoma do negócio &quot; &amp; {!$Record.Name} &amp; &quot; — cliente &quot; &amp; {!Nome_do_Cliente} &amp; &quot;.&quot;</expression>
+    </formulas>
+    <formulas>
+        <description
+        >Num cliente particular (Person Account) o nome da conta chega vazio às fórmulas do fluxo; junta-se então o primeiro e o último nome. Numa empresa o nome da conta serve.</description>
+        <name>Nome_do_Cliente</name>
+        <dataType>String</dataType>
+        <expression
+        >IF(ISBLANK({!$Record.Account.Name}), TRIM({!$Record.Account.FirstName} &amp; &quot; &quot; &amp; {!$Record.Account.LastName}), {!$Record.Account.Name})</expression>
     </formulas>
     <formulas>
         <description
