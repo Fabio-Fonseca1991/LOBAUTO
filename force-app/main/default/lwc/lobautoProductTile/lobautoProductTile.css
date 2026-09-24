@@ -35,11 +35,14 @@
     outline: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-accent-1, #066afe);
 }
 
+/* A caixa fica sempre 16:9: o que a fotografia tiver a mais e cortado,
+   para uma fotografia alta nao esticar o cartao. */
 .c-tile-media {
     display: flex;
     align-items: center;
     justify-content: center;
     aspect-ratio: 16 / 9;
+    overflow: hidden;
     background: var(--slds-g-color-surface-container-2, #f3f3f3);
 }
 

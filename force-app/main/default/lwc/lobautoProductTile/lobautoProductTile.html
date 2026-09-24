@@ -2,7 +2,7 @@
     <button type="button" class={tileClass} aria-pressed={pressedState} onclick={handleClick}>
         <span class="c-tile-media">
             <template lwc:if={showImage}>
-                <img class="c-tile-image" src={product.imageUrl} alt={product.name} onerror={handleImageError} />
+                <img class="c-tile-image" src={product.imageUrl} alt="" onerror={handleImageError} />
             </template>
             <template lwc:else>
                 <lightning-icon

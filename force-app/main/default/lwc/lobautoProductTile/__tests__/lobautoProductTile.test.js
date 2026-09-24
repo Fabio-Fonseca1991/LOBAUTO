@@ -76,7 +76,14 @@ describe('c-lobauto-product-tile', () => {
 
         const imagem = elemento.shadowRoot.querySelector('img');
         expect(imagem.getAttribute('src')).toBe('https://example.com/glc.jpg');
-        expect(imagem.getAttribute('alt')).toBe('GLC 300 e 4MATIC');
+    });
+
+    // O nome ja esta escrito no cartao; se a imagem tambem o dissesse,
+    // o leitor de ecra lia o nome duas vezes.
+    it('a imagem e decorativa, com o texto alternativo vazio', () => {
+        const elemento = criarCartao({ ...CARRO, imageUrl: 'https://example.com/glc.jpg' }, false);
+
+        expect(elemento.shadowRoot.querySelector('img').getAttribute('alt')).toBe('');
     });
 
     it('se a imagem falhar volta ao icone', async () => {
