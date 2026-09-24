@@ -1,0 +1,70 @@
+/* O componente cresce para encher a celula da grelha (que e flex), para os
+   cartoes da mesma linha ficarem com a mesma altura. */
+:host {
+    display: flex;
+    flex-grow: 1;
+}
+
+/* O cartao inteiro e um botao, para funcionar tambem com o teclado. */
+.c-tile {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 0;
+    overflow: hidden;
+    text-align: start;
+    cursor: pointer;
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+    background: var(--slds-g-color-surface-container-1, #fff);
+    border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #c9c9c9);
+    border-radius: var(--slds-g-radius-border-2, 0.5rem);
+}
+
+.c-tile:hover {
+    box-shadow: var(--slds-g-shadow-2, 0 2px 4px rgba(0, 0, 0, 0.16));
+}
+
+.c-tile:focus-visible {
+    outline: var(--slds-g-sizing-border-2, 2px) solid var(--slds-g-color-border-accent-1, #066afe);
+    outline-offset: var(--slds-g-sizing-border-2, 2px);
+}
+
+/* O escolhido ganha uma borda de destaque mais grossa, para nao depender so da cor. */
+.c-tile_selected {
+    border-color: var(--slds-g-color-border-accent-1, #066afe);
+    outline: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-accent-1, #066afe);
+}
+
+.c-tile-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 9;
+    background: var(--slds-g-color-surface-container-2, #f3f3f3);
+}
+
+/* A imagem estica para encher a caixa 16:9, cortando o que sobra. */
+.c-tile-image {
+    flex-grow: 1;
+    align-self: stretch;
+    min-width: 0;
+    object-fit: cover;
+}
+
+.c-tile-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--slds-g-spacing-1, 0.25rem);
+    padding: var(--slds-g-spacing-3, 0.75rem);
+}
+
+.c-tile-name {
+    font-weight: var(--slds-g-font-weight-bold, bold);
+    color: var(--slds-g-color-on-surface-3, #03234d);
+}
+
+.c-tile-price {
+    font-size: var(--slds-g-font-scale-2, 1rem);
+    font-weight: var(--slds-g-font-weight-bold, bold);
+}

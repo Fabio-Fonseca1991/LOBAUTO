@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionOverrides>
         <actionName>View</actionName>
@@ -182,6 +182,7 @@
     <tabs>standard-Account</tabs>
     <tabs>standard-Contact</tabs>
     <tabs>standard-Product2</tabs>
+    <tabs>Lobauto_Catalogo</tabs>
     <tabs>standard-Asset</tabs>
     <tabs>standard-ServiceContract</tabs>
     <tabs>standard-Case</tabs>

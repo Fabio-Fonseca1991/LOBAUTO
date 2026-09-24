@@ -1,0 +1,77 @@
+<template>
+    <lightning-layout multiple-rows>
+        <lightning-layout-item size="12" medium-device-size="4" large-device-size="3" padding="around-small">
+            <c-lobauto-product-filter
+                options={filterOptions}
+                value={filters}
+                onfilterchange={handleFilterChange}
+                onclear={handleClearFilters}
+            ></c-lobauto-product-filter>
+        </lightning-layout-item>
+
+        <lightning-layout-item size="12" medium-device-size="8" large-device-size="6" padding="around-small">
+            <lightning-card title={resultLabel} icon-name="standard:product">
+                <lightning-button
+                    slot="actions"
+                    label="Ver lista"
+                    icon-name="utility:list"
+                    onclick={handleViewList}
+                ></lightning-button>
+                <div class="slds-var-p-horizontal_small">
+                    <template lwc:if={isLoading}>
+                        <div class="c-loading slds-is-relative">
+                            <lightning-spinner alternative-text="A carregar produtos" size="medium"></lightning-spinner>
+                        </div>
+                    </template>
+                    <template lwc:elseif={errorMessage}>
+                        <p class="slds-text-color_error">{errorMessage}</p>
+                    </template>
+                    <template lwc:elseif={hasResults}>
+                        <div class="slds-grid slds-wrap slds-grid_vertical-stretch slds-gutters_x-small">
+                            <template for:each={pageTiles} for:item="tile">
+                                <div
+                                    key={tile.id}
+                                    class="slds-col slds-grid slds-size_1-of-1 slds-small-size_1-of-2 slds-large-size_1-of-3 slds-var-p-bottom_small"
+                                >
+                                    <c-lobauto-product-tile
+                                        product={tile.product}
+                                        selected={tile.isSelected}
+                                        onproductselect={handleProductSelect}
+                                    ></c-lobauto-product-tile>
+                                </div>
+                            </template>
+                        </div>
+                        <div
+                            class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-var-p-top_small"
+                        >
+                            <lightning-button
+                                label="Anterior"
+                                icon-name="utility:chevronleft"
+                                disabled={isFirstPage}
+                                onclick={handlePreviousPage}
+                            ></lightning-button>
+                            <span class="slds-text-body_small">{pageLabel}</span>
+                            <lightning-button
+                                label="Seguinte"
+                                icon-name="utility:chevronright"
+                                icon-position="right"
+                                disabled={isLastPage}
+                                onclick={handleNextPage}
+                            ></lightning-button>
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <div class="slds-text-align_center slds-var-p-around_medium">
+                            <p class="slds-var-m-bottom_small">Nenhum produto corresponde aos filtros.</p>
+                            <lightning-button label="Limpar filtros" onclick={handleClearFilters}></lightning-button>
+                        </div>
+                    </template>
+                </div>
+            </lightning-card>
+        </lightning-layout-item>
+
+        <lightning-layout-item size="12" large-device-size="3" padding="around-small">
+            <c-lobauto-product-detail product={selectedProduct}></c-lobauto-product-detail>
+        </lightning-layout-item>
+    </lightning-layout>
+</template>

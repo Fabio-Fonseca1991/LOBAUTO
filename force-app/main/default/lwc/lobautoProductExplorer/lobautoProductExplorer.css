@@ -1,0 +1,4 @@
+/* Espaco para o spinner aparecer enquanto os produtos carregam. */
+.c-loading {
+    min-height: var(--slds-g-sizing-13, 10rem);
+}

@@ -1,0 +1,132 @@
+<template>
+    <lightning-card title="Filtros" icon-name="utility:filterList">
+        <lightning-button slot="actions" label="Limpar" onclick={handleClear}></lightning-button>
+        <div class="slds-var-p-horizontal_small">
+            <lightning-input
+                type="search"
+                label="Pesquisar"
+                placeholder="Nome ou código"
+                data-name="searchTerm"
+                value={value.searchTerm}
+                onchange={handleValueChange}
+            ></lightning-input>
+
+            <lightning-checkbox-group
+                class="slds-var-m-top_medium"
+                label="Família"
+                data-name="families"
+                options={options.families}
+                value={value.families}
+                onchange={handleValueChange}
+            ></lightning-checkbox-group>
+
+            <div class="slds-grid slds-gutters_x-small slds-var-m-top_medium">
+                <div class="slds-col">
+                    <lightning-input
+                        type="number"
+                        label="Preço mín. (€)"
+                        data-name="priceMin"
+                        min="0"
+                        step="0.01"
+                        value={value.priceMin}
+                        onchange={handleNumberChange}
+                    ></lightning-input>
+                </div>
+                <div class="slds-col">
+                    <lightning-input
+                        type="number"
+                        label="Preço máx. (€)"
+                        data-name="priceMax"
+                        min="0"
+                        step="0.01"
+                        value={value.priceMax}
+                        onchange={handleNumberChange}
+                    ></lightning-input>
+                </div>
+            </div>
+
+            <h3 class="slds-text-title_caps slds-var-m-top_large slds-var-m-bottom_x-small">
+                Características da viatura
+            </h3>
+
+            <lightning-checkbox-group
+                label="Tipo de viatura"
+                data-name="tiposDeViatura"
+                options={options.tiposDeViatura}
+                value={value.tiposDeViatura}
+                onchange={handleValueChange}
+            ></lightning-checkbox-group>
+
+            <lightning-combobox
+                class="slds-var-m-top_medium"
+                label="Série / Modelo"
+                placeholder="Todas"
+                data-name="serie"
+                options={serieOptions}
+                value={value.serie}
+                onchange={handleValueChange}
+            ></lightning-combobox>
+
+            <lightning-checkbox-group
+                class="slds-var-m-top_medium"
+                label="Segmento"
+                data-name="segmentos"
+                options={options.segmentos}
+                value={value.segmentos}
+                onchange={handleValueChange}
+            ></lightning-checkbox-group>
+
+            <lightning-checkbox-group
+                class="slds-var-m-top_medium"
+                label="Combustível"
+                data-name="combustiveis"
+                options={options.combustiveis}
+                value={value.combustiveis}
+                onchange={handleValueChange}
+            ></lightning-checkbox-group>
+
+            <lightning-checkbox-group
+                class="slds-var-m-top_medium"
+                label="Transmissão"
+                data-name="transmissoes"
+                options={options.transmissoes}
+                value={value.transmissoes}
+                onchange={handleValueChange}
+            ></lightning-checkbox-group>
+
+            <lightning-checkbox-group
+                class="slds-var-m-top_medium"
+                label="Ano"
+                data-name="anos"
+                options={options.anos}
+                value={value.anos}
+                onchange={handleValueChange}
+            ></lightning-checkbox-group>
+
+            <div class="slds-grid slds-gutters_x-small slds-var-m-top_medium slds-var-m-bottom_small">
+                <div class="slds-col">
+                    <lightning-input
+                        type="number"
+                        label="Potência mín. (cv)"
+                        data-name="potenciaMin"
+                        min="0"
+                        step="1"
+                        value={value.potenciaMin}
+                        onchange={handleNumberChange}
+                    ></lightning-input>
+                </div>
+                <div class="slds-col">
+                    <lightning-input
+                        type="number"
+                        label="Potência máx. (cv)"
+                        data-name="potenciaMax"
+                        min="0"
+                        step="1"
+                        value={value.potenciaMax}
+                        onchange={handleNumberChange}
+                    ></lightning-input>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+</template>

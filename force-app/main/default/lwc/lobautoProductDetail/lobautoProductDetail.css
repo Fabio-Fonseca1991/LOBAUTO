@@ -1,0 +1,23 @@
+/* Um bloco, para o pai conseguir medir onde o detalhe esta no ecra. */
+:host {
+    display: block;
+}
+
+/* A caixa da imagem, em 16:9. Sem imagem mostra o icone ao centro. */
+.c-detail-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--slds-g-color-surface-container-2, #f3f3f3);
+    border-radius: var(--slds-g-radius-border-2, 0.5rem);
+}
+
+/* A imagem estica para encher a caixa, cortando o que sobra. */
+.c-detail-image {
+    flex-grow: 1;
+    align-self: stretch;
+    min-width: 0;
+    object-fit: cover;
+}

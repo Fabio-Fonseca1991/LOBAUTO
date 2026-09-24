@@ -1,0 +1,54 @@
+<template>
+    <lightning-card title="Detalhe" icon-name="standard:product">
+        <div class="slds-var-p-horizontal_small">
+            <template lwc:if={product}>
+                <div class="c-detail-media">
+                    <template lwc:if={showImage}>
+                        <img
+                            class="c-detail-image"
+                            src={product.imageUrl}
+                            alt={product.name}
+                            onerror={handleImageError}
+                        />
+                    </template>
+                    <template lwc:else>
+                        <lightning-icon
+                            icon-name="standard:product"
+                            size="large"
+                            alternative-text="Produto sem imagem"
+                        ></lightning-icon>
+                    </template>
+                </div>
+
+                <h2 class="slds-text-heading_medium slds-var-m-top_small">{product.name}</h2>
+                <p class="slds-text-heading_small slds-var-m-bottom_small">
+                    <template lwc:if={hasPrice}>
+                        <lightning-formatted-number
+                            value={product.price}
+                            format-style="currency"
+                            currency-code="EUR"
+                        ></lightning-formatted-number>
+                    </template>
+                    <template lwc:else>Sem preço</template>
+                </p>
+
+                <lightning-button
+                    label="Abrir registo"
+                    icon-name="utility:open"
+                    onclick={handleOpenRecord}
+                ></lightning-button>
+
+                <div class="slds-var-m-top_medium">
+                    <lightning-record-view-form record-id={product.id} object-api-name="Product2">
+                        <template for:each={fieldNames} for:item="fieldName">
+                            <lightning-output-field key={fieldName} field-name={fieldName}></lightning-output-field>
+                        </template>
+                    </lightning-record-view-form>
+                </div>
+            </template>
+            <template lwc:else>
+                <p class="slds-text-color_weak">Seleciona um produto para ver os detalhes.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
