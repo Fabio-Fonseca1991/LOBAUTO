@@ -3,6 +3,7 @@
     <fullName>Particular_B2C</fullName>
     <fields>Name</fields>
     <fields>Status</fields>
+    <fields>Rating</fields>
     <fields>ModeloDeInteresse__c</fields>
     <fields>PrazoDeDecisao__c</fields>
     <fields>Phone</fields>

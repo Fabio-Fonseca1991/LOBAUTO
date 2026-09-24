@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>LobautoModelStockController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <description>Permite criar clientes particulares (Person Account) e negocios do funil Venda B2C. Nao inclui qualquer acesso a frotas.</description>
     <fieldPermissions>
         <editable>true</editable>
@@ -28,6 +32,11 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
+        <field>Lead.TestDriveMarcado__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>Opportunity.ContratoDeServico__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -41,6 +50,10 @@
         <field>Opportunity.DescontoComercial__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>Marcar_Test_Drive</flow>
+    </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Particulares B2C</label>
     <recordTypeVisibilities>

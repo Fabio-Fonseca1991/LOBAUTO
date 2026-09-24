@@ -3,6 +3,7 @@
     <fullName>Particular_B2C</fullName>
     <active>true</active>
     <businessProcess>Leads_Particulares</businessProcess>
+    <compactLayoutAssignment>Particular_B2C</compactLayoutAssignment>
     <description
     >Contacto individual. Deixar a Empresa vazia: na conversao o Salesforce cria uma Person Account.</description>
     <label>Particular B2C</label>
@@ -256,6 +257,32 @@
         </values>
         <values>
             <fullName>Mais de 6 meses</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Primary__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ProductInterest__c</picklist>
+        <values>
+            <fullName>GC1000 series</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GC3000 series</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GC5000 series</fullName>
             <default>false</default>
         </values>
     </picklistValues>

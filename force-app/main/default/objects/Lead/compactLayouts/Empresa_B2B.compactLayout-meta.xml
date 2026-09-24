@@ -4,6 +4,7 @@
     <fields>Name</fields>
     <fields>Company</fields>
     <fields>Status</fields>
+    <fields>Rating</fields>
     <fields>DimensaoDaFrota__c</fields>
     <fields>TipoDeFrotaPretendido__c</fields>
     <label>Empresa B2B</label>

@@ -1,0 +1,73 @@
+:host {
+    display: block;
+}
+
+/* A fotografia fica numa caixa 16:9; o que sobrar e cortado. */
+.c-model-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--slds-g-color-surface-container-2, #f3f3f3);
+    border-radius: var(--slds-g-radius-border-2, 0.5rem);
+}
+
+.c-model-image {
+    flex-grow: 1;
+    align-self: stretch;
+    min-width: 0;
+    object-fit: cover;
+}
+
+.c-car-item {
+    display: flex;
+    border-top: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #c9c9c9);
+}
+
+/* Cada viatura e um botao, para abrir o registo tambem com o teclado. */
+.c-car {
+    display: flex;
+    flex-grow: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+    padding: var(--slds-g-spacing-2, 0.5rem) 0;
+    text-align: start;
+    cursor: pointer;
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+    background: none;
+    border: none;
+}
+
+.c-car:hover {
+    background: var(--slds-g-color-surface-container-2, #f3f3f3);
+}
+
+.c-car:focus-visible {
+    outline: var(--slds-g-sizing-border-2, 2px) solid var(--slds-g-color-border-accent-1, #066afe);
+    outline-offset: var(--slds-g-sizing-border-1, 1px);
+}
+
+.c-car-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--slds-g-spacing-1, 0.25rem);
+    min-width: 0;
+}
+
+.c-car-title {
+    display: flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+}
+
+.c-car-price {
+    font-weight: var(--slds-g-font-weight-bold, bold);
+    white-space: nowrap;
+}
+
+.c-loading {
+    position: relative;
+    min-height: var(--slds-g-sizing-10, 4rem);
+}

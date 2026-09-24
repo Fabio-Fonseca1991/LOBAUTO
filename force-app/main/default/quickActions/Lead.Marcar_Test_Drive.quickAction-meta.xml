@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+    >Marca o test drive da lead: cria o evento no calendario, poe a data na lead e avanca o estado.</description>
+    <flowDefinition>Marcar_Test_Drive</flowDefinition>
+    <label>Marcar test drive</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

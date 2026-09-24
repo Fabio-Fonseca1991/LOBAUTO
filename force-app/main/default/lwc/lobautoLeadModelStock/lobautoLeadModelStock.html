@@ -1,0 +1,75 @@
+<template>
+    <lightning-card title="Modelo de interesse" icon-name="custom:custom31">
+        <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={errorMessage}>
+                <p class="slds-text-color_error">{errorMessage}</p>
+            </template>
+            <template lwc:elseif={noModel}>
+                <p class="slds-text-color_weak">Este lead ainda não tem modelo de interesse.</p>
+            </template>
+            <template lwc:elseif={model}>
+                <div class="c-model-media">
+                    <template lwc:if={showImage}>
+                        <img class="c-model-image" src={model.imageUrl} alt="" onerror={handleImageError} />
+                    </template>
+                    <template lwc:else>
+                        <lightning-icon
+                            icon-name="standard:product"
+                            size="large"
+                            alternative-text="Modelo sem fotografia"
+                        ></lightning-icon>
+                    </template>
+                </div>
+                <div class="slds-var-m-top_small">
+                    <lightning-button
+                        variant="base"
+                        label={model.name}
+                        title="Abrir o modelo"
+                        onclick={handleOpenModel}
+                    ></lightning-button>
+                </div>
+                <p class="slds-text-body_small slds-text-color_weak">{modelDetails}</p>
+
+                <h3 class="slds-text-title_caps slds-var-m-top_medium slds-var-m-bottom_x-small">{stockLabel}</h3>
+                <template lwc:if={hasCars}>
+                    <ul>
+                        <template for:each={visibleCars} for:item="car">
+                            <li key={car.id} class="c-car-item">
+                                <button type="button" class="c-car" data-id={car.id} onclick={handleOpenCar}>
+                                    <span class="c-car-info">
+                                        <span class="c-car-title">
+                                            <strong>{car.matricula}</strong>
+                                            <template lwc:if={car.condicao}>
+                                                <lightning-badge label={car.condicao}></lightning-badge>
+                                            </template>
+                                        </span>
+                                        <span class="slds-text-body_small slds-text-color_weak">{car.detail}</span>
+                                    </span>
+                                    <span class="c-car-price">
+                                        <lightning-formatted-number
+                                            value={car.price}
+                                            format-style="currency"
+                                            currency-code="EUR"
+                                            maximum-fraction-digits="0"
+                                        ></lightning-formatted-number>
+                                    </span>
+                                </button>
+                            </li>
+                        </template>
+                    </ul>
+                    <template lwc:if={showToggle}>
+                        <lightning-button variant="base" label={toggleLabel} onclick={handleToggle}></lightning-button>
+                    </template>
+                </template>
+                <template lwc:else>
+                    <p class="slds-text-color_weak">Sem viaturas deste modelo em stock.</p>
+                </template>
+            </template>
+            <template lwc:else>
+                <div class="c-loading">
+                    <lightning-spinner alternative-text="A carregar o stock" size="small"></lightning-spinner>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

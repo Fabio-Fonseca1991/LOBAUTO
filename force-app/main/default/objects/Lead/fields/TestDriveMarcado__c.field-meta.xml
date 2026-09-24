@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TestDriveMarcado__c</fullName>
+    <description
+    >Verdadeiro quando a lead tem data de test drive. Existe para a pagina da lead mostrar o cartao Test drive so quando ha data: as regras de visibilidade das paginas Lightning nao aceitam campos de data.</description>
+    <formula>NOT(ISBLANK(DataTestDrive__c))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Test Drive Marcado</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Checkbox</type>
+</CustomField>

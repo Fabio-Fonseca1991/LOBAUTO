@@ -392,6 +392,51 @@ private with sharing class PercursoComercialB2CTest {
     }
 
     @IsTest
+    static void converteUmaLeadComTestDriveMarcado() {
+        System.runAs(comercialB2C()) {
+            Id tipoParticular = [
+                SELECT Id
+                FROM RecordType
+                WHERE SobjectType = 'Lead' AND DeveloperName = 'Particular_B2C'
+                LIMIT 1
+            ]
+            .Id;
+            // A lead fica como o botao "Marcar test drive" a deixa: com a data, no
+            // estado Test Drive Agendado e com um evento "Test Drive" com hora.
+            Date dia = Date.today().addDays(3);
+            Lead lead = new Lead(
+                RecordTypeId = tipoParticular,
+                FirstName = 'Teste',
+                LastName = 'Test drive marcado',
+                Email = 'teste.testdrive@example.com',
+                Status = 'Test Drive Agendado',
+                DataTestDrive__c = dia
+            );
+            insert lead;
+            Datetime inicio = Datetime.newInstance(dia, Time.newInstance(15, 0, 0, 0));
+            insert new Event(Subject = 'Test Drive', WhoId = lead.Id, StartDateTime = inicio, DurationInMinutes = 60);
+
+            Database.LeadConvert conversao = new Database.LeadConvert();
+            conversao.setLeadId(lead.Id);
+            conversao.setConvertedStatus('Closed - Converted');
+            Database.LeadConvertResult resultado = Database.convertLead(conversao);
+            System.assert(resultado.isSuccess(), 'A lead com test drive marcado tem de converter');
+
+            // O fluxo do negocio procura o evento "Test Drive" pelo nome: tem de
+            // encontrar o da lead em vez de criar um segundo, de dia inteiro.
+            List<Event> eventos = [
+                SELECT WhoId, IsAllDayEvent, StartDateTime
+                FROM Event
+                WHERE WhatId = :resultado.getOpportunityId() AND Subject = 'Test Drive'
+            ];
+            System.assertEquals(1, eventos.size(), 'Depois da conversao fica um so evento de test drive');
+            System.assertEquals(false, eventos[0].IsAllDayEvent, 'O evento guarda a hora marcada');
+            System.assertEquals(inicio, eventos[0].StartDateTime, 'A hora do test drive nao muda');
+            System.assertEquals(resultado.getContactId(), eventos[0].WhoId, 'O evento passa para o cliente');
+        }
+    }
+
+    @IsTest
     static void naoNegoceiaUmaRetomaSemIdentificarAViatura() {
         System.runAs(comercialB2C()) {
             Opportunity negocio = abrirNegocio(clienteParticular(), 'Teste de retoma - sem identificar o carro');

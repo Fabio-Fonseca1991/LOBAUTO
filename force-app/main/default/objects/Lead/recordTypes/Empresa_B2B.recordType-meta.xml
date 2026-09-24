@@ -3,6 +3,7 @@
     <fullName>Empresa_B2B</fullName>
     <active>true</active>
     <businessProcess>Leads_Frotas</businessProcess>
+    <compactLayoutAssignment>Empresa_B2B</compactLayoutAssignment>
     <description
     >Empresa interessada em frota. A Empresa e obrigatoria e da origem a uma Business Account na conversao.</description>
     <label>Empresa B2B</label>
@@ -256,6 +257,32 @@
         </values>
         <values>
             <fullName>Mais de 6 meses</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Primary__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ProductInterest__c</picklist>
+        <values>
+            <fullName>GC1000 series</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GC3000 series</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GC5000 series</fullName>
             <default>false</default>
         </values>
     </picklistValues>
