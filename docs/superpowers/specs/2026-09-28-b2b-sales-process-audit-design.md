@@ -120,4 +120,11 @@ Applied to every object the stage touches:
   AgentforceServiceAgentBuilder, AgentPlatformBuilder), against the
   minimum-access model.
 - **AI sub-project (from D1)** — company research (Agentforce "Search the Web")
-  plus a "Sugestões" button for the best fleet, editable and savable: design next.
+  plus a "Sugestões" button for the best fleet, editable and savable. Design
+  approved 2026-09-28:
+  `docs/superpowers/specs/2026-09-28-b2b-lead-ai-research-and-suggestions-design.md`.
+  The implementation plan waits for the "Search the Web" wiring (a throwaway
+  agent in Agentforce Builder).
+  New finding for Stage 2: the org has two Account pages that aren't in the
+  repo and aren't assigned anywhere (`Account_Record_Page1`,
+  `Account_Record_Page2`); company Accounts open with the default page.
