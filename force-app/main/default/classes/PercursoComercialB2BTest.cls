@@ -23,6 +23,10 @@ private with sharing class PercursoComercialB2BTest {
         ];
     }
 
+    private static Id tipoDeLeadDeEmpresa() {
+        return [SELECT Id FROM RecordType WHERE SobjectType = 'Lead' AND DeveloperName = 'Empresa_B2B' LIMIT 1].Id;
+    }
+
     /** Uma empresa cliente com NIF e morada de facturacao, que o CPCV exige. A conta de stock nao serve. */
     private static Account contaDeEmpresa() {
         Account conta = [
@@ -249,22 +253,40 @@ private with sharing class PercursoComercialB2BTest {
         }
     }
 
+    @IsTest
+    static void naoGravaLeadDeEmpresaSemEmpresa() {
+        System.runAs(comercialB2B()) {
+            Lead semEmpresa = new Lead(
+                RecordTypeId = tipoDeLeadDeEmpresa(),
+                LastName = 'Teste',
+                FirstName = 'Sem Empresa',
+                LeadSource = 'Partner Referral'
+            );
+            // Sem isto, um aviso de duplicado podia recusar a lead e o teste
+            // passava pela razao errada. Assim so a regra da empresa pode falhar.
+            Database.DMLOptions semDuplicados = new Database.DMLOptions();
+            semDuplicados.DuplicateRuleHeader.AllowSave = true;
+            semDuplicados.OptAllOrNone = false;
+
+            Database.SaveResult gravou = Database.insert(semEmpresa, semDuplicados);
+
+            System.assert(!gravou.isSuccess(), 'Uma lead de empresa sem empresa converte-se num particular');
+            System.assert(
+                gravou.getErrors()[0].getMessage().startsWith('Indique o nome da empresa'),
+                'Tem de ser a regra da empresa a recusar: ' + gravou.getErrors()
+            );
+        }
+    }
+
     /** A lead de empresa, convertida para uma conta que ja existe. */
     private static Id converterUmaLead(Account conta, String nomeDoNegocio) {
-        Id tipoEmpresa = [
-            SELECT Id
-            FROM RecordType
-            WHERE SobjectType = 'Lead' AND DeveloperName = 'Empresa_B2B'
-            LIMIT 1
-        ]
-        .Id;
         Lead lead = new Lead(
-            RecordTypeId = tipoEmpresa,
+            RecordTypeId = tipoDeLeadDeEmpresa(),
             LastName = 'Teste',
             FirstName = 'Permissoes',
             Company = conta.Name,
             Email = 'teste.permissoes.' + Math.abs(Crypto.getRandomInteger()) + '@exemplo-lobauto.pt',
-            LeadSource = 'Web'
+            LeadSource = 'Partner Referral'
         );
         // A regra de duplicados avisa que a empresa ja existe, e bem. O comercial
         // carregaria em gravar mesmo assim; aqui faz-se o equivalente.
