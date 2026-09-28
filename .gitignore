@@ -8,6 +8,11 @@
 .localdevserver/
 deploy-options.json
 
+# Agentforce: written by `sf agent publish` from aiAuthoringBundles/, which is the
+# source. They carry Ids of this org and are rebuilt on every publish.
+force-app/main/default/bots/
+force-app/main/default/genAiPlannerBundles/
+
 # LWC VSCode autocomplete
 **/lwc/jsconfig.json
 

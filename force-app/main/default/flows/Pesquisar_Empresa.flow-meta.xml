@@ -10,7 +10,7 @@
         <actionName>Pesquisador_de_Empresas</actionName>
         <actionType>generateAiAgentResponse</actionType>
         <connector>
-            <targetReference>Resultado</targetReference>
+            <targetReference>Ler_Resposta</targetReference>
         </connector>
         <faultConnector>
             <targetReference>Erro</targetReference>
@@ -20,6 +20,29 @@
             <name>userMessage</name>
             <value>
                 <elementReference>MensagemParaOAgente</elementReference>
+            </value>
+        </inputParameters>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <description>A resposta do agente vem embrulhada em JSON; o ecra de resultado so mostra o texto.</description>
+        <name>Ler_Resposta</name>
+        <label>Ler a resposta do agente</label>
+        <locationX>176</locationX>
+        <locationY>404</locationY>
+        <actionName>TextoDaRespostaDoAgente</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Resultado</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Erro</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>resposta</name>
+            <value>
+                <elementReference>Pesquisar.agentResponse</elementReference>
             </value>
         </inputParameters>
         <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -161,7 +184,7 @@
         <fields>
             <name>TextoDaPesquisa</name>
             <defaultValue>
-                <elementReference>Pesquisar.agentResponse</elementReference>
+                <elementReference>Ler_Resposta.texto</elementReference>
             </defaultValue>
             <fieldText>Pesquisa da Empresa</fieldText>
             <fieldType>LargeTextArea</fieldType>

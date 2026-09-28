@@ -12,6 +12,10 @@
         <apexClass>ConsultarCatalogoDeFrota</apexClass>
         <enabled>true</enabled>
     </classAccesses>
+    <classAccesses>
+        <apexClass>TextoDaRespostaDoAgente</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <description>Acesso a Contratos de Servico, Linhas de Contrato e Entitlements, mais os tipos de registo empresariais. So para comerciais de frota - e a ausencia deste conjunto que impede o comercial B2C de ver frotas.</description>
     <fieldPermissions>
         <editable>false</editable>
