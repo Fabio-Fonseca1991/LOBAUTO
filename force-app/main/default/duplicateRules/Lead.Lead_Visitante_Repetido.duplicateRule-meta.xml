@@ -1,14 +1,16 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <DuplicateRule xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <actionOnInsert>Allow</actionOnInsert>
     <actionOnUpdate>Allow</actionOnUpdate>
-    <alertText>Ja existe uma lead com este telefone e apelido. Confirme se e a mesma pessoa antes de criar outra.</alertText>
-    <description>Relaciona leads da mesma pessoa pelo telefone e apelido. Serve as visitas ao stand, onde o email raramente e recolhido e a regra padrao nao apanha.</description>
-    <duplicateRuleFilter xsi:nil="true"/>
+    <alertText
+    >Já existe uma lead com este telefone e apelido. Confirme se é a mesma pessoa antes de criar outra.</alertText>
+    <description
+    >Relaciona leads da mesma pessoa pelo telefone e apelido. Serve as visitas ao stand, onde o email raramente e recolhido e a regra padrao nao apanha.</description>
+    <duplicateRuleFilter xsi:nil="true" />
     <duplicateRuleMatchRules>
         <matchRuleSObjectType>Lead</matchRuleSObjectType>
         <matchingRule>Lead_Telefone_e_Apelido</matchingRule>
-        <objectMapping xsi:nil="true"/>
+        <objectMapping xsi:nil="true" />
     </duplicateRuleMatchRules>
     <isActive>true</isActive>
     <masterLabel>Lead - Visitante Repetido</masterLabel>

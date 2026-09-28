@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <sorted>false</sorted>
     <standardValue>
         <fullName>Mr.</fullName>
         <default>false</default>
-        <label>Mr.</label>
+        <label>Sr.</label>
     </standardValue>
     <standardValue>
         <fullName>Ms.</fullName>
         <default>false</default>
-        <label>Ms.</label>
+        <label>Sra.</label>
     </standardValue>
     <standardValue>
         <fullName>Mrs.</fullName>
