@@ -278,6 +278,14 @@ private with sharing class PercursoComercialB2BTest {
         }
     }
 
+    @IsTest
+    static void veORelatorioDeLeadsDeFrota() {
+        System.runAs(comercialB2B()) {
+            Integer relatorios = [SELECT COUNT() FROM Report WHERE DeveloperName = 'Leads_de_Frota_por_Estado'];
+            System.assertEquals(1, relatorios, 'O comercial B2B tem de conseguir abrir o relatorio das leads de frota');
+        }
+    }
+
     /** A lead de empresa, convertida para uma conta que ja existe. */
     private static Id converterUmaLead(Account conta, String nomeDoNegocio) {
         Lead lead = new Lead(
