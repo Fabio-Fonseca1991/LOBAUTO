@@ -125,6 +125,12 @@ Applied to every object the stage touches:
   `docs/superpowers/specs/2026-09-28-b2b-lead-ai-research-and-suggestions-design.md`.
   The "Search the Web" wiring comes from Salesforce's public Agent Script
   examples, so no test agent is created in the org.
+  Built 2026-09-28 (`81ee767`..): both agents (drafts, tested in live preview),
+  the four fields and the conversion copy, the catalogue action, the pages,
+  the old field deleted, Ricardo's AI access reduced to `CopilotSalesforceUser`.
+  Tests 40/40. Waiting on publishing and activating the two agents, which the
+  screen flows, the two buttons and the agent access depend on (committed in
+  `37ae576`, not deployed yet).
   New finding for Stage 2: the org has two Account pages that aren't in the
   repo and aren't assigned anywhere (`Account_Record_Page1`,
   `Account_Record_Page2`); company Accounts open with the default page.

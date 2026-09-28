@@ -101,8 +101,9 @@ plain-text field.
   Agent Script examples wire it (`forcedotcom/sf-skills`):
   `source: "EmployeeCopilot__WebSearch"`,
   `target: "standardInvocableAction://webSearchStream"`. The agent writes the
-  search query (`searchQuery`) from the flow's message, and its "Fontes"
-  section lists the action's citation sources.
+  search query (`searchQuery`) from the flow's message. Its "Fontes" section
+  names each source ("Site oficial da empresa", "Wikipédia"...) without links:
+  Agentforce masks any link the model writes in its answer (`URL_Redacted`).
 - **Message from the flow:** company data only: name, website, industry and
   city. The contact person's name, e-mail and phone are never sent.
 - **Rules:** European Portuguese. Use only facts found on the web, never
@@ -110,8 +111,9 @@ plain-text field.
   name, pick the one matching the website or city; if none matches, say so and
   list them instead of guessing.
 - **Answer:** fixed sections: Resumo · Setor e atividade · Dimensão ·
-  Localizações · Indícios de frota/viaturas · Notícias recentes · Fontes
-  (links). Short enough to read in a minute.
+  Localizações · Indícios de frota/viaturas · Notícias recentes · Fontes.
+  Short enough to read in a minute. When the company isn't found, the whole
+  answer is one sentence saying so.
 
 ### Consultor de Frota (`Consultor_de_Frota`)
 
@@ -138,7 +140,10 @@ One Apex class with one `@InvocableMethod` (label "Consultar Catálogo de
 Frota"). It is `with sharing` and queries `WITH USER_MODE`, like
 `LobautoModelStockController`.
 
-- **Input:** none.
+- **Input:** `gama`, optional: "Mercedes-Benz Cars", "Vans" or "Trucks" to see
+  only that range; empty for the whole catalogue (a mixed fleet). Agentforce
+  requires every action to have at least one input. Maintenance plans always
+  come back.
 - **Output:** `catalogo`, a text with one line per active entry of "Pricebook
   B2B Grandes Frotas":
     - **vehicles** (range from `Product2.Family`): range, model, fleet price and
