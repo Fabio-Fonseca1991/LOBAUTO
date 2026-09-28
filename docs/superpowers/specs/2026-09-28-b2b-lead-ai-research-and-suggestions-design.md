@@ -170,7 +170,10 @@ permission to run, and a permission set grants that one flow.
    research already exists, that saving will replace it. The industry is sent
    too but not shown, because the flow would show its internal English value
    (for example "Transportation") instead of the Portuguese label.
-3. Calls the agent through the flow's AI Agent action (`generateAiAgentResponse`).
+3. Calls the agent through the flow's AI Agent action (`generateAiAgentResponse`),
+   then takes the text out of its answer, which the action returns wrapped in
+   JSON (`{"type":"Text","value":...}`), with the Apex action
+   `TextoDaRespostaDoAgente`.
 4. **Result screen:** an editable box filled with the agent's answer.
    **Guardar** saves; closing the window discards it.
 5. **Error screen:** if the agent or the save fails, time-outs included, it

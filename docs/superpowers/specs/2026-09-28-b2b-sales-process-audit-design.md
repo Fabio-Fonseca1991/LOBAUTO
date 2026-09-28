@@ -128,9 +128,13 @@ Applied to every object the stage touches:
   Built 2026-09-28 (`81ee767`..): both agents (drafts, tested in live preview),
   the four fields and the conversion copy, the catalogue action, the pages,
   the old field deleted, Ricardo's AI access reduced to `CopilotSalesforceUser`.
-  Tests 40/40. Waiting on publishing and activating the two agents, which the
-  screen flows, the two buttons and the agent access depend on (committed in
-  `37ae576`, not deployed yet).
+  Both agents published and active (v1); flows, buttons and agent access
+  deployed. The flow's AI Agent action returns the answer wrapped in JSON
+  (`{"type":"Text","value":...}`), so `TextoDaRespostaDoAgente` takes out the
+  text for the result screen. Tests 44/44. A flow button that requires its own
+  permission is hidden from users without it, the admin included (the B2C
+  "Marcar test drive" behaves the same), so the buttons are checked as Ricardo.
+  Pending: the user's check as Ricardo (Login As).
   New finding for Stage 2: the org has two Account pages that aren't in the
   repo and aren't assigned anywhere (`Account_Record_Page1`,
   `Account_Record_Page2`); company Accounts open with the default page.
