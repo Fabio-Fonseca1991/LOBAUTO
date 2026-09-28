@@ -53,14 +53,21 @@ Changes to what exists:
 - `Credito automovel` and `Leasing pessoal` (private-customer products) are hidden from the Frota B2B record type.
 - The bank approval is a checkbox the salesperson ticks when uploading the letter, not an automatic file check, to stay junior-explainable.
 
-## Step 0 — Make the repo match the org
+## Step 0 — Make the repo match the org (per stage)
 
-Before any stage, retrieve from `LobautoOrg` the current metadata for Lead,
-Opportunity, Account, Contact, Quote, Contract, ServiceContract and Asset
-(objects, list views, layouts, compact layouts, record pages, paths, quick
-actions, flows, validation rules, the B2B profile and permission sets, reports
-and dashboards). Commit that snapshot on its own so later diffs show only
-audit changes.
+The first comparison (2026-09-28) showed drift in **both** directions: the org
+has changes the repo lacks (a Work Orders tab on the LOBAUTO app, sample
+fields on standard layouts) and the repo has changes never deployed (the
+Opportunity Path using `FaltaParaCPCV__c`, cleaned standard Account/Contact/Case
+layouts). A single "retrieve everything" would overwrite the repo-only work, so
+Step 0 runs at the start of each stage instead:
+
+1. Retrieve that stage's metadata from `LobautoOrg` into a scratch folder (not
+   the repo) and compare it with the repo, ignoring element order.
+2. Files where the org is ahead and that the stage will edit: retrieve them into
+   the repo and commit that sync on its own before editing.
+3. Files where the repo is ahead: record them as findings for the stage that
+   owns them; they are deployed only after that stage's review.
 
 ## Per-stage checklist
 
@@ -82,8 +89,10 @@ Applied to every object the stage touches:
 ## Stage workflow
 
 1. **Review** — read the org metadata for the stage, walk the checklist.
-2. **Findings** — list every finding (what, where, why it matters, proposed fix).
-3. **Approval** — the user decides which findings to fix.
+2. **Findings** — list every finding (what, where, why it matters, proposed fix)
+   in that stage's plan under `docs/superpowers/plans/`, with the proposed
+   changes already dry-run against the org.
+3. **Approval** — the user decides which findings to fix by reviewing that plan.
 4. **Fix** — change the metadata in the repo, following the project rules
    (CamelCase field API names, access via permission sets only, junior-explainable
    code, prettier/eslint clean).
