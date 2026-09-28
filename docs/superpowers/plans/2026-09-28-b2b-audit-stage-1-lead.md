@@ -10,36 +10,36 @@
 
 **Spec:** `docs/superpowers/specs/2026-09-28-b2b-sales-process-audit-design.md`
 
-## Decisions needed before execution
+## Decisions (taken by the user on 2026-09-28)
 
-The plan below assumes the recommended option for each. If you choose otherwise, the plan is revised before anything is deployed.
-
-| #   | Decision                                                                               | Recommended                                                      | Why                                                                                                                                                                                                                                                                                            |
-| --- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| D1  | `InformacoesGeradIA__c` ("Informações Gerada IA", HTML field on Lead): delete or keep? | **Delete**                                                       | No flow, Apex class or prompt template writes to it; no permission set grants it, so salespeople never see it; the API name has a typo.                                                                                                                                                        |
-| D2  | Take "Análise de Necessidades" and "Proposta Enviada" out of the B2B Lead statuses?    | **Yes** → Novo → Contactado → Qualificado → Convertido / Perdido | The needs analysis and the proposal now live on the Opportunity (stages _Needs Analysis_ and _Proposal/Price Quote_, where the Quote and its PDF are). No B2B lead has ever used either status. Today the Path would also show them out of order (Qualificado before Análise de Necessidades). |
+| #   | Decision                                                                                       | Taken                                                                                                                                                                                                                                                                                                                                    |
+| --- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D1  | `InformacoesGeradIA__c` ("Informações Gerada IA", HTML field on Lead, 0 of 19 leads have text) | **Keep it, and make it work.** The user wants an AI agent that researches the company, plus a "Sugestões" button where a second agent suggests the best fleet for the client, with the suggestion editable and savable. That is a new feature with its own design (separate sub-project). Stage 1 leaves this field exactly where it is. |
+| D2  | Take "Análise de Necessidades" and "Proposta Enviada" out of the B2B Lead statuses?            | **Yes** → Novo → Contactado → Qualificado → Convertido / Perdido. The needs analysis and the proposal live on the Opportunity (stages _Needs Analysis_ and _Proposal/Price Quote_, where the Quote and its PDF are). No B2B lead has ever used either status.                                                                            |
 
 ## Findings
 
-| #   | Finding                                                                                                                                                                                                                             | Evidence                                                            | Fix         |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------- |
-| F1  | A B2B lead can be saved without a company name outside the record page (import, API, flows). With Person Accounts on, such a lead converts into a **private customer**. The page and layout already require Company.                | `Company` has no data-level rule; 0 bad records today.              | Task 2      |
-| F2  | B2B statuses include the proposal and needs analysis steps that now belong to the Opportunity, and they appear in the wrong order.                                                                                                  | `Leads_Frotas` business process; value set order.                   | Task 3 (D2) |
-| F3  | There is **no Path** for B2B leads: the page shows the Path bar but no key fields and no guidance.                                                                                                                                  | Only `Lead_Particular_B2C_Path` exists.                             | Task 3      |
-| F4  | The B2B record page is called `Lead_Record_Page1` / "Lead Record Page". It is missing **Title** (Cargo) and **Description**, and shows the orphan AI field.                                                                         | `flexipages/Lead_Record_Page1`.                                     | Task 4      |
-| F5  | The B2B layout has **no related lists** (so the Related tab is empty, with no Files) and no curated actions, so it inherits Salesforce's generic set (New Case, Poll, Question…).                                                   | `layouts/Lead-Lead Empresa B2B`.                                    | Task 4      |
-| F6  | The highlights panel shows Rating but not **Phone** or **Email**.                                                                                                                                                                   | Compact layout `Empresa_B2B`.                                       | Task 4      |
-| F7  | List views are Salesforce leftovers: "View - Custom 1/2", "My Unread Leads", "Today's Leads", "All Open Leads" (English, default columns, including "State"). There's **no B2B view** at all.                                       | `objects/Lead/listViews`.                                           | Tasks 5, 8  |
-| F8  | Picklists the B2B lead shows are in English: Lead Source (Phone Inquiry…), Rating (Hot/Warm/Cold), Industry (32 values), Salutation (Mr./Mrs./Mx.).                                                                                 | Standard value sets.                                                | Task 6      |
-| F9  | Duplicate-rule messages: the standard one is in English ("Use one of these records?"), and the other is written without accents.                                                                                                    | `duplicateRules/Lead.*`.                                            | Task 6      |
-| F10 | There's no report on B2B leads at all.                                                                                                                                                                                              | Only a PRM sample report exists.                                    | Task 7      |
-| F11 | Developer Edition sample fields on Lead (`CurrentGenerators__c`, `NumberofLocations__c`, `Primary__c`, `ProductInterest__c`, `SICCode__c`), an inactive sample assignment rule ("Standard", US countries), and the orphan AI field. | 0 records use them. Deleting the 5 fields was dry-run successfully. | Task 8 (D1) |
-| F12 | The org is ahead of the repo in two files this stage edits: the LOBAUTO app has a **Work Orders tab** and the B2B layout has the AI field. Deploying the repo versions would silently undo that.                                    | Order-insensitive org↔repo comparison.                              | Task 1      |
-| F13 | The test helper creates B2B leads with `LeadSource = 'Web'`, the marker of the public B2C web form.                                                                                                                                 | `PercursoComercialB2BTest.converterUmaLead`.                        | Task 2      |
+| #   | Finding                                                                                                                                                                                                              | Evidence                                                            | Fix         |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------- |
+| F1  | A B2B lead can be saved without a company name outside the record page (import, API, flows). With Person Accounts on, such a lead converts into a **private customer**. The page and layout already require Company. | `Company` has no data-level rule; 0 bad records today.              | Task 2      |
+| F2  | B2B statuses include the proposal and needs analysis steps that now belong to the Opportunity, and they appear in the wrong order.                                                                                   | `Leads_Frotas` business process; value set order.                   | Task 3 (D2) |
+| F3  | There is **no Path** for B2B leads: the page shows the Path bar but no key fields and no guidance.                                                                                                                   | Only `Lead_Particular_B2C_Path` exists.                             | Task 3      |
+| F4  | The B2B record page is called `Lead_Record_Page1` / "Lead Record Page". It is missing **Title** (Cargo) and **Description**.                                                                                         | `flexipages/Lead_Record_Page1`.                                     | Task 4      |
+| F5  | The B2B layout has **no related lists** (so the Related tab is empty, with no Files) and no curated actions, so it inherits Salesforce's generic set (New Case, Poll, Question…).                                    | `layouts/Lead-Lead Empresa B2B`.                                    | Task 4      |
+| F6  | The highlights panel shows Rating but not **Phone** or **Email**.                                                                                                                                                    | Compact layout `Empresa_B2B`.                                       | Task 4      |
+| F7  | List views are Salesforce leftovers: "View - Custom 1/2", "My Unread Leads", "Today's Leads", "All Open Leads" (English, default columns, including "State"). There's **no B2B view** at all.                        | `objects/Lead/listViews`.                                           | Tasks 5, 8  |
+| F8  | Picklists the B2B lead shows are in English: Lead Source (Phone Inquiry…), Rating (Hot/Warm/Cold), Industry (32 values), Salutation (Mr./Mrs./Mx.).                                                                  | Standard value sets.                                                | Task 6      |
+| F9  | Duplicate-rule messages: the standard one is in English ("Use one of these records?"), and the other is written without accents.                                                                                     | `duplicateRules/Lead.*`.                                            | Task 6      |
+| F10 | There's no report on B2B leads at all.                                                                                                                                                                               | Only a PRM sample report exists.                                    | Task 7      |
+| F11 | Developer Edition sample fields on Lead (`CurrentGenerators__c`, `NumberofLocations__c`, `Primary__c`, `ProductInterest__c`, `SICCode__c`) and an inactive sample assignment rule ("Standard", US countries).        | 0 records use them. Deleting the 5 fields was dry-run successfully. | Task 8      |
+| F12 | The org is ahead of the repo in two files this stage edits: the LOBAUTO app has a **Work Orders tab** and the B2B layout has the AI field. Deploying the repo versions would silently undo that.                     | Order-insensitive org↔repo comparison.                              | Task 1      |
+| F13 | The test helper creates B2B leads with `LeadSource = 'Web'`, the marker of the public B2C web form.                                                                                                                  | `PercursoComercialB2BTest.converterUmaLead`.                        | Task 2      |
 
 Checked and found clean: access (Lead create/read/edit and Convert through `Vendas_Base`, the B2B record type and fleet fields through `Gestao_de_Frotas_B2B`, nothing on the profile); the sharing rule (B2B leads → `Standard_B2B_User`, Edit); the assignment rule (B2B → Ricardo Fonseca, B2C → Flávia Barros, the rest → queue); the queue; `Marcar_Leads_da_Web_como_B2C` (only acts when the record type is empty); no flow or code compares the labels that are being translated.
 
 ## Parked findings (other stages or B2C)
+
+- **AI sub-project (D1):** company research plus fleet suggestions on the B2B lead, using `InformacoesGeradIA__c` or a replacement field. No B2B permission set grants that field today, so salespeople can't see it yet. The org has Prompt Builder and Agent Builder permissions and no custom prompt templates or agents.
 
 - **B2C:** the B2C Lead layout also has no related lists. The B2C record type offers Mercedes-Benz Trucks/Vans in `InteresseComercial__c`, although B2C sells cars only. It still offers the "Mrs."/"Mx." salutations. Lead `ModalidadeDeFinanciamento__c` has an inactive, corrupted value `Cr�dito` in the org (delete it in Setup). The B2C page's API name is `Lead_Record_Page`.
 - **Stage 2:** the Lead conversion field mapping can't be retrieved as metadata, so check it in the org. Developer Edition sample fields exist on Account (`Active__c`, `CustomerPriority__c`, `NumberofLocations__c`, `SLA*`, `UpsellOpportunity__c`) and Contact (`Languages__c`, `Level__c`). The repo's standard Account/Contact/Case layouts already drop them, but that change was never deployed.
@@ -384,11 +384,19 @@ Right after the `Record.Name` item (`<identifier>RecordNameField</identifier>` �
         </itemInstances>
 ```
 
-```diff
--                <fieldItem>Record.InformacoesGeradIA__c</fieldItem>
--                <identifier>RecordInformacoesGeradIA__cField</identifier>
-+                <fieldItem>Record.Description</fieldItem>
-+                <identifier>RecordDescriptionField</identifier>
+Right after the `Record.Rating` item (`<identifier>RecordRatingField</identifier>` … `</itemInstances>`), insert the description. The AI field below it stays where it is (D1):
+
+```xml
+<itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Description</fieldItem>
+                <identifier>RecordDescriptionField</identifier>
+            </fieldInstance>
+        </itemInstances>
 ```
 
 ```diff
@@ -413,16 +421,7 @@ grep -c "standard-WorkOrder" force-app/main/default/applications/LOBAUTO.app-met
 
 - [ ] **Step 3: B2B layout: curated actions and the Files related list**
 
-In `Lead-Lead Empresa B2B.layout-meta.xml`, delete the `InformacoesGeradIA__c` `layoutItems` block that Task 1 brought in:
-
-```diff
--            <layoutItems>
--                <behavior>Edit</behavior>
--                <field>InformacoesGeradIA__c</field>
--            </layoutItems>
-```
-
-Insert, immediately before `<runAssignmentRulesDefault>`:
+In `Lead-Lead Empresa B2B.layout-meta.xml`, leave the `InformacoesGeradIA__c` item that Task 1 brought in (D1: the AI sub-project decides where it goes). Insert, immediately before `<runAssignmentRulesDefault>`:
 
 ```xml
     <platformActionList>
@@ -882,38 +881,14 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 **Files:**
 
-- Modify: `force-app/main/default/flexipages/Lead_Record_Page.flexipage-meta.xml` (B2C page: drop the AI field)
-- Modify: `force-app/main/default/layouts/Lead-Lead Particular B2C.layout-meta.xml` (drop the AI field)
 - Modify: `force-app/main/default/objects/Lead/recordTypes/Empresa_B2B.recordType-meta.xml` and `Particular_B2C.recordType-meta.xml` (drop the sample picklists)
-- Delete: `force-app/main/default/objects/Lead/fields/{CurrentGenerators__c,NumberofLocations__c,Primary__c,ProductInterest__c,SICCode__c,InformacoesGeradIA__c}.field-meta.xml`
+- Delete: `force-app/main/default/objects/Lead/fields/{CurrentGenerators__c,NumberofLocations__c,Primary__c,ProductInterest__c,SICCode__c}.field-meta.xml`
 - Delete: `force-app/main/default/objects/Lead/listViews/{ViewCustom1,ViewCustom2,TodaysLeads,MyUnreadLeads}.listView-meta.xml`
 - Delete: `force-app/main/default/flexipages/Lead_Record_Page1.flexipage-meta.xml`
 
+`InformacoesGeradIA__c` is **not** deleted (D1).
+
 - [ ] **Step 1: Remove the references first**
-
-In `Lead_Record_Page.flexipage-meta.xml`, delete this whole item (in facet `Facet-67ddd0eb-…`):
-
-```xml
-<itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.InformacoesGeradIA__c</fieldItem>
-                <identifier>RecordInformacoesGeradIA_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-```
-
-In `Lead-Lead Particular B2C.layout-meta.xml`, delete:
-
-```xml
-<layoutItems>
-                <behavior>Edit</behavior>
-                <field>InformacoesGeradIA__c</field>
-            </layoutItems>
-```
 
 In both Lead record type files, delete the whole `<picklistValues>` block for `<picklist>Primary__c</picklist>` and the one for `<picklist>ProductInterest__c</picklist>`.
 
@@ -921,11 +896,11 @@ Then delete the repo files listed under **Delete** above:
 
 ```bash
 cd force-app/main/default
-git rm objects/Lead/fields/CurrentGenerators__c.field-meta.xml objects/Lead/fields/NumberofLocations__c.field-meta.xml objects/Lead/fields/Primary__c.field-meta.xml objects/Lead/fields/ProductInterest__c.field-meta.xml objects/Lead/fields/SICCode__c.field-meta.xml objects/Lead/fields/InformacoesGeradIA__c.field-meta.xml
+git rm objects/Lead/fields/CurrentGenerators__c.field-meta.xml objects/Lead/fields/NumberofLocations__c.field-meta.xml objects/Lead/fields/Primary__c.field-meta.xml objects/Lead/fields/ProductInterest__c.field-meta.xml objects/Lead/fields/SICCode__c.field-meta.xml
 git rm objects/Lead/listViews/ViewCustom1.listView-meta.xml objects/Lead/listViews/ViewCustom2.listView-meta.xml objects/Lead/listViews/TodaysLeads.listView-meta.xml objects/Lead/listViews/MyUnreadLeads.listView-meta.xml
 git rm flexipages/Lead_Record_Page1.flexipage-meta.xml
 cd -
-grep -rl "InformacoesGeradIA\|CurrentGenerators__c\|Lead_Record_Page1\|ProductInterest__c\|SICCode__c" force-app/main/default | grep -v "objects/Account\|objects/Opportunity"   # expect nothing
+grep -rl "CurrentGenerators__c\|Lead_Record_Page1\|ProductInterest__c\|SICCode__c" force-app/main/default | grep -v "objects/Account\|objects/Opportunity"   # expect nothing
 ```
 
 - [ ] **Step 2: Write the deletion manifest (outside the repo)**
@@ -943,7 +918,6 @@ Write `"$SCRATCH/destructiveChangesPost.xml"`:
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <types>
         <members>Lead.CurrentGenerators__c</members>
-        <members>Lead.InformacoesGeradIA__c</members>
         <members>Lead.NumberofLocations__c</members>
         <members>Lead.Primary__c</members>
         <members>Lead.ProductInterest__c</members>
@@ -972,7 +946,7 @@ Write `"$SCRATCH/destructiveChangesPost.xml"`:
 Also generate a manifest for the files that change:
 
 ```bash
-sf project generate manifest --source-dir force-app/main/default/flexipages/Lead_Record_Page.flexipage-meta.xml --source-dir "force-app/main/default/layouts/Lead-Lead Particular B2C.layout-meta.xml" --source-dir force-app/main/default/objects/Lead/recordTypes --output-dir "$SCRATCH" --name package
+sf project generate manifest --source-dir force-app/main/default/objects/Lead/recordTypes --output-dir "$SCRATCH" --name package
 ```
 
 - [ ] **Step 3: Dry run**
@@ -990,13 +964,13 @@ Same command without `--dry-run`.
 - [ ] **Step 5: Verify everything is gone and nothing else moved**
 
 ```bash
-sf sobject describe -s Lead -o LobautoOrg --json | python -c "import json,sys; f={x['name'] for x in json.load(sys.stdin)['result']['fields']}; print([n for n in ['CurrentGenerators__c','NumberofLocations__c','Primary__c','ProductInterest__c','SICCode__c','InformacoesGeradIA__c'] if n in f])"
+sf sobject describe -s Lead -o LobautoOrg --json | python -c "import json,sys; f={x['name'] for x in json.load(sys.stdin)['result']['fields']}; print([n for n in ['CurrentGenerators__c','NumberofLocations__c','Primary__c','ProductInterest__c','SICCode__c'] if n in f], 'InformacoesGeradIA__c kept:', 'InformacoesGeradIA__c' in f)"
 sf data query -q "SELECT DeveloperName FROM ListView WHERE SobjectType = 'Lead' ORDER BY DeveloperName" -o LobautoOrg
 sf data query --use-tooling-api -q "SELECT DeveloperName FROM FlexiPage WHERE EntityDefinitionId = 'Lead'" -o LobautoOrg
 sf data query -q "SELECT Name, Active FROM AssignmentRule WHERE SobjectType = 'Lead'" -o LobautoOrg
 ```
 
-Expected: `[]`; list views exactly `AllOpenLeads, As_Minhas_Leads_Abertas, Leads_Sem_Atribuicao_Lead, Leads_de_Frota_Abertas, Leads_de_Frota_por_Contactar`; pages `Lead_Empresa_B2B, Lead_Record_Page`; assignment rules only `Encaminhamento_de_Leads` (active).
+Expected: `[] InformacoesGeradIA__c kept: True`; list views exactly `AllOpenLeads, As_Minhas_Leads_Abertas, Leads_Sem_Atribuicao_Lead, Leads_de_Frota_Abertas, Leads_de_Frota_por_Contactar`; pages `Lead_Empresa_B2B, Lead_Record_Page`; assignment rules only `Encaminhamento_de_Leads` (active).
 
 - [ ] **Step 6: Commit**
 
