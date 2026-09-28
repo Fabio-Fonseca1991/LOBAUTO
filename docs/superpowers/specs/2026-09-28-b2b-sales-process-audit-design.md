@@ -17,15 +17,41 @@ The B2B journey, one stage at a time, in this order:
 1. **Lead Empresa B2B** — entry, fields, layout, status (`Leads_Frotas`), Path
 2. **Lead conversion** — Account, Contact, Opportunity; `Herdar_Dados_da_Lead_Convertida`
 3. **Early Opportunity stages** — up to qualification (`Frota_B2B` business process)
-4. **Proposal** — Quote, discount approval, quote PDF
-5. **Negotiation and CPCV**
-6. **Closed Won** — Contract (leasing), ServiceContract (maintenance), vehicle delivery
+4. **Proposal** — Quote, discount approval, quote PDF, bank financing (see below)
+5. **Negotiation and CPCV** — financing must be approved before CPCV
+6. **Closed Won** — Contract (leasing), ServiceContract (maintenance), vehicle delivery.
+   Check with the user whether a bank-financed deal needs a payment schedule on
+   Lobauto's Contract at all, since the bank pays Lobauto.
 7. **Closed Lost** — releasing vehicles, loss reason, competitor
 8. **Final cross-cutting pass** — access, reports, dashboard
 
 B2C is out of scope, except where a shared component (flow, rule, list view)
 serves both. A change to a shared component must not break B2C, and the B2C
 end-to-end test must still pass.
+
+## Bank financing (decided 2026-09-28)
+
+When a company does not pay cash, its bank approves the financing and pays
+Lobauto; the company stays the customer. Salesforce's Automotive Cloud models
+this with application forms and document checklists, but `LobautoOrg` has none
+of those objects and this is an academic project, so the step hangs on the
+standard Quote instead:
+
+| Step | Where                               | What happens                                                                                                      |
+| ---- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 1    | Opportunity, "Proposal/Price Quote" | Salesperson creates the Quote from the Opportunity and syncs it                                                   |
+| 2    | Quote → Approved                    | Internal discount approval, as today                                                                              |
+| 3    | Quote → Presented                   | The PDF with the products is generated and attached; the company takes it to the bank                             |
+| 4    | Quote, Files                        | The bank's approval documents are uploaded to the Quote                                                           |
+| 5    | Quote → Accepted                    | For a financed deal, requires the Quote checkbox "Aprovação do banco recebida"; not needed for "Pronto pagamento" |
+| 6    | Opportunity                         | When the Quote is Accepted, a flow ticks `FinanciamentoAprovado__c`; the deal can then go to CPCV                 |
+
+Changes to what exists:
+
+- The PDF moves from _Needs Review_ to **Presented**, so no unapproved discount reaches the customer.
+- `Financiamento_aprovado_no_fecho` moves from Closed Won to **CPCV**.
+- `Credito automovel` and `Leasing pessoal` (private-customer products) are hidden from the Frota B2B record type.
+- The bank approval is a checkbox the salesperson ticks when uploading the letter, not an automatic file check, to stay junior-explainable.
 
 ## Step 0 — Make the repo match the org
 
