@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description
+        >Pede a pesquisa ao agente Pesquisador de Empresas. So vao dados da empresa: o nome, o telefone e o e-mail da pessoa de contacto nunca saem daqui.</description>
+        <name>Pesquisar</name>
+        <label>Pesquisar a empresa na web</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <actionName>Pesquisador_de_Empresas</actionName>
+        <actionType>generateAiAgentResponse</actionType>
+        <connector>
+            <targetReference>Resultado</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Erro</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>userMessage</name>
+            <value>
+                <elementReference>MensagemParaOAgente</elementReference>
+            </value>
+        </inputParameters>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>67.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description
+    >Botao Pesquisar Empresa da lead de frota: o agente Pesquisador de Empresas pesquisa a empresa na web, o comercial le e corrige o texto, e so ao carregar em Guardar ele fica na Pesquisa da Empresa. Fechar a janela deita o texto fora.</description>
+    <environments>Default</environments>
+    <interviewLabel>Pesquisar Empresa {!$Flow.CurrentDateTime}</interviewLabel>
+    <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
+    <label>Pesquisar Empresa</label>
+    <processType>Flow</processType>
+    <recordLookups>
+        <name>Obter_Lead</name>
+        <label>Obter a lead</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Confirmar</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Erro</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Lead</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Company</queriedFields>
+        <queriedFields>Website</queriedFields>
+        <queriedFields>Industry</queriedFields>
+        <queriedFields>City</queriedFields>
+        <queriedFields>PesquisaDaEmpresa__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Guardar</name>
+        <label>Guardar a pesquisa na lead</label>
+        <locationX>176</locationX>
+        <locationY>566</locationY>
+        <faultConnector>
+            <targetReference>Erro</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>PesquisaDaEmpresa__c</field>
+            <value>
+                <elementReference>TextoDaPesquisa</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <screens>
+        <name>Confirmar</name>
+        <label>Pesquisar Empresa</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Pesquisar</targetReference>
+        </connector>
+        <fields>
+            <name>Texto_Do_Pedido</name>
+            <fieldText
+            >&lt;p&gt;O agente vai pesquisar na web:&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Empresa:&lt;/strong&gt; {!Obter_Lead.Company}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Website:&lt;/strong&gt; {!Obter_Lead.Website}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Cidade:&lt;/strong&gt; {!Obter_Lead.City}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;A pesquisa usa créditos do Agentforce e pode demorar até um minuto. Só vão dados da empresa, nunca os da pessoa de contacto.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Aviso_De_Substituicao</name>
+            <fieldText
+            >&lt;p&gt;&lt;strong&gt;Esta lead já tem uma pesquisa.&lt;/strong&gt; Se guardar a nova, a anterior é substituída.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Obter_Lead.PesquisaDaEmpresa__c</leftValueReference>
+                    <operator>IsNull</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <nextOrFinishButtonLabel>Pesquisar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Erro</name>
+        <label>Erro</label>
+        <locationX>440</locationX>
+        <locationY>458</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Texto_Do_Erro</name>
+            <fieldText
+            >&lt;p&gt;Não foi possível fazer a pesquisa. Nada foi guardado.&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Resultado</name>
+        <label>Pesquisa da Empresa</label>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Guardar</targetReference>
+        </connector>
+        <fields>
+            <name>Texto_Do_Resultado</name>
+            <fieldText
+            >&lt;p&gt;Leia e corrija o que for preciso. Só fica na lead se carregar em Guardar.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>TextoDaPesquisa</name>
+            <defaultValue>
+                <elementReference>Pesquisar.agentResponse</elementReference>
+            </defaultValue>
+            <fieldText>Pesquisa da Empresa</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <nextOrFinishButtonLabel>Guardar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Obter_Lead</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <description>A mensagem para o agente: so os dados da empresa.</description>
+        <name>MensagemParaOAgente</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text
+        >Pesquisa esta empresa para uma lead de frota. Empresa: {!Obter_Lead.Company}. Website: {!Obter_Lead.Website}. Setor: {!Obter_Lead.Industry}. Cidade: {!Obter_Lead.City}.</text>
+    </textTemplates>
+    <variables>
+        <description>O Id da lead. A accao rapida preenche-o sozinha.</description>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>
