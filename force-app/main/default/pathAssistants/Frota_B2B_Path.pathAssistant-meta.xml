@@ -9,8 +9,9 @@
         <fieldNames>ValorDoSinal__c</fieldNames>
         <fieldNames>DataPrevistaDeEntrega__c</fieldNames>
         <fieldNames>ContratoDeServico__c</fieldNames>
+        <fieldNames>EstadoDaAprovacao__c</fieldNames>
         <info
-        >&lt;p&gt;Ao passar para esta etapa o CPCV é gerado sozinho, em PDF, com a data de hoje, e fica nas Notas e Anexos do negócio. Antes de avançar tem de estar tudo preenchido: as viaturas concretas nas linhas, a data de entrega, o sinal, a modalidade de financiamento, e o NIF e a morada da empresa. É também aqui que se prepara o contrato de serviço que vai cobrir as viaturas, para que no fecho esteja pronto a activar.&lt;/p&gt;</info>
+        >&lt;p&gt;Ao passar para esta etapa o CPCV é gerado sozinho, em PDF, com a data de hoje, e fica nas Notas e Anexos do negócio. Antes de avançar tem de estar tudo preenchido: as viaturas concretas nas linhas, a data de entrega, o sinal, a modalidade de financiamento, o NIF e a morada da empresa e, num negócio financiado, o financiamento aprovado pelo banco. Para ganhar o negócio falta o contrato de serviço que vai cobrir as viaturas e, se o desconto passou os limites, a aprovação da direcção comercial.&lt;/p&gt;</info>
         <picklistValueName>CPCV</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
@@ -46,21 +47,22 @@
     </pathAssistantSteps>
     <pathAssistantSteps>
         <fieldNames>FaltaParaCPCV__c</fieldNames>
-        <fieldNames>ViaturasNoNegocio__c</fieldNames>
         <fieldNames>ModalidadeDeFinanciamento__c</fieldNames>
+        <fieldNames>FinanciamentoAprovado__c</fieldNames>
         <fieldNames>ValorDoSinal__c</fieldNames>
         <fieldNames>DataPrevistaDeEntrega__c</fieldNames>
         <info
-        >&lt;p&gt;&lt;b&gt;Para passar ao CPCV tem de estar tudo isto preenchido&lt;/b&gt; — o contrato é gerado sozinho ao entrar nessa etapa: (1) as viaturas concretas, escolhidas no campo Viatura de cada linha (o contador Viaturas no Negócio mostra quantas já estão); (2) o valor do negócio; (3) a modalidade de financiamento; (4) o valor do sinal; (5) a data de entrega da frota. E na empresa: o NIF e a morada de facturação. Negociar aqui o desconto de volume, o prazo e o valor residual; acima do desconto padrão exige aprovação da direcção comercial.&lt;/p&gt;</info>
+        >&lt;p&gt;&lt;b&gt;Para passar ao CPCV tem de estar tudo isto preenchido&lt;/b&gt; — o contrato é gerado sozinho ao entrar nessa etapa. O campo Falta para o CPCV diz o que ainda falta neste negócio: as viaturas concretas em cada linha, o valor do negócio, a modalidade de financiamento, o sinal, a data de entrega, e na empresa o NIF e a morada de facturação. Num negócio financiado, falta ainda a aprovação do banco: carregar os documentos do banco nos Ficheiros da cotação, marcar Aprovação do banco recebida e passar a cotação a Aceite. O negócio fica então com Financiamento Aprovado.&lt;/p&gt;</info>
         <picklistValueName>Negotiation/Review</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
         <fieldNames>Amount</fieldNames>
-        <fieldNames>Pricebook2Id</fieldNames>
+        <fieldNames>DescontoDeVolume__c</fieldNames>
+        <fieldNames>EstadoDaAprovacao__c</fieldNames>
         <fieldNames>PrazoContratoMeses__c</fieldNames>
         <fieldNames>ValorResidual__c</fieldNames>
         <info
-        >&lt;p&gt;Gerar a Quote com o catálogo Pricebook B2B Grandes Frotas. Associar o negócio à Frota e ligar cada linha à viatura concreta. Todas ficam RESERVADAS a partir desta etapa.&lt;/p&gt;</info>
+        >&lt;p&gt;Criar a cotação a partir do negócio, com o catálogo Pricebook B2B Grandes Frotas, e sincronizá-la. Ligar cada linha à viatura concreta: a partir desta etapa ficam RESERVADAS. Um desconto acima de 5% ou um negócio acima de 1,5 milhões vai sozinho para aprovação da direcção comercial, e enquanto a aprovação corre o negócio fica bloqueado. Com o desconto aprovado, passar a cotação a Apresentada: o PDF da proposta é gerado e anexado à cotação, para a empresa o levar ao banco.&lt;/p&gt;</info>
         <picklistValueName>Proposal/Price Quote</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>

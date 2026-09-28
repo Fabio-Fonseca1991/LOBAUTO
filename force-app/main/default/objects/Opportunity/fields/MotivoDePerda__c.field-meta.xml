@@ -15,7 +15,7 @@
             <value>
                 <fullName>Preco</fullName>
                 <default>false</default>
-                <label>Preco</label>
+                <label>Preço</label>
             </value>
             <value>
                 <fullName>Prazo de entrega</fullName>
@@ -25,7 +25,7 @@
             <value>
                 <fullName>Condicoes de financiamento</fullName>
                 <default>false</default>
-                <label>Condicoes de financiamento</label>
+                <label>Condições de financiamento</label>
             </value>
             <value>
                 <fullName>Escolheu concorrente</fullName>
@@ -35,7 +35,7 @@
             <value>
                 <fullName>Adiou a decisao</fullName>
                 <default>false</default>
-                <label>Adiou a decisao</label>
+                <label>Adiou a decisão</label>
             </value>
             <value>
                 <fullName>Sem resposta do cliente</fullName>
@@ -45,7 +45,7 @@
             <value>
                 <fullName>Viatura indisponivel</fullName>
                 <default>false</default>
-                <label>Viatura indisponivel</label>
+                <label>Viatura indisponível</label>
             </value>
         </valueSetDefinition>
     </valueSet>

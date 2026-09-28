@@ -860,7 +860,7 @@ private with sharing class PercursoComercialB2CTest {
                 mensagem = erro.getMessage();
             }
             System.assert(
-                mensagem.contains('Para gerar o CPCV'),
+                mensagem.contains('gerar o CPCV'),
                 'Uma venda sem viatura nao pode chegar ao CPCV. Erro: ' + mensagem
             );
         }

@@ -3,7 +3,7 @@
     <fullName>PoupancaEstimadaA48Meses__c</fullName>
     <description
     >Poupanca apurada no estudo de TCO. Nao e calculada pelo sistema porque entra com combustivel, manutencao e seguro, que o CRM nao tem: e o resultado do estudo que se apresenta ao cliente.</description>
-    <label>Poupanca Estimada a 48 Meses</label>
+    <label>Poupança Estimada a 48 Meses</label>
     <precision>18</precision>
     <required>false</required>
     <scale>2</scale>

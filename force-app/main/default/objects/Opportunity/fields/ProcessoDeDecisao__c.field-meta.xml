@@ -3,7 +3,7 @@
     <fullName>ProcessoDeDecisao__c</fullName>
     <description
     >Onde se decide de facto a compra. As pessoas concretas ficam nos Contact Roles do negocio; este campo guarda o nivel a que a decisao sobe, que e o que muda a estrategia da abordagem.</description>
-    <label>Processo de Decisao</label>
+    <label>Processo de Decisão</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
     <trackTrending>false</trackTrending>
@@ -20,12 +20,12 @@
             <value>
                 <fullName>Direccao Financeira aprova</fullName>
                 <default>false</default>
-                <label>Direccao Financeira aprova</label>
+                <label>Direcção Financeira aprova</label>
             </value>
             <value>
                 <fullName>Administracao aprova</fullName>
                 <default>false</default>
-                <label>Administracao aprova</label>
+                <label>Administração aprova</label>
             </value>
             <value>
                 <fullName>Concurso ou consulta formal</fullName>

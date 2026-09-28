@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+    >Pagina dos negocios de frota (B2B), usada pelo comercial B2B e pelo administrador na app LOBAUTO.</description>
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
                     <name>actionNames</name>
                     <valueList>
+                        <valueListItems>
+                            <value>Edit</value>
+                        </valueListItems>
                         <valueListItems>
                             <value>CustomButton.Opportunity.Gerar_CPCV</value>
                         </valueListItems>
@@ -19,85 +24,7 @@
                             <value>Global.NewEvent</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>Edit</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>FeedItem.ContentPost</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Global.NewContact</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Global.NewOpportunity</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Global.NewCase</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Global.NewLead</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Delete</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Clone</value>
-                        </valueListItems>
-                        <valueListItems>
                             <value>ChangeOwnerOne</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>ChangeRecordType</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Share</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>RecordShareHierarchy</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Submit</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>PrintableView</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>StartOutboundConversation</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>CreateSalesChannel</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>BookTestDrive</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>OpportunityMultiAddToCadence</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>AddToActionableList</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>AssignRecordLabel</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>SalesAIRelationshipGraph</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>CreateProposal</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>AutomatedDealTrackingReviewModal</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>GenerateInvoice</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>OmniChannelRouteWork</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>NewSampleManagement</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>AutoQuoteFlowLauncher</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -730,7 +657,7 @@
         <name>sidebar</name>
         <type>Region</type>
     </flexiPageRegions>
-    <masterLabel>Opportunity Record Page</masterLabel>
+    <masterLabel>Negócio Frota B2B</masterLabel>
     <parentFlexiPage>sfa__Opportunity_rec_L</parentFlexiPage>
     <sobjectType>Opportunity</sobjectType>
     <template>

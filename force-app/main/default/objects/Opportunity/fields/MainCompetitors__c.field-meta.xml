@@ -1,8 +1,11 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>MainCompetitors__c</fullName>
+    <description
+    >O concorrente que ficou com o negocio. E obrigatorio quando o motivo de perda e "Escolheu concorrente" (regra Concorrente obrigatorio na perda). Veio dos campos de exemplo da Salesforce, por isso o nome interno ficou em ingles.</description>
     <externalId>false</externalId>
-    <label>Main Competitor(s)</label>
+    <inlineHelpText>Marca ou empresa que ficou com o negócio.</inlineHelpText>
+    <label>Concorrente</label>
     <length>100</length>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
