@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>CzNdz0adhouRL8rCS+6yzCBIPwM02YU/YCPCmVcHDiE=_2</activeVersionIdentifier>
     <description
     >Gera o campo Pesquisa da Empresa da lead de frota: resume o que a pesquisa na web encontra sobre a empresa. O comercial revê o texto antes de o guardar.</description>
     <developerName>Pesquisar_Empresa_na_Web</developerName>
     <masterLabel>Pesquisar Empresa na Web</masterLabel>
+    <overridable>false</overridable>
     <relatedEntity>Lead</relatedEntity>
     <relatedField>Lead.PesquisaDaEmpresa__c</relatedField>
     <templateVersions>
@@ -23,15 +25,113 @@ Regras:
 - Sê breve: o comercial tem de conseguir ler tudo num minuto.
 
 Resultados da pesquisa na web:
-[INSERIR AQUI O RECURSO SEARCH THE WEB]</content>
+
+s{!$SalesforceDataAction:webSearchStream.webSearchSummary} s  
+</content>
+        <fileDroppingStrategy
+        >{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
         <inputs>
             <apiName>RelatedEntity</apiName>
             <definition>SOBJECT://Lead</definition>
             <referenceName>Input:Lead</referenceName>
             <required>true</required>
         </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
         <primaryModel>sfdc_ai__DefaultGPT4Omni</primaryModel>
-        <status>Draft</status>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://webSearchStream</definition>
+            <description
+            >Returns a webSearchSummary (a concise text summary of the top search findings) and citationSources (a list of sources used as references).</description>
+            <label>Search the Web</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>searchQuery</parameterName>
+                <valueExpression>{!$Input:Lead.Name}
+{!$Input:Lead.Company}</valueExpression>
+            </parameters>
+            <referenceName>SalesforceDataAction:webSearchStream</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>CzNdz0adhouRL8rCS+6yzCBIPwM02YU/YCPCmVcHDiE=_1</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content
+        >És um assistente comercial da Lobauto, concessionário Mercedes-Benz que vende frotas a empresas em Portugal. Escreve em português europeu um resumo sobre a empresa desta lead de frota, para o comercial preparar o contacto.
+
+Empresa: {!$Input:Lead.Company}
+Website: {!$Input:Lead.Website}
+Cidade: {!$Input:Lead.City}
+
+Regras:
+- Usa só factos que estão nos resultados da pesquisa na web abaixo. Nunca inventes números, nomes ou notícias. Se um dado não aparecer, escreve &quot;Sem informação encontrada.&quot; debaixo desse título.
+- Se os resultados não forem sobre esta empresa, a resposta inteira é: &quot;Não foi encontrada informação sobre esta empresa.&quot;
+- Se houver várias empresas com o mesmo nome, usa a que bate com o website ou a cidade.
+- Escreve texto simples, sem Markdown: sem asteriscos, sem cardinais e sem tabelas. Usa estes títulos, pela ordem, cada um sozinho numa linha e seguido de dois pontos: Resumo, Setor e atividade, Dimensão, Localizações, Indícios de frota/viaturas, Notícias recentes, Fontes. Debaixo de cada título escreve frases curtas ou linhas começadas por &quot;- &quot;.
+- Em Fontes, escreve uma fonte por linha, começada por &quot;- &quot;, com o nome do site ou da página.
+- Sê breve: o comercial tem de conseguir ler tudo num minuto.
+
+Resultados da pesquisa na web:
+
+s{!$SalesforceDataAction:webSearchStream.webSearchSummary} s  
+</content>
+        <fileDroppingStrategy
+        >{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <generationTemplateConfigs>
+            <generationConfigDeveloperName>einstein_gpt__nlNlLanguageStyle</generationConfigDeveloperName>
+        </generationTemplateConfigs>
+        <generationTemplateConfigs>
+            <generationConfigDeveloperName>einstein_gpt__enUsLanguageStyle</generationConfigDeveloperName>
+        </generationTemplateConfigs>
+        <generationTemplateConfigs>
+            <generationConfigDeveloperName>einstein_gpt__frFrLanguageStyle</generationConfigDeveloperName>
+        </generationTemplateConfigs>
+        <generationTemplateConfigs>
+            <generationConfigDeveloperName>einstein_gpt__deDeLanguageStyle</generationConfigDeveloperName>
+        </generationTemplateConfigs>
+        <generationTemplateConfigs>
+            <generationConfigDeveloperName>einstein_gpt__itItLanguageStyle</generationConfigDeveloperName>
+        </generationTemplateConfigs>
+        <generationTemplateConfigs>
+            <generationConfigDeveloperName>einstein_gpt__jaJpLanguageStyle</generationConfigDeveloperName>
+        </generationTemplateConfigs>
+        <generationTemplateConfigs>
+            <generationConfigDeveloperName>einstein_gpt__ptBrLanguageStyle</generationConfigDeveloperName>
+        </generationTemplateConfigs>
+        <generationTemplateConfigs>
+            <generationConfigDeveloperName>einstein_gpt__esEsLanguageStyle</generationConfigDeveloperName>
+        </generationTemplateConfigs>
+        <generationTemplateConfigs>
+            <generationConfigDeveloperName>einstein_gpt__esMxLanguageStyle</generationConfigDeveloperName>
+        </generationTemplateConfigs>
+        <generationTemplateConfigs>
+            <generationConfigDeveloperName>einstein_gpt__svSeLanguageStyle</generationConfigDeveloperName>
+        </generationTemplateConfigs>
+        <inputs>
+            <apiName>RelatedEntity</apiName>
+            <definition>SOBJECT://Lead</definition>
+            <referenceName>Input:Lead</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT4Omni</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://webSearchStream</definition>
+            <description
+            >Returns a webSearchSummary (a concise text summary of the top search findings) and citationSources (a list of sources used as references).</description>
+            <label>Search the Web</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>searchQuery</parameterName>
+                <valueExpression>{!$Input:Lead.Name}
+{!$Input:Lead.Company}</valueExpression>
+            </parameters>
+            <referenceName>SalesforceDataAction:webSearchStream</referenceName>
+        </templateDataProviders>
+        <templateFormat>FormulaExpression</templateFormat>
+        <versionIdentifier>CzNdz0adhouRL8rCS+6yzCBIPwM02YU/YCPCmVcHDiE=_2</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__fieldCompletion</type>
     <visibility>Global</visibility>
