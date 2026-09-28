@@ -87,12 +87,34 @@ private class ConsultarCatalogoDeFrotaTest {
         };
     }
 
-    private static String catalogoVistoPeloComercial() {
+    /** O catalogo que o comercial recebe. Sem gama, vem o catalogo todo. */
+    private static String catalogoVistoPeloComercial(String gama) {
+        ConsultarCatalogoDeFrota.Pedido pedido = new ConsultarCatalogoDeFrota.Pedido();
+        pedido.gama = gama;
         String catalogo;
         System.runAs(comercialB2B()) {
-            catalogo = ConsultarCatalogoDeFrota.consultar()[0].catalogo;
+            catalogo = ConsultarCatalogoDeFrota.consultar(new List<ConsultarCatalogoDeFrota.Pedido>{ pedido })[0]
+                .catalogo;
         }
         return catalogo;
+    }
+
+    private static String catalogoVistoPeloComercial() {
+        return catalogoVistoPeloComercial(null);
+    }
+
+    @IsTest
+    static void filtraPelaGamaPedidaMasMantemOsPlanos() {
+        String catalogo = catalogoVistoPeloComercial('Mercedes-Benz Trucks');
+
+        System.assert(
+            !catalogo.contains('Teste Vito'),
+            'Pediu-se so pesados: a carrinha fica de fora. Veio: ' + catalogo
+        );
+        System.assert(
+            catalogo.contains('Teste Manutencao 48 meses'),
+            'Os planos de manutencao servem qualquer gama, por isso vem sempre. Veio: ' + catalogo
+        );
     }
 
     @IsTest

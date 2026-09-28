@@ -20,7 +20,7 @@ public with sharing class ConsultarCatalogoDeFrota {
         label='Consultar Catálogo de Frota'
         description='Devolve o catálogo de frota da Lobauto: uma linha por modelo com a gama, o preço de frota e quantas viaturas estão em stock, e os planos de manutenção como extra opcional.'
     )
-    public static List<Resposta> consultar() {
+    public static List<Resposta> consultar(List<Pedido> pedidos) {
         List<PricebookEntry> entradas = [
             SELECT UnitPrice, Product2Id, Product2.Name, Product2.Family
             FROM PricebookEntry
@@ -28,24 +28,39 @@ public with sharing class ConsultarCatalogoDeFrota {
             WITH USER_MODE
             ORDER BY Product2.Family, Product2.Name
         ];
-
-        Resposta resposta = new Resposta();
-        if (entradas.isEmpty()) {
-            resposta.catalogo = 'Não foi encontrado o catálogo de frota "' + CATALOGO + '".';
-            return new List<Resposta>{ resposta };
-        }
-
         Map<Id, Integer> emStockPorModelo = contarViaturasEmStock(entradas);
+
+        // O agente faz um pedido de cada vez, mas uma acao invocavel pode
+        // receber varios: cada pedido tem a sua resposta, pela mesma ordem.
+        List<Resposta> respostas = new List<Resposta>();
+        for (Pedido pedido : pedidos) {
+            Resposta resposta = new Resposta();
+            if (entradas.isEmpty()) {
+                resposta.catalogo = 'Não foi encontrado o catálogo de frota "' + CATALOGO + '".';
+            } else {
+                resposta.catalogo = catalogoDaGama(entradas, emStockPorModelo, pedido.gama);
+            }
+            respostas.add(resposta);
+        }
+        return respostas;
+    }
+
+    /** Uma linha por modelo da gama pedida (ou de todas, sem gama), mais os planos de manutencao. */
+    private static String catalogoDaGama(
+        List<PricebookEntry> entradas,
+        Map<Id, Integer> emStockPorModelo,
+        String gama
+    ) {
         List<String> linhas = new List<String>();
         for (PricebookEntry entrada : entradas) {
-            if (entrada.Product2.Family == PLANOS_DE_MANUTENCAO) {
+            String familia = entrada.Product2.Family;
+            if (familia == PLANOS_DE_MANUTENCAO) {
                 linhas.add(linhaDoPlano(entrada));
-            } else {
+            } else if (String.isBlank(gama) || familia == gama) {
                 linhas.add(linhaDoModelo(entrada, emStockPorModelo));
             }
         }
-        resposta.catalogo = String.join(linhas, '\n');
-        return new List<Resposta>{ resposta };
+        return String.join(linhas, '\n');
     }
 
     /** Quantas viaturas de cada modelo do catalogo estao em stock. */
@@ -96,6 +111,14 @@ public with sharing class ConsultarCatalogoDeFrota {
 
     private static String preco(PricebookEntry entrada) {
         return entrada.UnitPrice.setScale(2) + ' EUR';
+    }
+
+    public class Pedido {
+        @InvocableVariable(
+            label='Gama'
+            description='Opcional. Mercedes-Benz Cars, Mercedes-Benz Vans ou Mercedes-Benz Trucks para ver só essa gama. Vazio devolve o catálogo todo, por exemplo para uma frota mista.'
+        )
+        public String gama;
     }
 
     public class Resposta {
