@@ -1,0 +1,117 @@
+<template>
+    <lightning-card title="Já é cliente?" icon-name="standard:account">
+        <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={errorMessage}>
+                <p class="slds-text-color_error">{errorMessage}</p>
+            </template>
+            <template lwc:elseif={empresaNova}>
+                <p class="slds-text-color_weak">Empresa nova: ainda não é cliente da Lobauto.</p>
+            </template>
+            <template lwc:elseif={cliente}>
+                <p>
+                    Sim, é cliente:
+                    <lightning-button
+                        variant="base"
+                        label={cliente.nomeDaConta}
+                        title="Abrir a conta"
+                        data-id={cliente.contaId}
+                        onclick={handleOpen}
+                    ></lightning-button>
+                </p>
+
+                <h3 class="slds-text-title_caps slds-var-m-top_medium slds-var-m-bottom_x-small">{negociosLabel}</h3>
+                <template lwc:if={hasNegocios}>
+                    <ul>
+                        <template for:each={negocios} for:item="negocio">
+                            <li key={negocio.Id} class="c-item">
+                                <button type="button" class="c-row" data-id={negocio.Id} onclick={handleOpen}>
+                                    <span class="c-info">
+                                        <strong>{negocio.Name}</strong>
+                                        <span class="slds-text-body_small slds-text-color_weak">
+                                            {negocio.StageName} ·
+                                            <lightning-formatted-date-time
+                                                value={negocio.CloseDate}
+                                                time-zone="UTC"
+                                            ></lightning-formatted-date-time>
+                                        </span>
+                                    </span>
+                                    <span class="c-value">
+                                        <lightning-formatted-number
+                                            value={negocio.Amount}
+                                            format-style="currency"
+                                            currency-code="EUR"
+                                            maximum-fraction-digits="0"
+                                        ></lightning-formatted-number>
+                                    </span>
+                                </button>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+                <template lwc:else>
+                    <p class="slds-text-color_weak">Sem negócios.</p>
+                </template>
+
+                <h3 class="slds-text-title_caps slds-var-m-top_medium slds-var-m-bottom_x-small">{viaturasLabel}</h3>
+                <template lwc:if={hasViaturas}>
+                    <ul>
+                        <template for:each={viaturas} for:item="viatura">
+                            <li key={viatura.id} class="c-item">
+                                <button type="button" class="c-row" data-id={viatura.id} onclick={handleOpen}>
+                                    <span class="c-info">
+                                        <strong>{viatura.titulo}</strong>
+                                        <span class="slds-text-body_small slds-text-color_weak">{viatura.modelo}</span>
+                                    </span>
+                                    <template lwc:if={viatura.fimDoContrato}>
+                                        <span class="slds-text-body_small slds-text-color_weak">
+                                            Contrato até
+                                            <lightning-formatted-date-time
+                                                value={viatura.fimDoContrato}
+                                                time-zone="UTC"
+                                            ></lightning-formatted-date-time>
+                                        </span>
+                                    </template>
+                                </button>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+                <template lwc:else>
+                    <p class="slds-text-color_weak">Sem viaturas.</p>
+                </template>
+
+                <h3 class="slds-text-title_caps slds-var-m-top_medium slds-var-m-bottom_x-small">{contratosLabel}</h3>
+                <template lwc:if={hasContratos}>
+                    <ul>
+                        <template for:each={contratos} for:item="contrato">
+                            <li key={contrato.Id} class="c-item">
+                                <button type="button" class="c-row" data-id={contrato.Id} onclick={handleOpen}>
+                                    <strong>{contrato.Name}</strong>
+                                    <span class="slds-text-body_small slds-text-color_weak">
+                                        <lightning-formatted-date-time
+                                            value={contrato.StartDate}
+                                            time-zone="UTC"
+                                        ></lightning-formatted-date-time>
+                                        a
+                                        <lightning-formatted-date-time
+                                            value={contrato.EndDate}
+                                            time-zone="UTC"
+                                        ></lightning-formatted-date-time>
+                                    </span>
+                                </button>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+                <template lwc:else>
+                    <p class="slds-text-color_weak">Sem contratos de manutenção.</p>
+                </template>
+            </template>
+            <template lwc:else>
+                <div class="c-loading">
+                    <lightning-spinner alternative-text="A procurar a empresa" size="small"></lightning-spinner>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

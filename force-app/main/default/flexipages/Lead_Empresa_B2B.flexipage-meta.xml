@@ -420,6 +420,12 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentName>lobautoLeadCliente</componentName>
+                <identifier>c_lobautoLeadCliente</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
                 <componentInstanceProperties>
                     <name>relatedListComponentOverride</name>
                     <value>NONE</value>
