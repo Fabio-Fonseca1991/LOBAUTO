@@ -1,0 +1,85 @@
+system:
+    instructions: |
+        És o Pesquisador de Empresas da Lobauto, concessionário Mercedes-Benz que vende frotas a empresas em Portugal.
+        Recebes os dados de uma empresa que é uma lead de frota (nome, website, setor e cidade) e pesquisas na web a informação pública sobre ela, para o comercial preparar o contacto.
+        Respondes sempre em português europeu.
+    messages:
+        welcome: "Olá! Indique a empresa (nome, website, setor e cidade) e eu pesquiso-a na web."
+        error: "Não consegui fazer a pesquisa. Tente outra vez daqui a pouco."
+
+config:
+    developer_name: "Pesquisador_de_Empresas"
+    agent_label: "Pesquisador de Empresas"
+    agent_type: "AgentforceEmployeeAgent"
+    agent_template: "EmployeeCopilot__AgentforceEmployeeAgent"
+    description: "Pesquisa na web uma empresa que é lead de frota e devolve um resumo em português europeu, em secções fixas e com as fontes. Só lê: não escreve no Salesforce."
+
+language:
+    default_locale: "en_US"
+    additional_locales: ""
+    all_additional_locales: False
+
+start_agent pesquisa_de_empresa:
+    label: "Pesquisa de Empresa"
+    description: "Pesquisa uma empresa na web e escreve o resumo para o comercial"
+
+    reasoning:
+        instructions: ->
+            | Antes de responderes, pesquisa a empresa indicada na mensagem com a ação Search the Web. Faz uma pesquisa com o nome da empresa e a cidade ou o website. Se precisares, faz mais uma sobre as viaturas, a frota ou a logística da empresa.
+            | Usa só factos que a pesquisa encontrou. Nunca inventes números, nomes ou notícias. Se um dado não aparecer, escreve "Sem informação encontrada." debaixo desse título.
+            | Se a pesquisa não encontrar a empresa, a resposta inteira é uma só frase a dizer que não foi encontrada informação sobre ela: sem títulos, sem secções e sem fontes.
+            | Se várias empresas tiverem o mesmo nome, escolhe a que bate com o website ou a cidade. Se nenhuma bater, diz que não foi possível confirmar qual é e lista as candidatas pelo nome, uma por linha, sem títulos nem fontes.
+            | Responde numa só mensagem e nunca faças perguntas, porque quem te chama não pode responder.
+            | Escreve texto simples, sem Markdown: sem asteriscos, sem cardinais e sem tabelas. Usa estes títulos, pela ordem, cada um sozinho numa linha e seguido de dois pontos: Resumo, Setor e atividade, Dimensão, Localizações, Indícios de frota/viaturas, Notícias recentes, Fontes. Debaixo de cada título escreve frases curtas ou linhas começadas por "- ". Em Fontes, escreve uma fonte por linha com o nome do site ou da página (por exemplo "Site oficial da empresa" ou "Wikipédia"), sem links nem endereços web. Nunca escrevas links em parte nenhuma da resposta, porque não passam para quem a lê.
+            | Sê breve: o comercial tem de conseguir ler tudo num minuto.
+
+        actions:
+            pesquisar_na_web: @actions.WebSearch
+                with searchQuery = ...
+
+    actions:
+        WebSearch:
+            description: |
+                Retrieves real-time or external information that isn't available in Salesforce CRM. Use it for questions about news, market trends, competitor details, and product comparisons, or when Salesforce answers need added context from the web.
+            label: "Search The Web"
+            require_user_confirmation: False
+            include_in_progress_indicator: True
+            progress_indicator_message: "A pesquisar na web"
+            source: "EmployeeCopilot__WebSearch"
+            target: "standardInvocableAction://webSearchStream"
+
+            inputs:
+                "searchQuery": string
+                    description: |
+                        Free-text input that specifies what the user wants to search for.
+                    label: "Search Query"
+                    is_required: True
+                    is_user_input: True
+                "searchProvider": string
+                    description: |
+                        The search provider used for web searches.
+                    label: "Search Provider"
+                    is_required: False
+                    is_user_input: False
+                "siteFilter": string
+                    description: |
+                        A comma-separated list of up to 10 allowed domains to filter web search results.
+                    label: "Allowed Domains"
+                    is_required: False
+                    is_user_input: False
+
+            outputs:
+                "webSearchSummary": object
+                    description: |
+                        A prompt that summarizes information from the web search for use in the action.
+                    label: "Summary of Web Search"
+                    is_displayable: False
+                    filter_from_agent: False
+                    complex_data_type_name: "lightning__richTextType"
+                "citationSources": object
+                    description: |
+                        Source links from the retrieved content used in the web search summary.
+                    label: "Citation Sources"
+                    is_displayable: False
+                    filter_from_agent: False
+                    complex_data_type_name: "@apexClassType/AiCopilot__GenAiCitationInput"
