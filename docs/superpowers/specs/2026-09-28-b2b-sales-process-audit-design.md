@@ -1,0 +1,75 @@
+# B2B (Frota) Sales Process Audit — Design
+
+Date: 2026-09-28
+Org: `LobautoOrg` · Branch: `paginas-lead`
+
+## Goal
+
+Every detail of the B2B fleet sales process is **correct** (it works, rules
+block the right things, the B2B salesperson has the right access) and
+**simple** (no leftovers, no duplicates, Portuguese throughout). Correctness is
+checked first, then tidiness, at every stage.
+
+## Scope
+
+The B2B journey, one stage at a time, in this order:
+
+1. **Lead Empresa B2B** — entry, fields, layout, status (`Leads_Frotas`), Path
+2. **Lead conversion** — Account, Contact, Opportunity; `Herdar_Dados_da_Lead_Convertida`
+3. **Early Opportunity stages** — up to qualification (`Frota_B2B` business process)
+4. **Proposal** — Quote, discount approval, quote PDF
+5. **Negotiation and CPCV**
+6. **Closed Won** — Contract (leasing), ServiceContract (maintenance), vehicle delivery
+7. **Closed Lost** — releasing vehicles, loss reason, competitor
+8. **Final cross-cutting pass** — access, reports, dashboard
+
+B2C is out of scope, except where a shared component (flow, rule, list view)
+serves both. A change to a shared component must not break B2C, and the B2C
+end-to-end test must still pass.
+
+## Step 0 — Make the repo match the org
+
+Before any stage, retrieve from `LobautoOrg` the current metadata for Lead,
+Opportunity, Account, Contact, Quote, Contract, ServiceContract and Asset
+(objects, list views, layouts, compact layouts, record pages, paths, quick
+actions, flows, validation rules, the B2B profile and permission sets, reports
+and dashboards). Commit that snapshot on its own so later diffs show only
+audit changes.
+
+## Per-stage checklist
+
+Applied to every object the stage touches:
+
+| Area                      | What is checked                                                                                                               |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| List views                | Useful for a B2B salesperson, Portuguese names, correct filters and columns, correct visibility; Salesforce leftovers removed |
+| Record page and layout    | Which page/layout the B2B record type actually gets; duplicate pages; section order; required fields; related lists; buttons  |
+| Compact layout            | Key fields shown in the highlights panel                                                                                      |
+| Path                      | Each step's key fields are the ones the next stage requires; guidance text                                                    |
+| Fields and picklists      | Unused fields, labels, help text, picklist values per record type                                                             |
+| Validation rules          | Fires at the right moment, clear Portuguese message, no overlap between rules                                                 |
+| Automation                | One job per flow, no duplicates, no dead branches                                                                             |
+| Buttons and quick actions | Only what B2B needs                                                                                                           |
+| Access                    | What "Comercial B2B Lobauto" + its permission sets can read/edit, verified as that user                                       |
+| Reports and dashboard     | Everything above, as it appears in reports                                                                                    |
+
+## Stage workflow
+
+1. **Review** — read the org metadata for the stage, walk the checklist.
+2. **Findings** — list every finding (what, where, why it matters, proposed fix).
+3. **Approval** — the user decides which findings to fix.
+4. **Fix** — change the metadata in the repo, following the project rules
+   (CamelCase field API names, access via permission sets only, junior-explainable
+   code, prettier/eslint clean).
+5. **Deploy and verify** — deploy to `LobautoOrg`; check the surroundings
+   before and after; verify as the B2B user; extend `PercursoComercialB2BTest`
+   to cover the stage; run it together with `PercursoComercialB2CTest`.
+6. **Commit** — one commit per stage.
+
+## Success criteria
+
+- Every checklist area has been reviewed for every stage, with findings
+  recorded and each one fixed or explicitly accepted.
+- `PercursoComercialB2BTest` covers the full journey from Lead to Closed
+  Won/Lost and passes as the B2B user; `PercursoComercialB2CTest` still passes.
+- No Salesforce default leftovers remain on B2B surfaces unless deliberately kept.
