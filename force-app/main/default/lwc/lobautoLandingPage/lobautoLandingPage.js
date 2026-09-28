@@ -14,10 +14,10 @@ const DEFAULT_BACKGROUND = '/sfsites/c/resource/LobautoStand';
 /**
  * Pagina de entrada do site Lobauto.
  *
- * E so apresentacao: uma fotografia grande com o titulo por cima, quem somos,
- * o que fazemos e um convite a contactar. Nao le dados do org - os textos que
- * mudam com frequencia sao propriedades do Experience Builder e o resto do
- * texto esta no proprio template.
+ * E so apresentacao: uma fotografia grande com o titulo por cima e os tres
+ * servicos (Stand, Frotas, Oficina). Nao le dados do org - os textos que mudam
+ * com frequencia sao propriedades do Experience Builder e o resto do texto
+ * esta no proprio template.
  */
 export default class LobautoLandingPage extends NavigationMixin(LightningElement) {
     // ---- Imagem ----
@@ -25,18 +25,18 @@ export default class LobautoLandingPage extends NavigationMixin(LightningElement
 
     // ---- Faixa de entrada ----
     @api heroEyebrow = 'Concessionário e oficina Mercedes-Benz';
-    @api heroHeadline = 'Tudo Mercedes-Benz, no mesmo sítio.';
+    @api heroHeadline = 'A casa do seu Mercede-Benz.';
     @api heroLede =
-        'Stand, oficina e gestão de frotas na mesma morada. Da escolha da viatura ao último quilómetro, é sempre a mesma equipa.';
+        'Stand, oficina e gestão de frotas na mesma morada — e a mesma equipa do primeiro contacto à entrega.';
     @api heroPrimaryLabel = 'Ver viaturas';
     @api heroPrimaryUrl = '/veiculos';
     @api heroSecondaryLabel = 'Falar connosco';
-    @api heroSecondaryUrl = '/contacto';
+    @api heroSecondaryUrl = '/contactos';
 
     // ---- Destinos dos tres cartoes "o que fazemos" ----
     @api standUrl = '/stand';
     @api empresasUrl = '/empresas';
-    @api oficinaUrl = '/contacto';
+    @api oficinaUrl = '/contactos';
 
     /**
      * As aspas e a barra invertida sao removidas do URL para nao poderem fechar

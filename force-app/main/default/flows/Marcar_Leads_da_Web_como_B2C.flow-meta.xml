@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description
+    >As leads que entram pelo formulário do site são sempre de particulares, e por isso ficam sempre com o tipo de registo Particular B2C. O Web-to-Lead do Salesforce não põe o tipo de registo: o formulário envia o campo recordType e a plataforma até o recebe, mas grava a lead na mesma sem tipo de registo nenhum. Uma lead assim abre com a disposição errada e não se encaixa nas regras de encaminhamento, que olham para o tipo de registo. Este fluxo fecha esse buraco na criação. Só actua quando ninguém escolheu um tipo de registo, para nunca reescrever uma lead B2B que alguém tenha criado à mão com origem Web.</description>
+    <environments>Default</environments>
+    <interviewLabel>Marcar Leads da Web como B2C {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Marcar Leads da Web como B2C</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description
+        >Procura-se o tipo de registo pelo nome de API e não pelo Id, para o fluxo continuar a funcionar noutra org sem reescrever nada.</description>
+        <name>Obter_Tipo_de_Registo_B2C</name>
+        <label>Obter o tipo de registo Particular B2C</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Por_o_Tipo_de_Registo</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Lead</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Particular_B2C</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description
+        >Actualiza a própria lead que despoletou o fluxo. Tem de ser depois da gravação: um tipo de registo escrito antes de gravar é ignorado pela plataforma, ao contrário dos outros campos.</description>
+        <name>Por_o_Tipo_de_Registo</name>
+        <label>Pôr o tipo de registo Particular B2C</label>
+        <locationX>176</locationX>
+        <locationY>407</locationY>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Obter_Tipo_de_Registo_B2C.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Obter_Tipo_de_Registo_B2C</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>LeadSource</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Web</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Lead</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

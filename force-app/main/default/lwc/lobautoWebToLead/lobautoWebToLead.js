@@ -50,10 +50,25 @@ export default class LobautoWebToLead extends LightningElement {
     // A altura so precisa de ser medida uma vez depois do primeiro desenho.
     hasMeasured = false;
 
-    constructor() {
-        super();
-        this.fitToScreen = this.fitToScreen.bind(this);
-    }
+    /**
+     * Da a seccao a altura que sobra do ecra a partir do sitio onde ela comeca,
+     * descontando assim o cabecalho do site. Sem isto a pagina desliza sempre a
+     * altura do cabecalho.
+     *
+     * E uma arrow function guardada numa propriedade, e nao um metodo normal,
+     * por duas razoes: o "this" fica sempre a ser o componente, e o
+     * addEventListener e o removeEventListener recebem exactamente a mesma
+     * funcao, que e o que permite retirar o listener no fim.
+     */
+    fitToScreen = () => {
+        const section = this.template.querySelector('.w2l');
+        if (!section) {
+            return;
+        }
+        const distanceFromTop = section.getBoundingClientRect().top + window.scrollY;
+        const available = window.innerHeight - distanceFromTop;
+        section.style.minHeight = `${Math.max(available, MIN_HEIGHT)}px`;
+    };
 
     connectedCallback() {
         window.addEventListener('resize', this.fitToScreen);
@@ -71,21 +86,6 @@ export default class LobautoWebToLead extends LightningElement {
         this.fitToScreen();
     }
 
-    /**
-     * Da a seccao a altura que sobra do ecra a partir do sitio onde ela comeca,
-     * descontando assim o cabecalho do site. Sem isto a pagina desliza sempre a
-     * altura do cabecalho.
-     */
-    fitToScreen() {
-        const section = this.template.querySelector('.w2l');
-        if (!section) {
-            return;
-        }
-        const distanceFromTop = section.getBoundingClientRect().top + window.scrollY;
-        const available = window.innerHeight - distanceFromTop;
-        section.style.minHeight = `${Math.max(available, MIN_HEIGHT)}px`;
-    }
-
     // ---- Valores fixos que o template precisa de ler ----
     get formAction() {
         return `${WEB_TO_LEAD_URL}&orgId=${ORG_ID}`;
@@ -97,6 +97,17 @@ export default class LobautoWebToLead extends LightningElement {
 
     get recordTypeId() {
         return RECORD_TYPE_B2C;
+    }
+
+    /**
+     * Endereco para onde o visitante segue depois de enviar. O Web-to-Lead
+     * exige um endereco completo (com https:// e dominio); a propriedade guarda
+     * normalmente so um caminho do site, como "/" ou "/obrigado", por isso
+     * juntamos-lhe o dominio da pagina onde o formulario esta a ser mostrado.
+     * Sem isto o visitante fica numa pagina em branco do salesforce.com.
+     */
+    get returnUrlValue() {
+        return new URL(this.returnUrl || '/', window.location.origin).href;
     }
 
     get budgetMax() {

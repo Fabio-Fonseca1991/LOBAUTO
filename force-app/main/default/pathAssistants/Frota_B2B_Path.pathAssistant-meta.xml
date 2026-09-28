@@ -45,8 +45,8 @@
         <picklistValueName>Needs Analysis</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
+        <fieldNames>FaltaParaCPCV__c</fieldNames>
         <fieldNames>ViaturasNoNegocio__c</fieldNames>
-        <fieldNames>Amount</fieldNames>
         <fieldNames>ModalidadeDeFinanciamento__c</fieldNames>
         <fieldNames>ValorDoSinal__c</fieldNames>
         <fieldNames>DataPrevistaDeEntrega__c</fieldNames>

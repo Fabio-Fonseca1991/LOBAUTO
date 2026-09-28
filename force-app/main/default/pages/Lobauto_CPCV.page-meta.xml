@@ -6,4 +6,9 @@
     <description
     >Contrato promessa de compra e venda em PDF, para enviar ao cliente. Le a oportunidade, o cliente e as viaturas de cada linha.</description>
     <label>Lobauto CPCV</label>
+    <packageVersions>
+        <majorNumber>1</majorNumber>
+        <minorNumber>26</minorNumber>
+        <namespace>sf_chttr_apps</namespace>
+    </packageVersions>
 </ApexPage>

@@ -1,5 +1,6 @@
 <apex:page
     standardController="Opportunity"
+    extensions="LobautoCPCVController"
     renderAs="pdf"
     applyHtmlTag="false"
     showHeader="false"
@@ -207,6 +208,20 @@
                     margin-top: 22px;
                     line-height: 1.6;
                 }
+
+                .blocknotice {
+                    margin-top: 18px;
+                    padding: 14px 16px;
+                    background-color: #fdf1ec;
+                    border: 1px solid #e2a084;
+                    border-radius: 3px;
+                }
+                .blocknotice p {
+                    margin: 0;
+                    font-size: 9.5pt;
+                    line-height: 1.6;
+                    color: #12171c;
+                }
             </style>
         </head>
         <body>
@@ -230,265 +245,306 @@
             </table>
             <div class="accent">&nbsp;</div>
 
-            <h1 class="doctitle">CONTRATO PROMESSA DE COMPRA E VENDA</h1>
-            <p class="docsub">
-                Documento emitido por Lobauto, concessionário Mercedes-Benz, para o cliente abaixo identificado.
-            </p>
-
-            <!-- ============ CLIENTE ============ -->
-            <h2 class="sec">Identificação do cliente</h2>
-            <table class="kv">
-                <tr>
-                    <td class="k" style="width: 18%">Cliente</td>
-                    <td class="v">{!Opportunity.Account.Name}</td>
-                </tr>
-                <tr>
-                    <td class="k">NIF</td>
-                    <td class="v">{!BLANKVALUE(Opportunity.Account.NIF__c, "—")}</td>
-                </tr>
-                <tr>
-                    <td class="k">Morada</td>
-                    <td class="v">
-                        <!-- Num particular a morada esta nos campos Person*; numa empresa
-                             esta na morada de facturacao. -->
-                        <apex:outputPanel layout="none" rendered="{!Opportunity.Account.IsPersonAccount}">
-                            {!BLANKVALUE(Opportunity.Account.PersonMailingStreet, "—")},
-                            {!Opportunity.Account.PersonMailingPostalCode} {!Opportunity.Account.PersonMailingCity},
-                            {!BLANKVALUE(Opportunity.Account.PersonMailingCountry, "—")}
-                        </apex:outputPanel>
-                        <apex:outputPanel layout="none" rendered="{!NOT(Opportunity.Account.IsPersonAccount)}">
-                            {!BLANKVALUE(Opportunity.Account.BillingStreet, "—")},
-                            {!Opportunity.Account.BillingPostalCode} {!Opportunity.Account.BillingCity},
-                            {!BLANKVALUE(Opportunity.Account.BillingCountry, "—")}
-                        </apex:outputPanel>
-                    </td>
-                </tr>
-            </table>
-            <table class="split">
-                <tr>
-                    <td class="half">
-                        <table class="kv">
-                            <tr>
-                                <td class="k">Nº de cliente</td>
-                                <td class="v">{!BLANKVALUE(Opportunity.Account.AccountNumber, "—")}</td>
-                            </tr>
-                            <tr>
-                                <td class="k">Telefone</td>
-                                <td class="v">
-                                    {!BLANKVALUE(Opportunity.Account.Phone,
-                                    BLANKVALUE(Opportunity.Account.PersonMobilePhone, "—"))}
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                    <td class="half half-right">
-                        <table class="kv">
-                            <tr>
-                                <td class="k">
-                                    <apex:outputPanel
-                                        layout="none"
-                                        rendered="{!NOT(Opportunity.Account.IsPersonAccount)}"
-                                        >Sector</apex:outputPanel
-                                    >
-                                    <apex:outputPanel layout="none" rendered="{!Opportunity.Account.IsPersonAccount}"
-                                        >E-mail</apex:outputPanel
-                                    >
-                                </td>
-                                <td class="v">
-                                    <apex:outputPanel
-                                        layout="none"
-                                        rendered="{!NOT(Opportunity.Account.IsPersonAccount)}"
-                                        >{!BLANKVALUE(Opportunity.Account.Industry, "—")}</apex:outputPanel
-                                    >
-                                    <apex:outputPanel layout="none" rendered="{!Opportunity.Account.IsPersonAccount}"
-                                        >{!BLANKVALUE(Opportunity.Account.PersonEmail, "—")}</apex:outputPanel
-                                    >
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="k">Gestor de conta</td>
-                                <td class="v">{!Opportunity.Owner.Name}</td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-            </table>
-
-            <!-- ============ DATAS ============ -->
-            <h2 class="sec">Datas e condições do contrato</h2>
-            <table class="kv">
-                <tr>
-                    <td class="k" style="width: 19%">Assinatura do CPCV</td>
-                    <td class="v">
-                        <apex:outputField
-                            value="{!Opportunity.DataCPCV__c}"
-                            rendered="{!NOT(ISBLANK(Opportunity.DataCPCV__c))}"
-                        />
-                        <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.DataCPCV__c)}" />
-                    </td>
-                    <td class="k" style="width: 19%">Entrega prevista</td>
-                    <td class="v">
-                        <apex:outputField
-                            value="{!Opportunity.DataPrevistaDeEntrega__c}"
-                            rendered="{!NOT(ISBLANK(Opportunity.DataPrevistaDeEntrega__c))}"
-                        />
-                        <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.DataPrevistaDeEntrega__c)}" />
-                    </td>
-                </tr>
-                <tr>
-                    <td class="k">Prazo do contrato</td>
-                    <td class="v">
-                        <apex:outputText
-                            value="{0, number, 0} meses"
-                            rendered="{!NOT(ISBLANK(Opportunity.PrazoContratoMeses__c))}"
-                        >
-                            <apex:param value="{!Opportunity.PrazoContratoMeses__c}" />
-                        </apex:outputText>
-                        <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.PrazoContratoMeses__c)}" />
-                    </td>
-                    <td class="k">Financiamento</td>
-                    <td class="v">{!BLANKVALUE(Opportunity.ModalidadeDeFinanciamento__c, "—")}</td>
-                </tr>
-            </table>
-
-            <!-- ============ VIATURAS ============ -->
-            <h2 class="sec">Viaturas e serviços objecto do contrato</h2>
-            <table class="items">
-                <tr>
-                    <th style="width: 30%">Modelo</th>
-                    <th style="width: 12%">Matrícula</th>
-                    <th style="width: 19%">VIN</th>
-                    <th style="width: 10%">Cor</th>
-                    <th style="width: 6%" class="num">Qtd.</th>
-                    <th style="width: 12%" class="num">Preço</th>
-                    <th style="width: 11%" class="num">Total</th>
-                </tr>
-                <apex:variable var="linha" value="{!0}">
-                    <apex:repeat value="{!Opportunity.OpportunityLineItems}" var="item">
-                        <tr class="{!IF(MOD(linha, 2) == 1, 'alt', '')}">
-                            <td>{!item.Product2.Name}</td>
-                            <td>{!BLANKVALUE(item.Viatura__r.Matricula__c, "—")}</td>
-                            <td>{!BLANKVALUE(item.Viatura__r.VIN__c, "—")}</td>
-                            <td>{!BLANKVALUE(item.Viatura__r.CorExterior__c, "—")}</td>
-                            <td class="num">
-                                <apex:outputText value="{0, number, 0}"
-                                    ><apex:param value="{!item.Quantity}"
-                                /></apex:outputText>
-                            </td>
-                            <td class="num"><apex:outputField value="{!item.UnitPrice}" /></td>
-                            <td class="num"><apex:outputField value="{!item.TotalPrice}" /></td>
-                        </tr>
-                        <apex:variable var="linha" value="{!linha + 1}" />
-                    </apex:repeat>
-                </apex:variable>
-            </table>
-
-            <p class="cur">Todos os valores em euros (EUR), sem IVA.</p>
-
-            <!-- ============ CONDIÇÕES FINANCEIRAS ============ -->
-            <h2 class="sec">Condições financeiras</h2>
-            <table class="totals">
-                <tr>
-                    <td class="tk" style="width: 60%">Desconto</td>
-                    <td class="tv">
-                        <!-- Nas frotas chama-se desconto de volume; numa venda a
-                             particular e o desconto comercial. So um deles vem preenchido. -->
-                        <apex:outputField
-                            value="{!Opportunity.DescontoDeVolume__c}"
-                            rendered="{!NOT(ISBLANK(Opportunity.DescontoDeVolume__c))}"
-                        />
-                        <apex:outputField
-                            value="{!Opportunity.DescontoComercial__c}"
-                            rendered="{!NOT(ISBLANK(Opportunity.DescontoComercial__c))}"
-                        />
-                        <apex:outputText
-                            value="—"
-                            rendered="{!AND(ISBLANK(Opportunity.DescontoDeVolume__c), ISBLANK(Opportunity.DescontoComercial__c))}"
-                        />
-                    </td>
-                </tr>
-                <tr>
-                    <td class="tk">Valor do sinal</td>
-                    <td class="tv">
-                        <apex:outputField
-                            value="{!Opportunity.ValorDoSinal__c}"
-                            rendered="{!NOT(ISBLANK(Opportunity.ValorDoSinal__c))}"
-                        />
-                        <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.ValorDoSinal__c)}" />
-                    </td>
-                </tr>
-                <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(Opportunity.ValorResidual__c))}">
+            <!-- ============ FINANCIAMENTO POR APROVAR ============ -->
+            <!-- Um CPCV assinado sem financiamento aprovado e o erro classico que
+                 faz cair o negocio depois de contratualizado: substitui-se o
+                 contrato por um aviso em vez de o gerar. -->
+            <apex:outputPanel layout="none" rendered="{!financingBlocked}">
+                <h1 class="doctitle">CPCV NÃO DISPONÍVEL</h1>
+                <p class="docsub">O financiamento deste negócio ainda não está aprovado.</p>
+                <table class="kv">
                     <tr>
-                        <td class="tk">Valor residual</td>
-                        <td class="tv">
-                            <apex:outputField value="{!Opportunity.ValorResidual__c}" />
+                        <td class="k" style="width: 18%">Cliente</td>
+                        <td class="v">{!Opportunity.Account.Name}</td>
+                    </tr>
+                    <tr>
+                        <td class="k">Modalidade de financiamento</td>
+                        <td class="v">{!BLANKVALUE(Opportunity.ModalidadeDeFinanciamento__c, "—")}</td>
+                    </tr>
+                    <tr>
+                        <td class="k">Financiamento aprovado</td>
+                        <td class="v">Não</td>
+                    </tr>
+                </table>
+                <div class="blocknotice">
+                    <p>
+                        Este negócio tem uma modalidade de financiamento escolhida que a instituição de crédito ainda
+                        não aprovou. Assinar um CPCV antes dessa aprovação é o erro clássico que faz cair o negócio
+                        depois de contratualizado. Confirme a aprovação do financiamento no campo "Financiamento
+                        Aprovado" do negócio antes de gerar este documento.
+                    </p>
+                </div>
+            </apex:outputPanel>
+
+            <!-- ============ CONTRATO ============ -->
+            <apex:outputPanel layout="none" rendered="{!NOT(financingBlocked)}">
+                <h1 class="doctitle">CONTRATO PROMESSA DE COMPRA E VENDA</h1>
+                <p class="docsub">
+                    Documento emitido por Lobauto, concessionário Mercedes-Benz, para o cliente abaixo identificado.
+                </p>
+
+                <!-- ============ CLIENTE ============ -->
+                <h2 class="sec">Identificação do cliente</h2>
+                <table class="kv">
+                    <tr>
+                        <td class="k" style="width: 18%">Cliente</td>
+                        <td class="v">{!Opportunity.Account.Name}</td>
+                    </tr>
+                    <tr>
+                        <td class="k">NIF</td>
+                        <td class="v">{!BLANKVALUE(Opportunity.Account.NIF__c, "—")}</td>
+                    </tr>
+                    <tr>
+                        <td class="k">Morada</td>
+                        <td class="v">
+                            <!-- Num particular a morada esta nos campos Person*; numa empresa
+                                 esta na morada de facturacao. -->
+                            <apex:outputPanel layout="none" rendered="{!Opportunity.Account.IsPersonAccount}">
+                                {!BLANKVALUE(Opportunity.Account.PersonMailingStreet, "—")},
+                                {!Opportunity.Account.PersonMailingPostalCode} {!Opportunity.Account.PersonMailingCity},
+                                {!BLANKVALUE(Opportunity.Account.PersonMailingCountry, "—")}
+                            </apex:outputPanel>
+                            <apex:outputPanel layout="none" rendered="{!NOT(Opportunity.Account.IsPersonAccount)}">
+                                {!BLANKVALUE(Opportunity.Account.BillingStreet, "—")},
+                                {!Opportunity.Account.BillingPostalCode} {!Opportunity.Account.BillingCity},
+                                {!BLANKVALUE(Opportunity.Account.BillingCountry, "—")}
+                            </apex:outputPanel>
                         </td>
                     </tr>
-                </apex:outputPanel>
-                <!-- Um CPCV com retoma tem de identificar o carro que o cliente entrega,
-                     nao so quanto vale: e este carro que passa para a Lobauto. -->
-                <apex:outputPanel layout="none" rendered="{!Opportunity.Retoma__c}">
+                </table>
+                <table class="split">
                     <tr>
-                        <td class="tk">Viatura de retoma</td>
-                        <td class="tv">
-                            <apex:outputText
-                                value="{!Opportunity.ModeloDaRetoma__r.Name}"
-                                rendered="{!NOT(ISBLANK(Opportunity.ModeloDaRetoma__c))}"
+                        <td class="half">
+                            <table class="kv">
+                                <tr>
+                                    <td class="k">Nº de cliente</td>
+                                    <td class="v">{!BLANKVALUE(Opportunity.Account.AccountNumber, "—")}</td>
+                                </tr>
+                                <tr>
+                                    <td class="k">Telefone</td>
+                                    <td class="v">
+                                        {!BLANKVALUE(Opportunity.Account.Phone,
+                                        BLANKVALUE(Opportunity.Account.PersonMobilePhone, "—"))}
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td class="half half-right">
+                            <table class="kv">
+                                <tr>
+                                    <td class="k">
+                                        <apex:outputPanel
+                                            layout="none"
+                                            rendered="{!NOT(Opportunity.Account.IsPersonAccount)}"
+                                            >Sector</apex:outputPanel
+                                        >
+                                        <apex:outputPanel
+                                            layout="none"
+                                            rendered="{!Opportunity.Account.IsPersonAccount}"
+                                            >E-mail</apex:outputPanel
+                                        >
+                                    </td>
+                                    <td class="v">
+                                        <apex:outputPanel
+                                            layout="none"
+                                            rendered="{!NOT(Opportunity.Account.IsPersonAccount)}"
+                                            >{!BLANKVALUE(Opportunity.Account.Industry, "—")}</apex:outputPanel
+                                        >
+                                        <apex:outputPanel
+                                            layout="none"
+                                            rendered="{!Opportunity.Account.IsPersonAccount}"
+                                            >{!BLANKVALUE(Opportunity.Account.PersonEmail, "—")}</apex:outputPanel
+                                        >
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="k">Gestor de conta</td>
+                                    <td class="v">{!Opportunity.Owner.Name}</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- ============ DATAS ============ -->
+                <h2 class="sec">Datas e condições do contrato</h2>
+                <table class="kv">
+                    <tr>
+                        <td class="k" style="width: 19%">Assinatura do CPCV</td>
+                        <td class="v">
+                            <apex:outputField
+                                value="{!Opportunity.DataCPCV__c}"
+                                rendered="{!NOT(ISBLANK(Opportunity.DataCPCV__c))}"
                             />
-                            <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.ModeloDaRetoma__c)}" />
+                            <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.DataCPCV__c)}" />
                         </td>
-                    </tr>
-                    <tr>
-                        <td class="tk">Matrícula da retoma</td>
-                        <td class="tv">
-                            <apex:outputText
-                                value="{!Opportunity.MatriculaRetoma__c}"
-                                rendered="{!NOT(ISBLANK(Opportunity.MatriculaRetoma__c))}"
+                        <td class="k" style="width: 19%">Entrega prevista</td>
+                        <td class="v">
+                            <apex:outputField
+                                value="{!Opportunity.DataPrevistaDeEntrega__c}"
+                                rendered="{!NOT(ISBLANK(Opportunity.DataPrevistaDeEntrega__c))}"
                             />
-                            <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.MatriculaRetoma__c)}" />
+                            <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.DataPrevistaDeEntrega__c)}" />
                         </td>
                     </tr>
                     <tr>
-                        <td class="tk">Quilometragem da retoma</td>
+                        <td class="k">Prazo do contrato</td>
+                        <td class="v">
+                            <apex:outputText
+                                value="{0, number, 0} meses"
+                                rendered="{!NOT(ISBLANK(Opportunity.PrazoContratoMeses__c))}"
+                            >
+                                <apex:param value="{!Opportunity.PrazoContratoMeses__c}" />
+                            </apex:outputText>
+                            <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.PrazoContratoMeses__c)}" />
+                        </td>
+                        <td class="k">Financiamento</td>
+                        <td class="v">{!BLANKVALUE(Opportunity.ModalidadeDeFinanciamento__c, "—")}</td>
+                    </tr>
+                </table>
+
+                <!-- ============ VIATURAS ============ -->
+                <h2 class="sec">Viaturas e serviços objecto do contrato</h2>
+                <table class="items">
+                    <tr>
+                        <th style="width: 30%">Modelo</th>
+                        <th style="width: 12%">Matrícula</th>
+                        <th style="width: 19%">VIN</th>
+                        <th style="width: 10%">Cor</th>
+                        <th style="width: 6%" class="num">Qtd.</th>
+                        <th style="width: 12%" class="num">Preço</th>
+                        <th style="width: 11%" class="num">Total</th>
+                    </tr>
+                    <apex:variable var="linha" value="{!0}">
+                        <apex:repeat value="{!Opportunity.OpportunityLineItems}" var="item">
+                            <tr class="{!IF(MOD(linha, 2) == 1, 'alt', '')}">
+                                <td>{!item.Product2.Name}</td>
+                                <td>{!BLANKVALUE(item.Viatura__r.Matricula__c, "—")}</td>
+                                <td>{!BLANKVALUE(item.Viatura__r.VIN__c, "—")}</td>
+                                <td>{!BLANKVALUE(item.Viatura__r.CorExterior__c, "—")}</td>
+                                <td class="num">
+                                    <apex:outputText value="{0, number, 0}"
+                                        ><apex:param value="{!item.Quantity}"
+                                    /></apex:outputText>
+                                </td>
+                                <td class="num"><apex:outputField value="{!item.UnitPrice}" /></td>
+                                <td class="num"><apex:outputField value="{!item.TotalPrice}" /></td>
+                            </tr>
+                            <apex:variable var="linha" value="{!linha + 1}" />
+                        </apex:repeat>
+                    </apex:variable>
+                </table>
+
+                <p class="cur">Todos os valores em euros (EUR), sem IVA.</p>
+
+                <!-- ============ CONDIÇÕES FINANCEIRAS ============ -->
+                <h2 class="sec">Condições financeiras</h2>
+                <table class="totals">
+                    <tr>
+                        <td class="tk" style="width: 60%">Desconto</td>
+                        <td class="tv">
+                            <!-- Nas frotas chama-se desconto de volume; numa venda a
+                                 particular e o desconto comercial. So um deles vem preenchido. -->
+                            <apex:outputField
+                                value="{!Opportunity.DescontoDeVolume__c}"
+                                rendered="{!NOT(ISBLANK(Opportunity.DescontoDeVolume__c))}"
+                            />
+                            <apex:outputField
+                                value="{!Opportunity.DescontoComercial__c}"
+                                rendered="{!NOT(ISBLANK(Opportunity.DescontoComercial__c))}"
+                            />
+                            <apex:outputText
+                                value="—"
+                                rendered="{!AND(ISBLANK(Opportunity.DescontoDeVolume__c), ISBLANK(Opportunity.DescontoComercial__c))}"
+                            />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tk">Valor do sinal</td>
                         <td class="tv">
                             <apex:outputField
-                                value="{!Opportunity.QuilometragemDaRetoma__c}"
-                                rendered="{!NOT(ISBLANK(Opportunity.QuilometragemDaRetoma__c))}"
+                                value="{!Opportunity.ValorDoSinal__c}"
+                                rendered="{!NOT(ISBLANK(Opportunity.ValorDoSinal__c))}"
                             />
-                            <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.QuilometragemDaRetoma__c)}" />
+                            <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.ValorDoSinal__c)}" />
                         </td>
                     </tr>
-                    <tr>
-                        <td class="tk">Valor de retoma</td>
-                        <td class="tv"><apex:outputField value="{!Opportunity.ValorDeRetoma__c}" /></td>
+                    <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(Opportunity.ValorResidual__c))}">
+                        <tr>
+                            <td class="tk">Valor residual</td>
+                            <td class="tv">
+                                <apex:outputField value="{!Opportunity.ValorResidual__c}" />
+                            </td>
+                        </tr>
+                    </apex:outputPanel>
+                    <!-- Um CPCV com retoma tem de identificar o carro que o cliente entrega,
+                         nao so quanto vale: e este carro que passa para a Lobauto. -->
+                    <apex:outputPanel layout="none" rendered="{!Opportunity.Retoma__c}">
+                        <tr>
+                            <td class="tk">Viatura de retoma</td>
+                            <td class="tv">
+                                <apex:outputText
+                                    value="{!Opportunity.ModeloDaRetoma__r.Name}"
+                                    rendered="{!NOT(ISBLANK(Opportunity.ModeloDaRetoma__c))}"
+                                />
+                                <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.ModeloDaRetoma__c)}" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="tk">Matrícula da retoma</td>
+                            <td class="tv">
+                                <apex:outputText
+                                    value="{!Opportunity.MatriculaRetoma__c}"
+                                    rendered="{!NOT(ISBLANK(Opportunity.MatriculaRetoma__c))}"
+                                />
+                                <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.MatriculaRetoma__c)}" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="tk">Quilometragem da retoma</td>
+                            <td class="tv">
+                                <apex:outputField
+                                    value="{!Opportunity.QuilometragemDaRetoma__c}"
+                                    rendered="{!NOT(ISBLANK(Opportunity.QuilometragemDaRetoma__c))}"
+                                />
+                                <apex:outputText
+                                    value="—"
+                                    rendered="{!ISBLANK(Opportunity.QuilometragemDaRetoma__c)}"
+                                />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="tk">Valor de retoma</td>
+                            <td class="tv"><apex:outputField value="{!Opportunity.ValorDeRetoma__c}" /></td>
+                        </tr>
+                    </apex:outputPanel>
+                    <tr class="grand">
+                        <td>Valor total do contrato (EUR)</td>
+                        <td class="tv"><apex:outputField value="{!Opportunity.Amount}" /></td>
                     </tr>
-                </apex:outputPanel>
-                <tr class="grand">
-                    <td>Valor total do contrato (EUR)</td>
-                    <td class="tv"><apex:outputField value="{!Opportunity.Amount}" /></td>
-                </tr>
-            </table>
+                </table>
 
-            <!-- ============ ASSINATURAS ============ -->
-            <table class="sign">
-                <tr>
-                    <td style="width: 50%">
-                        <div class="signspace">&nbsp;</div>
-                        <div class="signline">Pela Lobauto — {!Opportunity.Owner.Name}</div>
-                    </td>
-                    <td style="width: 50%">
-                        <div class="signspace">&nbsp;</div>
-                        <div class="signline">Pelo cliente — {!Opportunity.Account.Name}</div>
-                    </td>
-                </tr>
-            </table>
+                <!-- ============ ASSINATURAS ============ -->
+                <table class="sign">
+                    <tr>
+                        <td style="width: 50%">
+                            <div class="signspace">&nbsp;</div>
+                            <div class="signline">Pela Lobauto — {!Opportunity.Owner.Name}</div>
+                        </td>
+                        <td style="width: 50%">
+                            <div class="signspace">&nbsp;</div>
+                            <div class="signline">Pelo cliente — {!Opportunity.Account.Name}</div>
+                        </td>
+                    </tr>
+                </table>
 
-            <p class="note">
-                Este documento resume as condições acordadas para as viaturas acima identificadas e acompanha o contrato
-                promessa de compra e venda, cujas cláusulas contratuais completas constam do documento anexo. As
-                viaturas ficam reservadas ao cliente a partir da assinatura e são entregues na data prevista de entrega.
-                Documento gerado a partir do registo {!Opportunity.Name}.
-            </p>
+                <p class="note">
+                    Este documento resume as condições acordadas para as viaturas acima identificadas e acompanha o
+                    contrato promessa de compra e venda, cujas cláusulas contratuais completas constam do documento
+                    anexo. As viaturas ficam reservadas ao cliente a partir da assinatura e são entregues na data
+                    prevista de entrega. Documento gerado a partir do registo {!Opportunity.Name}.
+                </p>
+            </apex:outputPanel>
         </body>
     </html>
 </apex:page>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FaltaParaCPCV__c</fullName>
+    <description
+    >Lista, ao vivo, o que ainda impede o negócio de passar ao CPCV: exactamente as mesmas condições da regra CPCV completo, mas escritas uma a uma para o comercial ver o que falta antes de tentar avançar. Uma regra de validação só sabe dizer uma frase fixa; este campo diz a que falta neste negócio. Inclui a viatura na linha, que não é um campo do negócio e por isso era o que mais passava despercebido.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+  OR(ISPICKVAL(StageName, &quot;CPCV&quot;), IsClosed),
+  &quot;—&quot;,
+  IF(
+    AND(
+      ViaturasNoNegocio__c &gt; 0,
+      NOT(ISBLANK(DataPrevistaDeEntrega__c)),
+      NOT(ISBLANK(ValorDoSinal__c)),
+      NOT(ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;&quot;)),
+      BLANKVALUE(Amount, 0) &gt; 0,
+      NOT(ISBLANK(Account.NIF__c)),
+      IF(
+        Account.IsPersonAccount,
+        AND(NOT(ISBLANK(Account.PersonMailingStreet)), NOT(ISBLANK(Account.PersonMailingCity))),
+        AND(NOT(ISBLANK(Account.BillingStreet)), NOT(ISBLANK(Account.BillingCity)))
+      ),
+      NOT(DataTestDrive__c &gt; BLANKVALUE(DataCPCV__c, TODAY()))
+    ),
+    &quot;Nada. Pode passar ao CPCV.&quot;,
+    IF(ViaturasNoNegocio__c = 0, &quot;Escolher a viatura na linha do produto (lista Veículos, Editar, campo Viatura). &quot;, &quot;&quot;)
+    &amp; IF(ISBLANK(DataPrevistaDeEntrega__c), &quot;Data prevista de entrega. &quot;, &quot;&quot;)
+    &amp; IF(ISBLANK(ValorDoSinal__c), &quot;Valor do sinal. &quot;, &quot;&quot;)
+    &amp; IF(ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;&quot;), &quot;Modalidade de financiamento. &quot;, &quot;&quot;)
+    &amp; IF(BLANKVALUE(Amount, 0) &lt;= 0, &quot;Valor do negócio (vem dos produtos). &quot;, &quot;&quot;)
+    &amp; IF(ISBLANK(Account.NIF__c), &quot;NIF do cliente (na conta). &quot;, &quot;&quot;)
+    &amp; IF(
+      IF(
+        Account.IsPersonAccount,
+        OR(ISBLANK(Account.PersonMailingStreet), ISBLANK(Account.PersonMailingCity)),
+        OR(ISBLANK(Account.BillingStreet), ISBLANK(Account.BillingCity))
+      ),
+      &quot;Morada do cliente (na conta). &quot;,
+      &quot;&quot;
+    )
+    &amp; IF(DataTestDrive__c &gt; BLANKVALUE(DataCPCV__c, TODAY()), &quot;Test drive marcado para depois da data do CPCV: acerte a data. &quot;, &quot;&quot;)
+  )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Actualiza-se sozinho. Enquanto aqui houver algo, o negócio não passa ao CPCV.</inlineHelpText>
+    <label>Falta para o CPCV</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -9,7 +9,7 @@
     <label>NIF</label>
     <length>9</length>
     <required>false</required>
-    <trackHistory>false</trackHistory>
+    <trackFeedHistory>false</trackFeedHistory>
     <type>Text</type>
     <unique>true</unique>
 </CustomField>

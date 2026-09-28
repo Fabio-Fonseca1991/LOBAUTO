@@ -476,6 +476,7 @@
 }
 
 .switch {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 0.8rem;
@@ -528,6 +529,10 @@
 /* ======================== Consentimento ========================== */
 
 .consent {
+    /* O input real esta escondido em position:absolute. Sem este
+       position:relative ficaria colado ao canto do cartao, e a mensagem
+       "tem de aceitar" do navegador apareceria longe do quadrado que se ve. */
+    position: relative;
     display: flex;
     align-items: flex-start;
     gap: 0.7rem;

@@ -3,11 +3,13 @@
     <fullName>MatriculaRetoma__c</fullName>
     <description
     >Matrícula da viatura que o cliente entrega como retoma. Vem da lead quando esta é convertida.</description>
+    <externalId>false</externalId>
     <inlineHelpText>Formato AA-00-AA. Identifica o carro que entra na retoma.</inlineHelpText>
     <label>Matrícula da Retoma</label>
     <length>10</length>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
     <type>Text</type>
     <unique>false</unique>
 </CustomField>

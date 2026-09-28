@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description
+        >Gera o PDF da proposta (pagina Lobauto_Quote) e grava-o como ficheiro na Quote. Corre em fila (Queueable) porque a propria geracao do PDF faz um callout, e assim uma falha na geracao nunca desfaz a gravacao da Quote.</description>
+        <name>Gerar_PDF_da_Proposta</name>
+        <label>Gerar PDF da proposta</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>LobautoQuotePdfGenerator</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>quoteIds</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>LobautoQuotePdfGenerator</nameSegment>
+    </actionCalls>
+    <apiVersion>67.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description
+    >Ao entrar em Needs Review, gera automaticamente o PDF da proposta comercial e anexa-o a Quote, pronto para revisao antes de ser enviado ao cliente. So corre quando o estado muda para Needs Review, para nao gerar um PDF novo a cada edicao seguinte enquanto la fica.</description>
+    <environments>Default</environments>
+    <interviewLabel>Gerar PDF da Proposta em Needs Review {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Gerar PDF da Proposta em Needs Review</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Gerar_PDF_da_Proposta</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterFormula>ISPICKVAL({!$Record.Status}, &quot;Needs Review&quot;)</filterFormula>
+        <object>Quote</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -4,7 +4,7 @@
     <isExposed>true</isExposed>
     <masterLabel>Lobauto Landing Page</masterLabel>
     <description
-    >Página de entrada do site: fotografia do stand com o título por cima, quem somos e os três serviços (Stand, Frotas, Oficina). Só apresentação — não lê dados do org.</description>
+    >Página de entrada do site: fotografia do stand com o título por cima e os três serviços (Stand, Frotas, Oficina). Só apresentação — não lê dados do org.</description>
     <targets>
         <target>lightningCommunity__Page</target>
         <target>lightningCommunity__Default</target>
@@ -15,7 +15,7 @@
                 name="backgroundImageUrl"
                 type="String"
                 label="Imagem de fundo (URL)"
-                description="URL externo da fotografia, para não gastar armazenamento do org. Também aceita um recurso estático escrito como /sfsites/c/resource/NomeDoRecurso. Em branco usa a fotografia da frota."
+                description="URL externo da fotografia, para não gastar armazenamento do org. Também aceita um recurso estático escrito como /sfsites/c/resource/NomeDoRecurso. Em branco usa a fotografia do stand."
             />
 
             <property
@@ -34,7 +34,7 @@
                 name="heroLede"
                 type="String"
                 label="Entrada — Subtítulo"
-                default="Stand, oficina e gestão de frotas na mesma morada. Da escolha da viatura ao último quilómetro, é sempre a mesma equipa."
+                default="Stand, oficina e gestão de frotas na mesma morada — e a mesma equipa do primeiro contacto à entrega."
             />
             <property name="heroPrimaryLabel" type="String" label="Entrada — Botão principal" default="Ver viaturas" />
             <property
@@ -53,12 +53,12 @@
                 name="heroSecondaryUrl"
                 type="String"
                 label="Entrada — Destino do botão secundário"
-                default="/contacto"
+                default="/contactos"
             />
 
             <property name="standUrl" type="String" label="Cartões — Destino do Stand" default="/stand" />
             <property name="empresasUrl" type="String" label="Cartões — Destino das Frotas" default="/empresas" />
-            <property name="oficinaUrl" type="String" label="Cartões — Destino da Oficina" default="/contacto" />
+            <property name="oficinaUrl" type="String" label="Cartões — Destino da Oficina" default="/contactos" />
 
             <!-- A faixa final saiu da página. Estas três não fazem nada; ficam
                  aqui porque o Salesforce não deixa remover uma propriedade que

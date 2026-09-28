@@ -1,0 +1,329 @@
+<apex:page
+    standardController="Quote"
+    renderAs="pdf"
+    applyHtmlTag="false"
+    showHeader="false"
+    sidebar="false"
+    cache="false"
+    title="Proposta Lobauto"
+>
+    <html>
+        <head>
+            <style type="text/css">
+                @page {
+                    size: A4;
+                    margin: 14mm 14mm 18mm 14mm;
+                    @bottom-left {
+                        content: 'Lobauto — Mercedes-Benz · Proposta Comercial';
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-size: 7.5pt;
+                        color: #7b8894;
+                    }
+                    @bottom-right {
+                        content: 'Página ' counter(page) ' de ' counter(pages);
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-size: 7.5pt;
+                        color: #7b8894;
+                    }
+                }
+                body {
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-size: 9.5pt;
+                    color: #12171c;
+                    margin: 0;
+                }
+                table.brandbar {
+                    width: 100%;
+                    background-color: #0b0e11;
+                    color: #dfe4e8;
+                }
+                table.brandbar td {
+                    padding: 10px 12px;
+                    vertical-align: middle;
+                }
+                .wordmark {
+                    font-size: 19pt;
+                    letter-spacing: 5px;
+                    font-weight: bold;
+                    color: #ffffff;
+                }
+                .subword {
+                    font-size: 7.5pt;
+                    letter-spacing: 2.6px;
+                    color: #9aa8b4;
+                }
+                td.brand-meta {
+                    text-align: right;
+                    font-size: 8pt;
+                    color: #9aa8b4;
+                    line-height: 1.6;
+                }
+                .brand-meta strong {
+                    color: #ffffff;
+                    font-size: 8.5pt;
+                }
+                .accent {
+                    height: 3px;
+                    background-color: #00adef;
+                    font-size: 1px;
+                    line-height: 3px;
+                }
+                h1.doctitle {
+                    font-size: 15pt;
+                    letter-spacing: 1.2px;
+                    margin: 16px 0 2px 0;
+                    color: #12171c;
+                }
+                p.docsub {
+                    margin: 0 0 14px 0;
+                    font-size: 8.5pt;
+                    color: #5a646e;
+                }
+                h2.sec {
+                    font-size: 8pt;
+                    letter-spacing: 2px;
+                    color: #0089be;
+                    text-transform: uppercase;
+                    margin: 16px 0 6px 0;
+                    padding-bottom: 3px;
+                    border-bottom: 1px solid #b4bfc8;
+                }
+                table.split {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
+                td.half {
+                    width: 50%;
+                    vertical-align: top;
+                    padding: 0 14px 0 0;
+                }
+                td.half-right {
+                    padding: 0 0 0 14px;
+                }
+                table.kv {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
+                table.kv td.k {
+                    width: 38%;
+                }
+                table.kv td {
+                    padding: 4px 6px 4px 0;
+                    vertical-align: top;
+                    font-size: 9pt;
+                }
+                td.k {
+                    color: #5a646e;
+                    font-size: 8pt;
+                }
+                td.v {
+                    color: #12171c;
+                    font-weight: bold;
+                }
+                table.items {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin-top: 4px;
+                }
+                table.items th {
+                    background-color: #12171c;
+                    color: #ffffff;
+                    font-size: 7.5pt;
+                    letter-spacing: 0.8px;
+                    text-transform: uppercase;
+                    text-align: left;
+                    padding: 6px 6px;
+                    font-weight: bold;
+                }
+                table.items td {
+                    padding: 6px 6px;
+                    font-size: 8.5pt;
+                    border-bottom: 1px solid #d3dae0;
+                }
+                table.items tr.alt td {
+                    background-color: #f2f5f7;
+                }
+                .num {
+                    text-align: right;
+                }
+                table.totals {
+                    width: 52%;
+                    border-collapse: collapse;
+                    margin-top: 12px;
+                    margin-left: auto;
+                }
+                table.totals td {
+                    padding: 5px 8px;
+                    font-size: 9pt;
+                }
+                table.totals td.tk {
+                    color: #5a646e;
+                }
+                table.totals td.tv {
+                    text-align: right;
+                    font-weight: bold;
+                }
+                table.totals tr.grand td {
+                    background-color: #12171c;
+                    color: #ffffff;
+                    font-size: 10.5pt;
+                    padding: 8px;
+                }
+                p.cur {
+                    font-size: 7.5pt;
+                    color: #7b8894;
+                    margin: 5px 0 0 0;
+                }
+                p.note {
+                    font-size: 7.5pt;
+                    color: #7b8894;
+                    margin-top: 22px;
+                    line-height: 1.6;
+                }
+            </style>
+        </head>
+        <body>
+            <!-- ============ CABEÇALHO ============ -->
+            <table class="brandbar">
+                <tr>
+                    <td style="width: 52px">
+                        <img src="{!URLFOR($Resource.LobautoFaviconPng180)}" width="42" height="42" alt="Lobauto" />
+                    </td>
+                    <td>
+                        <div class="wordmark">LOBAUTO</div>
+                        <div class="subword">MERCEDES-BENZ</div>
+                    </td>
+                    <td class="brand-meta" style="width: 42%">
+                        <strong>Proposta Comercial</strong><br /> {!BLANKVALUE(Quote.QuoteNumber, Quote.Name)}<br />
+                        Emitido em&nbsp;<apex:outputText value="{0,date,dd/MM/yyyy}"
+                            ><apex:param value="{!TODAY()}"
+                        /></apex:outputText>
+                    </td>
+                </tr>
+            </table>
+            <div class="accent">&nbsp;</div>
+
+            <h1 class="doctitle">PROPOSTA COMERCIAL</h1>
+            <p class="docsub">
+                Documento emitido por Lobauto, concessionário Mercedes-Benz, para o cliente abaixo identificado. Esta
+                proposta não constitui um contrato vinculativo.
+            </p>
+
+            <!-- ============ CLIENTE ============ -->
+            <h2 class="sec">Identificação do cliente</h2>
+            <table class="kv">
+                <tr>
+                    <td class="k" style="width: 18%">Cliente</td>
+                    <td class="v">{!Quote.Account.Name}</td>
+                </tr>
+                <tr>
+                    <td class="k">NIF</td>
+                    <td class="v">{!BLANKVALUE(Quote.Account.NIF__c, "—")}</td>
+                </tr>
+                <tr>
+                    <td class="k">Morada</td>
+                    <td class="v">
+                        <apex:outputPanel layout="none" rendered="{!Quote.Account.IsPersonAccount}">
+                            {!BLANKVALUE(Quote.Account.PersonMailingStreet, "—")},
+                            {!Quote.Account.PersonMailingPostalCode} {!Quote.Account.PersonMailingCity},
+                            {!BLANKVALUE(Quote.Account.PersonMailingCountry, "—")}
+                        </apex:outputPanel>
+                        <apex:outputPanel layout="none" rendered="{!NOT(Quote.Account.IsPersonAccount)}">
+                            {!BLANKVALUE(Quote.Account.BillingStreet, "—")}, {!Quote.Account.BillingPostalCode}
+                            {!Quote.Account.BillingCity}, {!BLANKVALUE(Quote.Account.BillingCountry, "—")}
+                        </apex:outputPanel>
+                    </td>
+                </tr>
+            </table>
+            <table class="split">
+                <tr>
+                    <td class="half">
+                        <table class="kv">
+                            <tr>
+                                <td class="k">Nº de cliente</td>
+                                <td class="v">{!BLANKVALUE(Quote.Account.AccountNumber, "—")}</td>
+                            </tr>
+                            <tr>
+                                <td class="k">Telefone</td>
+                                <td class="v">
+                                    {!BLANKVALUE(Quote.Account.Phone, BLANKVALUE(Quote.Account.PersonMobilePhone, "—"))}
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                    <td class="half half-right">
+                        <table class="kv">
+                            <tr>
+                                <td class="k">Válida até</td>
+                                <td class="v">
+                                    <apex:outputField
+                                        value="{!Quote.ExpirationDate}"
+                                        rendered="{!NOT(ISBLANK(Quote.ExpirationDate))}"
+                                    />
+                                    <apex:outputText value="—" rendered="{!ISBLANK(Quote.ExpirationDate)}" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="k">Gestor de conta</td>
+                                <td class="v">{!Quote.Owner.Name}</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- ============ VIATURAS E SERVIÇOS ============ -->
+            <h2 class="sec">Viaturas e serviços propostos</h2>
+            <table class="items">
+                <tr>
+                    <th style="width: 52%">Modelo</th>
+                    <th style="width: 10%" class="num">Qtd.</th>
+                    <th style="width: 18%" class="num">Preço unitário</th>
+                    <th style="width: 20%" class="num">Total</th>
+                </tr>
+                <apex:variable var="linha" value="{!0}">
+                    <apex:repeat value="{!Quote.QuoteLineItems}" var="item">
+                        <tr class="{!IF(MOD(linha, 2) == 1, 'alt', '')}">
+                            <td>{!item.Product2.Name}</td>
+                            <td class="num">
+                                <apex:outputText value="{0, number, 0}"
+                                    ><apex:param value="{!item.Quantity}"
+                                /></apex:outputText>
+                            </td>
+                            <td class="num"><apex:outputField value="{!item.UnitPrice}" /></td>
+                            <td class="num"><apex:outputField value="{!item.TotalPrice}" /></td>
+                        </tr>
+                        <apex:variable var="linha" value="{!linha + 1}" />
+                    </apex:repeat>
+                </apex:variable>
+            </table>
+            <p class="cur">Todos os valores em euros (EUR), sem IVA.</p>
+
+            <!-- ============ CONDIÇÕES ============ -->
+            <h2 class="sec">Resumo financeiro</h2>
+            <table class="totals">
+                <tr>
+                    <td class="tk" style="width: 60%">Subtotal</td>
+                    <td class="tv"><apex:outputField value="{!Quote.Subtotal}" /></td>
+                </tr>
+                <tr>
+                    <td class="tk">Desconto</td>
+                    <td class="tv">
+                        <apex:outputField value="{!Quote.Discount}" rendered="{!NOT(ISBLANK(Quote.Discount))}" />
+                        <apex:outputText value="—" rendered="{!ISBLANK(Quote.Discount)}" />
+                    </td>
+                </tr>
+                <tr class="grand">
+                    <td>Valor total da proposta (EUR)</td>
+                    <td class="tv"><apex:outputField value="{!Quote.GrandTotal}" /></td>
+                </tr>
+            </table>
+
+            <p class="note">
+                Esta proposta é válida até à data indicada acima e não constitui um contrato vinculativo. Após aceitação
+                pelo cliente, será emitido o Contrato Promessa de Compra e Venda (CPCV) com as condições finais do
+                negócio. Documento gerado a partir do registo {!Quote.Name}.
+            </p>
+        </body>
+    </html>
+</apex:page>

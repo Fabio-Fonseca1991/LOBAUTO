@@ -23,5 +23,5 @@
 )</errorConditionFormula>
     <errorDisplayField>StageName</errorDisplayField>
     <errorMessage
-    >Para gerar o CPCV falta preencher: a viatura na linha, a data de entrega, o valor do sinal, a modalidade de financiamento e o valor do negócio; e no cliente, o NIF e a morada.</errorMessage>
+    >Ainda falta algo para gerar o CPCV. O campo "Falta para o CPCV", no caminho e no negócio, diz exactamente o quê.</errorMessage>
 </ValidationRule>

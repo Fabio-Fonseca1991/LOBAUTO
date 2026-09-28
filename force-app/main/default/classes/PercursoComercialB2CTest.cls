@@ -437,6 +437,60 @@ private with sharing class PercursoComercialB2CTest {
     }
 
     @IsTest
+    static void converteUmaLeadComQualquerFinanciamento() {
+        // A conversao copia a modalidade de financiamento da lead para o negocio.
+        // Se o negocio nao tiver o mesmo valor que a lead, a conversao falha toda,
+        // por isso experimenta-se cada valor que a lead oferece, lido da propria lead.
+        List<String> modalidades = new List<String>();
+        for (Schema.PicklistEntry valor : Lead.ModalidadeDeFinanciamento__c.getDescribe().getPicklistValues()) {
+            if (valor.isActive()) {
+                modalidades.add(valor.getValue());
+            }
+        }
+
+        System.runAs(comercialB2C()) {
+            Id tipoParticular = [
+                SELECT Id
+                FROM RecordType
+                WHERE SobjectType = 'Lead' AND DeveloperName = 'Particular_B2C'
+                LIMIT 1
+            ]
+            .Id;
+            for (Integer i = 0; i < modalidades.size(); i++) {
+                String modalidade = modalidades[i];
+                Lead lead = new Lead(
+                    RecordTypeId = tipoParticular,
+                    FirstName = 'Teste',
+                    LastName = 'Financiamento ' + i,
+                    Email = 'teste.financiamento' + i + '@example.com',
+                    ModalidadeDeFinanciamento__c = modalidade
+                );
+                insert lead;
+
+                Database.LeadConvert conversao = new Database.LeadConvert();
+                conversao.setLeadId(lead.Id);
+                conversao.setConvertedStatus('Closed - Converted');
+                Database.LeadConvertResult resultado = Database.convertLead(conversao, false);
+                System.assert(
+                    resultado.isSuccess(),
+                    'A lead com financiamento ' + modalidade + ' tem de converter: ' + resultado.getErrors()
+                );
+
+                Opportunity negocio = [
+                    SELECT ModalidadeDeFinanciamento__c
+                    FROM Opportunity
+                    WHERE Id = :resultado.getOpportunityId()
+                ];
+                System.assertEquals(
+                    modalidade,
+                    negocio.ModalidadeDeFinanciamento__c,
+                    'O financiamento da lead passa para o negocio'
+                );
+            }
+        }
+    }
+
+    @IsTest
     static void naoNegoceiaUmaRetomaSemIdentificarAViatura() {
         System.runAs(comercialB2C()) {
             Opportunity negocio = abrirNegocio(clienteParticular(), 'Teste de retoma - sem identificar o carro');

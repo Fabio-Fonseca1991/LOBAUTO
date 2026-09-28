@@ -69,11 +69,11 @@
     <picklistValues>
         <picklist>ModalidadeDeFinanciamento__c</picklist>
         <values>
-            <fullName>Credito automovel</fullName>
+            <fullName>Crédito</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Leasing pessoal</fullName>
+            <fullName>Leasing</fullName>
             <default>false</default>
         </values>
         <values>

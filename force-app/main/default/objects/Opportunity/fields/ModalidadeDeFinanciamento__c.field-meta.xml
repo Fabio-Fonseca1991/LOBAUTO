@@ -18,6 +18,21 @@
                 <label>Pronto pagamento</label>
             </value>
             <value>
+                <fullName>Crédito</fullName>
+                <default>false</default>
+                <label>Crédito</label>
+            </value>
+            <value>
+                <fullName>Leasing</fullName>
+                <default>false</default>
+                <label>Leasing</label>
+            </value>
+            <value>
+                <fullName>Renting</fullName>
+                <default>false</default>
+                <label>Renting</label>
+            </value>
+            <value>
                 <fullName>Credito automovel</fullName>
                 <default>false</default>
                 <label>Credito automovel</label>
@@ -26,11 +41,6 @@
                 <fullName>Leasing pessoal</fullName>
                 <default>false</default>
                 <label>Leasing pessoal</label>
-            </value>
-            <value>
-                <fullName>Renting</fullName>
-                <default>false</default>
-                <label>Renting</label>
             </value>
         </valueSetDefinition>
     </valueSet>

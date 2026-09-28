@@ -4,61 +4,29 @@
         <div class="hero__photo" aria-hidden="true"></div>
 
         <div class="hero__inner">
-            <p class="hero__eyebrow">{heroEyebrow}</p>
-            <h1 class="hero__headline">{heroHeadline}</h1>
-            <p class="hero__lede">{heroLede}</p>
+            <div class="hero__panel">
+                <p class="hero__eyebrow">{heroEyebrow}</p>
+                <h1 class="hero__headline">{heroHeadline}</h1>
+                <p class="hero__lede">{heroLede}</p>
 
-            <div class="hero__actions">
-                <template lwc:if={hasPrimary}>
-                    <a class="btn btn--primary" href={heroPrimaryUrl} data-url={heroPrimaryUrl} onclick={handleNav}
-                        >{heroPrimaryLabel}</a
-                    >
-                </template>
+                <div class="hero__actions">
+                    <template lwc:if={hasPrimary}>
+                        <a class="btn btn--primary" href={heroPrimaryUrl} data-url={heroPrimaryUrl} onclick={handleNav}
+                            >{heroPrimaryLabel}</a
+                        >
+                    </template>
 
-                <template lwc:if={hasSecondary}>
-                    <a class="btn btn--ghost" href={heroSecondaryUrl} data-url={heroSecondaryUrl} onclick={handleNav}
-                        >{heroSecondaryLabel}</a
-                    >
-                </template>
+                    <template lwc:if={hasSecondary}>
+                        <a
+                            class="btn btn--ghost"
+                            href={heroSecondaryUrl}
+                            data-url={heroSecondaryUrl}
+                            onclick={handleNav}
+                            >{heroSecondaryLabel}</a
+                        >
+                    </template>
+                </div>
             </div>
-        </div>
-    </section>
-
-    <!-- ========================== Quem somos ========================== -->
-    <section class="band">
-        <div class="band__inner about">
-            <div class="about__text">
-                <p class="eyebrow">Quem somos</p>
-                <h2 class="heading">Uma casa Mercedes-Benz, três serviços.</h2>
-                <p class="prose">
-                    A Lobauto junta na mesma morada o stand, a oficina e a equipa que trata das frotas empresariais.
-                    Quem compra connosco não muda de interlocutor a meio do caminho: o consultor que faz a proposta é o
-                    mesmo que acompanha a entrega e a primeira revisão.
-                </p>
-                <p class="prose">
-                    Trabalhamos com particulares e com empresas, com viaturas novas e usadas, e mantemos a mesma
-                    exigência de engenharia em qualquer uma delas.
-                </p>
-            </div>
-
-            <ul class="reasons">
-                <li class="reason">
-                    <span class="reason__title">Tudo no mesmo sítio</span>
-                    <span class="reason__text">Stand, oficina e frotas sem andar de porta em porta.</span>
-                </li>
-                <li class="reason">
-                    <span class="reason__title">Peças e técnicos oficiais</span>
-                    <span class="reason__text">Manutenção feita como a marca manda, com peças originais.</span>
-                </li>
-                <li class="reason">
-                    <span class="reason__title">Uma pessoa responsável</span>
-                    <span class="reason__text">O mesmo consultor do primeiro contacto até à entrega.</span>
-                </li>
-                <li class="reason">
-                    <span class="reason__title">Proposta por escrito</span>
-                    <span class="reason__text">Preço, prazos e condições claros antes de assinar seja o que for.</span>
-                </li>
-            </ul>
         </div>
     </section>
 
@@ -73,8 +41,7 @@
                     <p class="card__kicker">Particulares</p>
                     <h3 class="card__title">Stand</h3>
                     <p class="card__text">
-                        Viaturas novas e usadas certificadas, financiamento à medida e test drive marcado quando lhe der
-                        jeito.
+                        Viaturas novas e usadas certificadas, com test drive marcado quando lhe der jeito.
                     </p>
                     <a class="card__link" href={standUrl} data-url={standUrl} onclick={handleNav}>Explorar o stand</a>
                 </article>
@@ -82,10 +49,7 @@
                 <article class="card">
                     <p class="card__kicker">Empresas</p>
                     <h3 class="card__title">Frotas</h3>
-                    <p class="card__text">
-                        Gestão integral de frotas: aquisição, manutenção, seguros e valor residual reunidos num único
-                        contrato.
-                    </p>
+                    <p class="card__text">Aquisição, manutenção e seguros da frota reunidos num único contrato.</p>
                     <a class="card__link" href={empresasUrl} data-url={empresasUrl} onclick={handleNav}
                         >Soluções para empresas</a
                     >
@@ -94,10 +58,7 @@
                 <article class="card">
                     <p class="card__kicker">Depois da compra</p>
                     <h3 class="card__title">Oficina</h3>
-                    <p class="card__text">
-                        Manutenção, revisões e reparação com técnicos certificados Mercedes-Benz e viatura de
-                        substituição.
-                    </p>
+                    <p class="card__text">Revisões e reparações com técnicos certificados e viatura de substituição.</p>
                     <a class="card__link" href={oficinaUrl} data-url={oficinaUrl} onclick={handleNav}
                         >Marcar assistência</a
                     >
