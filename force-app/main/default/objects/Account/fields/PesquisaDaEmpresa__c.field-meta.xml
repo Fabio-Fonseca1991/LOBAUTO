@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PesquisaDaEmpresa__c</fullName>
+    <description
+    >Copia da pesquisa da lead de frota, feita na conversao pelo fluxo Herdar Dados da Lead Convertida. Uma lead sem pesquisa nao apaga a que ja ca esta.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Pesquisa feita na lead que deu origem a esta conta.</inlineHelpText>
+    <label>Pesquisa da Empresa</label>
+    <length>32768</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>LongTextArea</type>
+    <visibleLines>15</visibleLines>
+</CustomField>

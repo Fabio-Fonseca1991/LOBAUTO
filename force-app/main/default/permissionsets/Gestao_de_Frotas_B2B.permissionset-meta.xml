@@ -3,6 +3,11 @@
     <description>Acesso a Contratos de Servico, Linhas de Contrato e Entitlements, mais os tipos de registo empresariais. So para comerciais de frota - e a ausencia deste conjunto que impede o comercial B2C de ver frotas.</description>
     <fieldPermissions>
         <editable>false</editable>
+        <field>Account.PesquisaDaEmpresa__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>Asset.MargemCicloPorViatura__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -38,7 +43,17 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
+        <field>Lead.PesquisaDaEmpresa__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>Lead.PrazoPretendidoMeses__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Lead.SugestaoDeFrota__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -84,6 +99,11 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>Opportunity.ProcessoDeDecisao__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Opportunity.SugestaoDeFrota__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

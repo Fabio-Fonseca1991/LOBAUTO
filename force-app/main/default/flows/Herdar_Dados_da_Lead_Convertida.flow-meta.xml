@@ -26,8 +26,83 @@
             <label>Sim, deixar como está</label>
         </rules>
     </decisions>
+    <decisions>
+        <description
+        >Uma lead pode ser convertida sem criar negocio. A pesquisa ja foi para a conta antes deste ponto; tudo o que vem a seguir e sobre o negocio, por isso sem negocio o fluxo acaba aqui.</description>
+        <name>Tem_Negocio</name>
+        <label>A conversão criou ou ligou um negócio?</label>
+        <locationX>176</locationX>
+        <locationY>158</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Com_Negocio</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ConvertedOpportunityId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Obter_Oportunidade</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description
+        >A pesquisa so passa para a conta quando a lead a tem. Assim uma lead sem pesquisa nao apaga a que a conta ja tenha de uma lead anterior.</description>
+        <name>Tem_Pesquisa</name>
+        <label>A lead traz pesquisa da empresa?</label>
+        <locationX>176</locationX>
+        <locationY>50</locationY>
+        <defaultConnector>
+            <targetReference>Tem_Negocio</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Com_Pesquisa</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.PesquisaDaEmpresa__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Actualizar_Conta</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description
+        >A sugestao so passa para o negocio quando a lead a tem, pela mesma razao da pesquisa: uma lead vazia nunca apaga nada.</description>
+        <name>Tem_Sugestao</name>
+        <label>A lead traz sugestão de frota?</label>
+        <locationX>176</locationX>
+        <locationY>515</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Com_Sugestao</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SugestaoDeFrota__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Actualizar_Sugestao</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
     <description
-    >Ao converter uma lead, a oportunidade nasce com o record type por omissão do perfil, com o Standard Price Book posto pela própria conversão e sem os campos recolhidos na lead. Este fluxo corrige as três coisas: põe a oportunidade no funil certo (Frota B2B ou Venda B2C, conforme o tipo de lead), põe a lista de preços desse funil e transporta o tipo de frota, a dimensão, o modelo de interesse, o financiamento, a data do test drive e a retoma que o cliente indicou no site (a caixa e a matrícula). O valor da retoma só se apura na negociação, e é só a partir daí que o negócio o exige. O record type não é mapeável em Setup, por isso tem de ser aqui; os campos vêm juntos para haver um único sítio a manter em vez de dois.</description>
+    >Ao converter uma lead, a oportunidade nasce com o record type por omissão do perfil, com o Standard Price Book posto pela própria conversão e sem os campos recolhidos na lead. Este fluxo corrige as três coisas: põe a oportunidade no funil certo (Frota B2B ou Venda B2C, conforme o tipo de lead), põe a lista de preços desse funil e transporta o tipo de frota, a dimensão, o modelo de interesse, o financiamento, a data do test drive e a retoma que o cliente indicou no site (a caixa e a matrícula). O valor da retoma só se apura na negociação, e é só a partir daí que o negócio o exige. O record type não é mapeável em Setup, por isso tem de ser aqui; os campos vêm juntos para haver um único sítio a manter em vez de dois. Leva ainda a pesquisa da empresa para a conta e a sugestão de frota para o negócio, cada uma só quando a lead a tem, para uma lead vazia nunca apagar nada. Corre em qualquer conversão, com ou sem negócio, porque a pesquisa é da empresa e serve mesmo sem negócio.</description>
     <environments>Default</environments>
     <formulas>
         <description
@@ -131,12 +206,39 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
+        <name>Actualizar_Conta</name>
+        <label>Levar a pesquisa para a conta</label>
+        <locationX>50</locationX>
+        <locationY>104</locationY>
+        <connector>
+            <targetReference>Tem_Negocio</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ConvertedAccountId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>PesquisaDaEmpresa__c</field>
+            <value>
+                <elementReference>$Record.PesquisaDaEmpresa__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <recordUpdates>
         <description
         >A lista de preços é reescrita sem condição, mas só se chega aqui quando a oportunidade ainda não tem produtos: a que lá está foi posta pela conversão e não por uma escolha do comercial, porque o ecrã de conversão nem sequer a deixa escolher.</description>
         <name>Actualizar_Oportunidade</name>
         <label>Actualizar a oportunidade criada</label>
         <locationX>176</locationX>
         <locationY>407</locationY>
+        <connector>
+            <targetReference>Tem_Sugestao</targetReference>
+        </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -201,11 +303,32 @@
         </inputAssignments>
         <object>Opportunity</object>
     </recordUpdates>
+    <recordUpdates>
+        <name>Actualizar_Sugestao</name>
+        <label>Levar a sugestão para o negócio</label>
+        <locationX>50</locationX>
+        <locationY>569</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ConvertedOpportunityId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>SugestaoDeFrota__c</field>
+            <value>
+                <elementReference>$Record.SugestaoDeFrota__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
     <start>
         <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Obter_Oportunidade</targetReference>
+            <targetReference>Tem_Pesquisa</targetReference>
         </connector>
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
         <filterLogic>and</filterLogic>
@@ -214,13 +337,6 @@
             <operator>EqualTo</operator>
             <value>
                 <booleanValue>true</booleanValue>
-            </value>
-        </filters>
-        <filters>
-            <field>ConvertedOpportunityId</field>
-            <operator>IsNull</operator>
-            <value>
-                <booleanValue>false</booleanValue>
             </value>
         </filters>
         <object>Lead</object>

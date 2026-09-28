@@ -286,8 +286,75 @@ private with sharing class PercursoComercialB2BTest {
         }
     }
 
+    @IsTest
+    static void levaAPesquisaParaAContaEASugestaoParaONegocio() {
+        System.runAs(comercialB2B()) {
+            Account conta = contaDeEmpresa();
+            Lead lead = novaLeadDeEmpresa(conta, 'Operador logistico com 200 carrinhas.', '10 x Vito 114 CDI.');
+
+            Id negocioId = converter(lead, conta, 'Teste - pesquisa e sugestao').getOpportunityId();
+
+            Account contaConvertida = [SELECT PesquisaDaEmpresa__c FROM Account WHERE Id = :conta.Id];
+            Opportunity negocio = [SELECT SugestaoDeFrota__c FROM Opportunity WHERE Id = :negocioId];
+            System.assertEquals(
+                'Operador logistico com 200 carrinhas.',
+                contaConvertida.PesquisaDaEmpresa__c,
+                'A pesquisa da lead tem de passar para a conta da empresa'
+            );
+            System.assertEquals(
+                '10 x Vito 114 CDI.',
+                negocio.SugestaoDeFrota__c,
+                'A sugestao de frota da lead tem de passar para o negocio'
+            );
+        }
+    }
+
+    @IsTest
+    static void umaLeadSemPesquisaNaoApagaAPesquisaDaConta() {
+        // A pesquisa que a conta ja tem veio de uma conversao anterior. O
+        // comercial so a pode ler, por isso e o administrador que a prepara.
+        Account conta = contaDeEmpresa();
+        update new Account(Id = conta.Id, PesquisaDaEmpresa__c = 'Pesquisa de uma lead anterior.');
+
+        System.runAs(comercialB2B()) {
+            Lead lead = novaLeadDeEmpresa(conta, null, null);
+            converter(lead, conta, 'Teste - lead sem pesquisa');
+        }
+
+        Account contaConvertida = [SELECT PesquisaDaEmpresa__c FROM Account WHERE Id = :conta.Id];
+        System.assertEquals(
+            'Pesquisa de uma lead anterior.',
+            contaConvertida.PesquisaDaEmpresa__c,
+            'Uma lead sem pesquisa nao pode apagar a pesquisa que a conta ja tem'
+        );
+    }
+
+    @IsTest
+    static void levaAPesquisaParaAContaMesmoSemNegocio() {
+        System.runAs(comercialB2B()) {
+            Account conta = contaDeEmpresa();
+            Lead lead = novaLeadDeEmpresa(conta, 'Empresa de distribuicao alimentar.', null);
+
+            // Sem nome de negocio a conversao nao cria negocio.
+            converter(lead, conta, null);
+
+            Account contaConvertida = [SELECT PesquisaDaEmpresa__c FROM Account WHERE Id = :conta.Id];
+            System.assertEquals(
+                'Empresa de distribuicao alimentar.',
+                contaConvertida.PesquisaDaEmpresa__c,
+                'A pesquisa tem de chegar a conta mesmo quando a conversao nao cria negocio'
+            );
+        }
+    }
+
     /** A lead de empresa, convertida para uma conta que ja existe. */
     private static Id converterUmaLead(Account conta, String nomeDoNegocio) {
+        Lead lead = novaLeadDeEmpresa(conta, null, null);
+        return converter(lead, conta, nomeDoNegocio).getOpportunityId();
+    }
+
+    /** Uma lead de empresa gravada pelo comercial, com a pesquisa e a sugestao que os botoes teriam guardado. */
+    private static Lead novaLeadDeEmpresa(Account conta, String pesquisa, String sugestao) {
         Lead lead = new Lead(
             RecordTypeId = tipoDeLeadDeEmpresa(),
             LastName = 'Teste',
@@ -296,6 +363,14 @@ private with sharing class PercursoComercialB2BTest {
             Email = 'teste.permissoes.' + Math.abs(Crypto.getRandomInteger()) + '@exemplo-lobauto.pt',
             LeadSource = 'Partner Referral'
         );
+        // So se mexe nestes campos quando o teste lhes da valor. Assim os testes
+        // que nao precisam deles tambem nao dependem da permissao de os editar.
+        if (pesquisa != null) {
+            lead.PesquisaDaEmpresa__c = pesquisa;
+        }
+        if (sugestao != null) {
+            lead.SugestaoDeFrota__c = sugestao;
+        }
         // A regra de duplicados avisa que a empresa ja existe, e bem. O comercial
         // carregaria em gravar mesmo assim; aqui faz-se o equivalente.
         Database.DMLOptions semDuplicados = new Database.DMLOptions();
@@ -304,12 +379,20 @@ private with sharing class PercursoComercialB2BTest {
         // esta verificacao o erro so aparecia depois, na conversao, disfarcado.
         Database.SaveResult gravou = Database.insert(lead, semDuplicados);
         System.assert(gravou.isSuccess(), 'O comercial nao conseguiu criar a lead: ' + gravou.getErrors());
+        return lead;
+    }
 
+    /** Converte a lead para a conta. Sem nome de negocio, a conversao nao cria negocio. */
+    private static Database.LeadConvertResult converter(Lead lead, Account conta, String nomeDoNegocio) {
         Database.LeadConvert conversao = new Database.LeadConvert();
         conversao.setLeadId(lead.Id);
         conversao.setConvertedStatus([SELECT ApiName FROM LeadStatus WHERE IsConverted = TRUE LIMIT 1].ApiName);
         conversao.setAccountId(conta.Id);
-        conversao.setOpportunityName(nomeDoNegocio);
-        return Database.convertLead(conversao).getOpportunityId();
+        if (nomeDoNegocio == null) {
+            conversao.setDoNotCreateOpportunity(true);
+        } else {
+            conversao.setOpportunityName(nomeDoNegocio);
+        }
+        return Database.convertLead(conversao);
     }
 }

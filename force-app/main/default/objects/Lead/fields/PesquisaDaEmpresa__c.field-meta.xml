@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PesquisaDaEmpresa__c</fullName>
+    <description
+    >O que o agente Pesquisador de Empresas encontrou na web sobre a empresa, revisto pelo comercial antes de gravar. Na conversao passa para a conta.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Preenchida pelo botão Pesquisar Empresa. Pode ser corrigida à mão.</inlineHelpText>
+    <label>Pesquisa da Empresa</label>
+    <length>32768</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>LongTextArea</type>
+    <visibleLines>15</visibleLines>
+</CustomField>

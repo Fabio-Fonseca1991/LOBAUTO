@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SugestaoDeFrota__c</fullName>
+    <description
+    >A frota que o agente Consultor de Frota sugere, a partir do catalogo B2B com stock, revista pelo comercial antes de gravar. Na conversao passa para o negocio.</description>
+    <externalId>false</externalId>
+    <inlineHelpText
+    >Preenchida pelo botão Sugestões. Confirme os valores antes de os usar numa proposta.</inlineHelpText>
+    <label>Sugestão de Frota</label>
+    <length>32768</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>LongTextArea</type>
+    <visibleLines>15</visibleLines>
+</CustomField>
