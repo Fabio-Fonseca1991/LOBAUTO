@@ -97,7 +97,12 @@ plain-text field.
 
 ### Pesquisador de Empresas (`Pesquisador_de_Empresas`)
 
-- **Action:** the standard **Search the Web**.
+- **Action:** the standard **Search the Web**, wired the way Salesforce's own
+  Agent Script examples wire it (`forcedotcom/sf-skills`):
+  `source: "EmployeeCopilot__WebSearch"`,
+  `target: "standardInvocableAction://webSearchStream"`. The agent writes the
+  search query (`searchQuery`) from the flow's message, and its "Fontes"
+  section lists the action's citation sources.
 - **Message from the flow:** company data only: name, website, industry and
   city. The contact person's name, e-mail and phone are never sent.
 - **Rules:** European Portuguese. Use only facts found on the web, never
@@ -261,19 +266,11 @@ change agents. This closes the Stage 8 finding about those permission sets.
 - The same feature for private (B2C) leads.
 - Refreshing the research automatically, or research on Contacts.
 
-## Open item before the implementation plan
-
-The Agent Script wiring of **Search the Web** can't be read from the org:
-`/actions/standard` lists 125 actions and none is a web search, and the org has
-no agents or agent actions to copy from. The fix is a throwaway employee agent
-with that action, saved (not activated) in Agentforce Builder. Its definition
-is retrieved to copy the exact wiring, and it is deleted once the real agent
-works.
-
 ## Risks
 
-| Risk                                                         | What covers it                                    |
-| ------------------------------------------------------------ | ------------------------------------------------- |
-| The flow's AI Agent action doesn't accept our employee agent | Proven first, before anything depends on it       |
-| The web research is slow                                     | Error screen on time-out; nothing is saved        |
-| The suggestion's arithmetic is wrong                         | The salesperson checks and edits it before saving |
+| Risk                                                         | What covers it                                                                                                             |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| The org rejects the web search action                        | The org validates each agent before it is published; if it rejects the action, work stops and the options come back to you |
+| The flow's AI Agent action doesn't accept our employee agent | Proven first, before anything depends on it                                                                                |
+| The web research is slow                                     | Error screen on time-out; nothing is saved                                                                                 |
+| The suggestion's arithmetic is wrong                         | The salesperson checks and edits it before saving                                                                          |

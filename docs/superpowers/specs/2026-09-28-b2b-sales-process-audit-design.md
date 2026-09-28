@@ -123,8 +123,8 @@ Applied to every object the stage touches:
   plus a "Sugestões" button for the best fleet, editable and savable. Design
   approved 2026-09-28:
   `docs/superpowers/specs/2026-09-28-b2b-lead-ai-research-and-suggestions-design.md`.
-  The implementation plan waits for the "Search the Web" wiring (a throwaway
-  agent in Agentforce Builder).
+  The "Search the Web" wiring comes from Salesforce's public Agent Script
+  examples, so no test agent is created in the org.
   New finding for Stage 2: the org has two Account pages that aren't in the
   repo and aren't assigned anywhere (`Account_Record_Page1`,
   `Account_Record_Page2`); company Accounts open with the default page.
