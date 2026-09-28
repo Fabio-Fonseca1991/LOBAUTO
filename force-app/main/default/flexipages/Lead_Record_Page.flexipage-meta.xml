@@ -261,16 +261,6 @@
                 <identifier>RecordLeadSourceField</identifier>
             </fieldInstance>
         </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.InformacoesGeradIA__c</fieldItem>
-                <identifier>RecordInformacoesGeradIA_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
         <name>Facet-67ddd0eb-3820-4576-b359-75d8c638346a</name>
         <type>Facet</type>
     </flexiPageRegions>

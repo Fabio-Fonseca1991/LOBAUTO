@@ -27,7 +27,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>numVisibleActions</name>
-                    <value>3</value>
+                    <value>4</value>
                 </componentInstanceProperties>
                 <componentName>force:highlightsPanel</componentName>
                 <identifier>force_highlightsPanel</identifier>
@@ -275,17 +275,45 @@
                 <identifier>RecordDescriptionField</identifier>
             </fieldInstance>
         </itemInstances>
+        <name>Facet-31b4b70c-6954-41e5-833d-0d29e193611b</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.InformacoesGeradIA__c</fieldItem>
-                <identifier>RecordInformacoesGeradIA__cField</identifier>
+                <fieldItem>Record.PesquisaDaEmpresa__c</fieldItem>
+                <identifier>RecordPesquisaDaEmpresa__cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-31b4b70c-6954-41e5-833d-0d29e193611b</name>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.SugestaoDeFrota__c</fieldItem>
+                <identifier>RecordSugestaoDeFrota__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-2e66d062-cb84-4a74-9b1e-775feadd6195</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-2e66d062-cb84-4a74-9b1e-775feadd6195</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column9</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-2f186b47-ff39-484a-8353-08c5550cf894</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -365,6 +393,24 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection3</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-2f186b47-ff39-484a-8353-08c5550cf894</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Pesquisa e Sugestão (IA)</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection6</identifier>
             </componentInstance>
         </itemInstances>
         <mode>Replace</mode>
