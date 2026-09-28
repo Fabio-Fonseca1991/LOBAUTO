@@ -1,12 +1,9 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <BusinessProcess xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Leads_Frotas</fullName>
-    <description>Ciclo longo de empresa: a analise de necessidades precede sempre a proposta, porque o dimensionamento da frota determina o preco.</description>
+    <description
+    >A lead de empresa so qualifica: confirmar a empresa, perceber a frota e decidir se vale um negocio. A analise de necessidades e a proposta fazem-se no negocio, onde vivem as viaturas, a cotacao e o PDF.</description>
     <isActive>true</isActive>
-    <values>
-        <fullName>Análise de Necessidades</fullName>
-        <default>false</default>
-    </values>
     <values>
         <fullName>Contactado</fullName>
         <default>false</default>
@@ -21,10 +18,6 @@
     </values>
     <values>
         <fullName>Perdido</fullName>
-        <default>false</default>
-    </values>
-    <values>
-        <fullName>Proposta Enviada</fullName>
         <default>false</default>
     </values>
     <values>

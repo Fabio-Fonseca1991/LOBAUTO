@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Lead</entityName>
+    <fieldName>Status</fieldName>
+    <masterLabel>Lead Empresa B2B</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Company</fieldNames>
+        <fieldNames>Title</fieldNames>
+        <fieldNames>Phone</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>LeadSource</fieldNames>
+        <info
+        >&lt;p&gt;Lead de empresa acabada de chegar. Confirmar o nome da empresa e quem fala por ela (cargo, telefone e e-mail) e fazer o primeiro contacto nas 24 horas seguintes.&lt;/p&gt;</info>
+        <picklistValueName>Open - Not Contacted</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>TipoDeFrotaPretendido__c</fieldNames>
+        <fieldNames>DimensaoDaFrota__c</fieldNames>
+        <fieldNames>PrazoPretendidoMeses__c</fieldNames>
+        <fieldNames>InteresseComercial__c</fieldNames>
+        <fieldNames>OperadorActual__c</fieldNames>
+        <info
+        >&lt;p&gt;Primeiro contacto feito. Perceber a frota de que a empresa precisa: que viaturas, quantas, por quanto tempo e com quem trabalha hoje.&lt;/p&gt;</info>
+        <picklistValueName>Working - Contacted</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>OrcamentoEstimado__c</fieldNames>
+        <fieldNames>PrazoDeDecisao__c</fieldNames>
+        <fieldNames>CentroLogistico__c</fieldNames>
+        <fieldNames>Rating</fieldNames>
+        <info
+        >&lt;p&gt;Há uma necessidade real de frota, com orçamento e prazo de decisão. Converter a lead: a conta da empresa, o contacto e o negócio nascem na conversão. A análise de necessidades, a proposta e o financiamento tratam-se já no negócio.&lt;/p&gt;</info>
+        <picklistValueName>Qualificado</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Description</fieldNames>
+        <info
+        >&lt;p&gt;Registar porque se perdeu: preço, prazo, concorrência ou falta do modelo pretendido.&lt;/p&gt;</info>
+        <picklistValueName>Closed - Not Converted</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>Empresa_B2B</recordTypeName>
+</PathAssistant>
