@@ -160,7 +160,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Lead_Record_Page1</content>
+        <content>Lead_Empresa_B2B</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Lead</pageOrSobjectType>
         <recordType>Lead.Empresa_B2B</recordType>
@@ -169,7 +169,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Lead_Record_Page1</content>
+        <content>Lead_Empresa_B2B</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Lead</pageOrSobjectType>
         <recordType>Lead.Empresa_B2B</recordType>
@@ -178,7 +178,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Lead_Record_Page1</content>
+        <content>Lead_Empresa_B2B</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Lead</pageOrSobjectType>
         <recordType>Lead.Empresa_B2B</recordType>
@@ -187,7 +187,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Lead_Record_Page1</content>
+        <content>Lead_Empresa_B2B</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Lead</pageOrSobjectType>
         <recordType>Lead.Empresa_B2B</recordType>
