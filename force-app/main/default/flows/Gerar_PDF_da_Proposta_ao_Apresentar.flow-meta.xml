@@ -2,7 +2,7 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
         <description
-        >Gera o PDF da proposta (pagina Lobauto_Quote) e grava-o como ficheiro na Quote. Corre em fila (Queueable) porque a propria geracao do PDF faz um callout, e assim uma falha na geracao nunca desfaz a gravacao da Quote.</description>
+        >Gera o PDF da proposta (pagina Lobauto_Quote) e grava-o como ficheiro na cotacao. Corre em fila (Queueable) porque a propria geracao do PDF faz um callout, e assim uma falha na geracao nunca desfaz a gravacao da cotacao.</description>
         <name>Gerar_PDF_da_Proposta</name>
         <label>Gerar PDF da proposta</label>
         <locationX>0</locationX>
@@ -21,10 +21,10 @@
     <apiVersion>67.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <description
-    >Ao entrar em Needs Review, gera automaticamente o PDF da proposta comercial e anexa-o a Quote, pronto para revisao antes de ser enviado ao cliente. So corre quando o estado muda para Needs Review, para nao gerar um PDF novo a cada edicao seguinte enquanto la fica.</description>
+    >Quando a cotacao fica Apresentada, gera o PDF da proposta e anexa-o aos Ficheiros da cotacao, para a empresa o levar ao banco. So na Apresentada, e nao antes, porque so ai o desconto ja esta aprovado (a regra Apresentar so com desconto aprovado garante-o) e nenhum preco por aprovar chega ao cliente. So corre quando o estado muda para Apresentada, para nao gerar um PDF novo a cada edicao seguinte.</description>
     <environments>Default</environments>
-    <interviewLabel>Gerar PDF da Proposta em Needs Review {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Gerar PDF da Proposta em Needs Review</label>
+    <interviewLabel>Gerar PDF da Proposta ao Apresentar {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Gerar PDF da Proposta ao Apresentar</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -45,7 +45,7 @@
             <targetReference>Gerar_PDF_da_Proposta</targetReference>
         </connector>
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
-        <filterFormula>ISPICKVAL({!$Record.Status}, &quot;Needs Review&quot;)</filterFormula>
+        <filterFormula>ISPICKVAL({!$Record.Status}, &quot;Presented&quot;)</filterFormula>
         <object>Quote</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>

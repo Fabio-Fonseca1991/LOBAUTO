@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>FaltaParaCPCV__c</fullName>
     <description
-    >Lista, ao vivo, o que ainda impede o negócio de passar ao CPCV: exactamente as mesmas condições da regra CPCV completo, mas escritas uma a uma para o comercial ver o que falta antes de tentar avançar. Uma regra de validação só sabe dizer uma frase fixa; este campo diz a que falta neste negócio. Inclui a viatura na linha, que não é um campo do negócio e por isso era o que mais passava despercebido.</description>
+    >Lista, ao vivo, o que ainda impede o negócio de passar ao CPCV: exactamente as mesmas condições da regra CPCV completo e, numa frota financiada, a da regra do financiamento aprovado, mas escritas uma a uma para o comercial ver o que falta antes de tentar avançar. Uma regra de validação só sabe dizer uma frase fixa; este campo diz a que falta neste negócio. Inclui a viatura na linha, que não é um campo do negócio e por isso era o que mais passava despercebido.</description>
     <externalId>false</externalId>
     <formula>IF(
   OR(ISPICKVAL(StageName, &quot;CPCV&quot;), IsClosed),
@@ -20,7 +20,13 @@
         AND(NOT(ISBLANK(Account.PersonMailingStreet)), NOT(ISBLANK(Account.PersonMailingCity))),
         AND(NOT(ISBLANK(Account.BillingStreet)), NOT(ISBLANK(Account.BillingCity)))
       ),
-      NOT(DataTestDrive__c &gt; BLANKVALUE(DataCPCV__c, TODAY()))
+      NOT(DataTestDrive__c &gt; BLANKVALUE(DataCPCV__c, TODAY())),
+      NOT(AND(
+        RecordType.DeveloperName = &quot;Frota_B2B&quot;,
+        NOT(ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;&quot;)),
+        NOT(ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;Pronto pagamento&quot;)),
+        NOT(FinanciamentoAprovado__c)
+      ))
     ),
     &quot;Nada. Pode passar ao CPCV.&quot;,
     IF(ViaturasNoNegocio__c = 0, &quot;Escolher a viatura na linha do produto (lista Veículos, Editar, campo Viatura). &quot;, &quot;&quot;)
@@ -39,6 +45,16 @@
       &quot;&quot;
     )
     &amp; IF(DataTestDrive__c &gt; BLANKVALUE(DataCPCV__c, TODAY()), &quot;Test drive marcado para depois da data do CPCV: acerte a data. &quot;, &quot;&quot;)
+    &amp; IF(
+      AND(
+        RecordType.DeveloperName = &quot;Frota_B2B&quot;,
+        NOT(ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;&quot;)),
+        NOT(ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;Pronto pagamento&quot;)),
+        NOT(FinanciamentoAprovado__c)
+      ),
+      &quot;Aprovação do banco: aceitar a cotação com Aprovação do banco recebida. &quot;,
+      &quot;&quot;
+    )
   )
 )</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>

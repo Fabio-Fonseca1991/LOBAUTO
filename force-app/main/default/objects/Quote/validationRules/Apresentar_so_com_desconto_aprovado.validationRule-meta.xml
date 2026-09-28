@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Apresentar_so_com_desconto_aprovado</fullName>
+    <active>true</active>
+    <description
+    >O PDF da proposta sai ao ficar Apresentada. Acima dos limiares da direccao comercial (mais de 5% de desconto ou 1,5 milhoes) o desconto tem de estar aprovado antes, para nenhum preco por aprovar chegar ao cliente.</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(Status, &quot;Presented&quot;),
+  OR(ISNEW(), ISCHANGED(Status)),
+  OR(
+    Opportunity.DescontoDeVolume__c &gt; 0.05,
+    Opportunity.DescontoComercial__c &gt; 0.05,
+    Opportunity.Amount &gt; 1500000
+  ),
+  NOT(ISPICKVAL(Opportunity.EstadoDaAprovacao__c, &quot;Aprovada&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage
+    >Esta proposta precisa da aprovação da direcção comercial (desconto acima de 5% ou valor acima de 1,5 milhões) e a aprovação ainda não chegou. A cotação só pode ser apresentada ao cliente depois de aprovada.</errorMessage>
+</ValidationRule>

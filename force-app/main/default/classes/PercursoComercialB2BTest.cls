@@ -347,6 +347,147 @@ private with sharing class PercursoComercialB2BTest {
         }
     }
 
+    @IsTest
+    static void pedeAAprovacaoDoDescontoAoEntrarNaProposta() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - desconto na proposta');
+
+            update new Opportunity(Id = negocioId, StageName = 'Proposal/Price Quote', DescontoDeVolume__c = 7);
+
+            System.assertEquals(
+                'Pendente',
+                [SELECT EstadoDaAprovacao__c FROM Opportunity WHERE Id = :negocioId].EstadoDaAprovacao__c,
+                'Numa frota, um desconto acima de 5% vai para aprovacao logo na proposta'
+            );
+        }
+    }
+
+    @IsTest
+    static void naoApresentaACotacaoComDescontoPorAprovar() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - cotacao por aprovar');
+            Quote cotacao = novaCotacao(negocioId);
+            // O desconto ainda nao foi a aprovacao: o negocio nao chegou a
+            // proposta. (Depois de submetido, a cotacao fica bloqueada ate a
+            // decisao e nem se consegue editar.)
+            update new Opportunity(Id = negocioId, DescontoDeVolume__c = 7);
+
+            Database.SaveResult gravou = Database.update(new Quote(Id = cotacao.Id, Status = 'Presented'), false);
+
+            System.assert(!gravou.isSuccess(), 'Uma cotacao com desconto por aprovar nao pode ser apresentada');
+            System.assert(
+                gravou.getErrors()[0].getMessage().contains('aprovação'),
+                'A mensagem tem de falar da aprovacao: ' + gravou.getErrors()
+            );
+        }
+    }
+
+    @IsTest
+    static void apresentarACotacaoMandaGerarOPdf() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - cotacao apresentada');
+            Quote cotacao = novaCotacao(negocioId);
+
+            // O PDF e gerado numa tarefa em segundo plano, que num teste nao
+            // chega a desenhar o PDF. O que se prova aqui e que so a passagem a
+            // Apresentada manda gera-lo.
+            Test.startTest();
+            update new Quote(Id = cotacao.Id, Status = 'Needs Review');
+            Integer tarefasPorRever = Limits.getQueueableJobs();
+            update new Quote(Id = cotacao.Id, Status = 'Presented');
+            Integer tarefasApresentada = Limits.getQueueableJobs();
+            Test.stopTest();
+
+            System.assertEquals(0, tarefasPorRever, 'Por Rever ja nao gera o PDF: o desconto pode nao estar aprovado');
+            System.assertEquals(1, tarefasApresentada, 'Ao ficar Apresentada, a cotacao manda gerar o PDF da proposta');
+        }
+    }
+
+    @IsTest
+    static void aceitarUmaCotacaoFinanciadaExigeAAprovacaoDoBanco() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - leasing sem banco');
+            update new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Leasing');
+            Quote cotacao = novaCotacao(negocioId);
+
+            Database.SaveResult gravou = Database.update(new Quote(Id = cotacao.Id, Status = 'Accepted'), false);
+
+            System.assert(!gravou.isSuccess(), 'Num negocio financiado, aceitar exige a aprovacao do banco');
+            System.assert(
+                gravou.getErrors()[0].getMessage().contains('banco'),
+                'A mensagem tem de falar do banco: ' + gravou.getErrors()
+            );
+        }
+    }
+
+    @IsTest
+    static void aceitarComAprovacaoDoBancoAprovaOFinanciamento() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - leasing com banco');
+            update new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Leasing');
+            Quote cotacao = novaCotacao(negocioId);
+
+            update new Quote(Id = cotacao.Id, AprovacaoDoBancoRecebida__c = true, Status = 'Accepted');
+
+            System.assert(
+                [SELECT FinanciamentoAprovado__c FROM Opportunity WHERE Id = :negocioId].FinanciamentoAprovado__c,
+                'Aceitar a cotacao com a aprovacao do banco aprova o financiamento do negocio'
+            );
+        }
+    }
+
+    @IsTest
+    static void umaFrotaFinanciadaNaoChegaAoCpcvSemFinanciamentoAprovado() {
+        System.runAs(comercialB2B()) {
+            Account conta = contaDeEmpresa();
+            Id negocioId = converterUmaLead(conta, 'Teste - CPCV sem banco');
+            Opportunity negocio = [SELECT Id, Pricebook2Id FROM Opportunity WHERE Id = :negocioId];
+            PricebookEntry entrada = modeloComStock(negocio.Pricebook2Id);
+            Asset viatura = [
+                SELECT Id
+                FROM Asset
+                WHERE Product2Id = :entrada.Product2Id AND EstadoDeStock__c = 'Em Stock'
+                LIMIT 1
+            ];
+            insert new OpportunityLineItem(
+                OpportunityId = negocioId,
+                PricebookEntryId = entrada.Id,
+                Quantity = 1,
+                UnitPrice = entrada.UnitPrice,
+                Viatura__c = viatura.Id
+            );
+            update new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Leasing');
+
+            System.assert(
+                [SELECT FaltaParaCPCV__c FROM Opportunity WHERE Id = :negocioId].FaltaParaCPCV__c.contains('banco'),
+                'O campo Falta para o CPCV tem de dizer que falta a aprovacao do banco'
+            );
+
+            Date dataDoCpcv = Date.today();
+            Opportunity cpcv = prontoParaCpcv(negocioId, dataDoCpcv, dataDoCpcv.addDays(45));
+            cpcv.ModalidadeDeFinanciamento__c = 'Leasing';
+            Database.SaveResult gravou = Database.update(cpcv, false);
+
+            System.assert(!gravou.isSuccess(), 'Um negocio de frota financiado nao chega ao CPCV sem o banco aprovar');
+            System.assert(
+                gravou.getErrors()[0].getMessage().contains('financiamento'),
+                'A mensagem tem de falar do financiamento: ' + gravou.getErrors()
+            );
+        }
+    }
+
+    /** Uma cotacao nova do negocio, no catalogo do negocio. */
+    private static Quote novaCotacao(Id negocioId) {
+        Opportunity negocio = [SELECT Pricebook2Id FROM Opportunity WHERE Id = :negocioId];
+        Quote cotacao = new Quote(
+            Name = 'Teste - cotacao',
+            OpportunityId = negocioId,
+            Pricebook2Id = negocio.Pricebook2Id
+        );
+        insert cotacao;
+        return cotacao;
+    }
+
     /** A lead de empresa, convertida para uma conta que ja existe. */
     private static Id converterUmaLead(Account conta, String nomeDoNegocio) {
         Lead lead = novaLeadDeEmpresa(conta, null, null);

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AprovacaoDoBancoRecebida__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description
+    >O comercial marca esta caixa quando carrega nos Ficheiros da cotacao os documentos do banco que aprovam o financiamento. Num negocio financiado a cotacao so pode ficar Aceite com ela marcada, e ao ficar Aceite o negocio passa a ter o Financiamento Aprovado.</description>
+    <externalId>false</externalId>
+    <inlineHelpText
+    >Marque quando os documentos do banco a aprovar o financiamento estiverem nos Ficheiros desta cotação. Não é preciso num negócio a pronto pagamento.</inlineHelpText>
+    <label>Aprovação do banco recebida</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Checkbox</type>
+</CustomField>

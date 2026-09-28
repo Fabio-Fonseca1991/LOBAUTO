@@ -1,7 +1,7 @@
 /**
  * Renders the Lobauto_Quote page to PDF and attaches it as a File on the
- * Quote. Called from the "Gerar_PDF_da_Proposta_em_Needs_Review" flow when a
- * Quote's Status changes to Needs Review.
+ * Quote. Called from the "Gerar_PDF_da_Proposta_ao_Apresentar" flow when a
+ * Quote's Status changes to Presented.
  *
  * getContentAsPDF() makes an internal callout, which is why this only runs
  * inside a Queueable (with Database.AllowsCallouts) and never inline in the

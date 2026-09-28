@@ -18,13 +18,13 @@
         </inputParameters>
         <nameSegment>submit</nameSegment>
     </actionCalls>
-    <apiVersion>62.0</apiVersion>
+    <apiVersion>67.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <description
-    >Manda para aprovação, sozinho, os negócios que passam dos limiares da direcção comercial. Sem isto o processo de aprovação existia mas nunca era usado: ninguém carregava no botão e os negócios fechavam à mesma. Submete-se no CPCV e não antes, por duas razões: é aí que o desconto já está fechado, e enquanto a aprovação corre o registo fica bloqueado para o comercial, o que a meio da negociação seria um estorvo. Os limiares são os mesmos do processo de aprovação: acima de 5% de desconto ou de 1,5 milhões. Só submete quando o estado da aprovação está vazio, por isso nunca submete duas vezes.</description>
+    >Manda para aprovação, sozinho, os negócios que passam dos limiares da direcção comercial: acima de 5% de desconto ou de 1,5 milhões, os mesmos do processo de aprovação. Numa frota submete-se logo na proposta (e na negociação, se o desconto subir depois de aprovado), porque o PDF da cotação só sai para o cliente com o desconto aprovado. Numa venda a particular, que não usa cotações, continua a submeter-se no CPCV. Enquanto a aprovação corre o negócio fica bloqueado. Só submete quando o estado da aprovação está vazio, por isso nunca submete duas vezes; o fluxo Reabrir Aprovação ao Subir Desconto esvazia-o quando o desconto sobe, e aí volta a submeter.</description>
     <environments>Default</environments>
-    <interviewLabel>Submeter Aprovação no CPCV {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Submeter Aprovação no CPCV</label>
+    <interviewLabel>Submeter Aprovação do Desconto {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Submeter Aprovação do Desconto</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -46,12 +46,21 @@
         </connector>
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
         <filterFormula>AND(
-  ISPICKVAL({!$Record.StageName}, &quot;CPCV&quot;),
   ISPICKVAL({!$Record.EstadoDaAprovacao__c}, &quot;&quot;),
   OR(
     {!$Record.DescontoDeVolume__c} &gt; 0.05,
     {!$Record.DescontoComercial__c} &gt; 0.05,
     {!$Record.Amount} &gt; 1500000
+  ),
+  OR(
+    ISPICKVAL({!$Record.StageName}, &quot;CPCV&quot;),
+    AND(
+      {!$Record.RecordType.DeveloperName} = &quot;Frota_B2B&quot;,
+      OR(
+        ISPICKVAL({!$Record.StageName}, &quot;Proposal/Price Quote&quot;),
+        ISPICKVAL({!$Record.StageName}, &quot;Negotiation/Review&quot;)
+      )
+    )
   )
 )</filterFormula>
         <object>Opportunity</object>

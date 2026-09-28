@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description
+    >Quando a cotacao fica Aceite com a Aprovacao do banco recebida, marca o Financiamento Aprovado no negocio. E assim que o banco entra no processo: a empresa leva o PDF da proposta ao banco, o comercial carrega os documentos do banco nos Ficheiros da cotacao e aceita-a, e o negocio pode passar ao CPCV. Numa compra a pronto pagamento a caixa fica por marcar e o negocio nao precisa dela.</description>
+    <environments>Default</environments>
+    <interviewLabel>Aprovar Financiamento ao Aceitar a Cotacao {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Aprovar Financiamento ao Aceitar a Cotação</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Aprovar_o_Financiamento</name>
+        <label>Aprovar o financiamento do negócio</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.OpportunityId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>FinanciamentoAprovado__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Aprovar_o_Financiamento</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterFormula>AND(
+  ISPICKVAL({!$Record.Status}, &quot;Accepted&quot;),
+  {!$Record.AprovacaoDoBancoRecebida__c}
+)</filterFormula>
+        <object>Quote</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

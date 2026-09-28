@@ -3,14 +3,17 @@
     <fullName>Financiamento_aprovado_no_fecho</fullName>
     <active>true</active>
     <description
-    >Ganhar um negocio financiado sem o financiamento aprovado e contar com dinheiro que o banco ainda nao deu. So se exige quando ha modalidade escolhida e ela nao e pronto pagamento.</description>
+    >Um negocio financiado nao pode contar com dinheiro que o banco ainda nao deu. Numa frota exige-se no CPCV (o banco aprova ao aceitar a cotacao); numa venda a particular, no fecho. O nome interno vem de quando so valia no fecho.</description>
     <errorConditionFormula>AND(
-  ISPICKVAL(StageName, &quot;Closed Won&quot;),
+  OR(
+    ISPICKVAL(StageName, &quot;Closed Won&quot;),
+    AND(RecordType.DeveloperName = &quot;Frota_B2B&quot;, ISPICKVAL(StageName, &quot;CPCV&quot;))
+  ),
   NOT(ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;&quot;)),
   NOT(ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;Pronto pagamento&quot;)),
   NOT(FinanciamentoAprovado__c)
 )</errorConditionFormula>
     <errorDisplayField>FinanciamentoAprovado__c</errorDisplayField>
     <errorMessage
-    >O financiamento ainda não está aprovado. Confirme a aprovação antes de ganhar o negócio.</errorMessage>
+    >O financiamento ainda não está aprovado. Numa frota, aceite a cotação com a aprovação do banco antes do CPCV; numa venda a particular, confirme a aprovação antes de ganhar o negócio.</errorMessage>
 </ValidationRule>
