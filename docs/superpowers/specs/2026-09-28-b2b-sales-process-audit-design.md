@@ -108,3 +108,16 @@ Applied to every object the stage touches:
 - `PercursoComercialB2BTest` covers the full journey from Lead to Closed
   Won/Lost and passes as the B2B user; `PercursoComercialB2CTest` still passes.
 - No Salesforce default leftovers remain on B2B surfaces unless deliberately kept.
+
+## Progress
+
+- **Stage 1 (Lead Empresa B2B) — done 2026-09-28**, commits `076f9ea`..`988cd73`
+  (plan: `docs/superpowers/plans/2026-09-28-b2b-audit-stage-1-lead.md`).
+  B2B + B2C end-to-end tests: 24/24. Report "Leads de Frota por Estado" lives in
+  the new folder "Comercial B2B" (View: role Standard_B2B_User).
+  New finding for Stage 8 (access): the B2B salesperson holds Agentforce
+  admin/builder permission sets (CopilotSalesforceAdmin,
+  AgentforceServiceAgentBuilder, AgentPlatformBuilder), against the
+  minimum-access model.
+- **AI sub-project (from D1)** — company research (Agentforce "Search the Web")
+  plus a "Sugestões" button for the best fleet, editable and savable: design next.
