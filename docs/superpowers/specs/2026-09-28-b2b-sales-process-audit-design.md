@@ -138,3 +138,34 @@ Applied to every object the stage touches:
   New finding for Stage 2: the org has two Account pages that aren't in the
   repo and aren't assigned anywhere (`Account_Record_Page1`,
   `Account_Record_Page2`); company Accounts open with the default page.
+- **Research by prompt template (user's change, 2026-09-28):** the company
+  research is the field-generation template `Pesquisar_Empresa_na_Web`, built
+  in Prompt Builder with the Search the Web resource
+  (`invocable://webSearchStream`, `SalesforceDataAction:webSearchStream`).
+  The Related tab of the fleet lead got the "Já é cliente?" card
+  (`lobautoLeadCliente`). The old Pesquisar Empresa button stays as is.
+- **Opportunity process (Stages 3–7) — done 2026-09-28**, commits `2a43a07`..:
+    - Decisions: stages keep all steps (labels only); the discount approval is
+      submitted when a fleet deal enters the proposal (B2C still at CPCV).
+    - Labels in Portuguese for quote statuses, deal type, loss reasons and
+      decision process. **Stage labels could not be changed by metadata**: the
+      org accepts the deploy and keeps the English labels, so they are renamed
+      in Setup; the repo file matches the org.
+    - Fleet deal page renamed "Negócio Frota B2B", header buttons 31 → 6, Files
+      added; deal views translated, 4 leftovers deleted, "Negócios de Frota
+      Abertos" added; 4 Salesforce sample fields and the Delivery Status button
+      deleted; Main Competitor(s) relabelled Concorrente.
+    - The pending "Falta para o CPCV" field is live on both layouts and Paths.
+    - Bank financing: quote checkbox `AprovacaoDoBancoRecebida__c` (required for
+      Aceite on a financed deal), accepting it ticks `FinanciamentoAprovado__c`
+      (`Aprovar_Financiamento_ao_Aceitar_a_Cotacao`), financing approved before
+      CPCV on fleet deals, quote PDF at Apresentada
+      (`Gerar_PDF_da_Proposta_ao_Apresentar`), no quote Apresentada with an
+      unapproved discount; approval flow `Submeter_Aprovacao_do_Desconto`. The
+      two replaced flows were deactivated and deleted through the Tooling API
+      (the Metadata API refuses to delete them).
+    - The private-customer financing options were already hidden on fleet deals.
+    - Tests: 57/57 (B2B 15, B2C 18, quote PDF 3, catalogue 5, stock 8, customer
+      card 3, agent answer 4 + the rest of the regression set).
+    - Left for later: the B2C Opportunity page is ahead in the org (Dynamic Forms
+      version not in the repo); the Quote object still uses the standard page.
