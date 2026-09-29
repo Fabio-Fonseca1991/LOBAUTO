@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description
+        >Desligar o Financiamento Aprovado faz o negócio voltar a precisar de uma cotação aceite com a carta do banco antes do CPCV.</description>
+        <name>Desligar_Financiamento_Aprovado</name>
+        <label>Desligar o Financiamento Aprovado</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.FinanciamentoAprovado__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description
+    >Numa frota, o banco aprova o valor da cotação que foi aceite. Se o valor do negócio subir depois disso, o banco ainda não aprovou a diferença: este fluxo desliga o Financiamento Aprovado, tal como Reabrir Aprovação ao Subir Desconto faz com a aprovação do desconto. Descer o valor não obriga a nova aprovação.</description>
+    <environments>Default</environments>
+    <interviewLabel>Reabrir Financiamento ao Subir Valor {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Reabrir Financiamento ao Subir Valor</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Desligar_Financiamento_Aprovado</targetReference>
+        </connector>
+        <filterFormula>AND(
+  {!$Record.RecordType.DeveloperName} = &quot;Frota_B2B&quot;,
+  {!$Record.FinanciamentoAprovado__c},
+  BLANKVALUE({!$Record.Amount}, 0) &gt; BLANKVALUE({!$Record__Prior.Amount}, 0)
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

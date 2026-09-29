@@ -364,13 +364,18 @@ private with sharing class PercursoComercialB2BTest {
 
     @IsTest
     static void naoApresentaACotacaoComDescontoPorAprovar() {
+        Id negocioId;
         System.runAs(comercialB2B()) {
-            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - cotacao por aprovar');
-            Quote cotacao = novaCotacao(negocioId);
-            // O desconto ainda nao foi a aprovacao: o negocio nao chegou a
-            // proposta. (Depois de submetido, a cotacao fica bloqueada ate a
-            // decisao e nem se consegue editar.)
+            negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - cotacao por aprovar');
             update new Opportunity(Id = negocioId, DescontoDeVolume__c = 7);
+        }
+        // A direccao comercial recusou o desconto. Recusado, o negocio nao fica
+        // bloqueado (so fica enquanto a aprovacao corre), mas tambem nao esta
+        // aprovado. E o administrador que o regista, como faria o processo.
+        update new Opportunity(Id = negocioId, EstadoDaAprovacao__c = 'Rejeitada');
+
+        System.runAs(comercialB2B()) {
+            Quote cotacao = novaCotacao(negocioId);
 
             Database.SaveResult gravou = Database.update(new Quote(Id = cotacao.Id, Status = 'Presented'), false);
 
@@ -476,8 +481,88 @@ private with sharing class PercursoComercialB2BTest {
         }
     }
 
-    /** Uma cotacao nova do negocio, no catalogo do negocio. */
+    @IsTest
+    static void naoCriaCotacaoAntesDaProposta() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - cotacao cedo demais');
+
+            Database.SaveResult gravou = Database.insert(
+                new Quote(Name = 'Teste - cotacao cedo demais', OpportunityId = negocioId),
+                false
+            );
+
+            System.assert(!gravou.isSuccess(), 'Antes da proposta ainda nao ha nada para cotar');
+            System.assert(
+                gravou.getErrors()[0].getMessage().contains('Proposta / Cotação'),
+                'A mensagem tem de dizer em que etapa se cria a cotacao: ' + gravou.getErrors()
+            );
+        }
+    }
+
+    @IsTest
+    static void naoApresentaUmaCotacaoDiferenteDoNegocio() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - cotacao desactualizada');
+            Opportunity negocio = [SELECT Pricebook2Id FROM Opportunity WHERE Id = :negocioId];
+            PricebookEntry entrada = modeloComStock(negocio.Pricebook2Id);
+            insert new OpportunityLineItem(
+                OpportunityId = negocioId,
+                PricebookEntryId = entrada.Id,
+                Quantity = 1,
+                UnitPrice = entrada.UnitPrice
+            );
+            // Criada por Apex, a cotacao nao copia as linhas (so o botao Nova
+            // Cotacao as copia): o total dela fica a zero e o do negocio nao.
+            Quote cotacao = novaCotacao(negocioId);
+
+            Database.SaveResult gravou = Database.update(new Quote(Id = cotacao.Id, Status = 'Presented'), false);
+
+            System.assert(!gravou.isSuccess(), 'O cliente nao pode receber um valor diferente do do negocio');
+            System.assert(
+                gravou.getErrors()[0].getMessage().contains('valor do negócio'),
+                'A mensagem tem de falar do valor do negocio: ' + gravou.getErrors()
+            );
+        }
+    }
+
+    @IsTest
+    static void umaCotacaoNovaFicaValidaTrintaDias() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - validade da cotacao');
+            Quote cotacao = novaCotacao(negocioId);
+
+            System.assertEquals(
+                Date.today().addDays(30),
+                [SELECT ExpirationDate FROM Quote WHERE Id = :cotacao.Id].ExpirationDate,
+                'O PDF promete uma data de validade, por isso a cotacao nasce valida por 30 dias'
+            );
+        }
+    }
+
+    @IsTest
+    static void subirOValorDepoisDoBancoDesligaOFinanciamento() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - valor sobe depois do banco');
+            update new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Leasing', Amount = 0);
+            Quote cotacao = novaCotacao(negocioId);
+            update new Quote(Id = cotacao.Id, AprovacaoDoBancoRecebida__c = true, Status = 'Accepted');
+
+            update new Opportunity(Id = negocioId, Amount = 50000);
+
+            System.assert(
+                ![SELECT FinanciamentoAprovado__c FROM Opportunity WHERE Id = :negocioId].FinanciamentoAprovado__c,
+                'O banco aprovou o valor antigo: um valor mais alto precisa de nova aprovacao'
+            );
+        }
+    }
+
+    /**
+     * Uma cotacao nova do negocio, no catalogo do negocio. O negocio passa
+     * primeiro a Proposta / Cotacao, a unica etapa (com a Negociacao) em que
+     * se pode criar uma cotacao.
+     */
     private static Quote novaCotacao(Id negocioId) {
+        update new Opportunity(Id = negocioId, StageName = 'Proposta / Cotação');
         Opportunity negocio = [SELECT Pricebook2Id FROM Opportunity WHERE Id = :negocioId];
         Quote cotacao = new Quote(
             Name = 'Teste - cotacao',

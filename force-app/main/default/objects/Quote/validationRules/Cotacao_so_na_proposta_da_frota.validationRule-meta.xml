@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cotacao_so_na_proposta_da_frota</fullName>
+    <active>true</active>
+    <description
+    >Cotacoes sao so para frotas e so na proposta ou negociacao: antes nao ha preco para aprovar e, a partir do CPCV, o banco ja aprovou uma cotacao concreta. Impede tambem cotacoes sem negocio.</description>
+    <errorConditionFormula>AND(
+  OR(ISNEW(), ISCHANGED(OpportunityId)),
+  OR(
+    ISBLANK(OpportunityId),
+    Opportunity.RecordType.DeveloperName &lt;&gt; &quot;Frota_B2B&quot;,
+    NOT(
+      OR(
+        ISPICKVAL(Opportunity.StageName, &quot;Proposta / Cotação&quot;),
+        ISPICKVAL(Opportunity.StageName, &quot;Negociação&quot;)
+      )
+    )
+  )
+)</errorConditionFormula>
+    <errorMessage
+    >Uma cotação só se cria num negócio de frota que esteja em Proposta / Cotação ou em Negociação. Use Nova Cotação na lista Cotações do negócio: a cotação copia as linhas do negócio.</errorMessage>
+</ValidationRule>

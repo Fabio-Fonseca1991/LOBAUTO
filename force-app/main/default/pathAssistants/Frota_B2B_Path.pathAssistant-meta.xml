@@ -19,7 +19,7 @@
         <fieldNames>ContratoDeServico__c</fieldNames>
         <fieldNames>EstadoDaAprovacao__c</fieldNames>
         <info
-        >&lt;p&gt;Ao passar para esta etapa o CPCV é gerado sozinho, em PDF, com a data de hoje, e fica nas Notas e Anexos do negócio. Antes de avançar tem de estar tudo preenchido: as viaturas concretas nas linhas, a data de entrega, o sinal, a modalidade de financiamento, o NIF e a morada da empresa e, num negócio financiado, o financiamento aprovado pelo banco. Para ganhar o negócio falta o contrato de serviço que vai cobrir as viaturas e, se o desconto passou os limites, a aprovação da direcção comercial.&lt;/p&gt;</info>
+        >&lt;p&gt;Ao passar para esta etapa o CPCV é gerado sozinho, em PDF, com a data de hoje, e fica nas Notas e Anexos do negócio. Antes de avançar tem de estar tudo preenchido: as viaturas concretas nas linhas, a data de entrega, o sinal, a modalidade de financiamento, o NIF e a morada da empresa e, num negócio financiado, o financiamento aprovado pelo banco. Para ganhar o negócio falta o contrato de serviço que vai cobrir as viaturas e, se o desconto passou os limites, a aprovação da direcção comercial. Para mudar preços depois do CPCV, volte a Negociação, faça uma cotação nova e volte ao CPCV: o CPCV é gerado de novo.&lt;/p&gt;</info>
         <picklistValueName>CPCV</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
@@ -44,7 +44,7 @@
         <fieldNames>ValorDoSinal__c</fieldNames>
         <fieldNames>DataPrevistaDeEntrega__c</fieldNames>
         <info
-        >&lt;p&gt;&lt;b&gt;Para passar ao CPCV tem de estar tudo isto preenchido&lt;/b&gt; — o contrato é gerado sozinho ao entrar nessa etapa. O campo Falta para o CPCV diz o que ainda falta neste negócio: as viaturas concretas em cada linha, o valor do negócio, a modalidade de financiamento, o sinal, a data de entrega, e na empresa o NIF e a morada de facturação. Num negócio financiado, falta ainda a aprovação do banco: carregar os documentos do banco nos Ficheiros da cotação, marcar Aprovação do banco recebida e passar a cotação a Aceite. O negócio fica então com Financiamento Aprovado.&lt;/p&gt;</info>
+        >&lt;p&gt;&lt;b&gt;Para passar ao CPCV tem de estar tudo isto preenchido&lt;/b&gt; — o contrato é gerado sozinho ao entrar nessa etapa. O campo Falta para o CPCV diz o que falta: viaturas em cada linha, valor, modalidade de financiamento, sinal, data de entrega, e na empresa o NIF e a morada. Num negócio financiado, falta a aprovação do banco: carregar os documentos do banco nos Ficheiros da cotação, marcar Aprovação do banco recebida e passar a cotação a Aceite. Se o cliente pedir outra proposta, mude as linhas do negócio, crie uma cotação nova e passe a anterior a Recusada. Se o valor subir depois da aprovação do banco, o Financiamento Aprovado desliga-se e é preciso nova cotação aceite.&lt;/p&gt;</info>
         <picklistValueName>Negociação</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
@@ -62,7 +62,7 @@
         <fieldNames>PrazoContratoMeses__c</fieldNames>
         <fieldNames>ValorResidual__c</fieldNames>
         <info
-        >&lt;p&gt;Criar a cotação a partir do negócio, com o catálogo Pricebook B2B Grandes Frotas, e sincronizá-la. Ligar cada linha à viatura concreta: a partir desta etapa ficam RESERVADAS. Um desconto acima de 5% ou um negócio acima de 1,5 milhões vai sozinho para aprovação da direcção comercial, e enquanto a aprovação corre o negócio fica bloqueado. Com o desconto aprovado, passar a cotação a Apresentada: o PDF da proposta é gerado e anexado à cotação, para a empresa o levar ao banco.&lt;/p&gt;</info>
+        >&lt;p&gt;Os preços, os descontos e as viaturas acertam-se nas linhas do negócio; a partir desta etapa as viaturas ficam RESERVADAS. Um desconto acima de 5% ou um negócio acima de 1,5 milhões vai sozinho para aprovação da direcção comercial, e enquanto a aprovação corre o negócio fica bloqueado. Com o negócio acertado, use Nova Cotação na lista Cotações: a cotação copia as linhas do negócio e fica válida 30 dias. Não se sincroniza. Passe a cotação a Apresentada: o PDF da proposta fica nos Ficheiros da cotação, para enviar ao cliente pela acção Email e para o banco. Só se apresenta uma cotação com o total igual ao valor do negócio.&lt;/p&gt;</info>
         <picklistValueName>Proposta / Cotação</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>

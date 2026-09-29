@@ -1,9 +1,28 @@
 @IsTest
 private class LobautoQuotePdfGeneratorTest {
+    private static Id tipoDeRegisto(SObjectType objecto, String nomeApi) {
+        return objecto.getDescribe().getRecordTypeInfosByDeveloperName().get(nomeApi).getRecordTypeId();
+    }
+
+    // Uma cotacao so se cria num negocio de frota em Proposta / Cotacao
+    // (regra Cotacao_so_na_proposta_da_frota), por isso o teste monta um.
     private static Quote propostaDeTeste() {
-        // Quote.AccountId e so de leitura (definido pela plataforma quando a
-        // Quote nasce sincronizada de uma Opportunity) - nao se escreve aqui.
-        Quote proposta = new Quote(Name = 'Teste Proposta');
+        Account empresa = new Account(
+            Name = 'Teste Proposta - empresa',
+            RecordTypeId = tipoDeRegisto(Account.SObjectType, 'Business_Account')
+        );
+        insert empresa;
+
+        Opportunity negocio = new Opportunity(
+            Name = 'Teste Proposta - frota',
+            AccountId = empresa.Id,
+            RecordTypeId = tipoDeRegisto(Opportunity.SObjectType, 'Frota_B2B'),
+            StageName = 'Proposta / Cotação',
+            CloseDate = Date.today().addDays(30)
+        );
+        insert negocio;
+
+        Quote proposta = new Quote(Name = 'Teste Proposta', OpportunityId = negocio.Id);
         insert proposta;
         return proposta;
     }

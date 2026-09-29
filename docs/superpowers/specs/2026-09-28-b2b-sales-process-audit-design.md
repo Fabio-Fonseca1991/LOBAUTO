@@ -166,6 +166,25 @@ Applied to every object the stage touches:
       labels say Ganho/Perdido. The Eficiência Comercial report (time in
       stage, from stage history) shows English rows up to 2026-09-29 and
       Portuguese rows after. All 107 local Apex tests pass.
+    - **Quotes (2026-09-29).** Starting a quote sync replaces every deal line
+      and loses the vehicle links (rehearsed and rolled back: 18 of 18 lost),
+      so the deal lines are the only truth and the quote is a copy that is
+      never synced. The fleet deal shows a Cotações list (Status, newest
+      first) in Proposta / Cotação, Negociação and CPCV; its standard New
+      Quote copies the deal lines. Rules: a quote is created only on a fleet
+      deal in Proposta / Cotação or Negociação, and it can only be Apresentada
+      or Aceite when its total equals the deal's value. The quote page lost
+      Start Sync and the standard (unbranded) Create PDF and Email Quote.
+      A new quote is valid 30 days (flow Validade_da_Cotacao) and the salesperson
+      can change the date. Financiamento Aprovado is read-only for the fleet
+      salesperson (edit moved from Vendas_Base to Particulares_B2C) and is
+      switched off when a fleet deal's value rises after the bank approved it
+      (flow Reabrir_Financiamento_ao_Subir_Valor). Quote line discounts are
+      read-only: prices are set on the deal lines. Data: 4 syncs stopped (the
+      21 deal lines and 4 vehicle links kept), 2 quotes that no longer
+      matched their deal set to Recusada, the quote without a deal and the
+      private-sale quote deleted. Open: the approved volume discount % changes
+      no price (typed twice); CPCV only requires one line with a vehicle.
     - Fleet deal page renamed "Negócio Frota B2B", header buttons 31 → 6, Files
       added; deal views translated, 4 leftovers deleted, "Negócios de Frota
       Abertos" added; 4 Salesforce sample fields and the Delivery Status button

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Layout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <excludeButtons>CreatePdf</excludeButtons>
+    <excludeButtons>EmailQuote</excludeButtons>
     <excludeButtons>Submit</excludeButtons>
+    <excludeButtons>SyncQuote</excludeButtons>
     <layoutSections>
         <customLabel>true</customLabel>
         <detailHeading>false</detailHeading>
@@ -28,10 +31,6 @@
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>ExpirationDate</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>IsSyncing</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
