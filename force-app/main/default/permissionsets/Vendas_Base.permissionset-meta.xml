@@ -759,13 +759,13 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>false</editable>
-        <field>Product2.ProductCode</field>
+        <editable>true</editable>
+        <field>Product2.PrecoPVPFabrica__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>true</editable>
-        <field>Product2.PrecoPVPFabrica__c</field>
+        <editable>false</editable>
+        <field>Product2.ProductCode</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
