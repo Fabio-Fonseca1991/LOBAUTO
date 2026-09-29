@@ -11,9 +11,9 @@
     ValorDeRetoma__c &lt;= 0
   ),
   OR(
-    ISPICKVAL(StageName, &quot;Negotiation/Review&quot;),
+    ISPICKVAL(StageName, &quot;Negociação&quot;),
     ISPICKVAL(StageName, &quot;CPCV&quot;),
-    ISPICKVAL(StageName, &quot;Closed Won&quot;)
+    ISPICKVAL(StageName, &quot;Ganho&quot;)
   )
 )</errorConditionFormula>
     <errorDisplayField>ValorDeRetoma__c</errorDisplayField>

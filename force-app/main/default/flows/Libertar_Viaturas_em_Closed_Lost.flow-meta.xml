@@ -85,8 +85,8 @@
         <expression
         >IF(ISBLANK({!Cada_Viatura.EstadoAntesReserva__c}), &quot;Em Stock&quot;, {!Cada_Viatura.EstadoAntesReserva__c})</expression>
     </formulas>
-    <interviewLabel>Libertar Viaturas em Closed Lost {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Libertar Viaturas em Closed Lost</label>
+    <interviewLabel>Libertar Viaturas em Perdido {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Libertar Viaturas em Perdido</label>
     <loops>
         <name>Cada_Linha</name>
         <label>Para cada linha</label>
@@ -206,7 +206,7 @@
             <field>StageName</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Closed Lost</stringValue>
+                <stringValue>Perdido</stringValue>
             </value>
         </filters>
         <object>Opportunity</object>

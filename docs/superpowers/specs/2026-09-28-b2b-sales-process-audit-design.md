@@ -148,9 +148,24 @@ Applied to every object the stage touches:
     - Decisions: stages keep all steps (labels only); the discount approval is
       submitted when a fleet deal enters the proposal (B2C still at CPCV).
     - Labels in Portuguese for quote statuses, deal type, loss reasons and
-      decision process. **Stage labels could not be changed by metadata**: the
-      org accepts the deploy and keeps the English labels, so they are renamed
-      in Setup; the repo file matches the org.
+      decision process.
+    - **Stages in Portuguese as new values (2026-09-29).** In this org a stage's
+      name is fixed once it exists: the Setup edit form shows it as plain text
+      and a metadata deploy of new labels is logged but ignored. So the stages
+      were replaced: Prospeção, Qualificação, Análise de Necessidades, Proposta
+      de Valor, Identificar Decisores, Proposta / Cotação, Negociação, CPCV,
+      Ganho, Perdido (API name = label). The 33 deals in English stages were
+      moved by the administrator while the automations still named the English
+      stages, so no "changed to meet" flow fired (rehearsed and rolled back
+      first: 1 write of 33 rows, no other effect; close dates and
+      probabilities kept). Then every flow, rule, Path, sales process and test
+      was switched (validated with tests before the move, quick-deployed right
+      after it), and the 10 English stages were deactivated. Perception
+      Analysis was in no sales process and had no deals, so it has no
+      Portuguese copy. Flow API names keep "Closed_Won"/"Closed_Lost"; their
+      labels say Ganho/Perdido. The Eficiência Comercial report (time in
+      stage, from stage history) shows English rows up to 2026-09-29 and
+      Portuguese rows after. All 107 local Apex tests pass.
     - Fleet deal page renamed "Negócio Frota B2B", header buttons 31 → 6, Files
       added; deal views translated, 4 leftovers deleted, "Negócios de Frota
       Abertos" added; 4 Salesforce sample fields and the Delivery Status button

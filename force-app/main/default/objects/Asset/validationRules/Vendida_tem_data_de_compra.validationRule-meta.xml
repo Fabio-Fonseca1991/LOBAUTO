@@ -3,7 +3,7 @@
     <fullName>Vendida_tem_data_de_compra</fullName>
     <active>true</active>
     <description
-    >Uma viatura vendida tem de dizer quando foi vendida. A data e a do CPCV do negocio e, sem ela, a data de fecho; e o fluxo Entregar Viaturas em Closed Won que a poe. Sem esta regra ficavam viaturas vendidas sem data e a margem do ciclo deixava de fechar.</description>
+    >Uma viatura vendida tem de dizer quando foi vendida. A data e a do CPCV do negocio e, sem ela, a data de fecho; e o fluxo Entregar Viaturas em Ganho que a poe. Sem esta regra ficavam viaturas vendidas sem data e a margem do ciclo deixava de fechar.</description>
     <errorConditionFormula>AND(
   ISPICKVAL(EstadoDeStock__c, &quot;Vendido&quot;),
   ISBLANK(PurchaseDate)

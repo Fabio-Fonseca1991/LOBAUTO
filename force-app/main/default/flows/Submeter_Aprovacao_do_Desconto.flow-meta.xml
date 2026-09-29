@@ -57,8 +57,8 @@
     AND(
       {!$Record.RecordType.DeveloperName} = &quot;Frota_B2B&quot;,
       OR(
-        ISPICKVAL({!$Record.StageName}, &quot;Proposal/Price Quote&quot;),
-        ISPICKVAL({!$Record.StageName}, &quot;Negotiation/Review&quot;)
+        ISPICKVAL({!$Record.StageName}, &quot;Proposta / Cotação&quot;),
+        ISPICKVAL({!$Record.StageName}, &quot;Negociação&quot;)
       )
     )
   )

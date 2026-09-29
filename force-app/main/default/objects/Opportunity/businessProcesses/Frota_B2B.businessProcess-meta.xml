@@ -1,46 +1,47 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <BusinessProcess xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Frota_B2B</fullName>
-    <description>Ciclo longo de venda de frota empresarial, com análise da frota actual, identificação de decisores, proposta de TCO e negociação de leasing.</description>
+    <description
+    >Ciclo longo de venda de frota empresarial, com análise da frota actual, identificação de decisores, proposta de TCO e negociação de leasing.</description>
     <isActive>true</isActive>
+    <values>
+        <fullName>Análise de Necessidades</fullName>
+        <default>false</default>
+    </values>
     <values>
         <fullName>CPCV</fullName>
         <default>false</default>
     </values>
     <values>
-        <fullName>Closed Lost</fullName>
+        <fullName>Ganho</fullName>
         <default>false</default>
     </values>
     <values>
-        <fullName>Closed Won</fullName>
+        <fullName>Identificar Decisores</fullName>
         <default>false</default>
     </values>
     <values>
-        <fullName>Id%2E Decision Makers</fullName>
+        <fullName>Negociação</fullName>
         <default>false</default>
     </values>
     <values>
-        <fullName>Needs Analysis</fullName>
+        <fullName>Perdido</fullName>
         <default>false</default>
     </values>
     <values>
-        <fullName>Negotiation%2FReview</fullName>
+        <fullName>Proposta %2F Cotação</fullName>
         <default>false</default>
     </values>
     <values>
-        <fullName>Proposal%2FPrice Quote</fullName>
+        <fullName>Proposta de Valor</fullName>
         <default>false</default>
     </values>
     <values>
-        <fullName>Prospecting</fullName>
+        <fullName>Prospeção</fullName>
         <default>false</default>
     </values>
     <values>
-        <fullName>Qualification</fullName>
-        <default>false</default>
-    </values>
-    <values>
-        <fullName>Value Proposition</fullName>
+        <fullName>Qualificação</fullName>
         <default>false</default>
     </values>
 </BusinessProcess>

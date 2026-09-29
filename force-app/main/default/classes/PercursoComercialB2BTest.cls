@@ -160,7 +160,7 @@ private with sharing class PercursoComercialB2BTest {
             insert linhas;
 
             // Em proposta as viaturas ficam reservadas para este negocio.
-            update new Opportunity(Id = negocioId, StageName = 'Proposal/Price Quote', DescontoDeVolume__c = 3);
+            update new Opportunity(Id = negocioId, StageName = 'Proposta / Cotação', DescontoDeVolume__c = 3);
             Integer reservadas = [
                 SELECT COUNT()
                 FROM Asset
@@ -181,10 +181,10 @@ private with sharing class PercursoComercialB2BTest {
             );
             insert contrato;
 
-            update new Opportunity(Id = negocioId, ContratoDeServico__c = contrato.Id, StageName = 'Closed Won');
+            update new Opportunity(Id = negocioId, ContratoDeServico__c = contrato.Id, StageName = 'Ganho');
 
             Opportunity ganho = [SELECT StageName, CloseDate FROM Opportunity WHERE Id = :negocioId];
-            System.assertEquals('Closed Won', ganho.StageName, 'O comercial tem de conseguir fechar o negocio');
+            System.assertEquals('Ganho', ganho.StageName, 'O comercial tem de conseguir fechar o negocio');
             System.assertEquals(dataDoCpcv, ganho.CloseDate, 'A data de fecho e a da assinatura do CPCV');
 
             for (Asset vendida : [
@@ -245,7 +245,7 @@ private with sharing class PercursoComercialB2BTest {
 
             Boolean recusado = false;
             try {
-                update new Opportunity(Id = negocioId, ContratoDeServico__c = contrato.Id, StageName = 'Closed Won');
+                update new Opportunity(Id = negocioId, ContratoDeServico__c = contrato.Id, StageName = 'Ganho');
             } catch (DmlException erro) {
                 recusado = true;
             }
@@ -352,7 +352,7 @@ private with sharing class PercursoComercialB2BTest {
         System.runAs(comercialB2B()) {
             Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - desconto na proposta');
 
-            update new Opportunity(Id = negocioId, StageName = 'Proposal/Price Quote', DescontoDeVolume__c = 7);
+            update new Opportunity(Id = negocioId, StageName = 'Proposta / Cotação', DescontoDeVolume__c = 7);
 
             System.assertEquals(
                 'Pendente',

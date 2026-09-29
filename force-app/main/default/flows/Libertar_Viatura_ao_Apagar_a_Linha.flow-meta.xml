@@ -3,11 +3,11 @@
     <apiVersion>62.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <description
-    >Devolve a viatura ao stock quando a linha que a segurava é apagada. Sem isto a viatura ficava Reservada para sempre: o fluxo Libertar Viaturas em Closed Lost só corre quando o negócio é dado como perdido, e apagar uma linha não é perder o negócio. Repõe o estado que a viatura tinha antes da reserva, tal como o fluxo da perda.</description>
+    >Devolve a viatura ao stock quando a linha que a segurava é apagada. Sem isto a viatura ficava Reservada para sempre: o fluxo Libertar Viaturas em Perdido só corre quando o negócio é dado como perdido, e apagar uma linha não é perder o negócio. Repõe o estado que a viatura tinha antes da reserva, tal como o fluxo da perda.</description>
     <environments>Default</environments>
     <formulas>
         <description
-        >O mesmo critério do fluxo Libertar Viaturas em Closed Lost: repõe-se o estado guardado antes da reserva e, se não houver nenhum guardado, assume-se Em Stock.</description>
+        >O mesmo critério do fluxo Libertar Viaturas em Perdido: repõe-se o estado guardado antes da reserva e, se não houver nenhum guardado, assume-se Em Stock.</description>
         <name>Estado_a_Repor</name>
         <dataType>String</dataType>
         <expression

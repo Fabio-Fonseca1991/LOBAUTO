@@ -5,7 +5,7 @@
     <description
     >Fecha a porta que faltava: o processo de aprovacao existia mas nada obrigava a passar por ele. Os limiares sao os mesmos do processo, escritos como fraccao porque numa formula 5% vale 0,05. Quem submete e o fluxo Submeter Aprovacao do Desconto.</description>
     <errorConditionFormula>AND(
-  ISPICKVAL(StageName, &quot;Closed Won&quot;),
+  ISPICKVAL(StageName, &quot;Ganho&quot;),
   OR(
     DescontoDeVolume__c &gt; 0.05,
     DescontoComercial__c &gt; 0.05,

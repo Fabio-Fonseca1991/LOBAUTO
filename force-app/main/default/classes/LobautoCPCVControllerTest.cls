@@ -3,7 +3,7 @@ private class LobautoCPCVControllerTest {
     private static Opportunity negocio(String modalidade, Boolean aprovado) {
         // Conta de empresa e tipo Frota_B2B, e nao Venda_B2C: evita ter de montar
         // uma person account so para satisfazer regras (NIF, catalogo, viatura)
-        // que nada tem a ver com o que aqui se testa. Fica em Prospecting pela
+        // que nada tem a ver com o que aqui se testa. Fica em Prospeção pela
         // mesma razao: as regras da fase CPCV tambem nao interessam aqui.
         Account empresa = new Account(Name = 'Teste CPCV - conta');
         insert empresa;
@@ -20,7 +20,7 @@ private class LobautoCPCVControllerTest {
             Name = 'Teste CPCV - financiamento',
             RecordTypeId = tipoFrota,
             AccountId = empresa.Id,
-            StageName = 'Prospecting',
+            StageName = 'Prospeção',
             CloseDate = Date.today().addDays(30),
             ModalidadeDeFinanciamento__c = modalidade,
             FinanciamentoAprovado__c = aprovado

@@ -5,7 +5,7 @@
     <description
     >Conta viaturas escolhidas e nao linhas: a linha vende um modelo do catalogo, so o campo Viatura diz que carros saem do stand. Sem isto uma frota podia ser ganha com linhas de modelos e nenhuma viatura, e o contrato de servico nao cobria nada.</description>
     <errorConditionFormula>AND(
-  ISPICKVAL(StageName, &quot;Closed Won&quot;),
+  ISPICKVAL(StageName, &quot;Ganho&quot;),
   ISCHANGED(StageName),
   RecordType.DeveloperName = &quot;Frota_B2B&quot;,
   ViaturasNoNegocio__c = 0

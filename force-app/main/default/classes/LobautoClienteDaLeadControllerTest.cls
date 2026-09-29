@@ -23,7 +23,7 @@ private class LobautoClienteDaLeadControllerTest {
             Name = 'Teste - frota de carrinhas',
             AccountId = conta.Id,
             RecordTypeId = tipoDeRegisto(Opportunity.SObjectType, 'Frota_B2B'),
-            StageName = 'Needs Analysis',
+            StageName = 'Análise de Necessidades',
             CloseDate = Date.today().addDays(30)
         );
 

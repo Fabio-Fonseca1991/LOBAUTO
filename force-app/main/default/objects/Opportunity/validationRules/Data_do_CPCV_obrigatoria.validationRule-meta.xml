@@ -3,11 +3,11 @@
     <fullName>Data_do_CPCV_obrigatoria</fullName>
     <active>true</active>
     <description
-    >A partir do CPCV a data de assinatura tem de estar preenchida: é ela que fecha o negócio e que fica na data de compra da viatura. Não se exige em Closed Lost porque um negócio pode perder-se antes de haver CPCV.</description>
+    >A partir do CPCV a data de assinatura tem de estar preenchida: é ela que fecha o negócio e que fica na data de compra da viatura. Não se exige em Perdido porque um negócio pode perder-se antes de haver CPCV.</description>
     <errorConditionFormula>AND(
   OR(
     ISPICKVAL(StageName, &quot;CPCV&quot;),
-    ISPICKVAL(StageName, &quot;Closed Won&quot;)
+    ISPICKVAL(StageName, &quot;Ganho&quot;)
   ),
   ISBLANK(DataCPCV__c)
 )</errorConditionFormula>

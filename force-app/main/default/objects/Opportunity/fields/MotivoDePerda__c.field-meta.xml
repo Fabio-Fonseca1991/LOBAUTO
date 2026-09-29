@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>MotivoDePerda__c</fullName>
     <description
-    >Razao pela qual o negocio se perdeu. Preenchido em Closed Lost, e o que permite depois analisar se se perde por preco, por prazo ou para um concorrente concreto.</description>
+    >Razao pela qual o negocio se perdeu. Preenchido em Perdido, e o que permite depois analisar se se perde por preco, por prazo ou para um concorrente concreto.</description>
     <label>Motivo de Perda</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>

@@ -9,7 +9,7 @@
   OR( ISNEW(), ISCHANGED(StageName) ),
   OR(
     ISPICKVAL(StageName, &quot;CPCV&quot;),
-    ISPICKVAL(StageName, &quot;Closed Won&quot;)
+    ISPICKVAL(StageName, &quot;Ganho&quot;)
   ),
   ISBLANK(Account.NIF__c)
 )</errorConditionFormula>

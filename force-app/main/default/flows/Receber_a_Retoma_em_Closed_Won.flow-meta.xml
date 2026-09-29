@@ -4,7 +4,7 @@
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <decisions>
         <description
-        >Guarda que torna o fluxo repetível: se este negócio já pôs a sua retoma em stock, gravar o negócio outra vez em Closed Won não cria uma segunda viatura.</description>
+        >Guarda que torna o fluxo repetível: se este negócio já pôs a sua retoma em stock, gravar o negócio outra vez em Ganho não cria uma segunda viatura.</description>
         <name>Ja_Foi_Recebida</name>
         <label>A retoma deste negócio já entrou em stock?</label>
         <locationX>176</locationX>
@@ -54,7 +54,7 @@
         </rules>
     </decisions>
     <description
-    >Ao ganhar um negócio com retoma, faz com a viatura do cliente o inverso do que o fluxo Entregar Viaturas em Closed Won faz com a viatura vendida: a que sai vai para o cliente, a que entra vem para a conta Lobauto — Stock, como usada e em preparação, com o modelo, a matrícula, os quilómetros e o valor que o comercial registou no negócio. A viatura fica ligada ao negócio que a trouxe. Se a matrícula já existir nas viaturas, o carro volta a entrar no mesmo registo em vez de se criar outro.</description>
+    >Ao ganhar um negócio com retoma, faz com a viatura do cliente o inverso do que o fluxo Entregar Viaturas em Ganho faz com a viatura vendida: a que sai vai para o cliente, a que entra vem para a conta Lobauto — Stock, como usada e em preparação, com o modelo, a matrícula, os quilómetros e o valor que o comercial registou no negócio. A viatura fica ligada ao negócio que a trouxe. Se a matrícula já existir nas viaturas, o carro volta a entrar no mesmo registo em vez de se criar outro.</description>
     <environments>Default</environments>
     <formulas>
         <description
@@ -119,8 +119,8 @@
         >IF(ISBLANK({!Obter_Viatura_Conhecida.NumeroDeProprietariosAnteriores__c}), 1, {!Obter_Viatura_Conhecida.NumeroDeProprietariosAnteriores__c} + 1)</expression>
         <scale>0</scale>
     </formulas>
-    <interviewLabel>Receber a Retoma em Closed Won {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Receber a Retoma em Closed Won</label>
+    <interviewLabel>Receber a Retoma em Ganho {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Receber a Retoma em Ganho</label>
     <processType>AutoLaunchedFlow</processType>
     <recordCreates>
         <description
@@ -440,7 +440,7 @@
             <field>StageName</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Closed Won</stringValue>
+                <stringValue>Ganho</stringValue>
             </value>
         </filters>
         <filters>

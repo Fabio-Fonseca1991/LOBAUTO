@@ -5,7 +5,7 @@
     <description
     >Perder um negocio sem dizer porque deita fora a informacao mais util que ele deixa: se se perdeu no preco, no prazo de entrega ou na cobertura da rede de assistencia. Numa frota isso vale ouro.</description>
     <errorConditionFormula>AND(
-  ISPICKVAL(StageName, &quot;Closed Lost&quot;),
+  ISPICKVAL(StageName, &quot;Perdido&quot;),
   ISPICKVAL(MotivoDePerda__c, &quot;&quot;)
 )</errorConditionFormula>
     <errorDisplayField>MotivoDePerda__c</errorDisplayField>

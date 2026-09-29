@@ -7,7 +7,7 @@
     <environments>Default</environments>
     <formulas>
         <description
-        >O mesmo critério do fluxo Libertar Viaturas em Closed Lost: repõe-se o estado guardado antes da reserva e, se não houver nenhum guardado, assume-se Em Stock.</description>
+        >O mesmo critério do fluxo Libertar Viaturas em Perdido: repõe-se o estado guardado antes da reserva e, se não houver nenhum guardado, assume-se Em Stock.</description>
         <name>Estado_a_Repor</name>
         <dataType>String</dataType>
         <expression

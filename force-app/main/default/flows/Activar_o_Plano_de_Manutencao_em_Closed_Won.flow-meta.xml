@@ -77,8 +77,8 @@
         <expression
         >&quot;Plano vendido no negócio &quot; &amp; {!$Record.Name} &amp; &quot;. Cobre a viatura &quot; &amp; {!Obter_Viatura.Name} &amp; IF(ISBLANK({!Obter_Viatura.VIN__c}), &quot;&quot;, &quot; (VIN &quot; &amp; {!Obter_Viatura.VIN__c} &amp; &quot;)&quot;) &amp; &quot;.&quot;</expression>
     </formulas>
-    <interviewLabel>Activar o Plano de Manutenção em Closed Won {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Activar o Plano de Manutenção em Closed Won</label>
+    <interviewLabel>Activar o Plano de Manutenção em Ganho {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Activar o Plano de Manutenção em Ganho</label>
     <processType>AutoLaunchedFlow</processType>
     <recordCreates>
         <description
@@ -430,7 +430,7 @@
         </connector>
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
         <filterFormula>AND(
-  ISPICKVAL({!$Record.StageName}, &quot;Closed Won&quot;),
+  ISPICKVAL({!$Record.StageName}, &quot;Ganho&quot;),
   {!$Record.RecordType.DeveloperName} = &quot;Venda_B2C&quot;,
   {!$Record.PlanosDeManutencao__c} &gt; 0,
   ISBLANK({!$Record.ContratoDeServico__c})

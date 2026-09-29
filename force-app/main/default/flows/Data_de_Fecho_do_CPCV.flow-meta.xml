@@ -30,7 +30,7 @@
             <targetReference>Por_a_Data_do_CPCV</targetReference>
         </connector>
         <filterFormula>AND(
-  ISPICKVAL({!$Record.StageName}, &quot;Closed Won&quot;),
+  ISPICKVAL({!$Record.StageName}, &quot;Ganho&quot;),
   NOT(ISBLANK({!$Record.DataCPCV__c})),
   {!$Record.CloseDate} &lt;&gt; {!$Record.DataCPCV__c}
 )</filterFormula>

@@ -123,7 +123,7 @@ private with sharing class PercursoComercialB2CTest {
             AccountId = cliente.Id,
             RecordTypeId = tipoB2C,
             Pricebook2Id = catalogo,
-            StageName = 'Prospecting',
+            StageName = 'Prospeção',
             CloseDate = Date.today().addDays(30)
         );
         insert negocio;
@@ -142,7 +142,7 @@ private with sharing class PercursoComercialB2CTest {
     }
 
     /**
-     * Leva um negocio ja aberto ate Closed Won pelo caminho normal: uma viatura
+     * Leva um negocio ja aberto ate Ganho pelo caminho normal: uma viatura
      * em stock na linha, negociacao, CPCV e fecho. E o que qualquer venda faz.
      */
     private static void ganharComViatura(Opportunity negocio, Date dataDoCpcv, Date dataDeEntrega) {
@@ -161,12 +161,12 @@ private with sharing class PercursoComercialB2CTest {
             UnitPrice = entrada.UnitPrice,
             Viatura__c = viatura.Id
         );
-        update new Opportunity(Id = negocio.Id, StageName = 'Negotiation/Review');
+        update new Opportunity(Id = negocio.Id, StageName = 'Negociação');
         Opportunity cpcv = prontoParaCpcv(negocio.Id, dataDeEntrega);
         cpcv.DataCPCV__c = dataDoCpcv;
         cpcv.DescontoComercial__c = 3;
         update cpcv;
-        update new Opportunity(Id = negocio.Id, StageName = 'Closed Won');
+        update new Opportunity(Id = negocio.Id, StageName = 'Ganho');
     }
 
     @IsTest
@@ -229,7 +229,7 @@ private with sharing class PercursoComercialB2CTest {
             );
 
             // Em negociação a viatura fica reservada para este cliente.
-            update new Opportunity(Id = negocio.Id, StageName = 'Negotiation/Review');
+            update new Opportunity(Id = negocio.Id, StageName = 'Negociação');
             Asset reservada = [SELECT EstadoDeStock__c FROM Asset WHERE Id = :viatura.Id];
             System.assertEquals('Reservado', reservada.EstadoDeStock__c, 'A viatura tem de ficar reservada');
 
@@ -239,10 +239,10 @@ private with sharing class PercursoComercialB2CTest {
             cpcv.DescontoComercial__c = 3;
             update cpcv;
 
-            update new Opportunity(Id = negocio.Id, StageName = 'Closed Won');
+            update new Opportunity(Id = negocio.Id, StageName = 'Ganho');
 
             Opportunity ganho = [SELECT StageName, CloseDate FROM Opportunity WHERE Id = :negocio.Id];
-            System.assertEquals('Closed Won', ganho.StageName, 'A comercial tem de conseguir fechar a venda');
+            System.assertEquals('Ganho', ganho.StageName, 'A comercial tem de conseguir fechar a venda');
             System.assertEquals(dataDoCpcv, ganho.CloseDate, 'A data de fecho e a da assinatura do CPCV');
 
             Asset vendida = [
@@ -279,7 +279,7 @@ private with sharing class PercursoComercialB2CTest {
             Asset viatura = viaturaEmStock(carro.Product2Id, 'Novo');
             OpportunityLineItem linhaDoCarro = linha(negocio, carro, viatura.Id);
             insert linhaDoCarro;
-            update new Opportunity(Id = negocio.Id, StageName = 'Negotiation/Review');
+            update new Opportunity(Id = negocio.Id, StageName = 'Negociação');
             Opportunity cpcv = prontoParaCpcv(negocio.Id, Date.today().addDays(30));
             cpcv.DataCPCV__c = Date.today();
             update cpcv;
@@ -295,7 +295,7 @@ private with sharing class PercursoComercialB2CTest {
 
             String mensagem = '';
             try {
-                update new Opportunity(Id = negocio.Id, StageName = 'Closed Won');
+                update new Opportunity(Id = negocio.Id, StageName = 'Ganho');
             } catch (DmlException erro) {
                 mensagem = erro.getMessage();
             }
@@ -311,7 +311,7 @@ private with sharing class PercursoComercialB2CTest {
                 [SELECT ViaturasNoNegocio__c FROM Opportunity WHERE Id = :negocio.Id].ViaturasNoNegocio__c,
                 'Escolhida a viatura, o negocio passa a contar uma'
             );
-            update new Opportunity(Id = negocio.Id, StageName = 'Closed Won');
+            update new Opportunity(Id = negocio.Id, StageName = 'Ganho');
             System.assertEquals(
                 'Vendido',
                 [SELECT EstadoDeStock__c FROM Asset WHERE Id = :viatura.Id].EstadoDeStock__c,
@@ -373,7 +373,7 @@ private with sharing class PercursoComercialB2CTest {
             // chega a negociacao, que e quando o carro e avaliado.
             Boolean recusado = false;
             try {
-                update new Opportunity(Id = negocio.Id, StageName = 'Negotiation/Review');
+                update new Opportunity(Id = negocio.Id, StageName = 'Negociação');
             } catch (DmlException erro) {
                 recusado = true;
             }
@@ -381,13 +381,13 @@ private with sharing class PercursoComercialB2CTest {
 
             update new Opportunity(
                 Id = negocio.Id,
-                StageName = 'Negotiation/Review',
+                StageName = 'Negociação',
                 ModeloDaRetoma__c = modeloDeCarro().Id,
                 QuilometragemDaRetoma__c = 120000,
                 ValorDeRetoma__c = 8500
             );
             Opportunity emNegociacao = [SELECT StageName FROM Opportunity WHERE Id = :negocio.Id];
-            System.assertEquals('Negotiation/Review', emNegociacao.StageName, 'Com a retoma avaliada o negocio avanca');
+            System.assertEquals('Negociação', emNegociacao.StageName, 'Com a retoma avaliada o negocio avanca');
         }
     }
 
@@ -500,7 +500,7 @@ private with sharing class PercursoComercialB2CTest {
             try {
                 update new Opportunity(
                     Id = negocio.Id,
-                    StageName = 'Negotiation/Review',
+                    StageName = 'Negociação',
                     Retoma__c = true,
                     ValorDeRetoma__c = 8500
                 );
@@ -670,12 +670,12 @@ private with sharing class PercursoComercialB2CTest {
             Opportunity comPlano = [SELECT PlanosDeManutencao__c FROM Opportunity WHERE Id = :negocio.Id];
             System.assertEquals(1, comPlano.PlanosDeManutencao__c, 'O negocio conta a linha do plano');
 
-            update new Opportunity(Id = negocio.Id, StageName = 'Negotiation/Review');
+            update new Opportunity(Id = negocio.Id, StageName = 'Negociação');
             Opportunity cpcv = prontoParaCpcv(negocio.Id, dataDeEntrega);
             cpcv.DataCPCV__c = dataDoCpcv;
             cpcv.DescontoComercial__c = 3;
             update cpcv;
-            update new Opportunity(Id = negocio.Id, StageName = 'Closed Won');
+            update new Opportunity(Id = negocio.Id, StageName = 'Ganho');
 
             // A comercial ve o contrato que a venda dela criou.
             Opportunity ganho = [SELECT ContratoDeServico__r.Name FROM Opportunity WHERE Id = :negocio.Id];
@@ -872,7 +872,7 @@ private with sharing class PercursoComercialB2CTest {
             Opportunity negocio = abrirNegocio(clienteParticular(), 'Teste de CPCV - gerado sozinho');
             PricebookEntry carro = modeloComStock('Novo');
             insert linha(negocio, carro, viaturaEmStock(carro.Product2Id, 'Novo').Id);
-            update new Opportunity(Id = negocio.Id, StageName = 'Negotiation/Review');
+            update new Opportunity(Id = negocio.Id, StageName = 'Negociação');
 
             // Sem data do CPCV de proposito: ao entrar na fase fica com a de hoje,
             // e o PDF e feito em fila, que so corre no stopTest.
@@ -928,7 +928,7 @@ private with sharing class PercursoComercialB2CTest {
                 insert new Opportunity(
                     Name = 'Teste de permissoes - sem cliente',
                     RecordTypeId = tipoB2C,
-                    StageName = 'Prospecting',
+                    StageName = 'Prospeção',
                     CloseDate = Date.today().addDays(30)
                 );
             } catch (DmlException erro) {

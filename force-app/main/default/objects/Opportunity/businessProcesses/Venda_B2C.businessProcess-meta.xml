@@ -9,23 +9,23 @@
         <default>false</default>
     </values>
     <values>
-        <fullName>Closed Lost</fullName>
+        <fullName>Ganho</fullName>
         <default>false</default>
     </values>
     <values>
-        <fullName>Closed Won</fullName>
+        <fullName>Negociação</fullName>
         <default>false</default>
     </values>
     <values>
-        <fullName>Negotiation%2FReview</fullName>
+        <fullName>Perdido</fullName>
         <default>false</default>
     </values>
     <values>
-        <fullName>Prospecting</fullName>
+        <fullName>Prospeção</fullName>
         <default>false</default>
     </values>
     <values>
-        <fullName>Qualification</fullName>
+        <fullName>Qualificação</fullName>
         <default>false</default>
     </values>
 </BusinessProcess>

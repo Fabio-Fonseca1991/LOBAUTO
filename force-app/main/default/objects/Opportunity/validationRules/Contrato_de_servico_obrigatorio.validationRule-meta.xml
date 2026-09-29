@@ -5,7 +5,7 @@
     <description
     >Sem contrato de servico, ganhar a frota nao cria linhas de contrato nem cobertura de SLA, e ninguem da por isso porque nao ha erro nenhum. O contrato prepara-se na fase do CPCV, para no fecho estar pronto.</description>
     <errorConditionFormula>AND(
-  ISPICKVAL(StageName, &quot;Closed Won&quot;),
+  ISPICKVAL(StageName, &quot;Ganho&quot;),
   RecordType.DeveloperName = &quot;Frota_B2B&quot;,
   ISBLANK(ContratoDeServico__c)
 )</errorConditionFormula>

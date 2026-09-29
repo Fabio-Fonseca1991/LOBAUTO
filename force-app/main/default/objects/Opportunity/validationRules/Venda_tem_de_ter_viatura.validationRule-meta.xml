@@ -5,7 +5,7 @@
     <description
     >Conta viaturas escolhidas e nao linhas: a linha vende um modelo do catalogo, so o campo Viatura diz que carro sai do stand. Antes contava linhas, e por isso uma venda fechava com o modelo escolhido mas sem carro nenhum, e o cliente ficava sem viatura.</description>
     <errorConditionFormula>AND(
-  ISPICKVAL(StageName, &quot;Closed Won&quot;),
+  ISPICKVAL(StageName, &quot;Ganho&quot;),
   ISCHANGED(StageName),
   RecordType.DeveloperName = &quot;Venda_B2C&quot;,
   ViaturasNoNegocio__c = 0

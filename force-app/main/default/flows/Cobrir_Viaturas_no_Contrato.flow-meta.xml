@@ -145,7 +145,7 @@
         </rules>
     </decisions>
     <description
-    >Ao ganhar um negócio de frota, cria uma linha de contrato por viatura, que é a forma standard de dizer que o contrato cobre aquele Asset e a base para os Entitlements de SLA. Lê de uma vez as linhas que o contrato já tem, para saltar as viaturas já cobertas e poder correr mais do que uma vez sobre o mesmo negócio sem duplicar nada. Monta as linhas novas em memória e grava-as todas de uma só vez, e na mesma passagem liga cada viatura ao contrato pelo campo Contrato de Frota, que é o que os relatórios de frota lêem. Gasta sempre duas leituras e duas escritas, seja qual for o tamanho da frota. Corre só no funil de frotas: nas vendas a particulares o contrato é o plano de manutenção, criado pelo fluxo Activar o Plano de Manutenção em Closed Won, e a viatura vendida não deve entrar como linha desse contrato.</description>
+    >Ao ganhar um negócio de frota, cria uma linha de contrato por viatura, que é a forma standard de dizer que o contrato cobre aquele Asset e a base para os Entitlements de SLA. Lê de uma vez as linhas que o contrato já tem, para saltar as viaturas já cobertas e poder correr mais do que uma vez sobre o mesmo negócio sem duplicar nada. Monta as linhas novas em memória e grava-as todas de uma só vez, e na mesma passagem liga cada viatura ao contrato pelo campo Contrato de Frota, que é o que os relatórios de frota lêem. Gasta sempre duas leituras e duas escritas, seja qual for o tamanho da frota. Corre só no funil de frotas: nas vendas a particulares o contrato é o plano de manutenção, criado pelo fluxo Activar o Plano de Manutenção em Ganho, e a viatura vendida não deve entrar como linha desse contrato.</description>
     <environments>Default</environments>
     <interviewLabel>Cobrir Viaturas no Contrato de Servico {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Cobrir Viaturas no Contrato de Serviço</label>
@@ -275,7 +275,7 @@
         </connector>
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
         <filterFormula>AND(
-  ISPICKVAL({!$Record.StageName}, &quot;Closed Won&quot;),
+  ISPICKVAL({!$Record.StageName}, &quot;Ganho&quot;),
   NOT(ISBLANK({!$Record.ContratoDeServico__c})),
   {!$Record.RecordType.DeveloperName} = &quot;Frota_B2B&quot;
 )</filterFormula>

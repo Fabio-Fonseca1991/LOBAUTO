@@ -17,14 +17,14 @@
                 <leftValueReference>Obter_Negocio.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Proposal/Price Quote</stringValue>
+                    <stringValue>Proposta / Cotação</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
                 <leftValueReference>Obter_Negocio.StageName</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Negotiation/Review</stringValue>
+                    <stringValue>Negociação</stringValue>
                 </rightValue>
             </conditions>
             <conditions>

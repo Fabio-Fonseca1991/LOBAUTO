@@ -43,7 +43,7 @@ function cliente() {
             {
                 Id: NEGOCIO,
                 Name: 'Torre de Palma - frota 2026',
-                StageName: 'Closed Won',
+                StageName: 'Ganho',
                 Amount: 192500,
                 CloseDate: '2026-03-10'
             }
@@ -121,7 +121,7 @@ describe('c-lobauto-lead-cliente', () => {
         const conteudo = texto(elemento);
         expect(conteudo).toContain('Negócios (1)');
         expect(conteudo).toContain('Torre de Palma - frota 2026');
-        expect(conteudo).toContain('Closed Won');
+        expect(conteudo).toContain('Ganho');
         expect(conteudo).toContain('Viaturas (1)');
         expect(conteudo).toContain('AB-12-CD');
         expect(conteudo).toContain('Mercedes-Benz Classe A 180 d');

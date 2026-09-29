@@ -5,7 +5,8 @@
  * makes the deal fall through after being contracted, which is precisely
  * what FinanciamentoAprovado__c exists to catch. The
  * Financiamento_aprovado_no_fecho validation rule already blocks that at
- * Closed Won; this blocks it earlier, at the point the document itself would
+ * Ganho (and at CPCV on a fleet deal); this blocks it earlier, at the point
+ * the document itself would
  * be produced, since printing the CPCV is the actual commitment moment.
  */
 public with sharing class LobautoCPCVController {

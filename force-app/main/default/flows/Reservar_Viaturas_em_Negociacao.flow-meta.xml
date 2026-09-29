@@ -207,14 +207,14 @@
             <field>StageName</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Proposal/Price Quote</stringValue>
+                <stringValue>Proposta / Cotação</stringValue>
             </value>
         </filters>
         <filters>
             <field>StageName</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Negotiation/Review</stringValue>
+                <stringValue>Negociação</stringValue>
             </value>
         </filters>
         <filters>
