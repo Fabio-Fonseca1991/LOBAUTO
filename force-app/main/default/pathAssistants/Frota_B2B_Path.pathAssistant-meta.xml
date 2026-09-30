@@ -18,7 +18,7 @@
         <fieldNames>DataPrevistaDeEntrega__c</fieldNames>
         <fieldNames>ValorDoSinal__c</fieldNames>
         <info
-        >&lt;p&gt;Ao passar para esta etapa o CPCV é gerado sozinho, em PDF, com a data de hoje, e fica nos Ficheiros do negócio. Para ganhar o negócio falta a data do CPCV e o contrato de serviço que vai cobrir as viaturas. Para mudar a proposta depois do CPCV, volte a Negociação e faça uma cotação nova: quando o cliente a aceitar, volte ao CPCV e o CPCV é gerado de novo.&lt;/p&gt;</info>
+        >&lt;p&gt;Ao passar para esta etapa o CPCV é gerado sozinho, em PDF, com a data de hoje, e fica em Files do negócio. Para ganhar o negócio falta a data do CPCV e o contrato de serviço que vai cobrir as viaturas. Para mudar a proposta depois do CPCV, volte a Negociação e faça uma cotação nova: quando o cliente a aceitar, volte ao CPCV e o CPCV é gerado de novo.&lt;/p&gt;</info>
         <picklistValueName>CPCV</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
@@ -43,7 +43,7 @@
         <fieldNames>DataPrevistaDeEntrega__c</fieldNames>
         <fieldNames>ValorAceite__c</fieldNames>
         <info
-        >&lt;p&gt;Quando o cliente aceita a cotação (num negócio financiado, com a carta do banco nos Ficheiros da cotação e Aprovação do banco recebida marcada), o negócio recebe as linhas da proposta, uma por viatura. Em cada linha escolha a viatura concreta (Editar, campo Viatura): fica reservada. Se o cliente pedir outra proposta, faça uma cotação nova: a anterior fica Recusada e o banco tem de aprovar a nova. &lt;b&gt;Para passar ao CPCV&lt;/b&gt;, o campo Falta para o CPCV diz o que ainda falta.&lt;/p&gt;</info>
+        >&lt;p&gt;Quando o cliente aceita a cotação (num negócio financiado, com a carta do banco em Files da cotação e Aprovação do banco recebida marcada), o negócio recebe as linhas da proposta, uma por viatura. Em cada linha escolha a viatura concreta (Edit na linha, campo Viatura): fica reservada. Se o cliente pedir outra proposta, faça uma cotação nova: a anterior fica Recusada e o banco tem de aprovar a nova. &lt;b&gt;Para passar ao CPCV&lt;/b&gt;, o campo Falta para o CPCV diz o que ainda falta.&lt;/p&gt;</info>
         <picklistValueName>Negociação</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
@@ -59,7 +59,7 @@
         <fieldNames>ValorResidual__c</fieldNames>
         <fieldNames>Amount</fieldNames>
         <info
-        >&lt;p&gt;A proposta faz-se numa cotação: use Nova Cotação na lista Cotações. Na cotação escolhem-se os modelos e as quantidades, ao preço de catálogo, e dá-se o desconto em %. Acima de 5% de desconto ou de 1,5 milhões, a cotação vai à direcção comercial (Enviar para Aprovação) antes de ser apresentada. Ao ficar Apresentada, o PDF fica nos PDFs da cotação, para enviar ao cliente com Email PDF, e o negócio passa a valer a proposta. Depois passe o negócio a Negociação.&lt;/p&gt;</info>
+        >&lt;p&gt;A proposta faz-se numa cotação: use New Quote na lista Quotes. Na cotação escolhem-se os modelos e as quantidades, ao preço de catálogo, e dá-se o desconto em %. Acima de 5% de desconto ou de 1,5 milhões, a cotação vai à direcção comercial (Submit for Approval) antes de ser apresentada. Ao ficar Apresentada, o PDF fica na lista Quote PDFs, para enviar ao cliente com Email PDF, e o negócio passa a valer a proposta. Depois passe o negócio a Negociação.&lt;/p&gt;</info>
         <picklistValueName>Proposta / Cotação</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>

@@ -13,5 +13,5 @@
 )</errorConditionFormula>
     <errorDisplayField>AprovacaoDoBancoRecebida__c</errorDisplayField>
     <errorMessage
-    >Num negócio financiado, a cotação só fica Aceite com a aprovação do banco: carregue os documentos do banco nos Ficheiros desta cotação e marque Aprovação do banco recebida.</errorMessage>
+    >Num negócio financiado, a cotação só fica Aceite com a aprovação do banco: carregue os documentos do banco em Files desta cotação e marque Aprovação do banco recebida.</errorMessage>
 </ValidationRule>

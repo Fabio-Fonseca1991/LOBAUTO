@@ -12,5 +12,5 @@
 )</errorConditionFormula>
     <errorDisplayField>Status</errorDisplayField>
     <errorMessage
-    >Esta proposta passa de 5% de desconto ou de 1,5 milhões e precisa da aprovação da direcção comercial. Use Enviar para Aprovação; depois de Aprovada, passe-a a Apresentada.</errorMessage>
+    >Esta proposta passa de 5% de desconto ou de 1,5 milhões e precisa da aprovação da direcção comercial. Use Submit for Approval; depois de Aprovada, passe-a a Apresentada.</errorMessage>
 </ValidationRule>

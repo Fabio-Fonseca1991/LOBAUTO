@@ -14,5 +14,5 @@
 )</errorConditionFormula>
     <errorDisplayField>Status</errorDisplayField>
     <errorMessage
-    >Em Aprovação, Aprovada e Não Aprovada vêm do pedido de aprovação. Use Enviar para Aprovação.</errorMessage>
+    >Em Aprovação, Aprovada e Não Aprovada vêm do pedido de aprovação. Use Submit for Approval.</errorMessage>
 </ValidationRule>

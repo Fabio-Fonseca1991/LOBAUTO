@@ -10,5 +10,5 @@
 )</errorConditionFormula>
     <errorDisplayField>UnitPrice</errorDisplayField>
     <errorMessage
-    >O preço é o do catálogo. O desconto dá-se em percentagem: no Desconto da linha ou no Desconto de Volume da cotação.</errorMessage>
+    >O preço é o do catálogo. O desconto dá-se em percentagem: no Discount da linha ou no Desconto de Volume da cotação.</errorMessage>
 </ValidationRule>

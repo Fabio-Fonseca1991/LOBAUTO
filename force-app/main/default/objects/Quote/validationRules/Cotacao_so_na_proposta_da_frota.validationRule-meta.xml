@@ -18,5 +18,5 @@
   )
 )</errorConditionFormula>
     <errorMessage
-    >Uma cotação só se cria num negócio de frota que esteja em Proposta / Cotação ou em Negociação. Use Nova Cotação na lista Cotações do negócio: a cotação copia as linhas do negócio.</errorMessage>
+    >Uma cotação só se cria num negócio de frota que esteja em Proposta / Cotação ou em Negociação. Use New Quote na lista Quotes do negócio: a cotação copia as linhas do negócio.</errorMessage>
 </ValidationRule>

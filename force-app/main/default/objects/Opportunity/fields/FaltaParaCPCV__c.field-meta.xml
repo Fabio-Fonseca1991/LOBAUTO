@@ -36,7 +36,7 @@
     &quot;Nada. Pode passar ao CPCV.&quot;,
     IF(
       OR(ViaturasNoNegocio__c = 0, NumeroDeLinhas__c - PlanosDeManutencao__c - ViaturasNoNegocio__c &gt; 0),
-      &quot;Escolher a viatura em cada linha do produto (lista Veículos, Editar, campo Viatura). &quot;,
+      &quot;Escolher a viatura em cada linha do produto (Edit na linha, campo Viatura). &quot;,
       &quot;&quot;
     )
     &amp; IF(
