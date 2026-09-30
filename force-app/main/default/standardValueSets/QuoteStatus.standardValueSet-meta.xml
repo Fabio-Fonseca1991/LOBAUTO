@@ -14,12 +14,6 @@
         <allowEmail>true</allowEmail>
     </standardValue>
     <standardValue>
-        <fullName>Approved</fullName>
-        <default>false</default>
-        <label>Aprovada</label>
-        <allowEmail>true</allowEmail>
-    </standardValue>
-    <standardValue>
         <fullName>Rejected</fullName>
         <default>false</default>
         <label>Não Aprovada</label>

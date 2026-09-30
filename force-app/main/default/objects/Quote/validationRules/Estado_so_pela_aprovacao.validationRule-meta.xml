@@ -3,16 +3,15 @@
     <fullName>Estado_so_pela_aprovacao</fullName>
     <active>true</active>
     <description
-    >Em Aprovacao, Aprovada e Nao Aprovada so as poe o processo Aprovacao da Cotacao. As actualizacoes do processo nao passam por esta regra; um comercial que escolhesse Aprovada a mao saltava a direccao.</description>
+    >Em Aprovacao e Nao Aprovada so as poe o processo Aprovacao da Cotacao, cujas actualizacoes nao passam por esta regra. Dentro dos limites, o fluxo Cotacao sem Aprovacao fica Apresentada apresenta a cotacao antes de chegar aqui.</description>
     <errorConditionFormula>AND(
   ISCHANGED(Status),
   OR(
     ISPICKVAL(Status, &quot;In Review&quot;),
-    ISPICKVAL(Status, &quot;Approved&quot;),
     ISPICKVAL(Status, &quot;Rejected&quot;)
   )
 )</errorConditionFormula>
     <errorDisplayField>Status</errorDisplayField>
     <errorMessage
-    >Em Aprovação, Aprovada e Não Aprovada vêm do pedido de aprovação. Use Submit for Approval.</errorMessage>
+    >Em Aprovação e Não Aprovada vêm do pedido de aprovação à direcção comercial (acima de 5% de desconto ou de 1,5 milhões). Use Submit for Approval.</errorMessage>
 </ValidationRule>

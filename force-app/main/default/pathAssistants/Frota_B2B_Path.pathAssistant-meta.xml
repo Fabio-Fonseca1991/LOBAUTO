@@ -58,8 +58,9 @@
         <fieldNames>PrazoContratoMeses__c</fieldNames>
         <fieldNames>ValorResidual__c</fieldNames>
         <fieldNames>Amount</fieldNames>
+        <fieldNames>ModalidadeDeFinanciamento__c</fieldNames>
         <info
-        >&lt;p&gt;A proposta faz-se numa cotação: use New Quote na lista Quotes. Na cotação escolhem-se os modelos e as quantidades, ao preço de catálogo, e dá-se o desconto em %. Acima de 5% de desconto ou de 1,5 milhões, a cotação vai à direcção comercial (Submit for Approval) antes de ser apresentada. Ao ficar Apresentada, o PDF fica na lista Quote PDFs, para enviar ao cliente com Email PDF, e o negócio passa a valer a proposta. Depois passe o negócio a Negociação.&lt;/p&gt;</info>
+        >&lt;p&gt;A proposta faz-se numa cotação: use New Quote na lista Quotes. Na cotação escolhem-se os modelos e as quantidades, ao preço de catálogo, e dá-se o desconto em %. Até 5% de desconto e 1,5 milhões, a cotação fica Apresentada com Mark Status as Complete; acima disso vai à direcção comercial (Submit for Approval) e fica Apresentada quando for aprovada. Apresentada, o PDF fica na lista Quote PDFs, para enviar ao cliente com Email PDF e o modelo Proposta de Frota, e o negócio passa a valer a proposta. Para o cliente a poder aceitar, escolha a Modalidade de Financiamento. Depois passe o negócio a Negociação.&lt;/p&gt;</info>
         <picklistValueName>Proposta / Cotação</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>

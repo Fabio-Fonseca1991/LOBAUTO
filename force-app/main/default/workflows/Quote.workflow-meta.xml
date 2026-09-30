@@ -3,10 +3,10 @@
     <fieldUpdates>
         <fullName>Cotacao_Aprovada</fullName>
         <description
-        >Marca a cotação como Aprovada quando o último aprovador dá o sim. Daqui o comercial passa-a a Apresentada.</description>
+        >Quando o último aprovador dá o sim, a cotação fica logo Apresentada: o PDF da proposta é gerado em Quote PDFs e o negócio passa a valer a proposta. Não há um estado Aprovada pelo meio.</description>
         <field>Status</field>
-        <literalValue>Approved</literalValue>
-        <name>Cotacao Aprovada</name>
+        <literalValue>Presented</literalValue>
+        <name>Cotacao Aprovada fica Apresentada</name>
         <notifyAssignee>false</notifyAssignee>
         <operation>Literal</operation>
         <protected>false</protected>

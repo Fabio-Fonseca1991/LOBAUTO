@@ -3,7 +3,7 @@
     <fullName>Cotacao_nao_recua</fullName>
     <active>true</active>
     <description
-    >Uma cotacao nasce em Rascunho e o cliente so aceita o que lhe foi apresentado. Apresentada so fica Aceite ou Recusada; Aceite so fica Recusada (quando outra a substitui); Recusada ja nao muda.</description>
+    >Nasce em Rascunho e so fica Aceite depois de Apresentada. Apresentada so fica Aceite ou Recusada. Aceite so fica Recusada quando o negocio ja nao tem valor aceite, ou seja quando uma cotacao nova a substitui. Recusada nao muda.</description>
     <errorConditionFormula>OR(
   AND(ISNEW(), NOT(ISPICKVAL(Status, &quot;Draft&quot;))),
   AND(
@@ -17,7 +17,10 @@
       ISPICKVAL(PRIORVALUE(Status), &quot;Denied&quot;),
       AND(
         ISPICKVAL(PRIORVALUE(Status), &quot;Accepted&quot;),
-        NOT(ISPICKVAL(Status, &quot;Denied&quot;))
+        OR(
+          NOT(ISPICKVAL(Status, &quot;Denied&quot;)),
+          NOT(ISBLANK(Opportunity.ValorAceite__c))
+        )
       ),
       AND(
         ISPICKVAL(PRIORVALUE(Status), &quot;Presented&quot;),
@@ -29,5 +32,5 @@
 )</errorConditionFormula>
     <errorDisplayField>Status</errorDisplayField>
     <errorMessage
-    >Uma cotação nasce em Rascunho e só fica Aceite depois de Apresentada; uma cotação apresentada só pode ficar Aceite ou Recusada. Para outra proposta, crie uma cotação nova.</errorMessage>
+    >Uma cotação nasce em Rascunho e só fica Aceite depois de Apresentada; uma apresentada só fica Aceite ou Recusada, e uma aceite já não muda. Para outra proposta, crie uma cotação nova: a anterior fica Recusada sozinha.</errorMessage>
 </ValidationRule>

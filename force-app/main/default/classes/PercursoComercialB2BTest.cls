@@ -287,9 +287,10 @@ private with sharing class PercursoComercialB2BTest {
 
     @IsTest
     static void umaCotacaoAcimaDosLimitesVaiADireccao() {
+        Id negocioId;
         Id cotacaoId;
         System.runAs(comercialB2B()) {
-            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - aprovacao da cotacao');
+            negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - aprovacao da cotacao');
             Quote cotacao = novaCotacao(negocioId);
             cotacaoId = cotacao.Id;
             linhaNaCotacao(cotacao.Id, modeloComStock(catalogoDoNegocio(negocioId)), 1);
@@ -306,25 +307,64 @@ private with sharing class PercursoComercialB2BTest {
             );
         }
 
-        // A direccao comercial aprova.
+        // A direccao comercial aprova. Aprovada, a proposta fica logo
+        // Apresentada: o PDF e gerado e o negocio passa a valer a proposta.
         Approval.ProcessWorkitemRequest decisao = new Approval.ProcessWorkitemRequest();
         decisao.setWorkitemId(
             [SELECT Id FROM ProcessInstanceWorkitem WHERE ProcessInstance.TargetObjectId = :cotacaoId LIMIT 1].Id
         );
         decisao.setAction('Approve');
+        Test.startTest();
         Approval.process(decisao);
+        Integer tarefas = Limits.getQueueableJobs();
+        Test.stopTest();
 
+        Quote aprovada = [SELECT Status, TotalPrice FROM Quote WHERE Id = :cotacaoId];
+        System.assertEquals('Presented', aprovada.Status, 'Aprovada pela direccao, a proposta fica logo Apresentada');
+        System.assertEquals(1, tarefas, 'Ao ficar Apresentada, a cotacao manda gerar o PDF da proposta');
+        System.assertEquals(
+            aprovada.TotalPrice,
+            [SELECT Amount FROM Opportunity WHERE Id = :negocioId].Amount,
+            'O negocio passa a valer a proposta aprovada'
+        );
+    }
+
+    @IsTest
+    static void umaCotacaoSemAprovacaoPassaLogoAApresentada() {
         System.runAs(comercialB2B()) {
-            System.assertEquals(
-                'Approved',
-                [SELECT Status FROM Quote WHERE Id = :cotacaoId].Status,
-                'A direccao aprovou'
-            );
-            update new Quote(Id = cotacaoId, Status = 'Presented');
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - cotacao sem aprovacao');
+            Quote cotacao = novaCotacao(negocioId);
+            linhaNaCotacao(cotacao.Id, modeloComStock(catalogoDoNegocio(negocioId)), 1);
+
+            // O Mark Status as Complete do percurso passa o Rascunho ao estado
+            // seguinte, Em Aprovacao. Sem nada para aprovar, fica Apresentada.
+            update new Quote(Id = cotacao.Id, Status = 'In Review');
+
             System.assertEquals(
                 'Presented',
-                [SELECT Status FROM Quote WHERE Id = :cotacaoId].Status,
-                'Aprovada, a proposta ja pode ser apresentada ao cliente'
+                [SELECT Status FROM Quote WHERE Id = :cotacao.Id].Status,
+                'Dentro dos limites nao ha nada para aprovar: a cotacao fica logo Apresentada'
+            );
+        }
+    }
+
+    @IsTest
+    static void umaCotacaoAcimaDosLimitesNaoSaltaAAprovacao() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - aprovacao obrigatoria');
+            Quote cotacao = novaCotacao(negocioId);
+            linhaNaCotacao(cotacao.Id, modeloComStock(catalogoDoNegocio(negocioId)), 1);
+            update new Quote(Id = cotacao.Id, DescontoDeVolume__c = 7);
+
+            Database.SaveResult gravou = Database.update(new Quote(Id = cotacao.Id, Status = 'In Review'), false);
+
+            System.assert(
+                !gravou.isSuccess(),
+                'Acima dos limites, so o pedido de aprovacao poe a cotacao Em Aprovacao'
+            );
+            System.assert(
+                gravou.getErrors()[0].getMessage().contains('Submit for Approval'),
+                'A mensagem tem de mandar usar o Submit for Approval: ' + gravou.getErrors()
             );
         }
     }
@@ -366,6 +406,31 @@ private with sharing class PercursoComercialB2BTest {
     }
 
     @IsTest
+    static void aPropostaSegueNoModeloDeEmailDaLobauto() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - email da proposta');
+            Quote cotacao = novaCotacao(negocioId);
+            String numero = [SELECT QuoteNumber FROM Quote WHERE Id = :cotacao.Id].QuoteNumber;
+            Id modelo = [SELECT Id FROM EmailTemplate WHERE DeveloperName = 'Proposta_de_Frota'].Id;
+
+            // O mesmo que o Email PDF faz quando se escolhe o modelo: junta-lhe os dados da cotacao.
+            Messaging.SingleEmailMessage email = Messaging.renderStoredEmailTemplate(modelo, null, cotacao.Id);
+
+            System.assert(
+                email.getSubject().contains(numero),
+                'O assunto leva o numero da proposta: ' + email.getSubject()
+            );
+            System.assert(
+                email.getHtmlBody().contains('/sfsites/c/resource/LobautoEmailLogo'),
+                'O email abre com o logotipo da barra do site'
+            );
+            // Um campo que o modelo nao consegue juntar fica simplesmente em branco.
+            String total = email.getPlainTextBody().substringBetween('Valor total, sem IVA: ', '\n');
+            System.assert(String.isNotBlank(total), 'O email mostra o valor total da proposta');
+        }
+    }
+
+    @IsTest
     static void aceitarUmaCotacaoFinanciadaExigeAAprovacaoDoBanco() {
         System.runAs(comercialB2B()) {
             Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - leasing sem banco');
@@ -396,6 +461,24 @@ private with sharing class PercursoComercialB2BTest {
             System.assert(
                 [SELECT FinanciamentoAprovado__c FROM Opportunity WHERE Id = :negocioId].FinanciamentoAprovado__c,
                 'Aceitar a cotacao com a aprovacao do banco aprova o financiamento do negocio'
+            );
+        }
+    }
+
+    @IsTest
+    static void naoAceitaSemSaberComoOClientePaga() {
+        System.runAs(comercialB2B()) {
+            // O negocio ainda nao diz como o cliente paga: pode ser financiado.
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - aceite sem modalidade');
+            Quote cotacao = novaCotacao(negocioId);
+            update new Quote(Id = cotacao.Id, Status = 'Presented');
+
+            Database.SaveResult gravou = Database.update(new Quote(Id = cotacao.Id, Status = 'Accepted'), false);
+
+            System.assert(!gravou.isSuccess(), 'Sem saber como o cliente paga, aceitar exige a aprovacao do banco');
+            System.assert(
+                gravou.getErrors()[0].getMessage().contains('Pronto pagamento'),
+                'A mensagem tem de dizer como marcar uma compra a pronto: ' + gravou.getErrors()
             );
         }
     }
@@ -472,6 +555,7 @@ private with sharing class PercursoComercialB2BTest {
             linhaNaCotacao(cotacao.Id, modelo, 3);
             linhaNaCotacao(cotacao.Id, plano, 3);
             update new Quote(Id = cotacao.Id, Status = 'Presented');
+            update new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Pronto pagamento');
 
             update new Quote(Id = cotacao.Id, Status = 'Accepted');
 
@@ -600,6 +684,23 @@ private with sharing class PercursoComercialB2BTest {
     }
 
     @IsTest
+    static void umaCotacaoAceiteNaoPassaARecusadaAMao() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - proposta aceite');
+            Quote aceite = propostaAceite(negocioId, modeloComStock(catalogoDoNegocio(negocioId)), 1);
+
+            // No percurso, o Mark Status as Complete passaria a Aceite ao estado seguinte, Recusada.
+            Database.SaveResult recusar = Database.update(new Quote(Id = aceite.Id, Status = 'Denied'), false);
+
+            System.assert(!recusar.isSuccess(), 'Uma proposta aceite pelo cliente nao passa a Recusada a mao');
+            System.assert(
+                recusar.getErrors()[0].getMessage().contains('cotação nova'),
+                'A mensagem tem de mandar fazer uma cotacao nova: ' + recusar.getErrors()
+            );
+        }
+    }
+
+    @IsTest
     static void oCpcvExigeUmaViaturaEmCadaLinha() {
         System.runAs(comercialB2B()) {
             Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - CPCV com todas as viaturas');
@@ -681,6 +782,7 @@ private with sharing class PercursoComercialB2BTest {
 
     /** Uma proposta de N viaturas, a pronto pagamento, apresentada e aceite pelo cliente. */
     private static Quote propostaAceite(Id negocioId, PricebookEntry modelo, Integer viaturas) {
+        update new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Pronto pagamento');
         Quote cotacao = novaCotacao(negocioId);
         linhaNaCotacao(cotacao.Id, modelo, viaturas);
         update new Quote(Id = cotacao.Id, Status = 'Presented');

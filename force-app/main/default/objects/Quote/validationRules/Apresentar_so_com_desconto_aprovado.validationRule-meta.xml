@@ -3,14 +3,13 @@
     <fullName>Apresentar_so_com_desconto_aprovado</fullName>
     <active>true</active>
     <description
-    >Acima dos limiares da direccao comercial (mais de 5% de desconto ou 1,5 milhoes) a cotacao so e apresentada ao cliente depois de Aprovada, para nenhum preco por aprovar chegar ao cliente.</description>
+    >Acima de 5% de desconto ou de 1,5 milhoes so a aprovacao apresenta a cotacao: o processo Aprovacao da Cotacao passa-a a Apresentada, e as actualizacoes do processo nao passam por esta regra. Nenhum preco por aprovar chega ao cliente.</description>
     <errorConditionFormula>AND(
   ISPICKVAL(Status, &quot;Presented&quot;),
   OR(ISNEW(), ISCHANGED(Status)),
-  OR(Discount &gt; 0.05, TotalPrice &gt; 1500000),
-  NOT(ISPICKVAL(PRIORVALUE(Status), &quot;Approved&quot;))
+  OR(Discount &gt; 0.05, TotalPrice &gt; 1500000)
 )</errorConditionFormula>
     <errorDisplayField>Status</errorDisplayField>
     <errorMessage
-    >Esta proposta passa de 5% de desconto ou de 1,5 milhões e precisa da aprovação da direcção comercial. Use Submit for Approval; depois de Aprovada, passe-a a Apresentada.</errorMessage>
+    >Esta proposta passa de 5% de desconto ou de 1,5 milhões e precisa da aprovação da direcção comercial. Use Submit for Approval: quando for aprovada, fica Apresentada sozinha.</errorMessage>
 </ValidationRule>

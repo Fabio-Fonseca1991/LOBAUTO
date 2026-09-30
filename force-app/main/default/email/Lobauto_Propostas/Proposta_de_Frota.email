@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta Lobauto</title>
+</head>
+<body style="margin:0;padding:0;background-color:#eef0f2;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eef0f2" style="background-color:#eef0f2;">
+<tr>
+<td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:600px;background-color:#ffffff;border-collapse:collapse;">
+<tr>
+<td bgcolor="#0a0a0a" style="background-color:#0a0a0a;padding:0;line-height:0;">
+<a href="https://mercedeslobauto-dev-ed.develop.my.site.com/" style="text-decoration:none;"><img src="https://mercedeslobauto-dev-ed.develop.my.site.com/sfsites/c/resource/LobautoEmailLogo" width="600" alt="LOBAUTO · Mercedes-Benz" style="display:block;width:100%;max-width:600px;height:auto;border:0;color:#f4f6f7;font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:bold;letter-spacing:4px;line-height:96px;"></a>
+</td>
+</tr>
+<tr>
+<td style="padding:36px 40px 8px 40px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:24px;color:#12161a;">
+<p style="margin:0 0 16px 0;">Exmos. Senhores,</p>
+<p style="margin:0;">Junto enviamos, em PDF, a proposta da Lobauto para a vossa frota, com os modelos, as quantidades e as condições de que falámos.</p>
+</td>
+</tr>
+<tr>
+<td style="padding:20px 40px 8px 40px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;border:1px solid #dfe3e7;">
+<tr>
+<td style="padding:14px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:#5b636b;">Proposta</td>
+<td align="right" style="padding:14px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;color:#12161a;">N.º {!Quote.QuoteNumber} · {!Quote.Name}</td>
+</tr>
+<tr>
+<td style="padding:14px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:#5b636b;">Valor total, sem IVA</td>
+<td align="right" style="padding:14px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;color:#12161a;">{!Quote.TotalPrice}</td>
+</tr>
+<tr>
+<td style="padding:14px 18px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:#5b636b;">Válida até</td>
+<td align="right" style="padding:14px 18px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;color:#12161a;">{!Quote.ExpirationDate}</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td style="padding:24px 40px 8px 40px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:24px;color:#12161a;">
+<p style="margin:0 0 16px 0;">Para aceitar a proposta, ou se quiserem mudar alguma coisa, basta responder a este email. Se a compra for financiada, este PDF é o documento a entregar ao vosso banco.</p>
+<p style="margin:0 0 4px 0;">Com os melhores cumprimentos,</p>
+<p style="margin:0 0 28px 0;"><strong>{!User.Name}</strong><br>Lobauto · Frotas Mercedes-Benz<br><a href="mailto:{!User.Email}" style="color:#12161a;">{!User.Email}</a></p>
+</td>
+</tr>
+<tr>
+<td bgcolor="#f4f6f7" style="background-color:#f4f6f7;border-top:1px solid #e3e6e9;padding:18px 40px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#6b737b;">
+Lobauto · Concessionário e Oficina Mercedes-Benz<br>
+<a href="https://mercedeslobauto-dev-ed.develop.my.site.com/" style="color:#6b737b;">Visite o nosso site</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</body>
+</html>

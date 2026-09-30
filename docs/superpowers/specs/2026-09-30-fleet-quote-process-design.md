@@ -17,6 +17,8 @@ confusing and decided the business rules below.
 | Where does the proposal PDF live?        | In the standard Quote PDFs list, so Email PDF sends it                            |
 | Does the deal value follow the proposal? | Yes: the presented quote's total becomes the deal's value                         |
 | Path on the quote?                       | Yes, over the quote statuses, with guidance                                       |
+| What happens when the director approves? | The quote becomes Apresentada at once; there is no Aprovada status (revision)     |
+| Which email sends the PDF?               | Email PDF with the template Proposta de Frota, headed by the site navbar logo     |
 
 Private (B2C) sales do not use quotes and keep their deal-level approval at
 CPCV. The approval thresholds and approvers stay as they are today.
@@ -27,25 +29,32 @@ CPCV. The approval thresholds and approvers stay as they are today.
    Cotações list. Models and quantities are added with Add Products. The
    price is always the catalogue price. The discount is a %:
    `Quote.DescontoDeVolume__c` applies to every line (new lines inherit it)
-   and each line's Discount can then be adjusted.
-2. **Approval when needed (Em Aprovação → Aprovada / Não Aprovada).** If the
-   quote's discount is above 5% or its total above 1.5 million, the
-   salesperson uses Enviar para aprovação (the standard Submit for Approval).
-   Step 1 Direcção Comercial; step 2 CEO above 10% or 5 million. The quote is
-   locked while it waits. Below the limits this step is skipped.
-3. **Present (Apresentada).** Allowed only when no approval is needed or the
-   quote comes from Aprovada. The Lobauto PDF is saved as a Quote PDF
-   (QuoteDocument). The deal's value becomes the quote's total while the deal
-   has no lines. From Em Aprovação on, the quote's lines and volume discount
-   are frozen; changes mean a new quote.
+   and each line's Discount can then be adjusted. When the proposal is ready,
+   the Path's Mark Status as Complete presents it (step 3) if it is within
+   the limits.
+2. **Approval when needed (Em Aprovação → Apresentada / Não Aprovada).** If
+   the quote's discount is above 5% or its total above 1.5 million, the
+   salesperson uses Submit for Approval. Step 1 Direcção Comercial; step 2 CEO
+   above 10% or 5 million. The quote is locked while it waits. The final
+   approval makes it Apresentada directly (step 3); a rejection makes it Não
+   Aprovada, to fix and submit again. Below the limits this step is skipped.
+3. **Present (Apresentada).** By hand only within the limits; above them only
+   through the approval. The Lobauto PDF is saved as a Quote PDF
+   (QuoteDocument), sent to the customer with Email PDF and the Proposta de
+   Frota email template. The deal's value becomes the quote's total while the
+   deal has no lines. From Em Aprovação on, the quote's lines and volume
+   discount are frozen; changes mean a new quote.
 4. **Customer answer (deal in Negociação).**
-    - Aceite: a financed deal still needs the bank letter in the quote's Files
-      and Aprovação do banco recebida. The deal's lines are replaced by the
+    - Aceite: needs the bank's approval (letter in the quote's Files and
+      Aprovação do banco recebida) unless the deal's Modalidade de
+      Financiamento is Pronto pagamento; a blank modality counts as financed.
+      The deal's lines are replaced by the
       quote's lines: one line per vehicle unit, a maintenance plan stays one
       line with its quantity. Each line keeps the catalogue price and the
       line's discount. The deal records the accepted value
       (`Opportunity.ValorAceite__c`) and the proposal's overall discount
-      (`Opportunity.DescontoDeVolume__c`, printed on the CPCV).
+      (`Opportunity.DescontoDeVolume__c`, printed on the CPCV). An accepted
+      quote no longer changes by hand.
     - Recusada: the customer said no, or a new quote replaced this one.
 5. **Allocate vehicles.** On the deal lines (Viatura). Existing flows reserve
    them because the deal is in Negociação.
@@ -58,23 +67,41 @@ accepted value. It is refused while another quote of the deal is Em Aprovação.
 
 ## Statuses
 
-| API value    | Label        | Meaning                                      |
-| ------------ | ------------ | -------------------------------------------- |
-| Draft        | Rascunho     | Being built                                  |
-| In Review    | Em Aprovação | Waiting for the director (locked)            |
-| Approved     | Aprovada     | Director said yes                            |
-| Rejected     | Não Aprovada | Director said no; fix it and submit again    |
-| Presented    | Apresentada  | Sent to the customer; PDF created            |
-| Accepted     | Aceite       | Customer said yes; the deal gets the lines   |
-| Denied       | Recusada     | Customer said no, or replaced by a new quote |
-| Needs Review | (inactive)   | Not used                                     |
+| API value    | Label        | Meaning                                         |
+| ------------ | ------------ | ----------------------------------------------- |
+| Draft        | Rascunho     | Being built                                     |
+| In Review    | Em Aprovação | Waiting for the director (locked)               |
+| Rejected     | Não Aprovada | Director said no; fix it and submit again       |
+| Presented    | Apresentada  | Approved or within limits; PDF created, sent    |
+| Accepted     | Aceite       | Customer said yes; the deal gets the lines      |
+| Denied       | Recusada     | Customer said no, or replaced by a new quote    |
+| Approved     | (inactive)   | Removed: the approval presents the quote itself |
+| Needs Review | (inactive)   | Not used                                        |
+
+The Path's Mark Status as Complete moves to the next status in this order, so
+each step is made safe: from Rascunho it presents a quote within the limits
+(flow `Cotacao_Sem_Aprovacao_Fica_Apresentada` turns the manual Em Aprovação
+into Apresentada) and above them it asks for Submit for Approval; from Não
+Aprovada it presents a quote brought back within the limits; from Aceite it
+is refused, because Recusada would silently undo the customer's acceptance.
 
 ## Components
 
 New:
 
 - Approval process `Quote.Aprovacao_da_Cotacao` with field updates on Status
-  (submit → In Review, approve → Approved, reject → Rejected, recall → Draft).
+  (submit → In Review, approve → Presented, reject → Rejected, recall → Draft).
+  The approval's field updates skip validation rules but do run the
+  record-triggered flows, so an approved quote gets its PDF and sets the deal
+  value like one presented by hand.
+- Flow `Cotacao_Sem_Aprovacao_Fica_Apresentada` (before save): a quote moved
+  to Em Aprovação by hand while within the limits becomes Apresentada.
+- Email template `Proposta_de_Frota` (Classic custom HTML, public folder
+  `Lobauto_Propostas`) and static resource `LobautoEmailLogo`, the navbar
+  lockup on the navbar gradient, served publicly by the site at
+  `/sfsites/c/resource/LobautoEmailLogo`. The total merges as
+  `{!Quote.TotalPrice}`: `{!Quote.GrandTotal}` renders blank in Classic
+  templates.
 - Field `Quote.DescontoDeVolume__c` (percent), field `Opportunity.ValorAceite__c`
   (currency, read-only for salespeople).
 - Apex `CotacaoAceite` (invocable): replaces the deal lines with the accepted
@@ -121,7 +148,11 @@ Aprovado read-only for the fleet salesperson.
 vehicles, CPCV, Ganho) and adds: one line per vehicle on acceptance (plans stay
 one line), volume discount on all lines, frozen lines, a new quote replacing the
 previous one, deal value following the presented quote, the CPCV guard, and
-approval before presenting. `LobautoQuotePdfGeneratorTest` checks the Quote PDF.
+approval before presenting. After first use it also covers: the approval
+presenting the quote (PDF and deal value), Mark Status as Complete presenting a
+quote within the limits and refusing one above them, no acceptance without the
+bank unless Pronto pagamento, an accepted quote not becoming Recusada by hand,
+and the email template (subject, logo, total). `LobautoQuotePdfGeneratorTest` checks the Quote PDF.
 `CotacaoAceiteTest` covers the Apex. The private-sale journey
 (`PercursoComercialB2CTest`) must still pass unchanged. All local tests run in a
 validation before the deploy.
@@ -142,3 +173,23 @@ allocated again.
 3. The replaced flow is deactivated and deleted through the Tooling API (the
    Metadata API refuses to delete flows in this org); the replaced rule goes in
    a destructive change. Then retrieve, compare with the repo, and commit.
+
+## Revision after first use (2026-09-30)
+
+The user tried the process on quote 00000013 (Aveiro Express) and found:
+
+- **A quote was accepted without the bank.** The rule skipped a blank
+  Modalidade de Financiamento as if it were cash. Now only Pronto pagamento
+  waives the bank (`Quote.Aceite_financiado_exige_banco`), and the fleet
+  Path's Proposta / Cotação step shows the modality as a key field.
+- **Mark Status as Complete on Aprovada "asked for approval again".** The next
+  status in the list was Não Aprovada, which only the approval may set. The
+  user chose to drop Aprovada: the approval now presents the quote itself.
+  The same button was made safe on Rascunho (within limits it presents) and on
+  Aceite (refused, instead of turning an accepted proposal into Recusada; the
+  replacement flow now clears the deal's accepted value before it refuses the
+  older quotes, which is what `Quote.Cotacao_nao_recua` checks).
+- **An email to send the PDF**, with the website's navbar logo: the
+  Proposta de Frota template described under Components.
+
+Quote 00000013 itself stays as it was: Aceite, and its deal has its five lines.

@@ -9,42 +9,35 @@
         <fieldNames>ExpirationDate</fieldNames>
         <fieldNames>TotalPrice</fieldNames>
         <info
-        >&lt;p&gt;Escolha os modelos e as quantidades em Add Produtos: o preço é o do catálogo. O desconto dá-se em %: o Desconto de Volume vale para todas as linhas e cada linha pode ser acertada. Com mais de 5% de desconto ou mais de 1,5 milhões, use Submit for Approval; senão, passe a cotação a Apresentada.&lt;/p&gt;</info>
+        >&lt;p&gt;Escolha os modelos e as quantidades em Add Produtos: o preço é o do catálogo. O desconto dá-se em %: o Desconto de Volume vale para todas as linhas e cada linha pode ser acertada. Com a proposta pronta, clique Mark Status as Complete: a cotação fica Apresentada e o PDF aparece em Quote PDFs. Com mais de 5% de desconto ou mais de 1,5 milhões, use antes Submit for Approval: quando a direcção aprovar, fica Apresentada sozinha.&lt;/p&gt;</info>
         <picklistValueName>Draft</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
         <fieldNames>Discount</fieldNames>
         <fieldNames>TotalPrice</fieldNames>
         <info
-        >&lt;p&gt;À espera da direcção comercial (e do CEO, acima de 10% de desconto ou de 5 milhões). A cotação fica bloqueada até à decisão.&lt;/p&gt;</info>
+        >&lt;p&gt;À espera da direcção comercial (e do CEO, acima de 10% de desconto ou de 5 milhões). A cotação fica bloqueada até à decisão. Quando for aprovada, fica Apresentada sozinha, com o PDF em Quote PDFs.&lt;/p&gt;</info>
         <picklistValueName>In Review</picklistValueName>
-    </pathAssistantSteps>
-    <pathAssistantSteps>
-        <fieldNames>ExpirationDate</fieldNames>
-        <fieldNames>TotalPrice</fieldNames>
-        <info
-        >&lt;p&gt;A direcção aprovou. Passe a cotação a Apresentada: o PDF da proposta é gerado na lista Quote PDFs.&lt;/p&gt;</info>
-        <picklistValueName>Approved</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
         <fieldNames>DescontoDeVolume__c</fieldNames>
         <fieldNames>Discount</fieldNames>
         <info
-        >&lt;p&gt;A direcção não aprovou. Acerte o desconto e use outra vez Submit for Approval, ou crie uma cotação nova.&lt;/p&gt;</info>
+        >&lt;p&gt;A direcção não aprovou. Acerte o desconto e use outra vez Submit for Approval. Se a proposta ficar dentro dos limites (até 5% de desconto e até 1,5 milhões), basta Mark Status as Complete para a apresentar. Também pode criar uma cotação nova.&lt;/p&gt;</info>
         <picklistValueName>Rejected</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
         <fieldNames>AprovacaoDoBancoRecebida__c</fieldNames>
         <fieldNames>ExpirationDate</fieldNames>
         <info
-        >&lt;p&gt;O PDF está na lista Quote PDFs: envie-o ao cliente pelo menu da linha, Email PDF. A cotação já não muda; para outra proposta, crie uma cotação nova. Quando o cliente aceitar, num negócio financiado carregue a carta do banco em Files e marque Aprovação do banco recebida; depois passe a Aceite.&lt;/p&gt;</info>
+        >&lt;p&gt;O PDF está na lista Quote PDFs: envie-o ao cliente pelo menu da linha, Email PDF, e no email escolha o modelo Proposta de Frota. A cotação já não muda; para outra proposta, crie uma cotação nova. Quando o cliente aceitar: numa compra financiada, carregue a carta do banco em Files e marque Aprovação do banco recebida; a pronto pagamento, escolha Pronto pagamento na Modalidade de Financiamento do negócio. Depois clique Mark Status as Complete e a cotação fica Aceite.&lt;/p&gt;</info>
         <picklistValueName>Presented</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
         <fieldNames>AprovacaoDoBancoRecebida__c</fieldNames>
         <fieldNames>TotalPrice</fieldNames>
         <info
-        >&lt;p&gt;O negócio recebeu as linhas desta proposta, uma por viatura. No negócio, escolha a viatura concreta em cada linha antes do CPCV.&lt;/p&gt;</info>
+        >&lt;p&gt;O negócio recebeu as linhas desta proposta, uma por viatura. No negócio, escolha a viatura concreta em cada linha antes do CPCV. Esta cotação já não muda: se o cliente pedir outra proposta, crie uma cotação nova e esta fica Recusada sozinha.&lt;/p&gt;</info>
         <picklistValueName>Accepted</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description
+    >Envia ao cliente de frota o PDF da proposta: na lista Quote PDFs da cotação, Email PDF, e escolher este modelo. Abre com o logotipo da barra do site.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Proposta de Frota</name>
+    <style>none</style>
+    <subject>Proposta Lobauto n.º {!Quote.QuoteNumber} · {!Quote.Name}</subject>
+    <textOnly>Exmos. Senhores,
+
+Junto enviamos, em PDF, a proposta da Lobauto para a vossa frota, com os modelos, as quantidades e as condições de que falámos.
+
+Proposta: N.º {!Quote.QuoteNumber} · {!Quote.Name}
+Valor total, sem IVA: {!Quote.TotalPrice}
+Válida até: {!Quote.ExpirationDate}
+
+Para aceitar a proposta, ou se quiserem mudar alguma coisa, basta responder a este email. Se a compra for financiada, este PDF é o documento a entregar ao vosso banco.
+
+Com os melhores cumprimentos,
+{!User.Name}
+Lobauto · Frotas Mercedes-Benz
+{!User.Email}</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

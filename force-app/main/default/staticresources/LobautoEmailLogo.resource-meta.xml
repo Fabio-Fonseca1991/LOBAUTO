@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Public</cacheControl>
+    <contentType>image/png</contentType>
+    <description>Cabecalho dos emails da Lobauto: o logotipo da barra do site sobre o mesmo degrade preto-prateado. Servido pelo site publico, para abrir no email do cliente.</description>
+</StaticResource>
