@@ -131,4 +131,26 @@ private class CotacaoAceiteTest {
             'A proposta aceite substitui as linhas que o negocio tinha'
         );
     }
+
+    @IsTest
+    static void umNegocioComSinalRecebeAsLinhasNovas() {
+        Quote cotacao = aCotacao();
+        PricebookEntry plano = [SELECT Id FROM PricebookEntry WHERE Product2.Name = 'Teste Plano' LIMIT 1];
+        insert new OpportunityLineItem(
+            OpportunityId = cotacao.OpportunityId,
+            PricebookEntryId = plano.Id,
+            Quantity = 1,
+            UnitPrice = 5000
+        );
+        // O cliente ja deixou um sinal. Um negocio sem linhas vale 0, abaixo do sinal.
+        update new Opportunity(Id = cotacao.OpportunityId, ValorDoSinal__c = 5000);
+
+        CotacaoAceite.passarParaONegocio(new List<Id>{ cotacao.Id });
+
+        System.assertEquals(
+            129000,
+            [SELECT Amount FROM Opportunity WHERE Id = :cotacao.OpportunityId].Amount,
+            'Com sinal registado, o negocio tambem passa a valer a proposta aceite'
+        );
+    }
 }

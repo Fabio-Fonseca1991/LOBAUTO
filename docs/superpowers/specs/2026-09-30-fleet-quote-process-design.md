@@ -191,5 +191,12 @@ The user tried the process on quote 00000013 (Aveiro Express) and found:
   older quotes, which is what `Quote.Cotacao_nao_recua` checks).
 - **An email to send the PDF**, with the website's navbar logo: the
   Proposta de Frota template described under Components.
+- **Accepting 00000012 on Beira failed** with "O valor do sinal não pode ser
+  superior ao valor total do negócio". `CotacaoAceite` deleted the old deal
+  lines before inserting the new ones, so for a moment the deal was worth 0,
+  below its €10,000 deposit, and `Opportunity.Sinal_nao_superior_ao_valor`
+  refused the delete. The new lines now go in first. A proposal worth less
+  than the deposit is refused up front with a clear message
+  (`Quote.Proposta_aceite_cobre_o_sinal`).
 
 Quote 00000013 itself stays as it was: Aceite, and its deal has its five lines.

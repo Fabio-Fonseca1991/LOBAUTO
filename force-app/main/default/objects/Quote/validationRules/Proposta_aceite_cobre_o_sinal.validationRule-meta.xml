@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Proposta_aceite_cobre_o_sinal</fullName>
+    <active>true</active>
+    <description
+    >Aceite, a proposta passa a ser o valor do negocio. Se valer menos do que o sinal ja registado, a regra Sinal nao superior ao valor recusava a troca das linhas com um erro confuso; aqui o comercial ve logo o que corrigir.</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(Status, &quot;Accepted&quot;),
+  OR(ISNEW(), ISCHANGED(Status)),
+  NOT(ISBLANK(Opportunity.ValorDoSinal__c)),
+  TotalPrice &lt; Opportunity.ValorDoSinal__c
+)</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage
+    >Esta proposta vale menos do que o sinal já registado no negócio. Corrija o Valor do Sinal no negócio antes de aceitar a cotação.</errorMessage>
+</ValidationRule>

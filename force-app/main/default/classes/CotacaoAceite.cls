@@ -13,6 +13,10 @@
  * (o CPCV de uma frota exige que o negocio continue a valer isto) e o desconto
  * da proposta inteira (que o CPCV imprime).
  *
+ * As linhas novas entram antes de as antigas sairem. Pela ordem inversa o
+ * negocio ficava um instante sem linhas, a valer 0, e se ja tivesse um sinal a
+ * regra Sinal_nao_superior_ao_valor recusava apagar as linhas antigas.
+ *
  * Apagar as linhas antigas devolve ao stock as viaturas que elas tinham: quem o
  * faz e o fluxo Libertar_Viatura_ao_Apagar_a_Linha.
  *
@@ -44,10 +48,14 @@ public with sharing class CotacaoAceite {
             negocioIds.add(cotacao.OpportunityId);
         }
 
-        // 1. As linhas antigas do negocio saem.
-        delete as system [SELECT Id FROM OpportunityLineItem WHERE OpportunityId IN :negocioIds];
+        // As linhas que o negocio tem agora. Saem no fim.
+        List<OpportunityLineItem> linhasAntigas = [
+            SELECT Id
+            FROM OpportunityLineItem
+            WHERE OpportunityId IN :negocioIds
+        ];
 
-        // 2. As linhas da cotacao entram: uma por viatura, o plano numa so.
+        // 1. As linhas da cotacao entram: uma por viatura, o plano numa so.
         List<OpportunityLineItem> linhasNovas = new List<OpportunityLineItem>();
         for (Quote cotacao : cotacoes) {
             for (QuoteLineItem linha : cotacao.QuoteLineItems) {
@@ -61,6 +69,9 @@ public with sharing class CotacaoAceite {
             }
         }
         insert as system linhasNovas;
+
+        // 2. So agora saem as linhas antigas, para o negocio nunca ficar sem linhas.
+        delete as system linhasAntigas;
 
         // 3. O negocio guarda o valor que o cliente aceitou e o desconto da proposta.
         Map<Id, Opportunity> negocios = new Map<Id, Opportunity>(

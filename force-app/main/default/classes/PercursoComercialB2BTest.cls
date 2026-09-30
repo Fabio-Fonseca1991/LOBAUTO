@@ -466,6 +466,31 @@ private with sharing class PercursoComercialB2BTest {
     }
 
     @IsTest
+    static void naoAceitaUmaPropostaAbaixoDoSinal() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - proposta abaixo do sinal');
+            Id catalogo = catalogoDoNegocio(negocioId);
+            PricebookEntry modelo = modeloComStock(catalogo);
+            propostaAceite(negocioId, modelo, 1);
+            // O cliente deixou de sinal o preco da viatura inteira.
+            update new Opportunity(Id = negocioId, ValorDoSinal__c = modelo.UnitPrice);
+
+            // Depois pede uma proposta nova, so com o plano de manutencao.
+            Quote nova = novaCotacao(negocioId);
+            linhaNaCotacao(nova.Id, planoDoCatalogo(catalogo), 1);
+            update new Quote(Id = nova.Id, Status = 'Presented');
+
+            Database.SaveResult gravou = Database.update(new Quote(Id = nova.Id, Status = 'Accepted'), false);
+
+            System.assert(!gravou.isSuccess(), 'Uma proposta que vale menos do que o sinal nao pode ser aceite');
+            System.assert(
+                gravou.getErrors()[0].getMessage().contains('vale menos do que o sinal'),
+                'A mensagem tem de explicar que o sinal passa o valor da proposta: ' + gravou.getErrors()
+            );
+        }
+    }
+
+    @IsTest
     static void naoAceitaSemSaberComoOClientePaga() {
         System.runAs(comercialB2B()) {
             // O negocio ainda nao diz como o cliente paga: pode ser financiado.
