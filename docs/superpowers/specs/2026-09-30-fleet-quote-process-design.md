@@ -1,0 +1,144 @@
+# Fleet (B2B) Quote Process — Design
+
+Date: 2026-09-30
+Org: `LobautoOrg` · Branch: `paginas-lead`
+Replaces the quote part of the Opportunity audit done on 2026-09-29, where the
+quote was a non-synced copy of the deal lines. The user found that model
+confusing and decided the business rules below.
+
+## Business rules (decided by the user)
+
+| Question                                 | Decision                                                                          |
+| ---------------------------------------- | --------------------------------------------------------------------------------- |
+| Where is the proposal built?             | On the quote: models, quantities, catalogue prices, discount                      |
+| When are concrete vehicles allocated?    | After the customer accepts, before the CPCV; allocating reserves them             |
+| Several proposals at the same time?      | No. One at a time: a new quote replaces the previous one (Recusada)               |
+| How is a discount given?                 | As a % on the catalogue price: one volume % for the proposal, adjustable per line |
+| Where does the proposal PDF live?        | In the standard Quote PDFs list, so Email PDF sends it                            |
+| Does the deal value follow the proposal? | Yes: the presented quote's total becomes the deal's value                         |
+| Path on the quote?                       | Yes, over the quote statuses, with guidance                                       |
+
+Private (B2C) sales do not use quotes and keep their deal-level approval at
+CPCV. The approval thresholds and approvers stay as they are today.
+
+## The salesperson's journey
+
+1. **Build (Rascunho).** At Proposta / Cotação, New Quote in the deal's
+   Cotações list. Models and quantities are added with Add Products. The
+   price is always the catalogue price. The discount is a %:
+   `Quote.DescontoDeVolume__c` applies to every line (new lines inherit it)
+   and each line's Discount can then be adjusted.
+2. **Approval when needed (Em Aprovação → Aprovada / Não Aprovada).** If the
+   quote's discount is above 5% or its total above 1.5 million, the
+   salesperson uses Enviar para aprovação (the standard Submit for Approval).
+   Step 1 Direcção Comercial; step 2 CEO above 10% or 5 million. The quote is
+   locked while it waits. Below the limits this step is skipped.
+3. **Present (Apresentada).** Allowed only when no approval is needed or the
+   quote comes from Aprovada. The Lobauto PDF is saved as a Quote PDF
+   (QuoteDocument). The deal's value becomes the quote's total while the deal
+   has no lines. From Em Aprovação on, the quote's lines and volume discount
+   are frozen; changes mean a new quote.
+4. **Customer answer (deal in Negociação).**
+    - Aceite: a financed deal still needs the bank letter in the quote's Files
+      and Aprovação do banco recebida. The deal's lines are replaced by the
+      quote's lines: one line per vehicle unit, a maintenance plan stays one
+      line with its quantity. Each line keeps the catalogue price and the
+      line's discount. The deal records the accepted value
+      (`Opportunity.ValorAceite__c`) and the proposal's overall discount
+      (`Opportunity.DescontoDeVolume__c`, printed on the CPCV).
+    - Recusada: the customer said no, or a new quote replaced this one.
+5. **Allocate vehicles.** On the deal lines (Viatura). Existing flows reserve
+   them because the deal is in Negociação.
+6. **CPCV.** Additionally requires every vehicle line to have its vehicle and,
+   on a fleet deal, the deal value to equal the accepted value.
+
+A new quote on a deal marks every other quote of that deal Recusada, clears
+Financiamento Aprovado (the bank must approve the new proposal) and clears the
+accepted value. It is refused while another quote of the deal is Em Aprovação.
+
+## Statuses
+
+| API value    | Label        | Meaning                                      |
+| ------------ | ------------ | -------------------------------------------- |
+| Draft        | Rascunho     | Being built                                  |
+| In Review    | Em Aprovação | Waiting for the director (locked)            |
+| Approved     | Aprovada     | Director said yes                            |
+| Rejected     | Não Aprovada | Director said no; fix it and submit again    |
+| Presented    | Apresentada  | Sent to the customer; PDF created            |
+| Accepted     | Aceite       | Customer said yes; the deal gets the lines   |
+| Denied       | Recusada     | Customer said no, or replaced by a new quote |
+| Needs Review | (inactive)   | Not used                                     |
+
+## Components
+
+New:
+
+- Approval process `Quote.Aprovacao_da_Cotacao` with field updates on Status
+  (submit → In Review, approve → Approved, reject → Rejected, recall → Draft).
+- Field `Quote.DescontoDeVolume__c` (percent), field `Opportunity.ValorAceite__c`
+  (currency, read-only for salespeople).
+- Apex `CotacaoAceite` (invocable): replaces the deal lines with the accepted
+  quote's lines and records the accepted value and discount. Flow
+  `Passar_a_Cotacao_Aceite_ao_Negocio` calls it when a quote becomes Accepted.
+- Flow `Nova_Cotacao_Substitui_a_Anterior` (quote created).
+- Flow `Valor_do_Negocio_Segue_a_Proposta` (quote Presented, deal without lines).
+- Flows `Aplicar_Desconto_de_Volume` (quote volume % changed → lines) and
+  `Linha_Herda_o_Desconto_de_Volume` (new line inherits the quote's %).
+- Flow `Linha_de_Cotacao_Congelada` (before delete of a line of a frozen quote).
+- Validation rules: `Quote.Cotacao_congelada` (volume % after submission),
+  `QuoteLineItem.Linha_congelada` (line changes after submission),
+  catalogue price on quote lines (by permission or rule, see below).
+- Quote Lightning page with a Path (`PathAssistant` on Quote.Status).
+
+Changed:
+
+- `LobautoQuotePdfGenerator` saves a `QuoteDocument` instead of a File.
+- `Quote.Apresentar_so_com_desconto_aprovado` uses the quote's own discount,
+  total and approval.
+- `CPCV_completo` and `FaltaParaCPCV__c`: every vehicle line allocated; fleet
+  deal equals the accepted value.
+- `Submeter_Aprovacao_do_Desconto` and `Desconto_carece_de_aprovacao`: private
+  sales only.
+- `QuoteStatus` labels and Needs Review inactive.
+- Layouts: quote (lists: lines, Quote PDFs, Files, activity; Submit for
+  Approval back; no Notes & Attachments); fleet deal (no Notes & Attachments,
+  Products list without Add/Edit Products).
+- Fleet Path guidance (Proposta / Cotação, Negociação, CPCV) and key fields.
+- `B2BComercialQuotes`: QuoteLineItem.Discount editable again; catalogue
+  prices enforced (remove Edit Product Sale Price if it covers quote lines,
+  otherwise a rule `ListPrice = UnitPrice` on QuoteLineItem).
+
+Removed: rule `Quote.Cotacao_igual_ao_negocio`, flow
+`Reabrir_Financiamento_ao_Subir_Valor`.
+
+Kept from 2026-09-29: no sync, the Cotações list on the fleet deal, quotes only
+on fleet deals in Proposta / Cotação or Negociação, 30-day validity, Financiamento
+Aprovado read-only for the fleet salesperson.
+
+## Tests
+
+`PercursoComercialB2BTest` follows the real path (quote, approval, acceptance,
+vehicles, CPCV, Ganho) and adds: one line per vehicle on acceptance (plans stay
+one line), volume discount on all lines, frozen lines, a new quote replacing the
+previous one, deal value following the presented quote, the CPCV guard, and
+approval before presenting. `LobautoQuotePdfGeneratorTest` checks the Quote PDF.
+`CotacaoAceiteTest` covers the Apex. The private-sale journey
+(`PercursoComercialB2CTest`) must still pass unchanged. All local tests run in a
+validation before the deploy.
+
+## Data
+
+Existing deals keep their lines; the 6 quotes keep their status. A quote accepted
+after this change rebuilds its deal's lines, so the vehicles of that deal are
+allocated again.
+
+## Build order
+
+1. New fields, the quote statuses and the permission changes, deployed on their
+   own (no Apex); then wait until the Comercial B2B permission set group has
+   recalculated, because tests that run as the salesperson need the new access.
+2. Everything else in one package, validated with all local tests, then
+   quick-deployed.
+3. The replaced flow is deactivated and deleted through the Tooling API (the
+   Metadata API refuses to delete flows in this org); the replaced rule goes in
+   a destructive change. Then retrieve, compare with the repo, and commit.
