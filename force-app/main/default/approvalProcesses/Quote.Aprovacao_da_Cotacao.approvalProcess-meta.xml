@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>true</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Opportunity</field>
+        <field>TotalPrice</field>
+        <field>Discount</field>
+        <field>DescontoDeVolume__c</field>
+        <field>ExpirationDate</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>fonsecafabio1337.b5b93a59c496@agentforce.com</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <description
+        >Todas as cotações que entram neste processo passam pela direcção comercial, seja por causa do desconto, seja por causa do valor.</description>
+        <label>Direcção Comercial</label>
+        <name>Direccao_Comercial</name>
+    </approvalStep>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>fonsecafabio1337.b5b93a59c496@agentforce.com</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <description
+        >O segundo patamar. Só é usado nos casos graves: desconto acima de 10% ou total acima de 5 milhões. Quando não se aplica, a cotação fica aprovada logo no passo anterior.</description>
+        <entryCriteria>
+            <formula>OR(
+  Discount &gt; 0.10,
+  TotalPrice &gt; 5000000
+)</formula>
+        </entryCriteria>
+        <label>CEO</label>
+        <name>CEO</name>
+        <rejectBehavior>
+            <type>RejectRequest</type>
+        </rejectBehavior>
+    </approvalStep>
+    <description
+    >Uma proposta de frota acima dos limiares da direcção comercial só chega ao cliente aprovada. Entra no processo a cotação em Rascunho ou Não Aprovada com desconto acima de 5% ou total acima de 1,5 milhões; acima de 10% ou de 5 milhões precisa ainda do CEO. São os mesmos limiares da aprovação das vendas a particulares. A cotação fica bloqueada enquanto espera. O desconto numa fórmula vale em fracção: 5% escreve-se 0.05.</description>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <formula>AND(
+  OR(ISPICKVAL(Status, &quot;Draft&quot;), ISPICKVAL(Status, &quot;Rejected&quot;)),
+  OR(Discount &gt; 0.05, TotalPrice &gt; 1500000)
+)</formula>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>Cotacao_Aprovada</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>Cotacao_Nao_Aprovada</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <initialSubmissionActions>
+        <action>
+            <name>Cotacao_Em_Aprovacao</name>
+            <type>FieldUpdate</type>
+        </action>
+    </initialSubmissionActions>
+    <label>Aprovação da Cotação</label>
+    <processOrder>1</processOrder>
+    <recallActions>
+        <action>
+            <name>Cotacao_Volta_a_Rascunho</name>
+            <type>FieldUpdate</type>
+        </action>
+    </recallActions>
+    <recordEditability>AdminOnly</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

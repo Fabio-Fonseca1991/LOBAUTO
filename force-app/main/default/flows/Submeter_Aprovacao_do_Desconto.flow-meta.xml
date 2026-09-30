@@ -21,7 +21,7 @@
     <apiVersion>67.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <description
-    >Manda para aprovação, sozinho, os negócios que passam dos limiares da direcção comercial: acima de 5% de desconto ou de 1,5 milhões, os mesmos do processo de aprovação. Numa frota submete-se logo na proposta (e na negociação, se o desconto subir depois de aprovado), porque o PDF da cotação só sai para o cliente com o desconto aprovado. Numa venda a particular, que não usa cotações, continua a submeter-se no CPCV. Enquanto a aprovação corre o negócio fica bloqueado. Só submete quando o estado da aprovação está vazio, por isso nunca submete duas vezes; o fluxo Reabrir Aprovação ao Subir Desconto esvazia-o quando o desconto sobe, e aí volta a submeter.</description>
+    >Manda para aprovação, sozinho, as vendas a particulares que passam dos limiares da direcção comercial: acima de 5% de desconto ou de 1,5 milhões, os mesmos do processo de aprovação. Submete-se no CPCV, porque uma venda a particular não usa cotações. Numa frota a aprovação é da cotação (processo Aprovação da Cotação), antes de ela ser apresentada ao cliente. Enquanto a aprovação corre o negócio fica bloqueado. Só submete quando o estado da aprovação está vazio, por isso nunca submete duas vezes; o fluxo Reabrir Aprovação ao Subir Desconto esvazia-o quando o desconto sobe, e aí volta a submeter.</description>
     <environments>Default</environments>
     <interviewLabel>Submeter Aprovação do Desconto {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Submeter Aprovação do Desconto</label>
@@ -52,16 +52,8 @@
     {!$Record.DescontoComercial__c} &gt; 0.05,
     {!$Record.Amount} &gt; 1500000
   ),
-  OR(
-    ISPICKVAL({!$Record.StageName}, &quot;CPCV&quot;),
-    AND(
-      {!$Record.RecordType.DeveloperName} = &quot;Frota_B2B&quot;,
-      OR(
-        ISPICKVAL({!$Record.StageName}, &quot;Proposta / Cotação&quot;),
-        ISPICKVAL({!$Record.StageName}, &quot;Negociação&quot;)
-      )
-    )
-  )
+  {!$Record.RecordType.DeveloperName} = &quot;Venda_B2C&quot;,
+  ISPICKVAL({!$Record.StageName}, &quot;CPCV&quot;)
 )</filterFormula>
         <object>Opportunity</object>
         <recordTriggerType>Update</recordTriggerType>

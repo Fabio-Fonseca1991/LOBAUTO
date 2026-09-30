@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Preco_de_catalogo</fullName>
+    <active>true</active>
+    <description
+    >O preco de uma proposta e sempre o do catalogo e o desconto da-se em percentagem. Assim o desconto que a direccao aprova e exactamente o que o cliente ve, e nunca se escreve duas vezes.</description>
+    <errorConditionFormula>AND(
+  OR(ISNEW(), ISCHANGED(UnitPrice)),
+  UnitPrice &lt;&gt; PricebookEntry.UnitPrice
+)</errorConditionFormula>
+    <errorDisplayField>UnitPrice</errorDisplayField>
+    <errorMessage
+    >O preço é o do catálogo. O desconto dá-se em percentagem: no Desconto da linha ou no Desconto de Volume da cotação.</errorMessage>
+</ValidationRule>

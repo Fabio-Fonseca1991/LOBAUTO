@@ -8,15 +8,9 @@
         <allowEmail>true</allowEmail>
     </standardValue>
     <standardValue>
-        <fullName>Needs Review</fullName>
-        <default>false</default>
-        <label>Por Rever</label>
-        <allowEmail>true</allowEmail>
-    </standardValue>
-    <standardValue>
         <fullName>In Review</fullName>
         <default>false</default>
-        <label>Em Revisão</label>
+        <label>Em Aprovação</label>
         <allowEmail>true</allowEmail>
     </standardValue>
     <standardValue>
@@ -28,7 +22,7 @@
     <standardValue>
         <fullName>Rejected</fullName>
         <default>false</default>
-        <label>Rejeitada</label>
+        <label>Não Aprovada</label>
         <allowEmail>true</allowEmail>
     </standardValue>
     <standardValue>

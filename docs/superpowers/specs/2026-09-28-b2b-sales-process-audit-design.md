@@ -203,3 +203,16 @@ Applied to every object the stage touches:
       card 3, agent answer 4 + the rest of the regression set).
     - Left for later: the B2C Opportunity page is ahead in the org (Dynamic Forms
       version not in the repo); the Quote object still uses the standard page.
+- **Quotes redesigned (2026-09-30)** — replaces the 2026-09-29 quote model above,
+  which the user found confusing. Design and decisions:
+  `docs/superpowers/specs/2026-09-30-fleet-quote-process-design.md`. The fleet
+  proposal is built on the quote (catalogue prices, discount as a %, volume
+  discount for all lines); approval of the quote by the director (and CEO) before
+  it is presented; the PDF goes to Quote PDFs; a new quote replaces the previous
+  one; on acceptance `CotacaoAceite` gives the deal one line per vehicle, and the
+  vehicles are allocated before the CPCV, which now needs every vehicle line
+  allocated and the accepted value. Quote statuses: Rascunho, Em Aprovação,
+  Aprovada, Não Aprovada, Apresentada, Aceite, Recusada (Por Rever off). Quote
+  page with a Path; Notes & Attachments removed from the quote and fleet deal.
+  Removed: rule Cotacao_igual_ao_negocio, flow Reabrir_Financiamento_ao_Subir_Valor
+  (deleted through the Tooling API). All 113 local Apex tests pass.

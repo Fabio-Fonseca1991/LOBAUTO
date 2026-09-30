@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>Cotacao_Aprovada</fullName>
+        <description
+        >Marca a cotação como Aprovada quando o último aprovador dá o sim. Daqui o comercial passa-a a Apresentada.</description>
+        <field>Status</field>
+        <literalValue>Approved</literalValue>
+        <name>Cotacao Aprovada</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Cotacao_Em_Aprovacao</fullName>
+        <description
+        >Marca a cotação como Em Aprovação logo que é enviada. Enquanto espera, está bloqueada.</description>
+        <field>Status</field>
+        <literalValue>In Review</literalValue>
+        <name>Cotacao Em Aprovacao</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Cotacao_Nao_Aprovada</fullName>
+        <description
+        >Marca a cotação como Não Aprovada quando um aprovador diz que não. O comercial pode acertá-la e enviá-la outra vez.</description>
+        <field>Status</field>
+        <literalValue>Rejected</literalValue>
+        <name>Cotacao Nao Aprovada</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Cotacao_Volta_a_Rascunho</fullName>
+        <description
+        >Quando o pedido de aprovação é retirado, a cotação volta a Rascunho e pode ser mudada.</description>
+        <field>Status</field>
+        <literalValue>Draft</literalValue>
+        <name>Cotacao Volta a Rascunho</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

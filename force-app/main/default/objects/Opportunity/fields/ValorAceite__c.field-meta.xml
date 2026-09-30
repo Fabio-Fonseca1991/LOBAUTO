@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ValorAceite__c</fullName>
+    <description
+    >Valor do negocio no momento em que o cliente aceitou a cotacao. Preenchido sozinho ao aceitar e apagado quando se cria uma cotacao nova. O CPCV de uma frota exige que o valor do negocio seja ainda este.</description>
+    <inlineHelpText
+    >Valor da proposta que o cliente aceitou. O CPCV só avança se o negócio ainda valer isto.</inlineHelpText>
+    <label>Valor Aceite</label>
+    <precision>16</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

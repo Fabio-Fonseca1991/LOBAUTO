@@ -3,12 +3,17 @@
     <fullName>CPCV_completo</fullName>
     <active>true</active>
     <description
-    >O CPCV e gerado sozinho ao entrar nesta fase, por isso tudo o que ele imprime tem de estar preenchido antes: o carro concreto, a entrega, o sinal, o financiamento, o valor, e o NIF e a morada do comprador. Sem isto saia um contrato com buracos.</description>
+    >O CPCV e gerado ao entrar nesta fase, por isso o que imprime tem de estar preenchido: a viatura de cada linha, a entrega, o sinal, o financiamento, o NIF e a morada; numa frota, o negocio tem de valer a proposta aceite.</description>
     <errorConditionFormula>AND(
   ISPICKVAL(StageName, &quot;CPCV&quot;),
   ISCHANGED(StageName),
   OR(
     ViaturasNoNegocio__c = 0,
+    NumeroDeLinhas__c - PlanosDeManutencao__c - ViaturasNoNegocio__c &gt; 0,
+    AND(
+      RecordType.DeveloperName = &quot;Frota_B2B&quot;,
+      BLANKVALUE(Amount, 0) &lt;&gt; BLANKVALUE(ValorAceite__c, -1)
+    ),
     ISBLANK(DataPrevistaDeEntrega__c),
     ISBLANK(ValorDoSinal__c),
     ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;&quot;),

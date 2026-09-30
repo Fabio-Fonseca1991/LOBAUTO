@@ -136,37 +136,21 @@ private with sharing class PercursoComercialB2BTest {
                 'A lead de empresa tem de cair no funil de frota'
             );
 
-            PricebookEntry entrada = modeloComStock(negocio.Pricebook2Id);
-            System.assertNotEquals(null, entrada, 'Faltam viaturas em stock de um modelo do catalogo B2B');
-            List<Asset> viaturas = [
-                SELECT Id
-                FROM Asset
-                WHERE Product2Id = :entrada.Product2Id AND EstadoDeStock__c = 'Em Stock'
-                LIMIT 2
-            ];
+            // A proposta faz-se na cotacao. Quando o cliente a aceita, o
+            // negocio recebe uma linha por viatura.
+            PricebookEntry modelo = modeloComStock(negocio.Pricebook2Id);
+            System.assertNotEquals(null, modelo, 'Faltam viaturas em stock de um modelo do catalogo B2B');
+            propostaAceite(negocioId, modelo, 2);
 
-            List<OpportunityLineItem> linhas = new List<OpportunityLineItem>();
-            for (Asset viatura : viaturas) {
-                linhas.add(
-                    new OpportunityLineItem(
-                        OpportunityId = negocioId,
-                        PricebookEntryId = entrada.Id,
-                        Quantity = 1,
-                        UnitPrice = entrada.UnitPrice,
-                        Viatura__c = viatura.Id
-                    )
-                );
-            }
-            insert linhas;
-
-            // Em proposta as viaturas ficam reservadas para este negocio.
-            update new Opportunity(Id = negocioId, StageName = 'Proposta / Cotação', DescontoDeVolume__c = 3);
+            // Na negociacao escolhe-se a viatura concreta de cada linha, que fica reservada.
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            List<Id> viaturas = escolherViaturas(negocioId, modelo.Product2Id, 2);
             Integer reservadas = [
                 SELECT COUNT()
                 FROM Asset
                 WHERE Id IN :viaturas AND EstadoDeStock__c = 'Reservado'
             ];
-            System.assertEquals(viaturas.size(), reservadas, 'Em proposta o stock tem de ficar reservado');
+            System.assertEquals(2, reservadas, 'A viatura escolhida em cada linha fica reservada');
 
             Date dataDoCpcv = Date.today();
             update prontoParaCpcv(negocioId, dataDoCpcv, dataDoCpcv.addDays(45));
@@ -204,52 +188,6 @@ private with sharing class PercursoComercialB2BTest {
                 WHERE ServiceContractId = :contrato.Id
             ];
             System.assertEquals(viaturas.size(), linhasDoContrato, 'Cada viatura gera uma linha de contrato');
-        }
-    }
-
-    @IsTest
-    static void naoFechaComDescontoPorAprovar() {
-        System.runAs(comercialB2B()) {
-            Account conta = contaDeEmpresa();
-            Id negocioId = converterUmaLead(conta, 'Teste de permissoes - desconto alto');
-            Opportunity negocio = [SELECT Id, Pricebook2Id FROM Opportunity WHERE Id = :negocioId];
-
-            PricebookEntry entrada = modeloComStock(negocio.Pricebook2Id);
-            Asset viatura = [
-                SELECT Id
-                FROM Asset
-                WHERE Product2Id = :entrada.Product2Id AND EstadoDeStock__c = 'Em Stock'
-                LIMIT 1
-            ];
-            insert new OpportunityLineItem(
-                OpportunityId = negocioId,
-                PricebookEntryId = entrada.Id,
-                Quantity = 1,
-                UnitPrice = entrada.UnitPrice,
-                Viatura__c = viatura.Id
-            );
-
-            Date dataDoCpcv = Date.today();
-            Opportunity cpcv = prontoParaCpcv(negocioId, dataDoCpcv, dataDoCpcv.addDays(45));
-            cpcv.DescontoDeVolume__c = 7;
-            update cpcv;
-
-            ServiceContract contrato = new ServiceContract(
-                Name = 'Teste de permissoes - contrato',
-                AccountId = conta.Id,
-                StartDate = dataDoCpcv.addDays(45),
-                Term = 48,
-                Pricebook2Id = negocio.Pricebook2Id
-            );
-            insert contrato;
-
-            Boolean recusado = false;
-            try {
-                update new Opportunity(Id = negocioId, ContratoDeServico__c = contrato.Id, StageName = 'Ganho');
-            } catch (DmlException erro) {
-                recusado = true;
-            }
-            System.assert(recusado, 'Sete por cento de desconto nao pode fechar sem aprovacao');
         }
     }
 
@@ -348,34 +286,56 @@ private with sharing class PercursoComercialB2BTest {
     }
 
     @IsTest
-    static void pedeAAprovacaoDoDescontoAoEntrarNaProposta() {
+    static void umaCotacaoAcimaDosLimitesVaiADireccao() {
+        Id cotacaoId;
         System.runAs(comercialB2B()) {
-            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - desconto na proposta');
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - aprovacao da cotacao');
+            Quote cotacao = novaCotacao(negocioId);
+            cotacaoId = cotacao.Id;
+            linhaNaCotacao(cotacao.Id, modeloComStock(catalogoDoNegocio(negocioId)), 1);
+            update new Quote(Id = cotacao.Id, DescontoDeVolume__c = 7);
 
-            update new Opportunity(Id = negocioId, StageName = 'Proposta / Cotação', DescontoDeVolume__c = 7);
+            Approval.ProcessSubmitRequest pedido = new Approval.ProcessSubmitRequest();
+            pedido.setObjectId(cotacao.Id);
+            Approval.process(pedido);
 
             System.assertEquals(
-                'Pendente',
-                [SELECT EstadoDaAprovacao__c FROM Opportunity WHERE Id = :negocioId].EstadoDaAprovacao__c,
-                'Numa frota, um desconto acima de 5% vai para aprovacao logo na proposta'
+                'In Review',
+                [SELECT Status FROM Quote WHERE Id = :cotacao.Id].Status,
+                'Enviada para aprovacao, a cotacao fica Em Aprovacao'
+            );
+        }
+
+        // A direccao comercial aprova.
+        Approval.ProcessWorkitemRequest decisao = new Approval.ProcessWorkitemRequest();
+        decisao.setWorkitemId(
+            [SELECT Id FROM ProcessInstanceWorkitem WHERE ProcessInstance.TargetObjectId = :cotacaoId LIMIT 1].Id
+        );
+        decisao.setAction('Approve');
+        Approval.process(decisao);
+
+        System.runAs(comercialB2B()) {
+            System.assertEquals(
+                'Approved',
+                [SELECT Status FROM Quote WHERE Id = :cotacaoId].Status,
+                'A direccao aprovou'
+            );
+            update new Quote(Id = cotacaoId, Status = 'Presented');
+            System.assertEquals(
+                'Presented',
+                [SELECT Status FROM Quote WHERE Id = :cotacaoId].Status,
+                'Aprovada, a proposta ja pode ser apresentada ao cliente'
             );
         }
     }
 
     @IsTest
     static void naoApresentaACotacaoComDescontoPorAprovar() {
-        Id negocioId;
         System.runAs(comercialB2B()) {
-            negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - cotacao por aprovar');
-            update new Opportunity(Id = negocioId, DescontoDeVolume__c = 7);
-        }
-        // A direccao comercial recusou o desconto. Recusado, o negocio nao fica
-        // bloqueado (so fica enquanto a aprovacao corre), mas tambem nao esta
-        // aprovado. E o administrador que o regista, como faria o processo.
-        update new Opportunity(Id = negocioId, EstadoDaAprovacao__c = 'Rejeitada');
-
-        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - cotacao por aprovar');
             Quote cotacao = novaCotacao(negocioId);
+            linhaNaCotacao(cotacao.Id, modeloComStock(catalogoDoNegocio(negocioId)), 1);
+            update new Quote(Id = cotacao.Id, DescontoDeVolume__c = 7);
 
             Database.SaveResult gravou = Database.update(new Quote(Id = cotacao.Id, Status = 'Presented'), false);
 
@@ -394,17 +354,14 @@ private with sharing class PercursoComercialB2BTest {
             Quote cotacao = novaCotacao(negocioId);
 
             // O PDF e gerado numa tarefa em segundo plano, que num teste nao
-            // chega a desenhar o PDF. O que se prova aqui e que so a passagem a
+            // chega a desenhar o PDF. O que se prova aqui e que a passagem a
             // Apresentada manda gera-lo.
             Test.startTest();
-            update new Quote(Id = cotacao.Id, Status = 'Needs Review');
-            Integer tarefasPorRever = Limits.getQueueableJobs();
             update new Quote(Id = cotacao.Id, Status = 'Presented');
-            Integer tarefasApresentada = Limits.getQueueableJobs();
+            Integer tarefas = Limits.getQueueableJobs();
             Test.stopTest();
 
-            System.assertEquals(0, tarefasPorRever, 'Por Rever ja nao gera o PDF: o desconto pode nao estar aprovado');
-            System.assertEquals(1, tarefasApresentada, 'Ao ficar Apresentada, a cotacao manda gerar o PDF da proposta');
+            System.assertEquals(1, tarefas, 'Ao ficar Apresentada, a cotacao manda gerar o PDF da proposta');
         }
     }
 
@@ -414,6 +371,7 @@ private with sharing class PercursoComercialB2BTest {
             Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - leasing sem banco');
             update new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Leasing');
             Quote cotacao = novaCotacao(negocioId);
+            update new Quote(Id = cotacao.Id, Status = 'Presented');
 
             Database.SaveResult gravou = Database.update(new Quote(Id = cotacao.Id, Status = 'Accepted'), false);
 
@@ -431,6 +389,7 @@ private with sharing class PercursoComercialB2BTest {
             Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - leasing com banco');
             update new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Leasing');
             Quote cotacao = novaCotacao(negocioId);
+            update new Quote(Id = cotacao.Id, Status = 'Presented');
 
             update new Quote(Id = cotacao.Id, AprovacaoDoBancoRecebida__c = true, Status = 'Accepted');
 
@@ -444,23 +403,12 @@ private with sharing class PercursoComercialB2BTest {
     @IsTest
     static void umaFrotaFinanciadaNaoChegaAoCpcvSemFinanciamentoAprovado() {
         System.runAs(comercialB2B()) {
-            Account conta = contaDeEmpresa();
-            Id negocioId = converterUmaLead(conta, 'Teste - CPCV sem banco');
-            Opportunity negocio = [SELECT Id, Pricebook2Id FROM Opportunity WHERE Id = :negocioId];
-            PricebookEntry entrada = modeloComStock(negocio.Pricebook2Id);
-            Asset viatura = [
-                SELECT Id
-                FROM Asset
-                WHERE Product2Id = :entrada.Product2Id AND EstadoDeStock__c = 'Em Stock'
-                LIMIT 1
-            ];
-            insert new OpportunityLineItem(
-                OpportunityId = negocioId,
-                PricebookEntryId = entrada.Id,
-                Quantity = 1,
-                UnitPrice = entrada.UnitPrice,
-                Viatura__c = viatura.Id
-            );
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - CPCV sem banco');
+            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            propostaAceite(negocioId, modelo, 1);
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            escolherViaturas(negocioId, modelo.Product2Id, 1);
+            // O cliente aceitou a pronto pagamento e depois pediu leasing: o banco ainda nao aprovou.
             update new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Leasing');
 
             System.assert(
@@ -500,32 +448,6 @@ private with sharing class PercursoComercialB2BTest {
     }
 
     @IsTest
-    static void naoApresentaUmaCotacaoDiferenteDoNegocio() {
-        System.runAs(comercialB2B()) {
-            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - cotacao desactualizada');
-            Opportunity negocio = [SELECT Pricebook2Id FROM Opportunity WHERE Id = :negocioId];
-            PricebookEntry entrada = modeloComStock(negocio.Pricebook2Id);
-            insert new OpportunityLineItem(
-                OpportunityId = negocioId,
-                PricebookEntryId = entrada.Id,
-                Quantity = 1,
-                UnitPrice = entrada.UnitPrice
-            );
-            // Criada por Apex, a cotacao nao copia as linhas (so o botao Nova
-            // Cotacao as copia): o total dela fica a zero e o do negocio nao.
-            Quote cotacao = novaCotacao(negocioId);
-
-            Database.SaveResult gravou = Database.update(new Quote(Id = cotacao.Id, Status = 'Presented'), false);
-
-            System.assert(!gravou.isSuccess(), 'O cliente nao pode receber um valor diferente do do negocio');
-            System.assert(
-                gravou.getErrors()[0].getMessage().contains('valor do negócio'),
-                'A mensagem tem de falar do valor do negocio: ' + gravou.getErrors()
-            );
-        }
-    }
-
-    @IsTest
     static void umaCotacaoNovaFicaValidaTrintaDias() {
         System.runAs(comercialB2B()) {
             Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - validade da cotacao');
@@ -540,18 +462,191 @@ private with sharing class PercursoComercialB2BTest {
     }
 
     @IsTest
-    static void subirOValorDepoisDoBancoDesligaOFinanciamento() {
+    static void aceitarAPropostaPoeUmaLinhaPorViatura() {
         System.runAs(comercialB2B()) {
-            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - valor sobe depois do banco');
-            update new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Leasing', Amount = 0);
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - uma linha por viatura');
+            Id catalogo = catalogoDoNegocio(negocioId);
+            PricebookEntry modelo = modeloComStock(catalogo);
+            PricebookEntry plano = planoDoCatalogo(catalogo);
             Quote cotacao = novaCotacao(negocioId);
-            update new Quote(Id = cotacao.Id, AprovacaoDoBancoRecebida__c = true, Status = 'Accepted');
+            linhaNaCotacao(cotacao.Id, modelo, 3);
+            linhaNaCotacao(cotacao.Id, plano, 3);
+            update new Quote(Id = cotacao.Id, Status = 'Presented');
 
-            update new Opportunity(Id = negocioId, Amount = 50000);
+            update new Quote(Id = cotacao.Id, Status = 'Accepted');
 
+            Integer linhasDeViatura = [
+                SELECT COUNT()
+                FROM OpportunityLineItem
+                WHERE OpportunityId = :negocioId AND Product2Id = :modelo.Product2Id AND Quantity = 1
+            ];
+            OpportunityLineItem linhaDoPlano = [
+                SELECT Quantity
+                FROM OpportunityLineItem
+                WHERE OpportunityId = :negocioId AND Product2Id = :plano.Product2Id
+            ];
+            Opportunity negocio = [SELECT Amount, ValorAceite__c FROM Opportunity WHERE Id = :negocioId];
+            System.assertEquals(3, linhasDeViatura, 'Cada viatura da proposta fica numa linha sua do negocio');
+            System.assertEquals(3, linhaDoPlano.Quantity, 'O plano de manutencao fica numa so linha');
+            System.assertEquals(
+                [SELECT TotalPrice FROM Quote WHERE Id = :cotacao.Id].TotalPrice,
+                negocio.Amount,
+                'O negocio passa a valer a proposta aceite'
+            );
+            System.assertEquals(negocio.Amount, negocio.ValorAceite__c, 'O negocio guarda o valor aceite');
+        }
+    }
+
+    @IsTest
+    static void oDescontoDeVolumeChegaATodasAsLinhas() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - desconto de volume');
+            Id catalogo = catalogoDoNegocio(negocioId);
+            PricebookEntry modelo = modeloComStock(catalogo);
+            Quote cotacao = novaCotacao(negocioId);
+            linhaNaCotacao(cotacao.Id, modelo, 2);
+            linhaNaCotacao(cotacao.Id, planoDoCatalogo(catalogo), 2);
+
+            update new Quote(Id = cotacao.Id, DescontoDeVolume__c = 4);
+            linhaNaCotacao(cotacao.Id, modelo, 1);
+
+            List<QuoteLineItem> linhas = [SELECT Discount FROM QuoteLineItem WHERE QuoteId = :cotacao.Id];
+            System.assertEquals(3, linhas.size(), 'A cotacao tem tres linhas');
+            for (QuoteLineItem linha : linhas) {
+                System.assertEquals(
+                    4,
+                    linha.Discount,
+                    'O desconto de volume vale para todas as linhas, tambem as que se juntam depois'
+                );
+            }
+        }
+    }
+
+    @IsTest
+    static void umaCotacaoApresentadaJaNaoMuda() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - cotacao congelada');
+            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            Quote cotacao = novaCotacao(negocioId);
+            QuoteLineItem linha = linhaNaCotacao(cotacao.Id, modelo, 1);
+            update new Quote(Id = cotacao.Id, Status = 'Presented');
+
+            Database.SaveResult juntar = Database.insert(
+                new QuoteLineItem(
+                    QuoteId = cotacao.Id,
+                    PricebookEntryId = modelo.Id,
+                    Quantity = 1,
+                    UnitPrice = modelo.UnitPrice
+                ),
+                false
+            );
+            confirmaQueFicaIgual(juntar.isSuccess(), juntar.getErrors(), 'Nao se junta uma linha');
+
+            Database.SaveResult mudar = Database.update(new QuoteLineItem(Id = linha.Id, Quantity = 2), false);
+            confirmaQueFicaIgual(mudar.isSuccess(), mudar.getErrors(), 'Nao se muda uma linha');
+
+            Database.DeleteResult apagar = Database.delete(linha.Id, false);
+            confirmaQueFicaIgual(apagar.isSuccess(), apagar.getErrors(), 'Nao se apaga uma linha');
+
+            Database.SaveResult desconto = Database.update(new Quote(Id = cotacao.Id, DescontoDeVolume__c = 3), false);
+            confirmaQueFicaIgual(desconto.isSuccess(), desconto.getErrors(), 'Nao se muda o desconto');
+
+            Database.SaveResult recuar = Database.update(new Quote(Id = cotacao.Id, Status = 'Draft'), false);
+            confirmaQueFicaIgual(recuar.isSuccess(), recuar.getErrors(), 'Nao volta a Rascunho');
+        }
+    }
+
+    @IsTest
+    static void oValorDoNegocioSegueAPropostaApresentada() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - valor da proposta');
+            Quote cotacao = novaCotacao(negocioId);
+            linhaNaCotacao(cotacao.Id, modeloComStock(catalogoDoNegocio(negocioId)), 2);
+
+            update new Quote(Id = cotacao.Id, Status = 'Presented');
+
+            System.assertEquals(
+                [SELECT TotalPrice FROM Quote WHERE Id = :cotacao.Id].TotalPrice,
+                [SELECT Amount FROM Opportunity WHERE Id = :negocioId].Amount,
+                'Com a proposta apresentada, o negocio passa a valer o total dela'
+            );
+        }
+    }
+
+    @IsTest
+    static void umaCotacaoNovaSubstituiAAnterior() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - proposta substituida');
+            update new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Leasing');
+            Quote primeira = novaCotacao(negocioId);
+            update new Quote(Id = primeira.Id, Status = 'Presented');
+            update new Quote(Id = primeira.Id, AprovacaoDoBancoRecebida__c = true, Status = 'Accepted');
+
+            novaCotacao(negocioId);
+
+            System.assertEquals(
+                'Denied',
+                [SELECT Status FROM Quote WHERE Id = :primeira.Id].Status,
+                'A proposta anterior fica Recusada'
+            );
+            Opportunity negocio = [
+                SELECT FinanciamentoAprovado__c, ValorAceite__c
+                FROM Opportunity
+                WHERE Id = :negocioId
+            ];
+            System.assert(!negocio.FinanciamentoAprovado__c, 'O banco tem de aprovar a proposta nova');
+            System.assertEquals(null, negocio.ValorAceite__c, 'O negocio deixa de ter uma proposta aceite');
+        }
+    }
+
+    @IsTest
+    static void oCpcvExigeUmaViaturaEmCadaLinha() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - CPCV com todas as viaturas');
+            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            propostaAceite(negocioId, modelo, 2);
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            escolherViaturas(negocioId, modelo.Product2Id, 1);
+
+            Date hoje = Date.today();
+            Database.SaveResult semTodas = Database.update(prontoParaCpcv(negocioId, hoje, hoje.addDays(45)), false);
+            System.assert(!semTodas.isSuccess(), 'Com uma linha ainda sem viatura o CPCV nao pode sair');
             System.assert(
-                ![SELECT FinanciamentoAprovado__c FROM Opportunity WHERE Id = :negocioId].FinanciamentoAprovado__c,
-                'O banco aprovou o valor antigo: um valor mais alto precisa de nova aprovacao'
+                [SELECT FaltaParaCPCV__c FROM Opportunity WHERE Id = :negocioId].FaltaParaCPCV__c.contains('viatura'),
+                'O campo Falta para o CPCV tem de dizer que falta escolher uma viatura'
+            );
+
+            escolherViaturas(negocioId, modelo.Product2Id, 1);
+            update prontoParaCpcv(negocioId, hoje, hoje.addDays(45));
+            System.assertEquals(
+                'CPCV',
+                [SELECT StageName FROM Opportunity WHERE Id = :negocioId].StageName,
+                'Com a viatura escolhida em todas as linhas, o CPCV avanca'
+            );
+        }
+    }
+
+    @IsTest
+    static void oPrecoEODoCatalogo() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - preco de catalogo');
+            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            Quote cotacao = novaCotacao(negocioId);
+
+            Database.SaveResult gravou = Database.insert(
+                new QuoteLineItem(
+                    QuoteId = cotacao.Id,
+                    PricebookEntryId = modelo.Id,
+                    Quantity = 1,
+                    UnitPrice = modelo.UnitPrice - 1000
+                ),
+                false
+            );
+
+            System.assert(!gravou.isSuccess(), 'O preco de uma proposta e o do catalogo');
+            System.assert(
+                gravou.getErrors()[0].getMessage().contains('catálogo'),
+                'A mensagem tem de falar do catalogo: ' + gravou.getErrors()
             );
         }
     }
@@ -563,14 +658,76 @@ private with sharing class PercursoComercialB2BTest {
      */
     private static Quote novaCotacao(Id negocioId) {
         update new Opportunity(Id = negocioId, StageName = 'Proposta / Cotação');
-        Opportunity negocio = [SELECT Pricebook2Id FROM Opportunity WHERE Id = :negocioId];
         Quote cotacao = new Quote(
             Name = 'Teste - cotacao',
             OpportunityId = negocioId,
-            Pricebook2Id = negocio.Pricebook2Id
+            Pricebook2Id = catalogoDoNegocio(negocioId)
         );
         insert cotacao;
         return cotacao;
+    }
+
+    /** Uma linha da cotacao, ao preco de catalogo. */
+    private static QuoteLineItem linhaNaCotacao(Id cotacaoId, PricebookEntry entrada, Integer quantidade) {
+        QuoteLineItem linha = new QuoteLineItem(
+            QuoteId = cotacaoId,
+            PricebookEntryId = entrada.Id,
+            Quantity = quantidade,
+            UnitPrice = entrada.UnitPrice
+        );
+        insert linha;
+        return linha;
+    }
+
+    /** Uma proposta de N viaturas, a pronto pagamento, apresentada e aceite pelo cliente. */
+    private static Quote propostaAceite(Id negocioId, PricebookEntry modelo, Integer viaturas) {
+        Quote cotacao = novaCotacao(negocioId);
+        linhaNaCotacao(cotacao.Id, modelo, viaturas);
+        update new Quote(Id = cotacao.Id, Status = 'Presented');
+        update new Quote(Id = cotacao.Id, Status = 'Accepted');
+        return cotacao;
+    }
+
+    /** Escolhe viaturas em stock do modelo para as linhas do negocio ainda sem viatura. */
+    private static List<Id> escolherViaturas(Id negocioId, Id modeloId, Integer quantas) {
+        List<OpportunityLineItem> linhas = [
+            SELECT Id
+            FROM OpportunityLineItem
+            WHERE OpportunityId = :negocioId AND Product2Id = :modeloId AND Viatura__c = NULL
+            LIMIT :quantas
+        ];
+        List<Asset> emStock = [
+            SELECT Id
+            FROM Asset
+            WHERE Product2Id = :modeloId AND EstadoDeStock__c = 'Em Stock'
+            LIMIT :quantas
+        ];
+        List<Id> escolhidas = new List<Id>();
+        for (Integer i = 0; i < linhas.size(); i++) {
+            linhas[i].Viatura__c = emStock[i].Id;
+            escolhidas.add(emStock[i].Id);
+        }
+        update linhas;
+        return escolhidas;
+    }
+
+    private static Id catalogoDoNegocio(Id negocioId) {
+        return [SELECT Pricebook2Id FROM Opportunity WHERE Id = :negocioId].Pricebook2Id;
+    }
+
+    private static PricebookEntry planoDoCatalogo(Id catalogoId) {
+        return [
+            SELECT Id, UnitPrice, Product2Id
+            FROM PricebookEntry
+            WHERE Pricebook2Id = :catalogoId AND IsActive = TRUE AND Product2.Family = 'Planos de Manutenção'
+            LIMIT 1
+        ];
+    }
+
+    /** A cotacao ja apresentada tem de recusar a mudanca, e a mensagem tem de mandar fazer uma nova. */
+    private static void confirmaQueFicaIgual(Boolean gravou, List<Database.Error> erros, String oQue) {
+        System.assert(!gravou, oQue + ' numa proposta ja apresentada');
+        System.assert(erros[0].getMessage().contains('cotação nova'), oQue + ': ' + erros);
     }
 
     /** A lead de empresa, convertida para uma conta que ja existe. */

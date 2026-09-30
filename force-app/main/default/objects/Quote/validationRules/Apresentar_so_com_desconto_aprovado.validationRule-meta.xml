@@ -3,18 +3,14 @@
     <fullName>Apresentar_so_com_desconto_aprovado</fullName>
     <active>true</active>
     <description
-    >O PDF da proposta sai ao ficar Apresentada. Acima dos limiares da direccao comercial (mais de 5% de desconto ou 1,5 milhoes) o desconto tem de estar aprovado antes, para nenhum preco por aprovar chegar ao cliente.</description>
+    >Acima dos limiares da direccao comercial (mais de 5% de desconto ou 1,5 milhoes) a cotacao so e apresentada ao cliente depois de Aprovada, para nenhum preco por aprovar chegar ao cliente.</description>
     <errorConditionFormula>AND(
   ISPICKVAL(Status, &quot;Presented&quot;),
   OR(ISNEW(), ISCHANGED(Status)),
-  OR(
-    Opportunity.DescontoDeVolume__c &gt; 0.05,
-    Opportunity.DescontoComercial__c &gt; 0.05,
-    Opportunity.Amount &gt; 1500000
-  ),
-  NOT(ISPICKVAL(Opportunity.EstadoDaAprovacao__c, &quot;Aprovada&quot;))
+  OR(Discount &gt; 0.05, TotalPrice &gt; 1500000),
+  NOT(ISPICKVAL(PRIORVALUE(Status), &quot;Approved&quot;))
 )</errorConditionFormula>
     <errorDisplayField>Status</errorDisplayField>
     <errorMessage
-    >Esta proposta precisa da aprovação da direcção comercial (desconto acima de 5% ou valor acima de 1,5 milhões) e a aprovação ainda não chegou. A cotação só pode ser apresentada ao cliente depois de aprovada.</errorMessage>
+    >Esta proposta passa de 5% de desconto ou de 1,5 milhões e precisa da aprovação da direcção comercial. Use Enviar para Aprovação; depois de Aprovada, passe-a a Apresentada.</errorMessage>
 </ValidationRule>

@@ -3137,6 +3137,11 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
+        <field>Opportunity.ValorAceite__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>Opportunity.ValorDeRetoma__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -3161,9 +3166,9 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>false</editable>
+        <editable>true</editable>
         <field>OpportunityLineItem.Discount</field>
-        <readable>false</readable>
+        <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
@@ -3818,6 +3823,11 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>Quote.ContractId</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Quote.DescontoDeVolume__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

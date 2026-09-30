@@ -47,22 +47,20 @@ private class LobautoQuotePdfGeneratorTest {
     }
 
     @IsTest
-    static void constroiEGravaOFicheiroDaProposta() {
+    static void gravaOPdfNosPdfsDaCotacao() {
         Quote proposta = propostaDeTeste();
         Blob pdfDeMentira = Blob.valueOf('%PDF-1.4 conteudo de teste');
 
         Test.startTest();
-        ContentVersion versao = LobautoQuotePdfGenerator.buildContentVersion(proposta, pdfDeMentira);
-        insert versao;
+        QuoteDocument documento = LobautoQuotePdfGenerator.buildQuoteDocument(proposta.Id, pdfDeMentira);
+        insert documento;
         Test.stopTest();
 
-        ContentVersion gravada = [
-            SELECT Title, FirstPublishLocationId
-            FROM ContentVersion
-            WHERE Id = :versao.Id
-        ];
-        System.assertEquals(proposta.Id, gravada.FirstPublishLocationId, 'O ficheiro tem de ficar preso a Quote');
-        System.assert(gravada.Title.startsWith('Proposta'), 'O titulo tem de identificar que e uma proposta');
+        System.assertEquals(
+            1,
+            [SELECT COUNT() FROM QuoteDocument WHERE QuoteId = :proposta.Id],
+            'O PDF tem de ficar nos PDFs da cotacao, de onde se envia por email'
+        );
     }
 
     @IsTest

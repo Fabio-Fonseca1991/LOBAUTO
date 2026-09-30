@@ -10,6 +10,11 @@
   IF(
     AND(
       ViaturasNoNegocio__c &gt; 0,
+      NumeroDeLinhas__c - PlanosDeManutencao__c - ViaturasNoNegocio__c &lt;= 0,
+      NOT(AND(
+        RecordType.DeveloperName = &quot;Frota_B2B&quot;,
+        BLANKVALUE(Amount, 0) &lt;&gt; BLANKVALUE(ValorAceite__c, -1)
+      )),
       NOT(ISBLANK(DataPrevistaDeEntrega__c)),
       NOT(ISBLANK(ValorDoSinal__c)),
       NOT(ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;&quot;)),
@@ -29,7 +34,16 @@
       ))
     ),
     &quot;Nada. Pode passar ao CPCV.&quot;,
-    IF(ViaturasNoNegocio__c = 0, &quot;Escolher a viatura na linha do produto (lista Veículos, Editar, campo Viatura). &quot;, &quot;&quot;)
+    IF(
+      OR(ViaturasNoNegocio__c = 0, NumeroDeLinhas__c - PlanosDeManutencao__c - ViaturasNoNegocio__c &gt; 0),
+      &quot;Escolher a viatura em cada linha do produto (lista Veículos, Editar, campo Viatura). &quot;,
+      &quot;&quot;
+    )
+    &amp; IF(
+      AND(RecordType.DeveloperName = &quot;Frota_B2B&quot;, BLANKVALUE(Amount, 0) &lt;&gt; BLANKVALUE(ValorAceite__c, -1)),
+      &quot;Proposta aceite: o cliente aceita a cotação e o negócio não muda depois disso. &quot;,
+      &quot;&quot;
+    )
     &amp; IF(ISBLANK(DataPrevistaDeEntrega__c), &quot;Data prevista de entrega. &quot;, &quot;&quot;)
     &amp; IF(ISBLANK(ValorDoSinal__c), &quot;Valor do sinal. &quot;, &quot;&quot;)
     &amp; IF(ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;&quot;), &quot;Modalidade de financiamento. &quot;, &quot;&quot;)
@@ -61,7 +75,6 @@
     <inlineHelpText>Actualiza-se sozinho. Enquanto aqui houver algo, o negócio não passa ao CPCV.</inlineHelpText>
     <label>Falta para o CPCV</label>
     <required>false</required>
-    <trackFeedHistory>false</trackFeedHistory>
     <trackTrending>false</trackTrending>
     <type>Text</type>
     <unique>false</unique>

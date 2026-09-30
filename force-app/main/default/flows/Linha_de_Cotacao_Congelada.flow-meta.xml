@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customErrors>
+        <name>Erro_Cotacao_Congelada</name>
+        <label>Erro: a cotação já não muda</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <customErrorMessages>
+            <errorMessage
+            >Depois de enviada para aprovação ou apresentada, a cotação já não muda. Para mudar a proposta, crie uma cotação nova.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <description
+    >Uma linha de uma cotação enviada para aprovação, aprovada, apresentada, aceite ou recusada não se apaga: o que foi aprovado ou mostrado ao cliente tem de continuar igual. As alterações às linhas são travadas pela regra Linha_congelada; apagar só se trava aqui, porque uma regra de validação não corre ao apagar.</description>
+    <environments>Default</environments>
+    <interviewLabel>Linha de Cotação Congelada {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Linha de Cotação Congelada</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Erro_Cotacao_Congelada</targetReference>
+        </connector>
+        <filterFormula>NOT(
+  OR(
+    ISPICKVAL({!$Record.Quote.Status}, &quot;Draft&quot;),
+    ISPICKVAL({!$Record.Quote.Status}, &quot;Rejected&quot;)
+  )
+)</filterFormula>
+        <object>QuoteLineItem</object>
+        <recordTriggerType>Delete</recordTriggerType>
+        <triggerType>RecordBeforeDelete</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Estado_so_pela_aprovacao</fullName>
+    <active>true</active>
+    <description
+    >Em Aprovacao, Aprovada e Nao Aprovada so as poe o processo Aprovacao da Cotacao. As actualizacoes do processo nao passam por esta regra; um comercial que escolhesse Aprovada a mao saltava a direccao.</description>
+    <errorConditionFormula>AND(
+  ISCHANGED(Status),
+  OR(
+    ISPICKVAL(Status, &quot;In Review&quot;),
+    ISPICKVAL(Status, &quot;Approved&quot;),
+    ISPICKVAL(Status, &quot;Rejected&quot;)
+  )
+)</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage
+    >Em Aprovação, Aprovada e Não Aprovada vêm do pedido de aprovação. Use Enviar para Aprovação.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Desconto_da_Cotacao</name>
+        <label>Desconto da cotação</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Discount</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Quote.DescontoDeVolume__c</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description
+    >Uma linha acrescentada a uma cotação que já tem desconto de volume recebe esse desconto, para a proposta ficar toda com o mesmo. Uma linha que já traz o seu desconto fica com ele.</description>
+    <environments>Default</environments>
+    <interviewLabel>Linha Herda o Desconto de Volume {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Linha Herda o Desconto de Volume</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Desconto_da_Cotacao</targetReference>
+        </connector>
+        <filterFormula>AND(
+  ISBLANK({!$Record.Discount}),
+  NOT(ISBLANK({!$Record.Quote.DescontoDeVolume__c}))
+)</filterFormula>
+        <object>QuoteLineItem</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

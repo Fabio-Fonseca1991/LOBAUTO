@@ -3,8 +3,9 @@
     <fullName>Desconto_carece_de_aprovacao</fullName>
     <active>true</active>
     <description
-    >Fecha a porta que faltava: o processo de aprovacao existia mas nada obrigava a passar por ele. Os limiares sao os mesmos do processo, escritos como fraccao porque numa formula 5% vale 0,05. Quem submete e o fluxo Submeter Aprovacao do Desconto.</description>
+    >Uma venda a particular acima dos limiares so se ganha aprovada. Numa frota a aprovacao e da cotacao, antes de ser apresentada. Os limiares escrevem-se como fraccao porque numa formula 5% vale 0,05.</description>
     <errorConditionFormula>AND(
+  RecordType.DeveloperName = &quot;Venda_B2C&quot;,
   ISPICKVAL(StageName, &quot;Ganho&quot;),
   OR(
     DescontoDeVolume__c &gt; 0.05,
@@ -13,7 +14,7 @@
   ),
   NOT(ISPICKVAL(EstadoDaAprovacao__c, &quot;Aprovada&quot;))
 )</errorConditionFormula>
-    <errorDisplayField>DescontoDeVolume__c</errorDisplayField>
+    <errorDisplayField>DescontoComercial__c</errorDisplayField>
     <errorMessage
-    >Este negócio passa dos limiares da direcção comercial e ainda não está aprovado. A aprovação é pedida sozinha (numa frota na proposta, numa venda a particular no CPCV); aguarde a decisão antes de o ganhar.</errorMessage>
+    >Esta venda passa dos limiares da direcção comercial e ainda não está aprovada. A aprovação é pedida sozinha no CPCV; aguarde a decisão antes de a ganhar.</errorMessage>
 </ValidationRule>

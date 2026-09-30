@@ -1,7 +1,9 @@
 /**
- * Renders the Lobauto_Quote page to PDF and attaches it as a File on the
- * Quote. Called from the "Gerar_PDF_da_Proposta_ao_Apresentar" flow when a
- * Quote's Status changes to Presented.
+ * Renders the Lobauto_Quote page to PDF and saves it as a Quote PDF
+ * (QuoteDocument), the standard list of proposal PDFs on the quote. From there
+ * the salesperson sends it with Email PDF. Called from the
+ * "Gerar_PDF_da_Proposta_ao_Apresentar" flow when a Quote's Status changes to
+ * Presented.
  *
  * getContentAsPDF() makes an internal callout, which is why this only runs
  * inside a Queueable (with Database.AllowsCallouts) and never inline in the
@@ -19,7 +21,7 @@ public class LobautoQuotePdfGenerator implements Queueable, Database.AllowsCallo
 
     @InvocableMethod(
         label='Generate Quote PDF'
-        description='Renders the Lobauto quote PDF and attaches it as a File on the Quote.'
+        description='Renders the Lobauto quote PDF and saves it in the Quote PDFs of the Quote.'
     )
     public static void generatePdfs(List<Id> quoteIds) {
         if (!quoteIds.isEmpty()) {
@@ -28,12 +30,11 @@ public class LobautoQuotePdfGenerator implements Queueable, Database.AllowsCallo
     }
 
     public void execute(QueueableContext ctx) {
-        List<Quote> quotes = [SELECT Id, Name, QuoteNumber FROM Quote WHERE Id IN :quoteIds];
-        List<ContentVersion> files = new List<ContentVersion>();
+        List<QuoteDocument> pdfs = new List<QuoteDocument>();
 
-        for (Quote q : quotes) {
+        for (Id quoteId : quoteIds) {
             PageReference pr = Page.Lobauto_Quote;
-            pr.getParameters().put('id', q.Id);
+            pr.getParameters().put('id', quoteId);
 
             Blob pdf;
             try {
@@ -44,25 +45,18 @@ public class LobautoQuotePdfGenerator implements Queueable, Database.AllowsCallo
                 continue;
             }
 
-            files.add(buildContentVersion(q, pdf));
+            pdfs.add(buildQuoteDocument(quoteId, pdf));
         }
 
-        if (!files.isEmpty()) {
-            // allOrNone=false: one quote's file failing to save (e.g. a
-            // render that came back empty) shouldn't cost the rest of the
-            // batch their PDF.
-            Database.insert(files, false);
+        if (!pdfs.isEmpty()) {
+            // allOrNone=false: one quote's PDF failing to save shouldn't cost
+            // the rest of the batch theirs.
+            Database.insert(pdfs, false);
         }
     }
 
     @TestVisible
-    private static ContentVersion buildContentVersion(Quote q, Blob pdf) {
-        String label = String.isNotBlank(q.QuoteNumber) ? q.QuoteNumber : q.Name;
-        return new ContentVersion(
-            Title = 'Proposta ' + label,
-            PathOnClient = 'Proposta-' + label + '.pdf',
-            VersionData = pdf,
-            FirstPublishLocationId = q.Id
-        );
+    private static QuoteDocument buildQuoteDocument(Id quoteId, Blob pdf) {
+        return new QuoteDocument(QuoteId = quoteId, Document = pdf);
     }
 }
