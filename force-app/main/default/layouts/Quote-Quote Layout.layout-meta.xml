@@ -199,6 +199,8 @@
     <relatedLists>
         <fields>QUOTE_LI.PRODUCT2</fields>
         <fields>QUOTE_LI.QUANTITY</fields>
+        <fields>EmStock__c</fields>
+        <fields>AEncomendar__c</fields>
         <fields>QUOTE_LI.LIST_PRICE</fields>
         <fields>QUOTE_LI.DISCOUNT</fields>
         <fields>QUOTE_LI.TOTAL_PRICE</fields>

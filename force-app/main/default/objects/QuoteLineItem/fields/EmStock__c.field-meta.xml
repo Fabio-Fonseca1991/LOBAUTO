@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EmStock__c</fullName>
+    <description
+    >Quantas viaturas do modelo desta linha estao em stock agora. Em branco num plano de manutencao, que nao tem stock.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+  ISPICKVAL(Product2.Family, &quot;Planos de Manutenção&quot;),
+  NULL,
+  BLANKVALUE(Product2.ViaturasEmStock__c, 0)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <inlineHelpText
+    >Viaturas deste modelo em stock agora. Não conta as reservadas: as que este negócio já tem reservadas passam para a proposta nova quando ela for aceite.</inlineHelpText>
+    <label>Em Stock</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

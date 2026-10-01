@@ -192,6 +192,128 @@ private with sharing class PercursoComercialB2BTest {
     }
 
     @IsTest
+    static void escolherViaturasPoeEmCadaLinhaUmaViaturaEmStock() {
+        PricebookEntry modelo;
+        Date fabricoMaisRecente;
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - escolher viaturas');
+            modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            propostaAceite(negocioId, modelo, 2);
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+
+            String mensagem = EscolherViaturas.escolher(new List<Id>{ negocioId })[0].mensagem;
+
+            for (OpportunityLineItem linha : [
+                SELECT Viatura__c, Viatura__r.Product2Id, Viatura__r.EstadoDeStock__c, Viatura__r.DataDeFabrico__c
+                FROM OpportunityLineItem
+                WHERE OpportunityId = :negocioId
+            ]) {
+                System.assertNotEquals(null, linha.Viatura__c, 'Cada linha fica com uma viatura');
+                System.assertEquals(modelo.Product2Id, linha.Viatura__r.Product2Id, 'Uma viatura do modelo da linha');
+                System.assertEquals(
+                    'Reservado',
+                    linha.Viatura__r.EstadoDeStock__c,
+                    'A viatura escolhida fica reservada'
+                );
+                Date fabrico = linha.Viatura__r.DataDeFabrico__c;
+                if (fabrico != null && (fabricoMaisRecente == null || fabrico > fabricoMaisRecente)) {
+                    fabricoMaisRecente = fabrico;
+                }
+            }
+            System.assert(mensagem.contains('2 viaturas'), 'A mensagem diz quantas ficaram escolhidas: ' + mensagem);
+        }
+
+        // Confere-se como administrador, que ve as viaturas prometidas em todos os negocios.
+        Id modeloId = modelo.Product2Id;
+        System.assertEquals(
+            0,
+            [
+                SELECT COUNT()
+                FROM Asset
+                WHERE
+                    Product2Id = :modeloId
+                    AND EstadoDeStock__c = 'Em Stock'
+                    AND DataDeFabrico__c < :fabricoMaisRecente
+                    AND Id NOT IN (
+                        SELECT Viatura__c
+                        FROM OpportunityLineItem
+                        WHERE Opportunity.IsClosed = FALSE AND Viatura__c != NULL
+                    )
+            ],
+            'O stock mais antigo sai primeiro: nao fica livre nenhuma viatura fabricada antes das escolhidas'
+        );
+    }
+
+    @IsTest
+    static void escolherViaturasDizOQueNaoHaEmStock() {
+        // O stock livre conta-se como administrador, que ve os negocios todos.
+        Id catalogo = [SELECT Id FROM Pricebook2 WHERE Name = 'Pricebook B2B Grandes Frotas' LIMIT 1].Id;
+        PricebookEntry modelo = modeloComStock(catalogo);
+        Id modeloId = modelo.Product2Id;
+        Integer livres = [
+            SELECT COUNT()
+            FROM Asset
+            WHERE
+                Product2Id = :modeloId
+                AND EstadoDeStock__c = 'Em Stock'
+                AND Id NOT IN (
+                    SELECT Viatura__c
+                    FROM OpportunityLineItem
+                    WHERE Opportunity.IsClosed = FALSE AND Viatura__c != NULL
+                )
+        ];
+
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - viaturas em falta');
+            propostaAceite(negocioId, modelo, livres + 1);
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+
+            String mensagem = EscolherViaturas.escolher(new List<Id>{ negocioId })[0].mensagem;
+
+            System.assertEquals(
+                1,
+                [SELECT COUNT() FROM OpportunityLineItem WHERE OpportunityId = :negocioId AND Viatura__c = NULL],
+                'Fica por preencher so a linha para a qual nao ha stock'
+            );
+            System.assert(mensagem.contains('Sem stock para: 1 de'), 'A mensagem diz o que falta: ' + mensagem);
+        }
+    }
+
+    @IsTest
+    static void ganharUmaFrotaSemContratoCriaOContrato() {
+        System.runAs(comercialB2B()) {
+            Account conta = contaDeEmpresa();
+            Id negocioId = converterUmaLead(conta, 'Teste - contrato automatico');
+            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            propostaAceite(negocioId, modelo, 2);
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            escolherViaturas(negocioId, modelo.Product2Id, 2);
+            Date dataDoCpcv = Date.today();
+            update prontoParaCpcv(negocioId, dataDoCpcv, dataDoCpcv.addDays(45));
+
+            // Sem escolher contrato nenhum: o negocio ganha-se na mesma.
+            update new Opportunity(Id = negocioId, StageName = 'Ganho');
+
+            Id contratoId = [SELECT ContratoDeServico__c FROM Opportunity WHERE Id = :negocioId].ContratoDeServico__c;
+            System.assertNotEquals(null, contratoId, 'Ao ganhar, a frota fica com um contrato de servico');
+            ServiceContract contrato = [
+                SELECT AccountId, StartDate, Term, TipoDeFrota__c
+                FROM ServiceContract
+                WHERE Id = :contratoId
+            ];
+            System.assertEquals(conta.Id, contrato.AccountId, 'O contrato e do cliente');
+            System.assertEquals(dataDoCpcv.addDays(45), contrato.StartDate, 'O contrato comeca na entrega');
+            System.assertEquals(36, contrato.Term, 'Sem plano nem prazo no negocio, o contrato e de 36 meses');
+            System.assertNotEquals(null, contrato.TipoDeFrota__c, 'O tipo de frota vem das viaturas');
+            System.assertEquals(
+                2,
+                [SELECT COUNT() FROM ContractLineItem WHERE ServiceContractId = :contratoId],
+                'O contrato cobre cada viatura vendida'
+            );
+        }
+    }
+
+    @IsTest
     static void naoGravaLeadDeEmpresaSemEmpresa() {
         System.runAs(comercialB2B()) {
             Lead semEmpresa = new Lead(
@@ -705,6 +827,48 @@ private with sharing class PercursoComercialB2BTest {
             ];
             System.assert(!negocio.FinanciamentoAprovado__c, 'O banco tem de aprovar a proposta nova');
             System.assertEquals(null, negocio.ValorAceite__c, 'O negocio deixa de ter uma proposta aceite');
+        }
+    }
+
+    @IsTest
+    static void umaPropostaNovaAceiteGuardaAsViaturasJaEscolhidas() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - viaturas guardadas');
+            Id catalogo = catalogoDoNegocio(negocioId);
+            PricebookEntry modelo = modeloComStock(catalogo);
+            propostaAceite(negocioId, modelo, 2);
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            List<Id> escolhidas = escolherViaturas(negocioId, modelo.Product2Id, 2);
+
+            // O cliente pede outra proposta com os mesmos dois carros e mais um plano, e aceita-a.
+            Quote nova = new Quote(
+                Name = 'Teste - proposta revista',
+                OpportunityId = negocioId,
+                Pricebook2Id = catalogo
+            );
+            insert nova;
+            linhaNaCotacao(nova.Id, modelo, 2);
+            linhaNaCotacao(nova.Id, planoDoCatalogo(catalogo), 2);
+            update new Quote(Id = nova.Id, Status = 'Presented');
+            update new Quote(Id = nova.Id, Status = 'Accepted');
+
+            Set<Id> nasLinhas = new Set<Id>();
+            for (OpportunityLineItem linha : [
+                SELECT Viatura__c
+                FROM OpportunityLineItem
+                WHERE OpportunityId = :negocioId AND Viatura__c != NULL
+            ]) {
+                nasLinhas.add(linha.Viatura__c);
+            }
+            System.assert(
+                nasLinhas.containsAll(escolhidas),
+                'As viaturas ja escolhidas passam para as linhas novas do mesmo modelo'
+            );
+            System.assertEquals(
+                2,
+                [SELECT COUNT() FROM Asset WHERE Id IN :escolhidas AND EstadoDeStock__c = 'Reservado'],
+                'E continuam reservadas para este negocio'
+            );
         }
     }
 

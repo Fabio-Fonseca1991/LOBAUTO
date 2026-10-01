@@ -13,6 +13,10 @@
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
+        <apexClass>EscolherViaturas</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>LobautoClienteDaLeadController</apexClass>
         <enabled>true</enabled>
     </classAccesses>
@@ -326,6 +330,10 @@
         <field>ServiceContract.ValorMensalLeasing__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>Escolher_Viaturas</flow>
+    </flowAccesses>
     <flowAccesses>
         <enabled>true</enabled>
         <flow>Pesquisar_Empresa</flow>

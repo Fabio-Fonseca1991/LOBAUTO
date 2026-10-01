@@ -142,6 +142,11 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
+        <editable>false</editable>
+        <field>QuoteLineItem.AEncomendar__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>true</editable>
         <field>QuoteLineItem.Description</field>
         <readable>true</readable>
@@ -149,6 +154,11 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>QuoteLineItem.Discount</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>QuoteLineItem.EmStock__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

@@ -200,3 +200,33 @@ The user tried the process on quote 00000013 (Aveiro Express) and found:
   (`Quote.Proposta_aceite_cobre_o_sinal`).
 
 Quote 00000013 itself stays as it was: Aceite, and its deal has its five lines.
+
+## Vehicles, stock and the contract (2026-10-01)
+
+Approved by the user after the review of how deals, quotes and vehicles work
+together:
+
+- **Escolher Viaturas** (button on the fleet deal, flow `Escolher_Viaturas`,
+  Apex `EscolherViaturas`): fills every vehicle line without a vehicle with a
+  free vehicle in stock of the line's model, oldest manufacture date first, and
+  reports what has no stock. Free means `Em Stock` and on no open deal.
+- **A revised proposal keeps the chosen vehicles** (`CotacaoAceite`): when an
+  accepted quote rebuilds the lines, each vehicle already chosen moves to a new
+  line of the same model and is reserved again; the ones whose model left the
+  proposal go back to stock.
+- **Stock on the quote lines**: `Product2.ViaturasEmStock__c`, kept by the flow
+  `Contar_Stock_do_Modelo` (Apex `StockDoModelo`) whenever a vehicle changes
+  stock state or model; the quote lines show `Em Stock` and `A Encomendar`.
+  Vehicles already reserved for the same deal are not counted (a formula cannot
+  know which deal is reading it); they move to the new lines on acceptance.
+- **The fleet contract is created at Ganho** (flow
+  `Criar_Contrato_de_Frota_em_Ganho`, Apex `ContratoDeFrota`) when the
+  salesperson chose none: starts at delivery (or the CPCV date), lasts the plan
+  sold, else the deal's contract term, else 36 months; its fleet type comes from
+  the vehicles. It covers each vehicle itself, because
+  `Cobrir_Viaturas_no_Contrato` does not run again in the same save. The rule
+  `Contrato_de_servico_obrigatorio` is deleted.
+
+Apex called from a flow reads and writes with the running user's field access
+in this org, so these classes read `WITH SYSTEM_MODE` where the salesperson
+cannot see a field (such as the line's plan flag).

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Recontar_o_Modelo</name>
+        <label>Recontar o stock do modelo</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <actionName>StockDoModelo</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Mudou_de_Modelo</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>modeloIds</name>
+            <value>
+                <elementReference>$Record.Product2Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>StockDoModelo</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <description>A viatura saiu do modelo anterior, que tem agora menos uma.</description>
+        <name>Recontar_o_Modelo_Anterior</name>
+        <label>Recontar o stock do modelo anterior</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <actionName>StockDoModelo</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>modeloIds</name>
+            <value>
+                <elementReference>$Record__Prior.Product2Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>StockDoModelo</nameSegment>
+    </actionCalls>
+    <apiVersion>67.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Mudou_de_Modelo</name>
+        <label>A viatura mudou de modelo?</label>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Mudou</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.Product2Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Product2Id</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.Product2Id</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Recontar_o_Modelo_Anterior</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description
+    >Quando uma viatura entra, muda de estado de stock ou muda de modelo, volta a contar quantas viaturas desse modelo estao em stock. A conta fica no campo Viaturas em Stock do modelo, que as linhas da cotacao mostram em Em Stock e A Encomendar.</description>
+    <environments>Default</environments>
+    <interviewLabel>Contar Stock do Modelo {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contar Stock do Modelo</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Recontar_o_Modelo</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>false</doesRequireRecordChangedToMeetCriteria>
+        <filterFormula>OR(
+  ISNEW(),
+  ISCHANGED({!$Record.EstadoDeStock__c}),
+  ISCHANGED({!$Record.Product2Id})
+)</filterFormula>
+        <object>Asset</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

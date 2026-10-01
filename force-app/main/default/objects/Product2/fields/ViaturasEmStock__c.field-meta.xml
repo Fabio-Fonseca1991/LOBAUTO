@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ViaturasEmStock__c</fullName>
+    <description
+    >Quantas viaturas deste modelo estao em stock (Estado de Stock = Em Stock). Mantido pelo fluxo Contar_Stock_do_Modelo; ninguem o escreve a mao. A cotacao mostra-o em cada linha.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Viaturas deste modelo em stock agora, sem contar as reservadas e as vendidas.</inlineHelpText>
+    <label>Viaturas em Stock</label>
+    <precision>6</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>
