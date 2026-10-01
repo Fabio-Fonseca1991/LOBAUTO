@@ -44,17 +44,6 @@
                     padding: 10px 12px;
                     vertical-align: middle;
                 }
-                .wordmark {
-                    font-size: 19pt;
-                    letter-spacing: 5px;
-                    font-weight: bold;
-                    color: #ffffff;
-                }
-                .subword {
-                    font-size: 7.5pt;
-                    letter-spacing: 2.6px;
-                    color: #9aa8b4;
-                }
                 td.brand-meta {
                     text-align: right;
                     font-size: 8pt;
@@ -228,12 +217,13 @@
             <!-- ============ CABEÇALHO ============ -->
             <table class="brandbar">
                 <tr>
-                    <td style="width: 52px">
-                        <img src="{!URLFOR($Resource.LobautoFaviconPng180)}" width="42" height="42" alt="Lobauto" />
-                    </td>
                     <td>
-                        <div class="wordmark">LOBAUTO</div>
-                        <div class="subword">MERCEDES-BENZ</div>
+                        <!-- O logotipo da barra do site, desenhado sobre a cor desta barra. -->
+                        <img
+                            src="{!URLFOR($Resource.LobautoPdfLogo)}"
+                            style="width: 215px; height: 56px"
+                            alt="Lobauto · Mercedes-Benz"
+                        />
                     </td>
                     <td class="brand-meta" style="width: 42%">
                         <strong>Contrato Promessa de Compra e Venda</strong><br /> {!Opportunity.Name}<br /> Emitido
