@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EhPlanoDeManutencao__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description
+    >Marcada sozinha (fluxo Marcar_Linha_de_Plano_na_Cotacao) quando o produto da linha e da familia Planos de Manutencao. Existe para os totais da cotacao poderem separar as viaturas dos planos: um resumo nao consegue filtrar pela familia do produto.</description>
+    <label>É Plano de Manutenção</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

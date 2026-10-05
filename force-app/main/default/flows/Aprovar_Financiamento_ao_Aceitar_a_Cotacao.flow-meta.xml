@@ -3,7 +3,7 @@
     <apiVersion>67.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <description
-    >Quando a cotacao fica Aceite com a Aprovacao do banco recebida, marca o Financiamento Aprovado no negocio. E assim que o banco entra no processo: a empresa leva o PDF da proposta ao banco, o comercial carrega os documentos do banco nos Ficheiros da cotacao e aceita-a, e o negocio pode passar ao CPCV. Numa compra a pronto pagamento a caixa fica por marcar e o negocio nao precisa dela.</description>
+    >Quando a cotacao fica Aceite, marca o Financiamento Aprovado no negocio se quem financia ja disse que sim. Num credito e o banco: a empresa leva o PDF da proposta ao banco, o comercial carrega os documentos do banco nos Ficheiros da cotacao e marca Aprovacao do banco recebida. Num leasing ou renting e a Lobauto: a direccao aprovou o cliente antes de a proposta ser apresentada. Numa compra a pronto pagamento a caixa fica por marcar e o negocio nao precisa dela.</description>
     <environments>Default</environments>
     <interviewLabel>Aprovar Financiamento ao Aceitar a Cotacao {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Aprovar Financiamento ao Aceitar a Cotação</label>
@@ -23,8 +23,8 @@
     <recordUpdates>
         <name>Aprovar_o_Financiamento</name>
         <label>Aprovar o financiamento do negócio</label>
-        <locationX>176</locationX>
-        <locationY>287</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -42,7 +42,7 @@
         <object>Opportunity</object>
     </recordUpdates>
     <start>
-        <locationX>50</locationX>
+        <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Aprovar_o_Financiamento</targetReference>
@@ -50,7 +50,11 @@
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
         <filterFormula>AND(
   ISPICKVAL({!$Record.Status}, &quot;Accepted&quot;),
-  {!$Record.AprovacaoDoBancoRecebida__c}
+  OR(
+    AND(ISPICKVAL({!$Record.Modalidade__c}, &quot;Crédito&quot;), {!$Record.AprovacaoDoBancoRecebida__c}),
+    ISPICKVAL({!$Record.Modalidade__c}, &quot;Leasing&quot;),
+    ISPICKVAL({!$Record.Modalidade__c}, &quot;Renting&quot;)
+  )
 )</filterFormula>
         <object>Quote</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>

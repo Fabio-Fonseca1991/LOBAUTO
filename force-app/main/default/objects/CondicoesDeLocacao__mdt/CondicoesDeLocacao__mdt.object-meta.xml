@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+    >As condicoes com que a Lobauto calcula a mensalidade de um leasing ou renting de frota. Ha um so registo, Em vigor. A direccao muda-o em Setup, Custom Metadata Types; cada cotacao guarda a taxa do dia em que e criada.</description>
+    <label>Condições de Locação</label>
+    <pluralLabel>Condições de Locação</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

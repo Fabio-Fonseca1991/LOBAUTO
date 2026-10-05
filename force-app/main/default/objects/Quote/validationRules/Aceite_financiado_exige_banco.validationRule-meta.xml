@@ -3,14 +3,14 @@
     <fullName>Aceite_financiado_exige_banco</fullName>
     <active>true</active>
     <description
-    >Num negocio financiado paga o banco: a cotacao so fica Aceite com os documentos do banco nos Ficheiros e a Aprovacao do banco recebida marcada. So Pronto pagamento dispensa o banco; a modalidade em branco conta como financiada.</description>
+    >Num credito paga o banco: a cotacao so fica Aceite com os documentos do banco nos Ficheiros e a Aprovacao do banco recebida. Pronto pagamento nao tem banco; leasing e renting sao da Lobauto, aprovados pela direccao.</description>
     <errorConditionFormula>AND(
   ISPICKVAL(Status, &quot;Accepted&quot;),
   OR(ISNEW(), ISCHANGED(Status), ISCHANGED(AprovacaoDoBancoRecebida__c)),
-  NOT(ISPICKVAL(Opportunity.ModalidadeDeFinanciamento__c, &quot;Pronto pagamento&quot;)),
+  ISPICKVAL(Modalidade__c, &quot;Crédito&quot;),
   NOT(AprovacaoDoBancoRecebida__c)
 )</errorConditionFormula>
     <errorDisplayField>AprovacaoDoBancoRecebida__c</errorDisplayField>
     <errorMessage
-    >A cotação só fica Aceite com a aprovação do banco: carregue os documentos do banco em Files desta cotação e marque Aprovação do banco recebida. Se o cliente paga a pronto, escolha Pronto pagamento na Modalidade de Financiamento do negócio.</errorMessage>
+    >Num crédito quem paga a Lobauto é o banco: carregue os documentos do banco em Files desta cotação e marque Aprovação do banco recebida antes de a aceitar.</errorMessage>
 </ValidationRule>

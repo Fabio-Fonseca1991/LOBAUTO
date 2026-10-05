@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mensalidade__c</fullName>
+    <description
+    >O que o cliente paga por mes num leasing ou renting: Mensalidade das Viaturas mais, no renting, a Mensalidade da Manutencao. Calculada, nunca escrita a mao.</description>
+    <inlineHelpText
+    >Calculada a partir do valor das viaturas, da entrada, do residual, do prazo e da taxa anual; no renting inclui a manutenção.</inlineHelpText>
+    <label>Mensalidade</label>
+    <formula
+    >IF(AND(OR(ISPICKVAL(Modalidade__c, &quot;Leasing&quot;), ISPICKVAL(Modalidade__c, &quot;Renting&quot;)), PrazoMeses__c &gt; 0), MensalidadeViaturas__c + BLANKVALUE(MensalidadeManutencao__c, 0), NULL)</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

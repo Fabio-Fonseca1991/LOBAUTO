@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customErrors>
+        <name>Entrada_Demais</name>
+        <label>Entrada maior que as viaturas</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage
+            >O Valor de Entrada tem de ser menor do que o valor das viaturas: é o resto que a Lobauto financia.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Falta_a_Manutencao</name>
+        <label>Falta a manutenção do renting</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage
+            >Um renting inclui a manutenção: junte um plano de manutenção para cada viatura, com a duração do Prazo (meses) da proposta.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Falta_a_Modalidade</name>
+        <label>Falta a modalidade</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage
+            >Escolha a Modalidade da proposta (Pronto pagamento, Crédito, Leasing ou Renting) antes de a submeter, apresentar ou aceitar: a mensalidade, o banco e o PDF dependem dela.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Faltam_Prazo_e_Residual</name>
+        <label>Faltam o prazo e o residual</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage
+            >Num leasing ou renting preencha o Prazo (meses) e o Valor Residual (%) da proposta: são eles que dão a mensalidade.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <description
+        >Vê as falhas pela ordem em que o comercial as resolve: primeiro a modalidade, depois o resto.</description>
+        <name>O_Que_Falta</name>
+        <label>O que falta na proposta?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Nada</defaultConnectorLabel>
+        <rules>
+            <name>Sem_Modalidade</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Sem_a_Modalidade</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Falta_a_Modalidade</targetReference>
+            </connector>
+            <label>Sem modalidade</label>
+        </rules>
+        <rules>
+            <name>Locacao_Incompleta</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Locacao_Sem_Prazo_ou_Residual</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Faltam_Prazo_e_Residual</targetReference>
+            </connector>
+            <label>Leasing ou renting incompleto</label>
+        </rules>
+        <rules>
+            <name>Renting_Sem_Manutencao</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Renting_Sem_Planos_Para_Todas</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Falta_a_Manutencao</targetReference>
+            </connector>
+            <label>Renting sem manutenção</label>
+        </rules>
+        <rules>
+            <name>Entrada_Excessiva</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Entrada_Igual_ou_Maior</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Entrada_Demais</targetReference>
+            </connector>
+            <label>Entrada a mais</label>
+        </rules>
+    </decisions>
+    <description
+    >Uma proposta só sai do Rascunho completa: com modalidade e, num leasing ou renting, com prazo e residual; um renting com um plano de manutenção para cada viatura e da duração do prazo. Corre antes de gravar quando a cotação passa a Em Aprovação, Apresentada ou Aceite, também quando é o processo de aprovação a mudá-la (as regras de validação não correm nessas mudanças). Os limites de cada campo (prazo, residual, entrada) estão nas regras da cotação.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>O valor das viaturas é o total da proposta sem os planos de manutenção.</description>
+        <name>Entrada_Igual_ou_Maior</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+  OR(ISPICKVAL({!$Record.Modalidade__c}, &quot;Leasing&quot;), ISPICKVAL({!$Record.Modalidade__c}, &quot;Renting&quot;)),
+  BLANKVALUE({!$Record.ValorDeEntrada__c}, 0) &gt; 0,
+  {!$Record.ValorDeEntrada__c} &gt;= BLANKVALUE({!$Record.TotalPrice}, 0) - BLANKVALUE({!$Record.TotalDosPlanos__c}, 0)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>Locacao_Sem_Prazo_ou_Residual</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+  OR(ISPICKVAL({!$Record.Modalidade__c}, &quot;Leasing&quot;), ISPICKVAL({!$Record.Modalidade__c}, &quot;Renting&quot;)),
+  OR(ISBLANK({!$Record.PrazoMeses__c}), ISBLANK({!$Record.PercentagemResidual__c}))
+)</expression>
+    </formulas>
+    <formulas>
+        <description
+        >Os planos têm de cobrir todas as viaturas, e o mais curto e o mais longo têm de durar o prazo.</description>
+        <name>Renting_Sem_Planos_Para_Todas</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+  ISPICKVAL({!$Record.Modalidade__c}, &quot;Renting&quot;),
+  OR(
+    BLANKVALUE({!$Record.ViaturasNaProposta__c}, 0) = 0,
+    BLANKVALUE({!$Record.PlanosNaProposta__c}, 0) &lt;&gt; BLANKVALUE({!$Record.ViaturasNaProposta__c}, 0),
+    BLANKVALUE({!$Record.MesesDoPlanoMinimo__c}, 0) &lt;&gt; {!$Record.PrazoMeses__c},
+    BLANKVALUE({!$Record.MesesDoPlanoMaximo__c}, 0) &lt;&gt; {!$Record.PrazoMeses__c}
+  )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>Sem_a_Modalidade</name>
+        <dataType>Boolean</dataType>
+        <expression>ISPICKVAL({!$Record.Modalidade__c}, &quot;&quot;)</expression>
+    </formulas>
+    <interviewLabel>Proposta Completa {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Proposta Completa</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>O_Que_Falta</targetReference>
+        </connector>
+        <filterFormula>AND(
+  ISCHANGED({!$Record.Status}),
+  OR(
+    ISPICKVAL({!$Record.Status}, &quot;In Review&quot;),
+    ISPICKVAL({!$Record.Status}, &quot;Presented&quot;),
+    ISPICKVAL({!$Record.Status}, &quot;Accepted&quot;)
+  )
+)</filterFormula>
+        <object>Quote</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

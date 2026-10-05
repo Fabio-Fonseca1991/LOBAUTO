@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Modalidade_da_frota_vem_da_proposta</fullName>
+    <active>true</active>
+    <description
+    >Numa frota a modalidade vem da proposta aceite (a cotacao CotacaoAceite escreve-a junto com o valor aceite). Muda-la a mao separava o negocio do que o cliente aceitou e a direccao aprovou.</description>
+    <errorConditionFormula>AND(
+  RecordType.DeveloperName = &quot;Frota_B2B&quot;,
+  NOT(ISNEW()),
+  ISCHANGED(ModalidadeDeFinanciamento__c),
+  NOT(ISCHANGED(ValorAceite__c))
+)</errorConditionFormula>
+    <errorDisplayField>ModalidadeDeFinanciamento__c</errorDisplayField>
+    <errorMessage
+    >Num negócio de frota a modalidade é a da proposta aceite. Para o cliente pagar de outra forma, faça uma cotação nova com essa modalidade.</errorMessage>
+</ValidationRule>

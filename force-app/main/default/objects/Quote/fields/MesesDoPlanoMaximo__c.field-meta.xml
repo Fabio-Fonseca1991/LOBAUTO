@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MesesDoPlanoMaximo__c</fullName>
+    <description
+    >O plano mais longo da proposta. Num renting, o mais curto e o mais longo tem de ser iguais ao prazo.</description>
+    <label>Meses do Plano (máximo)</label>
+    <summarizedField>QuoteLineItem.MesesDoPlano__c</summarizedField>
+    <summaryFilterItems>
+        <field>QuoteLineItem.EhPlanoDeManutencao__c</field>
+        <operation>equals</operation>
+        <value>true</value>
+    </summaryFilterItems>
+    <summaryForeignKey>QuoteLineItem.QuoteId</summaryForeignKey>
+    <summaryOperation>max</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

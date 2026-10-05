@@ -21,9 +21,9 @@ in App Builder (flexipages, layouts, paths) before deploying it, as its own step
 
 ## Phase 2 — lessor model
 
-- [ ] T5 Setting `Condicoes_de_Locacao`; quote fields (modality, term, residual,
+- [x] T5 Setting `Condicoes_de_Locacao`; quote fields (modality, term, residual,
       entry, rate, plan total, fee formulas) and their rules.
-- [ ] T6 Approval for every leasing/renting quote; bank only for Crédito;
+- [x] T6 Approval for every leasing/renting quote; bank only for Crédito;
       acceptance copies the terms to the deal.
 - [ ] T7 Quote PDF prints the leasing/renting terms; CPCV gate asks the sinal only
       on purchases; `Lobauto_Contrato_Locacao` generated at the CPCV stage.
@@ -48,3 +48,14 @@ in App Builder (flexipages, layouts, paths) before deploying it, as its own step
   Ruling: copied quote lines are merged on insert (any draft quote), because
   inserting a quote through the API copies nothing; only the screen's New Quote
   copies, right after the quote.
+- 2026-10-05 T5+T6 done: 139/139 local tests, quick deploy, quote page section
+  "Condições de Pagamento" and quote Path checked on screen.
+  Ruling: the completeness checks (modality; term and residual for leasing and
+  renting; renting plans for every vehicle and of the term's length; entry below
+  the vehicles' value) live in the before-save flow `Proposta_Completa` with
+  custom errors, because Submit for Approval changes the status through an
+  approval field update, which validation rules do not see. Range checks that
+  hold on every save (residual 0-100 %, entry not negative, leasing 12-72 months,
+  renting 36/48/60) stay validation rules.
+  Ruling: `CotacaoAceite` reads in system mode; this org enforces field access on
+  Apex queries, and acceptance runs as whoever accepts.

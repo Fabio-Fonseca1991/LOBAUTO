@@ -11,6 +11,11 @@
         <field>TotalPrice</field>
         <field>Discount</field>
         <field>DescontoDeVolume__c</field>
+        <field>Modalidade__c</field>
+        <field>PrazoMeses__c</field>
+        <field>PercentagemResidual__c</field>
+        <field>ValorDeEntrada__c</field>
+        <field>Mensalidade__c</field>
         <field>ExpirationDate</field>
     </approvalPageFields>
     <approvalStep>
@@ -51,12 +56,17 @@
         </rejectBehavior>
     </approvalStep>
     <description
-    >Uma proposta de frota acima dos limiares da direcção comercial só chega ao cliente aprovada. Entra no processo a cotação em Rascunho ou Não Aprovada com desconto acima de 5% ou total acima de 1,5 milhões; acima de 10% ou de 5 milhões precisa ainda do CEO. São os mesmos limiares da aprovação das vendas a particulares. A cotação fica bloqueada enquanto espera. O desconto numa fórmula vale em fracção: 5% escreve-se 0.05.</description>
+    >Uma proposta de frota acima dos limiares da direcção comercial, ou de leasing ou renting, só chega ao cliente aprovada. Entra no processo a cotação em Rascunho ou Não Aprovada com desconto acima de 5%, total acima de 1,5 milhões, ou leasing ou renting (as viaturas ficam da Lobauto, por isso a direcção aprova o risco do cliente); acima de 10% ou de 5 milhões precisa ainda do CEO. São os mesmos limiares da aprovação das vendas a particulares. A cotação fica bloqueada enquanto espera. O desconto numa fórmula vale em fracção: 5% escreve-se 0.05.</description>
     <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
     <entryCriteria>
         <formula>AND(
   OR(ISPICKVAL(Status, &quot;Draft&quot;), ISPICKVAL(Status, &quot;Rejected&quot;)),
-  OR(Discount &gt; 0.05, TotalPrice &gt; 1500000)
+  OR(
+    Discount &gt; 0.05,
+    TotalPrice &gt; 1500000,
+    ISPICKVAL(Modalidade__c, &quot;Leasing&quot;),
+    ISPICKVAL(Modalidade__c, &quot;Renting&quot;)
+  )
 )</formula>
     </entryCriteria>
     <finalApprovalActions>

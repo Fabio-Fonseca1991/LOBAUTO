@@ -3,10 +3,16 @@
     <fullName>Cotacao_congelada</fullName>
     <active>true</active>
     <description
-    >O desconto de volume so muda enquanto a cotacao e Rascunho ou Nao Aprovada. Depois de enviada para aprovacao ou apresentada, o que foi aprovado ou mostrado ao cliente fica igual.</description>
+    >O desconto de volume, a modalidade, o prazo, o residual e a entrada so mudam com a cotacao em Rascunho ou Nao Aprovada. Depois de enviada para aprovacao ou apresentada, o que foi aprovado ou mostrado fica igual.</description>
     <errorConditionFormula>AND(
   NOT(ISNEW()),
-  ISCHANGED(DescontoDeVolume__c),
+  OR(
+    ISCHANGED(DescontoDeVolume__c),
+    ISCHANGED(Modalidade__c),
+    ISCHANGED(PrazoMeses__c),
+    ISCHANGED(PercentagemResidual__c),
+    ISCHANGED(ValorDeEntrada__c)
+  ),
   NOT(
     OR(
       ISPICKVAL(PRIORVALUE(Status), &quot;Draft&quot;),
@@ -14,7 +20,6 @@
     )
   )
 )</errorConditionFormula>
-    <errorDisplayField>DescontoDeVolume__c</errorDisplayField>
     <errorMessage
     >Depois de enviada para aprovação ou apresentada, a cotação já não muda. Para mudar a proposta, crie uma cotação nova.</errorMessage>
 </ValidationRule>

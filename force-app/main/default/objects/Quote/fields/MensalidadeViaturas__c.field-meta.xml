@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MensalidadeViaturas__c</fullName>
+    <description
+    >Depreciacao mais juros. Depreciacao: (Valor Financiado - Valor Residual) a dividir pelos meses. Juros: a taxa anual sobre o dinheiro que a Lobauto tem empatado em media, (Valor Financiado + Valor Residual) / 2, a dividir por 12.</description>
+    <label>Mensalidade das Viaturas</label>
+    <formula
+    >IF(AND(OR(ISPICKVAL(Modalidade__c, &quot;Leasing&quot;), ISPICKVAL(Modalidade__c, &quot;Renting&quot;)), PrazoMeses__c &gt; 0), ROUND((ValorFinanciado__c - ValorResidual__c) / PrazoMeses__c + (ValorFinanciado__c + ValorResidual__c) / 2 * BLANKVALUE(TaxaAnual__c, 0) / 12, 2), NULL)</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

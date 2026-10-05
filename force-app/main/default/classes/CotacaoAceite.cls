@@ -10,8 +10,11 @@
  *
  * Cada linha leva o preco de catalogo e o desconto da linha da cotacao, para o
  * CPCV mostrar o preco, o desconto e o total. O negocio guarda o valor aceite
- * (o CPCV de uma frota exige que o negocio continue a valer isto) e o desconto
- * da proposta inteira (que o CPCV imprime).
+ * (o CPCV de uma frota exige que o negocio continue a valer isto), o desconto
+ * da proposta inteira (que o CPCV imprime) e as condicoes de pagamento da
+ * proposta: modalidade e, num leasing ou renting, prazo, residual, entrada e
+ * mensalidade. A modalidade so muda junto com o valor aceite: a regra
+ * Modalidade_da_frota_vem_da_proposta nao deixa muda-la a mao.
  *
  * As linhas novas entram antes de as antigas sairem. Pela ordem inversa o
  * negocio ficava um instante sem linhas, a valer 0, e se ja tivesse um sinal a
@@ -25,8 +28,8 @@
  *
  * Quem aceita a cotacao e o comercial, que so pode ler o valor aceite, o
  * desconto do negocio e o desconto das linhas: nao os pode escrever a mao.
- * E a aceitacao que os escreve por ele, por isso as escritas desta classe
- * correm em modo de sistema ("as system").
+ * E a aceitacao que os escreve por ele, por isso as leituras e as escritas
+ * desta classe correm em modo de sistema ("WITH SYSTEM_MODE", "as system").
  */
 public with sharing class CotacaoAceite {
     private static final String PLANOS_DE_MANUTENCAO = 'Planos de Manutenção';
@@ -41,9 +44,15 @@ public with sharing class CotacaoAceite {
                 Id,
                 OpportunityId,
                 Discount,
+                Modalidade__c,
+                PrazoMeses__c,
+                PercentagemResidual__c,
+                ValorDeEntrada__c,
+                Mensalidade__c,
                 (SELECT PricebookEntryId, Quantity, UnitPrice, Discount, Product2.Family FROM QuoteLineItems)
             FROM Quote
             WHERE Id IN :cotacaoIds
+            WITH SYSTEM_MODE
         ];
 
         Set<Id> negocioIds = new Set<Id>();
@@ -57,6 +66,7 @@ public with sharing class CotacaoAceite {
             SELECT Id, OpportunityId, Product2Id, Viatura__c
             FROM OpportunityLineItem
             WHERE OpportunityId IN :negocioIds
+            WITH SYSTEM_MODE
         ];
 
         // 1. As linhas da cotacao entram: uma por viatura, o plano numa so.
@@ -80,9 +90,9 @@ public with sharing class CotacaoAceite {
         // 3. As viaturas ja escolhidas voltam a entrar, nas linhas novas do mesmo modelo.
         update as system viaturasNasLinhasNovas(linhasAntigas, linhasNovas);
 
-        // 4. O negocio guarda o valor que o cliente aceitou e o desconto da proposta.
+        // 4. O negocio guarda o valor que o cliente aceitou, o desconto e as condicoes de pagamento.
         Map<Id, Opportunity> negocios = new Map<Id, Opportunity>(
-            [SELECT Id, Amount FROM Opportunity WHERE Id IN :negocioIds]
+            [SELECT Id, Amount FROM Opportunity WHERE Id IN :negocioIds WITH SYSTEM_MODE]
         );
         List<Opportunity> aceites = new List<Opportunity>();
         for (Quote cotacao : cotacoes) {
@@ -90,7 +100,12 @@ public with sharing class CotacaoAceite {
                 new Opportunity(
                     Id = cotacao.OpportunityId,
                     ValorAceite__c = negocios.get(cotacao.OpportunityId).Amount,
-                    DescontoDeVolume__c = cotacao.Discount
+                    DescontoDeVolume__c = cotacao.Discount,
+                    ModalidadeDeFinanciamento__c = cotacao.Modalidade__c,
+                    PrazoContratoMeses__c = cotacao.PrazoMeses__c,
+                    ValorResidual__c = cotacao.PercentagemResidual__c,
+                    ValorDeEntrada__c = cotacao.ValorDeEntrada__c,
+                    Mensalidade__c = cotacao.Mensalidade__c
                 )
             );
         }
@@ -125,6 +140,7 @@ public with sharing class CotacaoAceite {
             SELECT Id, OpportunityId, Product2Id
             FROM OpportunityLineItem
             WHERE Id IN :linhasNovas
+            WITH SYSTEM_MODE
         ]) {
             List<Id> porUsar = viaturasPorModelo.get(nova.OpportunityId + '-' + nova.Product2Id);
             if (porUsar != null && !porUsar.isEmpty()) {

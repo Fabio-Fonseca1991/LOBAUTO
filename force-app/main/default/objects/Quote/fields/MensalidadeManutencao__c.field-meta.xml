@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MensalidadeManutencao__c</fullName>
+    <description
+    >Num renting a manutencao esta incluida na mensalidade: o total dos planos de manutencao a dividir pelos meses. Num leasing os planos vendem-se a parte.</description>
+    <label>Mensalidade da Manutenção</label>
+    <formula
+    >IF(AND(ISPICKVAL(Modalidade__c, &quot;Renting&quot;), PrazoMeses__c &gt; 0), ROUND(BLANKVALUE(TotalDosPlanos__c, 0) / PrazoMeses__c, 2), NULL)</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

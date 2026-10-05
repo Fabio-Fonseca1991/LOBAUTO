@@ -5,39 +5,48 @@
     <fieldName>Status</fieldName>
     <masterLabel>Cotação de Frota</masterLabel>
     <pathAssistantSteps>
+        <fieldNames>Modalidade__c</fieldNames>
+        <fieldNames>PrazoMeses__c</fieldNames>
+        <fieldNames>PercentagemResidual__c</fieldNames>
         <fieldNames>DescontoDeVolume__c</fieldNames>
-        <fieldNames>ExpirationDate</fieldNames>
-        <fieldNames>TotalPrice</fieldNames>
+        <fieldNames>Mensalidade__c</fieldNames>
         <info
-        >&lt;p&gt;Escolha os modelos e as quantidades em Add Produtos: o preço é o do catálogo. Em cada linha, Em Stock e A Encomendar mostram o que há em stock desse modelo. O desconto dá-se em %: o Desconto de Volume vale para todas as linhas e cada linha pode ser acertada. Com a proposta pronta, clique Mark Status as Complete: a cotação fica Apresentada e o PDF aparece em Quote PDFs. Com mais de 5% de desconto ou mais de 1,5 milhões, use antes Submit for Approval: quando a direcção aprovar, fica Apresentada sozinha.&lt;/p&gt;</info>
+        >&lt;p&gt;Escolha os modelos e as quantidades em Add Produtos, ao preço do catálogo; Em Stock e A Encomendar mostram o stock de cada modelo. O desconto dá-se em %: o Desconto de Volume vale para todas as linhas. Escolha a Modalidade: a pronto ou a crédito o cliente compra; em leasing ou renting as viaturas ficam da Lobauto e o cliente paga a Mensalidade, calculada com o Prazo, o Valor Residual e a Entrada. Um renting inclui um plano de manutenção para cada viatura, da duração do prazo. &lt;b&gt;Para apresentar&lt;/b&gt;: a pronto ou a crédito, até 5% e 1,5 milhões, Mark Status as Complete; leasing, renting ou acima desses limites, Submit for Approval, e fica Apresentada quando a direcção aprovar.&lt;/p&gt;</info>
         <picklistValueName>Draft</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
+        <fieldNames>Modalidade__c</fieldNames>
         <fieldNames>Discount</fieldNames>
+        <fieldNames>Mensalidade__c</fieldNames>
         <fieldNames>TotalPrice</fieldNames>
         <info
-        >&lt;p&gt;À espera da direcção comercial (e do CEO, acima de 10% de desconto ou de 5 milhões). A cotação fica bloqueada até à decisão. Quando for aprovada, fica Apresentada sozinha, com o PDF em Quote PDFs.&lt;/p&gt;</info>
+        >&lt;p&gt;À espera da direcção comercial (e do CEO, acima de 10% de desconto ou de 5 milhões). Num leasing ou renting a direcção aprova também o cliente, porque as viaturas ficam da Lobauto. A cotação fica bloqueada até à decisão. Quando for aprovada, fica Apresentada sozinha, com o PDF em Quote PDFs.&lt;/p&gt;</info>
         <picklistValueName>In Review</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
+        <fieldNames>Modalidade__c</fieldNames>
+        <fieldNames>PrazoMeses__c</fieldNames>
+        <fieldNames>PercentagemResidual__c</fieldNames>
         <fieldNames>DescontoDeVolume__c</fieldNames>
         <fieldNames>Discount</fieldNames>
         <info
-        >&lt;p&gt;A direcção não aprovou. Acerte o desconto e use outra vez Submit for Approval. Se a proposta ficar dentro dos limites (até 5% de desconto e até 1,5 milhões), basta Mark Status as Complete para a apresentar. Também pode criar uma cotação nova.&lt;/p&gt;</info>
+        >&lt;p&gt;A direcção não aprovou. Acerte a proposta (desconto, prazo, residual ou entrada) e use outra vez Submit for Approval. Uma compra a pronto ou a crédito dentro dos limites (até 5% de desconto e 1,5 milhões) apresenta-se com Mark Status as Complete. Também pode criar uma cotação nova.&lt;/p&gt;</info>
         <picklistValueName>Rejected</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
+        <fieldNames>Modalidade__c</fieldNames>
         <fieldNames>AprovacaoDoBancoRecebida__c</fieldNames>
         <fieldNames>ExpirationDate</fieldNames>
         <info
-        >&lt;p&gt;O PDF está na lista Quote PDFs: envie-o ao cliente pelo menu da linha, Email PDF, e no email escolha o modelo Proposta de Frota. A cotação já não muda; para outra proposta, crie uma cotação nova. Quando o cliente aceitar: numa compra financiada, carregue a carta do banco em Files e marque Aprovação do banco recebida; a pronto pagamento, escolha Pronto pagamento na Modalidade de Financiamento do negócio. Depois clique Mark Status as Complete e a cotação fica Aceite.&lt;/p&gt;</info>
+        >&lt;p&gt;O PDF está na lista Quote PDFs: envie-o ao cliente pelo menu da linha, Email PDF, e no email escolha o modelo Proposta de Frota. A cotação já não muda; para outra proposta, crie uma cotação nova. Quando o cliente aceitar: num crédito, carregue a carta do banco em Files e marque Aprovação do banco recebida; a pronto, em leasing ou em renting não há banco. Depois clique Mark Status as Complete e a cotação fica Aceite.&lt;/p&gt;</info>
         <picklistValueName>Presented</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
-        <fieldNames>AprovacaoDoBancoRecebida__c</fieldNames>
+        <fieldNames>Modalidade__c</fieldNames>
+        <fieldNames>Mensalidade__c</fieldNames>
         <fieldNames>TotalPrice</fieldNames>
         <info
-        >&lt;p&gt;O negócio recebeu as linhas desta proposta, uma por viatura. No negócio, use Escolher Viaturas antes do CPCV. Esta cotação já não muda: se o cliente pedir outra proposta, crie uma cotação nova e esta fica Recusada sozinha.&lt;/p&gt;</info>
+        >&lt;p&gt;O negócio recebeu as linhas desta proposta, uma por viatura, e as condições de pagamento. No negócio, use Escolher Viaturas antes do CPCV. Esta cotação já não muda: se o cliente pedir outra proposta, crie uma cotação nova e esta fica Recusada sozinha.&lt;/p&gt;</info>
         <picklistValueName>Accepted</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>

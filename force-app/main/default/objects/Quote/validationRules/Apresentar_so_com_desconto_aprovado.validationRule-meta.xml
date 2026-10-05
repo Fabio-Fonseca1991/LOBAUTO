@@ -3,13 +3,13 @@
     <fullName>Apresentar_so_com_desconto_aprovado</fullName>
     <active>true</active>
     <description
-    >Acima de 5% de desconto ou de 1,5 milhoes so a aprovacao apresenta a cotacao: o processo Aprovacao da Cotacao passa-a a Apresentada, e as actualizacoes do processo nao passam por esta regra. Nenhum preco por aprovar chega ao cliente.</description>
+    >Leasing, renting, mais de 5% de desconto ou mais de 1,5 milhoes: so a aprovacao apresenta a cotacao (as actualizacoes do processo nao passam por esta regra). Nada por aprovar chega ao cliente.</description>
     <errorConditionFormula>AND(
   ISPICKVAL(Status, &quot;Presented&quot;),
   OR(ISNEW(), ISCHANGED(Status)),
-  OR(Discount &gt; 0.05, TotalPrice &gt; 1500000)
+  OR(Discount &gt; 0.05, TotalPrice &gt; 1500000, OR(ISPICKVAL(Modalidade__c, &quot;Leasing&quot;), ISPICKVAL(Modalidade__c, &quot;Renting&quot;)))
 )</errorConditionFormula>
     <errorDisplayField>Status</errorDisplayField>
     <errorMessage
-    >Esta proposta passa de 5% de desconto ou de 1,5 milhões e precisa da aprovação da direcção comercial. Use Submit for Approval: quando for aprovada, fica Apresentada sozinha.</errorMessage>
+    >Esta proposta precisa da aprovação da direcção comercial: é um leasing ou renting, ou passa de 5% de desconto ou de 1,5 milhões. Use Submit for Approval: quando for aprovada, fica Apresentada sozinha.</errorMessage>
 </ValidationRule>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PrazoMeses__c</fullName>
+    <description
+    >Duracao do leasing (12 a 72 meses) ou do renting (a do plano de manutencao: 36, 48 ou 60). Ao aceitar, passa para o Prazo do Contrato do negocio.</description>
+    <inlineHelpText>Leasing: 12 a 72 meses. Renting: os meses do plano de manutenção incluído.</inlineHelpText>
+    <label>Prazo (meses)</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

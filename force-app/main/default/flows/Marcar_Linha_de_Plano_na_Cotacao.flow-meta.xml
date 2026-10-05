@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description
+        >Escreve na própria linha antes de ela ser gravada, por isso não gasta nenhuma escrita extra. Nas viaturas a duração do plano fica em branco.</description>
+        <name>Marcar_a_Linha</name>
+        <label>Marcar a linha como plano (ou não)</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.EhPlanoDeManutencao__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>E_Plano</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.MesesDoPlano__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.PricebookEntry.Product2.DuracaoDoPlanoMeses__c</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description
+    >Ao criar uma linha de cotação, marca a caixa É Plano de Manutenção quando o produto é da família Planos de Manutenção e copia a duração do plano. Os totais da cotação (Total dos Planos, Viaturas e Planos na Proposta, Meses do Plano) só conseguem filtrar por campos próprios da linha, não pela família do produto. O produto de uma linha não muda depois de criada, por isso basta correr na criação.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description
+        >A família é o classificador do catálogo: Planos de Manutenção é plano, tudo o resto não é.</description>
+        <name>E_Plano</name>
+        <dataType>Boolean</dataType>
+        <expression>TEXT({!$Record.PricebookEntry.Product2.Family}) = &quot;Planos de Manutenção&quot;</expression>
+    </formulas>
+    <interviewLabel>Marcar Linha de Plano na Cotação {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Marcar Linha de Plano na Cotação</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Marcar_a_Linha</targetReference>
+        </connector>
+        <object>QuoteLineItem</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

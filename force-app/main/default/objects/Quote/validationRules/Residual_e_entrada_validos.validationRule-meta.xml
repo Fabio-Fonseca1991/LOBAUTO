@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Residual_e_entrada_validos</fullName>
+    <active>true</active>
+    <description
+    >O valor residual e uma percentagem do valor das viaturas, de 0 a 100%, e a entrada nunca e negativa.</description>
+    <errorConditionFormula>OR(
+  AND(NOT(ISBLANK(PercentagemResidual__c)), OR(PercentagemResidual__c &lt; 0, PercentagemResidual__c &gt;= 1)),
+  ValorDeEntrada__c &lt; 0
+)</errorConditionFormula>
+    <errorMessage
+    >O Valor Residual (%) tem de estar entre 0% e 100% e o Valor de Entrada não pode ser negativo.</errorMessage>
+</ValidationRule>

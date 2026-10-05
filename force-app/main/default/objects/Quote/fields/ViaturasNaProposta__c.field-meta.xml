@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ViaturasNaProposta__c</fullName>
+    <description
+    >Numero de viaturas da proposta (linhas que nao sao planos). Num renting, os planos tem de cobrir todas.</description>
+    <label>Viaturas na Proposta</label>
+    <summarizedField>QuoteLineItem.Quantity</summarizedField>
+    <summaryFilterItems>
+        <field>QuoteLineItem.EhPlanoDeManutencao__c</field>
+        <operation>equals</operation>
+        <value>false</value>
+    </summaryFilterItems>
+    <summaryForeignKey>QuoteLineItem.QuoteId</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

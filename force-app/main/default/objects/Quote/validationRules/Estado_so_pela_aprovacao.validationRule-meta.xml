@@ -3,7 +3,7 @@
     <fullName>Estado_so_pela_aprovacao</fullName>
     <active>true</active>
     <description
-    >Em Aprovacao e Nao Aprovada so as poe o processo Aprovacao da Cotacao, cujas actualizacoes nao passam por esta regra. Dentro dos limites, o fluxo Cotacao sem Aprovacao fica Apresentada apresenta a cotacao antes de chegar aqui.</description>
+    >Em Aprovacao e Nao Aprovada so as poe o processo Aprovacao da Cotacao, cujas actualizacoes nao passam por esta regra. Dentro dos limites, o fluxo Cotacao sem Aprovacao fica Apresentada apresenta a cotacao antes.</description>
     <errorConditionFormula>AND(
   ISCHANGED(Status),
   OR(
@@ -13,5 +13,5 @@
 )</errorConditionFormula>
     <errorDisplayField>Status</errorDisplayField>
     <errorMessage
-    >Em Aprovação e Não Aprovada vêm do pedido de aprovação à direcção comercial (acima de 5% de desconto ou de 1,5 milhões). Use Submit for Approval.</errorMessage>
+    >Em Aprovação e Não Aprovada vêm do pedido de aprovação à direcção comercial (leasing, renting, ou acima de 5% de desconto ou de 1,5 milhões). Use Submit for Approval.</errorMessage>
 </ValidationRule>

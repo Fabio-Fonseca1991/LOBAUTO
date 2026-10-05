@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prazo_de_locacao_valido</fullName>
+    <active>true</active>
+    <description
+    >Um leasing dura de 12 a 72 meses. Um renting dura o mesmo que um plano de manutencao: 36, 48 ou 60 meses.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(PrazoMeses__c)),
+  OR(
+    AND(ISPICKVAL(Modalidade__c, &quot;Leasing&quot;), OR(PrazoMeses__c &lt; 12, PrazoMeses__c &gt; 72)),
+    AND(ISPICKVAL(Modalidade__c, &quot;Renting&quot;), NOT(OR(PrazoMeses__c = 36, PrazoMeses__c = 48, PrazoMeses__c = 60)))
+  )
+)</errorConditionFormula>
+    <errorDisplayField>PrazoMeses__c</errorDisplayField>
+    <errorMessage
+    >O prazo de um leasing é de 12 a 72 meses; o de um renting é o de um plano de manutenção: 36, 48 ou 60 meses.</errorMessage>
+</ValidationRule>

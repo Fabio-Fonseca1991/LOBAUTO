@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Modalidade__c</fullName>
+    <description
+    >Como o cliente paga esta proposta. Pronto pagamento e Credito sao compras (a viatura e do cliente; no credito paga o banco). Leasing e Renting: as viaturas sao da Lobauto, que cobra uma mensalidade; no renting a manutencao esta incluida. Ao aceitar, passa para o negocio.</description>
+    <inlineHelpText
+    >Pronto pagamento ou Crédito: o cliente compra. Leasing ou Renting: as viaturas ficam da Lobauto e o cliente paga a Mensalidade.</inlineHelpText>
+    <label>Modalidade</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pronto pagamento</fullName>
+                <default>false</default>
+                <label>Pronto pagamento</label>
+            </value>
+            <value>
+                <fullName>Crédito</fullName>
+                <default>false</default>
+                <label>Crédito</label>
+            </value>
+            <value>
+                <fullName>Leasing</fullName>
+                <default>false</default>
+                <label>Leasing</label>
+            </value>
+            <value>
+                <fullName>Renting</fullName>
+                <default>false</default>
+                <label>Renting</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

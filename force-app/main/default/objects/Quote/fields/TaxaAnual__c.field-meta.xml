@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TaxaAnual__c</fullName>
+    <description
+    >Taxa das Condicoes de Locacao em vigor no dia em que a cotacao foi criada. Fica guardada para a mensalidade de uma proposta ja feita nao mudar quando a direccao muda a taxa.</description>
+    <label>Taxa Anual</label>
+    <defaultValue>$CustomMetadata.CondicoesDeLocacao__mdt.Em_Vigor.TaxaAnual__c</defaultValue>
+    <precision>5</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

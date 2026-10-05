@@ -55,8 +55,7 @@ private with sharing class PercursoComercialB2BTest {
             StageName = 'CPCV',
             DataCPCV__c = dataDoCpcv,
             DataPrevistaDeEntrega__c = dataDeEntrega,
-            ValorDoSinal__c = 20000,
-            ModalidadeDeFinanciamento__c = 'Pronto pagamento'
+            ValorDoSinal__c = 20000
         );
     }
 
@@ -740,16 +739,19 @@ private with sharing class PercursoComercialB2BTest {
     }
 
     @IsTest
-    static void aceitarUmaCotacaoFinanciadaExigeAAprovacaoDoBanco() {
+    static void aceitarUmCreditoExigeAAprovacaoDoBanco() {
         System.runAs(comercialB2B()) {
-            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - leasing sem banco');
-            update new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Leasing');
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - credito sem banco');
             Quote cotacao = novaCotacao(negocioId);
+            update new Quote(Id = cotacao.Id, Modalidade__c = 'Crédito');
             update new Quote(Id = cotacao.Id, Status = 'Presented');
 
             Database.SaveResult gravou = Database.update(new Quote(Id = cotacao.Id, Status = 'Accepted'), false);
 
-            System.assert(!gravou.isSuccess(), 'Num negocio financiado, aceitar exige a aprovacao do banco');
+            System.assert(
+                !gravou.isSuccess(),
+                'Num credito, quem paga a Lobauto e o banco: aceitar exige a aprovacao dele'
+            );
             System.assert(
                 gravou.getErrors()[0].getMessage().contains('banco'),
                 'A mensagem tem de falar do banco: ' + gravou.getErrors()
@@ -760,9 +762,9 @@ private with sharing class PercursoComercialB2BTest {
     @IsTest
     static void aceitarComAprovacaoDoBancoAprovaOFinanciamento() {
         System.runAs(comercialB2B()) {
-            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - leasing com banco');
-            update new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Leasing');
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - credito com banco');
             Quote cotacao = novaCotacao(negocioId);
+            update new Quote(Id = cotacao.Id, Modalidade__c = 'Crédito');
             update new Quote(Id = cotacao.Id, Status = 'Presented');
 
             update new Quote(Id = cotacao.Id, AprovacaoDoBancoRecebida__c = true, Status = 'Accepted');
@@ -800,48 +802,39 @@ private with sharing class PercursoComercialB2BTest {
     }
 
     @IsTest
-    static void naoAceitaSemSaberComoOClientePaga() {
+    static void naoApresentaSemSaberComoOClientePaga() {
         System.runAs(comercialB2B()) {
-            // O negocio ainda nao diz como o cliente paga: pode ser financiado.
-            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - aceite sem modalidade');
+            // A proposta ainda nao diz como o cliente paga: a mensalidade, o banco e o PDF dependem disso.
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - proposta sem modalidade');
             Quote cotacao = novaCotacao(negocioId);
-            update new Quote(Id = cotacao.Id, Status = 'Presented');
+            update new Quote(Id = cotacao.Id, Modalidade__c = null);
 
-            Database.SaveResult gravou = Database.update(new Quote(Id = cotacao.Id, Status = 'Accepted'), false);
+            Database.SaveResult gravou = Database.update(new Quote(Id = cotacao.Id, Status = 'Presented'), false);
 
-            System.assert(!gravou.isSuccess(), 'Sem saber como o cliente paga, aceitar exige a aprovacao do banco');
+            System.assert(!gravou.isSuccess(), 'Sem saber como o cliente paga, a proposta nao se apresenta');
             System.assert(
-                gravou.getErrors()[0].getMessage().contains('Pronto pagamento'),
-                'A mensagem tem de dizer como marcar uma compra a pronto: ' + gravou.getErrors()
+                gravou.getErrors()[0].getMessage().contains('Modalidade'),
+                'A mensagem tem de pedir a modalidade: ' + gravou.getErrors()
             );
         }
     }
 
     @IsTest
-    static void umaFrotaFinanciadaNaoChegaAoCpcvSemFinanciamentoAprovado() {
+    static void aModalidadeDaFrotaVemDaProposta() {
         System.runAs(comercialB2B()) {
-            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - CPCV sem banco');
-            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
-            propostaAceite(negocioId, modelo, 1);
-            update new Opportunity(Id = negocioId, StageName = 'Negociação');
-            escolherViaturas(negocioId, modelo.Product2Id, 1);
-            // O cliente aceitou a pronto pagamento e depois pediu leasing: o banco ainda nao aprovou.
-            update new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Leasing');
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - modalidade da proposta');
+            propostaAceite(negocioId, modeloComStock(catalogoDoNegocio(negocioId)), 1);
 
-            System.assert(
-                [SELECT FaltaParaCPCV__c FROM Opportunity WHERE Id = :negocioId].FaltaParaCPCV__c.contains('banco'),
-                'O campo Falta para o CPCV tem de dizer que falta a aprovacao do banco'
+            // O cliente aceitou a pronto pagamento; mudar para leasing a mao deixava a proposta para tras.
+            Database.SaveResult gravou = Database.update(
+                new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Leasing'),
+                false
             );
 
-            Date dataDoCpcv = Date.today();
-            Opportunity cpcv = prontoParaCpcv(negocioId, dataDoCpcv, dataDoCpcv.addDays(45));
-            cpcv.ModalidadeDeFinanciamento__c = 'Leasing';
-            Database.SaveResult gravou = Database.update(cpcv, false);
-
-            System.assert(!gravou.isSuccess(), 'Um negocio de frota financiado nao chega ao CPCV sem o banco aprovar');
+            System.assert(!gravou.isSuccess(), 'Numa frota a modalidade e a da proposta aceite');
             System.assert(
-                gravou.getErrors()[0].getMessage().contains('financiamento'),
-                'A mensagem tem de falar do financiamento: ' + gravou.getErrors()
+                gravou.getErrors()[0].getMessage().contains('cotação nova'),
+                'A mensagem tem de mandar fazer uma cotacao nova: ' + gravou.getErrors()
             );
         }
     }
@@ -889,7 +882,6 @@ private with sharing class PercursoComercialB2BTest {
             linhaNaCotacao(cotacao.Id, modelo, 3);
             linhaNaCotacao(cotacao.Id, plano, 3);
             update new Quote(Id = cotacao.Id, Status = 'Presented');
-            update new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Pronto pagamento');
 
             update new Quote(Id = cotacao.Id, Status = 'Accepted');
 
@@ -996,8 +988,8 @@ private with sharing class PercursoComercialB2BTest {
     static void umaCotacaoNovaSubstituiAAnterior() {
         System.runAs(comercialB2B()) {
             Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - proposta substituida');
-            update new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Leasing');
             Quote primeira = novaCotacao(negocioId);
+            update new Quote(Id = primeira.Id, Modalidade__c = 'Crédito');
             update new Quote(Id = primeira.Id, Status = 'Presented');
             update new Quote(Id = primeira.Id, AprovacaoDoBancoRecebida__c = true, Status = 'Accepted');
 
@@ -1032,7 +1024,8 @@ private with sharing class PercursoComercialB2BTest {
             Quote nova = new Quote(
                 Name = 'Teste - proposta revista',
                 OpportunityId = negocioId,
-                Pricebook2Id = catalogo
+                Pricebook2Id = catalogo,
+                Modalidade__c = 'Pronto pagamento'
             );
             insert nova;
             linhaNaCotacao(nova.Id, modelo, 2);
@@ -1129,17 +1122,214 @@ private with sharing class PercursoComercialB2BTest {
         }
     }
 
+    @IsTest
+    static void aMensalidadeSegueOExemploDoDesenho() {
+        // O exemplo do desenho: 10 carrinhas a 45 000 EUR, 48 meses, residual 30%, taxa 6%.
+        Quote leasing = propostaEmMemoria('Leasing', 450000, 0, 48, 30, 0);
+        Quote renting = propostaEmMemoria('Renting', 508000, 58000, 48, 30, 0);
+        Quote comEntrada = propostaEmMemoria('Leasing', 450000, 0, 48, 30, 45000);
+
+        Formula.recalculateFormulas(new List<Quote>{ leasing, renting, comEntrada });
+
+        System.assertEquals(8025.00, leasing.Mensalidade__c, 'Depreciacao 6 562,50 mais juros 1 462,50');
+        System.assertEquals(1208.33, renting.MensalidadeManutencao__c, 'No renting a manutencao divide-se pelos meses');
+        System.assertEquals(9233.33, renting.Mensalidade__c, 'O renting soma a manutencao a mensalidade das viaturas');
+        System.assertEquals(6975.00, comEntrada.Mensalidade__c, 'A entrada baixa o valor financiado e a mensalidade');
+    }
+
+    @IsTest
+    static void umaCotacaoNovaGuardaATaxaEmVigor() {
+        Decimal emVigor = CondicoesDeLocacao__mdt.getInstance('Em_Vigor').TaxaAnual__c;
+        System.runAs(comercialB2B()) {
+            Quote cotacao = novaCotacao(converterUmaLead(contaDeEmpresa(), 'Teste - taxa da cotacao'));
+
+            System.assertEquals(
+                emVigor,
+                [SELECT TaxaAnual__c FROM Quote WHERE Id = :cotacao.Id].TaxaAnual__c,
+                'A cotacao guarda a taxa do dia em que foi feita: mudar a taxa depois nao muda a proposta'
+            );
+        }
+    }
+
+    @IsTest
+    static void umLeasingVaiSempreADireccao() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - leasing aprovado pela direccao');
+            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            Quote cotacao = propostaDeLocacao(negocioId, 'Leasing', 48, modelo, 1, null);
+
+            Database.SaveResult apresentar = Database.update(new Quote(Id = cotacao.Id, Status = 'Presented'), false);
+            System.assert(!apresentar.isSuccess(), 'Sem desconto nenhum, um leasing nao se apresenta sem a direccao');
+            System.assert(
+                apresentar.getErrors()[0].getMessage().contains('aprovação'),
+                'A mensagem tem de falar da aprovacao: ' + apresentar.getErrors()
+            );
+
+            // O Mark Status as Complete passa a Em Aprovacao, que so o pedido de aprovacao pode fazer.
+            Database.SaveResult marcar = Database.update(new Quote(Id = cotacao.Id, Status = 'In Review'), false);
+            System.assert(!marcar.isSuccess(), 'Um leasing nao salta a aprovacao');
+            System.assert(
+                marcar.getErrors()[0].getMessage().contains('Submit for Approval'),
+                'A mensagem tem de mandar usar o Submit for Approval: ' + marcar.getErrors()
+            );
+        }
+    }
+
+    @IsTest
+    static void umLeasingSemPrazoNaoSeSubmete() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - leasing sem prazo');
+            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            Quote cotacao = propostaDeLocacao(negocioId, 'Leasing', null, modelo, 1, null);
+
+            String erro = submeterAAprovacao(cotacao.Id);
+
+            System.assertNotEquals(null, erro, 'Um leasing sem prazo nao vai a aprovacao');
+            System.assert(erro.contains('Prazo'), 'A mensagem tem de pedir o prazo: ' + erro);
+        }
+    }
+
+    @IsTest
+    static void umRentingTemDeIncluirAManutencao() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - renting sem manutencao');
+            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            Quote cotacao = propostaDeLocacao(negocioId, 'Renting', 48, modelo, 2, null);
+
+            String erro = submeterAAprovacao(cotacao.Id);
+
+            System.assertNotEquals(null, erro, 'Um renting sem plano de manutencao nao vai a aprovacao');
+            System.assert(erro.contains('manutenção'), 'A mensagem tem de pedir o plano: ' + erro);
+        }
+    }
+
+    @IsTest
+    static void umLeasingAprovadoEAceiteSemOBanco() {
+        Id negocioId;
+        Id cotacaoId;
+        System.runAs(comercialB2B()) {
+            negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - leasing aceite');
+            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            Quote cotacao = propostaDeLocacao(negocioId, 'Leasing', 48, modelo, 2, null);
+            cotacaoId = cotacao.Id;
+            update new Quote(Id = cotacaoId, ValorDeEntrada__c = 10000);
+            System.assertEquals(null, submeterAAprovacao(cotacaoId), 'Um leasing completo vai a aprovacao');
+        }
+        aprovarComoDireccao(cotacaoId);
+
+        System.runAs(comercialB2B()) {
+            // A Lobauto e a dona das viaturas e a direccao ja aprovou o cliente: nao ha banco.
+            update new Quote(Id = cotacaoId, Status = 'Accepted');
+
+            Quote aceite = [SELECT Mensalidade__c FROM Quote WHERE Id = :cotacaoId];
+            Opportunity negocio = [
+                SELECT
+                    ModalidadeDeFinanciamento__c,
+                    PrazoContratoMeses__c,
+                    ValorResidual__c,
+                    ValorDeEntrada__c,
+                    Mensalidade__c,
+                    FinanciamentoAprovado__c
+                FROM Opportunity
+                WHERE Id = :negocioId
+            ];
+            System.assertEquals(
+                'Leasing',
+                negocio.ModalidadeDeFinanciamento__c,
+                'O negocio fica com a modalidade aceite'
+            );
+            System.assertEquals(48, negocio.PrazoContratoMeses__c, 'E com o prazo');
+            System.assertEquals(30, negocio.ValorResidual__c, 'E com o residual');
+            System.assertEquals(10000, negocio.ValorDeEntrada__c, 'E com a entrada');
+            System.assertNotEquals(null, aceite.Mensalidade__c, 'A proposta tem mensalidade');
+            System.assertEquals(aceite.Mensalidade__c, negocio.Mensalidade__c, 'E com a mensalidade aceite');
+            System.assert(negocio.FinanciamentoAprovado__c, 'Aprovado pela direccao, o financiamento esta aprovado');
+        }
+    }
+
     /**
-     * Uma cotacao nova do negocio, no catalogo do negocio. O negocio passa
-     * primeiro a Proposta / Cotacao, a unica etapa (com a Negociacao) em que
-     * se pode criar uma cotacao.
+     * Uma proposta de leasing ou renting em memoria, sem gravar nada. O total e
+     * o total dos planos sao calculados pela plataforma, por isso escrevem-se
+     * por JSON; depois Formula.recalculateFormulas calcula a mensalidade.
+     */
+    private static Quote propostaEmMemoria(
+        String modalidade,
+        Decimal total,
+        Decimal planos,
+        Integer meses,
+        Decimal residual,
+        Decimal entrada
+    ) {
+        Map<String, Object> campos = new Map<String, Object>{
+            'attributes' => new Map<String, Object>{ 'type' => 'Quote' },
+            'TotalPrice' => total,
+            'TotalDosPlanos__c' => planos,
+            'Modalidade__c' => modalidade,
+            'PrazoMeses__c' => meses,
+            'PercentagemResidual__c' => residual,
+            'ValorDeEntrada__c' => entrada,
+            'TaxaAnual__c' => 6
+        };
+        return (Quote) JSON.deserialize(JSON.serialize(campos), Quote.class);
+    }
+
+    /** Uma proposta de leasing ou renting com residual de 30%, viaturas do modelo e, se vier, o plano para cada uma. */
+    private static Quote propostaDeLocacao(
+        Id negocioId,
+        String modalidade,
+        Integer meses,
+        PricebookEntry modelo,
+        Integer viaturas,
+        PricebookEntry plano
+    ) {
+        Quote cotacao = novaCotacao(negocioId);
+        update new Quote(
+            Id = cotacao.Id,
+            Modalidade__c = modalidade,
+            PrazoMeses__c = meses,
+            PercentagemResidual__c = 30
+        );
+        linhaNaCotacao(cotacao.Id, modelo, viaturas);
+        if (plano != null) {
+            linhaNaCotacao(cotacao.Id, plano, viaturas);
+        }
+        return cotacao;
+    }
+
+    /** Envia a cotacao para aprovacao; devolve a mensagem de erro, ou null se foi. */
+    private static String submeterAAprovacao(Id cotacaoId) {
+        Approval.ProcessSubmitRequest pedido = new Approval.ProcessSubmitRequest();
+        pedido.setObjectId(cotacaoId);
+        try {
+            Approval.process(pedido);
+            return null;
+        } catch (Exception erro) {
+            return erro.getMessage();
+        }
+    }
+
+    /** A direccao comercial aprova a cotacao que esta a sua espera. */
+    private static void aprovarComoDireccao(Id cotacaoId) {
+        Approval.ProcessWorkitemRequest decisao = new Approval.ProcessWorkitemRequest();
+        decisao.setWorkitemId(
+            [SELECT Id FROM ProcessInstanceWorkitem WHERE ProcessInstance.TargetObjectId = :cotacaoId LIMIT 1].Id
+        );
+        decisao.setAction('Approve');
+        Approval.process(decisao);
+    }
+
+    /**
+     * Uma cotacao nova do negocio, no catalogo do negocio, a pronto pagamento.
+     * O negocio passa primeiro a Proposta / Cotacao, a unica etapa (com a
+     * Negociacao) em que se pode criar uma cotacao.
      */
     private static Quote novaCotacao(Id negocioId) {
         update new Opportunity(Id = negocioId, StageName = 'Proposta / Cotação');
         Quote cotacao = new Quote(
             Name = 'Teste - cotacao',
             OpportunityId = negocioId,
-            Pricebook2Id = catalogoDoNegocio(negocioId)
+            Pricebook2Id = catalogoDoNegocio(negocioId),
+            Modalidade__c = 'Pronto pagamento'
         );
         insert cotacao;
         return cotacao;
@@ -1159,7 +1349,6 @@ private with sharing class PercursoComercialB2BTest {
 
     /** Uma proposta de N viaturas, a pronto pagamento, apresentada e aceite pelo cliente. */
     private static Quote propostaAceite(Id negocioId, PricebookEntry modelo, Integer viaturas) {
-        update new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Pronto pagamento');
         Quote cotacao = novaCotacao(negocioId);
         linhaNaCotacao(cotacao.Id, modelo, viaturas);
         update new Quote(Id = cotacao.Id, Status = 'Presented');
@@ -1174,7 +1363,6 @@ private with sharing class PercursoComercialB2BTest {
         PricebookEntry plano,
         Integer viaturas
     ) {
-        update new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Pronto pagamento');
         Quote cotacao = novaCotacao(negocioId);
         linhaNaCotacao(cotacao.Id, modelo, viaturas);
         linhaNaCotacao(cotacao.Id, plano, viaturas);

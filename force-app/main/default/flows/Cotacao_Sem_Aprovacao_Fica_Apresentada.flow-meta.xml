@@ -5,8 +5,8 @@
     <assignments>
         <name>Apresentar_a_Cotacao</name>
         <label>Apresentar a cotação</label>
-        <locationX>176</locationX>
-        <locationY>287</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>$Record.Status</assignToReference>
             <operator>Assign</operator>
@@ -16,7 +16,7 @@
         </assignmentItems>
     </assignments>
     <description
-    >No percurso da cotação, o Mark Status as Complete passa o Rascunho ao estado seguinte, Em Aprovação. Uma cotação até 5% de desconto e até 1,5 milhões não precisa de aprovação, por isso fica logo Apresentada: o PDF é gerado e o negócio passa a valer a proposta. Acima desses limites a cotação fica como está e a regra Estado só pela aprovação manda usar o Submit for Approval. São os mesmos limites do processo Aprovação da Cotação; o desconto numa fórmula vale em fracção, 5% escreve-se 0.05.</description>
+    >No percurso da cotação, o Mark Status as Complete passa o Rascunho ao estado seguinte, Em Aprovação. Uma cotação até 5% de desconto e até 1,5 milhões não precisa de aprovação, por isso fica logo Apresentada: o PDF é gerado e o negócio passa a valer a proposta. Um leasing ou renting vai sempre à direcção, que aprova o cliente. Acima desses limites, ou num leasing ou renting, a cotação fica como está e a regra Estado só pela aprovação manda usar o Submit for Approval. São os mesmos limites do processo Aprovação da Cotação; o desconto numa fórmula vale em fracção, 5% escreve-se 0.05.</description>
     <environments>Default</environments>
     <interviewLabel>Cotação sem Aprovação fica Apresentada {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Cotação sem Aprovação fica Apresentada</label>
@@ -34,7 +34,7 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
-        <locationX>50</locationX>
+        <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Apresentar_a_Cotacao</targetReference>
@@ -43,7 +43,9 @@
         <filterFormula>AND(
   ISPICKVAL({!$Record.Status}, &quot;In Review&quot;),
   BLANKVALUE({!$Record.Discount}, 0) &lt;= 0.05,
-  BLANKVALUE({!$Record.TotalPrice}, 0) &lt;= 1500000
+  BLANKVALUE({!$Record.TotalPrice}, 0) &lt;= 1500000,
+  NOT(ISPICKVAL({!$Record.Modalidade__c}, &quot;Leasing&quot;)),
+  NOT(ISPICKVAL({!$Record.Modalidade__c}, &quot;Renting&quot;))
 )</filterFormula>
         <object>Quote</object>
         <recordTriggerType>Update</recordTriggerType>
