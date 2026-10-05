@@ -20,9 +20,6 @@
                         <valueListItems>
                             <value>Submit</value>
                         </valueListItems>
-                        <valueListItems>
-                            <value>SyncQuote</value>
-                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>

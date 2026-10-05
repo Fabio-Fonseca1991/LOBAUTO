@@ -199,7 +199,9 @@ The user tried the process on quote 00000013 (Aveiro Express) and found:
   than the deposit is refused up front with a clear message
   (`Quote.Proposta_aceite_cobre_o_sinal`).
 
-Quote 00000013 itself stays as it was: Aceite, and its deal has its five lines.
+Quote 00000013 itself was set to Recusada on 30 September, minutes before
+`Quote.Cotacao_nao_recua` would have refused that; its deal keeps its five
+lines and its accepted value.
 
 ## Vehicles, stock and the contract (2026-10-01)
 
@@ -230,3 +232,21 @@ together:
 Apex called from a flow reads and writes with the running user's field access
 in this org, so these classes read `WITH SYSTEM_MODE` where the salesperson
 cannot see a field (such as the line's plan flag).
+
+## No quote sync, again (2026-10-01)
+
+Sync Quote had come back on the quote page's actions, and two deals were
+synced: Aveiro Express (quote 00000013, since 30 September) and Renovação Frota
+Longo Curso - 4 Actros (quote 00000014, a test that removed two Actros from the
+deal and lowered it from 448,850 EUR to 242,200 EUR). What sync does here:
+
+- it keeps only the deal lines a quote line was copied from; it deletes every
+  other deal line (freeing its reserved vehicle) and adds lines without a
+  vehicle, so syncing an accepted quote undoes the one-line-per-vehicle deal;
+- a deal synced to a presented or refused quote cannot change its lines: the
+  sync copies each new deal line to the quote, `Linha_congelada` refuses it,
+  and so the next acceptance fails (seen in a rolled-back rehearsal on Aveiro).
+
+The user stopped both syncs from the quotes (no line or value changed) and
+`SyncQuote` was removed from `Cotacao_de_Frota`'s actions. The quote layout
+already excludes it, and this is the org's only quote page.
