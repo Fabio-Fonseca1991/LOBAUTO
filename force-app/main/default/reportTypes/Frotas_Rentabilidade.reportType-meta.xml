@@ -4,8 +4,8 @@
     <category>other</category>
     <deployed>true</deployed>
     <description
-    >Economia completa de uma frota: aquisicao, manutencao, leasing, revenda em usado e margem por mes de capital empatado.</description>
-    <label>Frotas e Rentabilidade</label>
+    >Contratos de manutencao de frota: o que a Lobauto cobra pelos planos (total do contrato), o que a manutencao custa nas ordens de trabalho e a margem. A rentabilidade do leasing e do renting esta nos Contratos de Locacao.</description>
+    <label>Frotas e Manutenção</label>
     <sections>
         <columns>
             <checkedByDefault>true</checkedByDefault>
@@ -44,22 +44,7 @@
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>ValorMensalLeasing__c</field>
-            <table>ServiceContract</table>
-        </columns>
-        <columns>
-            <checkedByDefault>true</checkedByDefault>
             <field>MesesDecorridos__c</field>
-            <table>ServiceContract</table>
-        </columns>
-        <columns>
-            <checkedByDefault>true</checkedByDefault>
-            <field>ReceitaLeasingAcumulada__c</field>
-            <table>ServiceContract</table>
-        </columns>
-        <columns>
-            <checkedByDefault>true</checkedByDefault>
-            <field>CustoAquisicaoFrota__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
@@ -69,52 +54,7 @@
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>ResidualEstimadoFrota__c</field>
-            <table>ServiceContract</table>
-        </columns>
-        <columns>
-            <checkedByDefault>true</checkedByDefault>
-            <field>ReceitaRevenda__c</field>
-            <table>ServiceContract</table>
-        </columns>
-        <columns>
-            <checkedByDefault>true</checkedByDefault>
-            <field>DiasMediosRevenda__c</field>
-            <table>ServiceContract</table>
-        </columns>
-        <columns>
-            <checkedByDefault>true</checkedByDefault>
             <field>MargemBruta__c</field>
-            <table>ServiceContract</table>
-        </columns>
-        <columns>
-            <checkedByDefault>true</checkedByDefault>
-            <field>MargemCiclo__c</field>
-            <table>ServiceContract</table>
-        </columns>
-        <columns>
-            <checkedByDefault>true</checkedByDefault>
-            <field>MargemPorMes__c</field>
-            <table>ServiceContract</table>
-        </columns>
-        <columns>
-            <checkedByDefault>true</checkedByDefault>
-            <field>MargemProjectada__c</field>
-            <table>ServiceContract</table>
-        </columns>
-        <columns>
-            <checkedByDefault>true</checkedByDefault>
-            <field>MargemProjectadaPorMes__c</field>
-            <table>ServiceContract</table>
-        </columns>
-        <columns>
-            <checkedByDefault>true</checkedByDefault>
-            <field>ValorEntrada__c</field>
-            <table>ServiceContract</table>
-        </columns>
-        <columns>
-            <checkedByDefault>true</checkedByDefault>
-            <field>ReceitaTotal__c</field>
             <table>ServiceContract</table>
         </columns>
         <columns>
@@ -134,17 +74,7 @@
         </columns>
         <columns>
             <checkedByDefault>true</checkedByDefault>
-            <field>MargemPorViaturaMes__c</field>
-            <table>ServiceContract</table>
-        </columns>
-        <columns>
-            <checkedByDefault>true</checkedByDefault>
-            <field>MargemProjectadaPorViaturaEPorMes__c</field>
-            <table>ServiceContract</table>
-        </columns>
-        <columns>
-            <checkedByDefault>true</checkedByDefault>
-            <field>RetornoSobreCapital__c</field>
+            <field>TotalPrice</field>
             <table>ServiceContract</table>
         </columns>
         <masterLabel>Frotas e Rentabilidade</masterLabel>

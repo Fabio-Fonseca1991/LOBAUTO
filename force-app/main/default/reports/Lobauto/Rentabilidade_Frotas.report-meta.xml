@@ -1,28 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Report xmlns="http://soap.sforce.com/2006/04/metadata">
-    <aggregates>
-        <calculatedFormula
-        >ServiceContract.ReceitaLeasingAcumulada__c:SUM - ServiceContract.CustoTotalDeManutencao__c:SUM</calculatedFormula>
-        <datatype>number</datatype>
-        <developerName>FORMULA1</developerName>
-        <downGroupingContext>ServiceContract$Name</downGroupingContext>
-        <isActive>true</isActive>
-        <isCrossBlock>false</isCrossBlock>
-        <masterLabel>Margem operacional</masterLabel>
-        <scale>2</scale>
-    </aggregates>
     <chart>
         <backgroundColor1>#FFFFFF</backgroundColor1>
         <backgroundColor2>#FFFFFF</backgroundColor2>
         <backgroundFadeDir>Diagonal</backgroundFadeDir>
         <chartSummaries>
+            <aggregate>Sum</aggregate>
             <axisBinding>y</axisBinding>
-            <column>FORMULA1</column>
+            <column>Contract$MargemProjectada__c</column>
         </chartSummaries>
         <chartType>HorizontalBar</chartType>
         <enableHoverLabels>false</enableHoverLabels>
         <expandOthers>true</expandOthers>
-        <groupingColumn>ServiceContract$Name</groupingColumn>
+        <groupingColumn>Contract$Name</groupingColumn>
         <location>CHART_TOP</location>
         <showAxisLabels>true</showAxisLabels>
         <showPercentage>false</showPercentage>
@@ -36,46 +26,44 @@
         <titleSize>18</titleSize>
     </chart>
     <columns>
-        <field>ServiceContract$Term</field>
+        <field>Contract$Modalidade__c</field>
+    </columns>
+    <columns>
+        <field>Contract$ContractTerm</field>
     </columns>
     <columns>
         <aggregateTypes>Sum</aggregateTypes>
-        <field>ServiceContract$CustoAquisicaoFrota__c</field>
+        <field>Contract$NumeroDeViaturas__c</field>
     </columns>
     <columns>
         <aggregateTypes>Sum</aggregateTypes>
-        <field>ServiceContract$CustoTotalDeManutencao__c</field>
-    </columns>
-    <columns>
-        <field>ServiceContract$MargemCiclo__c</field>
-    </columns>
-    <columns>
-        <field>ServiceContract$MargemPorMes__c</field>
-    </columns>
-    <columns>
-        <field>ServiceContract$MargemProjectadaPorMes__c</field>
-    </columns>
-    <columns>
-        <field>ServiceContract$DiasMediosRevenda__c</field>
+        <field>Contract$CustoDeAquisicao__c</field>
     </columns>
     <columns>
         <aggregateTypes>Sum</aggregateTypes>
-        <field>ServiceContract$ValorMensalLeasing__c</field>
+        <field>Contract$Mensalidade__c</field>
     </columns>
-    <filter>
-        <criteriaItems>
-            <column>ServiceContract$TipoDeFrota__c</column>
-            <columnToColumn>false</columnToColumn>
-            <isUnlocked>false</isUnlocked>
-            <operator>equals</operator>
-            <value>Pesados</value>
-        </criteriaItems>
-        <language>en_US</language>
-    </filter>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Contract$ReceitaAcumulada__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Contract$ValorResidual__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Contract$MargemProjectada__c</field>
+    </columns>
+    <columns>
+        <field>Contract$MargemProjectadaPorMes__c</field>
+    </columns>
+    <description
+    >Cada contrato de leasing ou renting pela margem projectada do ciclo: a receita prevista da locação mais o valor residual menos o que a Lobauto pagou pelas viaturas. A margem da manutenção está nos contratos de serviço.</description>
     <format>Summary</format>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
-        <field>ServiceContract$Name</field>
+        <field>Contract$Name</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>Rentabilidade de Frotas</name>
@@ -83,15 +71,15 @@
         <name>co</name>
         <value>1</value>
     </params>
-    <reportType>Frotas_Rentabilidade__c</reportType>
+    <reportType>Contratos_de_Locacao__c</reportType>
     <scope>organization</scope>
     <showDetails>true</showDetails>
     <showGrandTotal>true</showGrandTotal>
     <showSubTotals>true</showSubTotals>
-    <sortColumn>ServiceContract$CustoTotalDeManutencao__c</sortColumn>
+    <sortColumn>Contract$MargemProjectada__c</sortColumn>
     <sortOrder>Desc</sortOrder>
     <timeFrameFilter>
-        <dateColumn>ServiceContract$StartDate</dateColumn>
+        <dateColumn>Contract$StartDate</dateColumn>
         <interval>INTERVAL_CUSTOM</interval>
     </timeFrameFilter>
 </Report>

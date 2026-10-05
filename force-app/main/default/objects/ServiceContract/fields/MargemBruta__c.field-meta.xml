@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>MargemBruta__c</fullName>
-    <formula>ReceitaLeasingAcumulada__c - CustoTotalDeManutencao__c</formula>
+    <description
+    >Margem da manutencao: o que o cliente paga pelos planos (o total das linhas do contrato) menos o que a manutencao custou nas ordens de trabalho. A margem do leasing ou renting esta no contrato de locacao.</description>
+    <formula>TotalPrice - CustoTotalDeManutencao__c</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Margem Bruta</label>
     <precision>18</precision>

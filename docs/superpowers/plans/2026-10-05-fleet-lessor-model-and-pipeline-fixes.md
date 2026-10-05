@@ -29,7 +29,7 @@ in App Builder (flexipages, layouts, paths) before deploying it, as its own step
       on purchases; `Lobauto_Contrato_Locacao` generated at the CPCV stage.
 - [x] T8 Ganho by modality: `Em Contrato`, `Asset.ContratoDeLocacao__c`, Contract
       created and activated (`ContratoDeLocacao`).
-- [ ] T9 Lessor money moved from ServiceContract to Contract; reports, report type
+- [x] T9 Lessor money moved from ServiceContract to Contract; reports, report type
       and Asset formulas follow; access; paths.
 
 ## Phase 3 — data
@@ -80,3 +80,17 @@ in App Builder (flexipages, layouts, paths) before deploying it, as its own step
   the customer the salesperson may not edit it; the flows' order is not
   guaranteed, so the classes must not depend on it.
   Ruling: Em Contrato had to be added to the three Asset record types too.
+- 2026-10-05 T9 done: the lessor money lives on the Contract. Report type
+  Contratos de Locação; Rentabilidade_Frotas (margem projectada por contrato) and
+  Ranking_Frotas_Retorno (leasing vs renting) rebuilt on it with the same names;
+  the dashboard tile retitled. Frotas_Rentabilidade now covers maintenance only;
+  Margem Bruta and Manutenção sobre Receita compare the plans sold (TotalPrice)
+  with the maintenance cost. 15 lessor fields deleted from ServiceContract.
+  Ruling: the four per-vehicle profitability formulas on Asset (Receita
+  Imputada, Margem Operacional, Margem do Ciclo, Retorno sobre o Capital) now
+  read the vehicle's Contrato de Locação; only leased and rented vehicles are
+  Lobauto's capital. Ranking_Viaturas_Retorno filters on that contract.
+  Ruling: the org's Visao_Geral dashboard had a tile the repo did not (the user
+  added Ranking de Viaturas por Retorno); the org version was taken as the base.
+  Note: my first scan missed the Asset formulas (wrapped `<formula` tags and
+  `ContratoFrota__r.` references); the platform refused the deletion atomically.

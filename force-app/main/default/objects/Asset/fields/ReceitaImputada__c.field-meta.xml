@@ -2,9 +2,9 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>ReceitaImputada__c</fullName>
     <description
-    >Parte da receita da frota que cabe a esta viatura. A receita e contratada ao nivel da frota, por isso reparte-se por igual; e a despesa que se imputa individualmente.</description>
+    >Parte do que o cliente ja pagou pelo contrato de locacao que cabe a esta viatura. A receita e contratada ao nivel da frota, por isso reparte-se por igual; e a despesa que se imputa individualmente.</description>
     <formula
-    >IF(OR(ISBLANK(ContratoFrota__c), ContratoFrota__r.NumeroDeViaturas__c = 0), 0, ContratoFrota__r.ReceitaTotal__c / ContratoFrota__r.NumeroDeViaturas__c)</formula>
+    >IF(OR(ISBLANK(ContratoDeLocacao__c), ContratoDeLocacao__r.NumeroDeViaturas__c = 0), 0, ContratoDeLocacao__r.ReceitaAcumulada__c / ContratoDeLocacao__r.NumeroDeViaturas__c)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Receita Imputada da Frota</label>
     <precision>18</precision>

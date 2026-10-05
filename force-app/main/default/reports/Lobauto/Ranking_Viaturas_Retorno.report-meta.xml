@@ -54,10 +54,10 @@
         <field>Asset.RetornoSobreCapital__c</field>
     </columns>
     <description
-    >Ranking das viaturas de frota pelo que cada euro investido nelas devolve, ja descontada a manutencao de cada uma. Complementa o Intervencoes vs Custo por Viatura, que mostra a despesa; este mostra a despesa e o retorno na mesma conta.</description>
+    >Ranking das viaturas em leasing ou renting pelo que cada euro investido nelas devolve, ja descontada a manutencao de cada uma. Complementa o Intervencoes vs Custo por Viatura, que mostra a despesa; este mostra a despesa e o retorno na mesma conta.</description>
     <filter>
         <criteriaItems>
-            <column>Asset.ContratoFrota__c</column>
+            <column>Asset.ContratoDeLocacao__c</column>
             <columnToColumn>false</columnToColumn>
             <isUnlocked>false</isUnlocked>
             <operator>notEqual</operator>

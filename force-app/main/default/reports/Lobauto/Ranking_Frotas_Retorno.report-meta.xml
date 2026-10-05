@@ -7,12 +7,12 @@
         <chartSummaries>
             <aggregate>Average</aggregate>
             <axisBinding>y</axisBinding>
-            <column>ServiceContract$RetornoSobreCapital__c</column>
+            <column>Contract$RetornoSobreCapital__c</column>
         </chartSummaries>
         <chartType>HorizontalBar</chartType>
         <enableHoverLabels>true</enableHoverLabels>
         <expandOthers>true</expandOthers>
-        <groupingColumn>ServiceContract$TipoDeFrota__c</groupingColumn>
+        <groupingColumn>Contract$Modalidade__c</groupingColumn>
         <location>CHART_TOP</location>
         <showAxisLabels>true</showAxisLabels>
         <showPercentage>false</showPercentage>
@@ -22,59 +22,47 @@
         <summaryAxisRange>Auto</summaryAxisRange>
         <textColor>#000000</textColor>
         <textSize>12</textSize>
-        <title>Retorno sobre o capital da frota</title>
+        <title>Retorno: leasing e renting</title>
         <titleColor>#000000</titleColor>
         <titleSize>18</titleSize>
     </chart>
     <columns>
         <aggregateTypes>Sum</aggregateTypes>
-        <field>ServiceContract$NumeroDeViaturas__c</field>
+        <field>Contract$NumeroDeViaturas__c</field>
     </columns>
     <columns>
-        <field>ServiceContract$Term</field>
+        <field>Contract$ContractTerm</field>
     </columns>
     <columns>
-        <field>ServiceContract$MesesDecorridos__c</field>
-    </columns>
-    <columns>
-        <aggregateTypes>Sum</aggregateTypes>
-        <field>ServiceContract$CustoAquisicaoFrota__c</field>
+        <field>Contract$MesesDecorridos__c</field>
     </columns>
     <columns>
         <aggregateTypes>Sum</aggregateTypes>
-        <field>ServiceContract$ReceitaLeasingAcumulada__c</field>
+        <field>Contract$CustoDeAquisicao__c</field>
     </columns>
     <columns>
         <aggregateTypes>Sum</aggregateTypes>
-        <field>ServiceContract$CustoTotalDeManutencao__c</field>
+        <field>Contract$ReceitaAcumulada__c</field>
     </columns>
     <columns>
         <aggregateTypes>Average</aggregateTypes>
-        <field>ServiceContract$CustoManutencaoPorViatura__c</field>
+        <field>Contract$MargemProjectadaPorViaturaEPorMes__c</field>
     </columns>
     <columns>
         <aggregateTypes>Average</aggregateTypes>
-        <field>ServiceContract$MargemPorViaturaMes__c</field>
-    </columns>
-    <columns>
-        <aggregateTypes>Average</aggregateTypes>
-        <field>ServiceContract$MargemProjectadaPorViaturaEPorMes__c</field>
-    </columns>
-    <columns>
-        <aggregateTypes>Average</aggregateTypes>
-        <field>ServiceContract$RetornoSobreCapital__c</field>
+        <field>Contract$RetornoSobreCapital__c</field>
     </columns>
     <description
-    >Compara os dois tipos de frota pelo retorno sobre o capital investido, sem filtro de tipo e normalizado por viatura. Complementa a Rentabilidade de Frotas, que compara contratos individuais de pesados em euros absolutos.</description>
+    >Compara o leasing e o renting pelo retorno sobre o capital que a Lobauto empata nas viaturas, normalizado por viatura e por mês. Complementa a Rentabilidade de Frotas, que compara os contratos em euros.</description>
     <format>Summary</format>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
-        <field>ServiceContract$TipoDeFrota__c</field>
+        <field>Contract$Modalidade__c</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
-        <field>ServiceContract$Name</field>
+        <field>Contract$Name</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>Ranking de Frotas por Retorno</name>
@@ -82,13 +70,13 @@
         <name>co</name>
         <value>1</value>
     </params>
-    <reportType>Frotas_Rentabilidade__c</reportType>
+    <reportType>Contratos_de_Locacao__c</reportType>
     <scope>organization</scope>
     <showDetails>false</showDetails>
     <showGrandTotal>true</showGrandTotal>
     <showSubTotals>true</showSubTotals>
     <timeFrameFilter>
-        <dateColumn>ServiceContract$StartDate</dateColumn>
+        <dateColumn>Contract$StartDate</dateColumn>
         <interval>INTERVAL_CUSTOM</interval>
     </timeFrameFilter>
 </Report>

@@ -2,9 +2,9 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>RetornoSobreCapital__c</fullName>
     <description
-    >Margem do ciclo da viatura a dividir pelo capital que ela imobiliza. Neutraliza a diferenca de preco entre um pesado e um comercial ligeiro e responde a pergunta que a empresa faz de facto: onde e que cada euro investido rende mais.</description>
+    >Margem do ciclo da viatura a dividir pelo capital que ela imobiliza na Lobauto. Neutraliza a diferenca de preco entre um pesado e um comercial ligeiro e responde a pergunta que a empresa faz de facto: onde e que cada euro investido rende mais.</description>
     <formula
-    >IF(OR(ISBLANK(ContratoFrota__c), ContratoFrota__r.CustoAquisicaoFrota__c = 0, ContratoFrota__r.NumeroDeViaturas__c = 0), 0, MargemCicloPorViatura__c / (ContratoFrota__r.CustoAquisicaoFrota__c / ContratoFrota__r.NumeroDeViaturas__c))</formula>
+    >IF(OR(ISBLANK(ContratoDeLocacao__c), ContratoDeLocacao__r.CustoDeAquisicao__c = 0, ContratoDeLocacao__r.NumeroDeViaturas__c = 0), 0, MargemCicloPorViatura__c / (ContratoDeLocacao__r.CustoDeAquisicao__c / ContratoDeLocacao__r.NumeroDeViaturas__c))</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Retorno sobre o Capital (%)</label>
     <precision>18</precision>
