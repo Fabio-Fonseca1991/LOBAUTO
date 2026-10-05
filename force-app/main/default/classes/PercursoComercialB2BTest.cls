@@ -1412,6 +1412,123 @@ private with sharing class PercursoComercialB2BTest {
         }
     }
 
+    @IsTest
+    static void umPlanoDeManutencaoTemDeTerDuracao() {
+        // Sem a duracao, ao ganhar nao se sabe quanto tempo fica cada viatura coberta.
+        Database.SaveResult gravou = Database.insert(
+            new Product2(Name = 'Teste - plano sem duracao', Family = 'Planos de Manutenção', IsActive = true),
+            false
+        );
+
+        System.assert(!gravou.isSuccess(), 'Um plano de manutencao sem duracao nao se grava');
+        System.assert(
+            gravou.getErrors()[0].getMessage().contains('meses'),
+            'A mensagem tem de pedir a duracao em meses: ' + gravou.getErrors()
+        );
+    }
+
+    @IsTest
+    static void cadaViaturaFicaCobertaOTempoDoSeuPlano() {
+        Id contratoId;
+        Date entrega = Date.today().addDays(45);
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - planos de duracoes diferentes');
+            Id catalogo = catalogoDoNegocio(negocioId);
+            PricebookEntry modelo = modeloComStock(catalogo);
+            // Duas viaturas: uma com o plano de 36 meses, a outra com o de 60.
+            Quote cotacao = novaCotacao(negocioId);
+            linhaNaCotacao(cotacao.Id, modelo, 2);
+            linhaNaCotacao(cotacao.Id, planoDeMeses(catalogo, 36), 1);
+            linhaNaCotacao(cotacao.Id, planoDeMeses(catalogo, 60), 1);
+            update new Quote(Id = cotacao.Id, Status = 'Presented');
+            update new Quote(Id = cotacao.Id, Status = 'Accepted');
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            escolherViaturas(negocioId, modelo.Product2Id, 2);
+            update prontoParaCpcv(negocioId, Date.today(), entrega);
+
+            update new Opportunity(Id = negocioId, StageName = 'Ganho');
+
+            contratoId = [SELECT ContratoDeServico__c FROM Opportunity WHERE Id = :negocioId].ContratoDeServico__c;
+        }
+
+        // Conferido como administrador: lidas como o comercial, a partilha do contrato trava os entitlements.
+        ServiceContract contrato = [SELECT Term, EndDate FROM ServiceContract WHERE Id = :contratoId];
+        System.assertEquals(60, contrato.Term, 'O contrato dura o plano mais longo');
+        System.assertEquals(entrega.addMonths(60).addDays(-1), contrato.EndDate, 'E acaba com ele');
+        Set<Date> fins = new Set<Date>();
+        for (Entitlement cobertura : [
+            SELECT StartDate, EndDate
+            FROM Entitlement
+            WHERE ServiceContractId = :contratoId
+        ]) {
+            System.assertEquals(entrega, cobertura.StartDate, 'A cobertura comeca na entrega');
+            fins.add(cobertura.EndDate);
+        }
+        System.assertEquals(
+            new Set<Date>{ entrega.addMonths(36).addDays(-1), entrega.addMonths(60).addDays(-1) },
+            fins,
+            'Cada viatura fica coberta o tempo do seu plano'
+        );
+    }
+
+    @IsTest
+    static void ganharOutraVezNaoCriaOutroContratoDeLocacao() {
+        Id negocioId = frotaAlugadaGanha('Leasing', 48, false, 1);
+
+        // So um administrador reabre um negocio ganho; ganha-lo de novo nao faz outro contrato.
+        update new Opportunity(Id = negocioId, StageName = 'CPCV');
+        update new Opportunity(Id = negocioId, StageName = 'Ganho');
+
+        System.assertEquals(
+            1,
+            [SELECT COUNT() FROM Contract WHERE Negocio__c = :negocioId],
+            'O negocio continua com um so contrato de locacao'
+        );
+    }
+
+    @IsTest
+    static void umaCompraAceiteNaoFicaComCondicoesDeLocacao() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - compra com prazo esquecido');
+            Quote cotacao = novaCotacao(negocioId);
+            linhaNaCotacao(cotacao.Id, modeloComStock(catalogoDoNegocio(negocioId)), 1);
+            // A proposta comecou como leasing e passou a pronto pagamento: o prazo e o residual ficaram la.
+            update new Quote(Id = cotacao.Id, PrazoMeses__c = 48, PercentagemResidual__c = 30);
+            update new Quote(Id = cotacao.Id, Status = 'Presented');
+
+            update new Quote(Id = cotacao.Id, Status = 'Accepted');
+
+            Opportunity negocio = [
+                SELECT PrazoContratoMeses__c, ValorResidual__c, Mensalidade__c
+                FROM Opportunity
+                WHERE Id = :negocioId
+            ];
+            System.assertEquals(null, negocio.PrazoContratoMeses__c, 'Uma compra a pronto nao tem prazo');
+            System.assertEquals(null, negocio.ValorResidual__c, 'Nem residual');
+            System.assertEquals(null, negocio.Mensalidade__c, 'Nem mensalidade');
+        }
+    }
+
+    @IsTest
+    static void aceitarUmCreditoNaoMudaOPrazoDoBanco() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - credito com prazo na proposta');
+            // O prazo de um credito e o que o banco aprova, e o comercial guarda-o no negocio.
+            update new Opportunity(Id = negocioId, PrazoContratoMeses__c = 60);
+            Quote cotacao = novaCotacao(negocioId);
+            update new Quote(Id = cotacao.Id, Modalidade__c = 'Crédito', PrazoMeses__c = 84);
+            update new Quote(Id = cotacao.Id, Status = 'Presented');
+
+            update new Quote(Id = cotacao.Id, AprovacaoDoBancoRecebida__c = true, Status = 'Accepted');
+
+            System.assertEquals(
+                60,
+                [SELECT PrazoContratoMeses__c FROM Opportunity WHERE Id = :negocioId].PrazoContratoMeses__c,
+                'Aceitar um credito nao muda o prazo do banco'
+            );
+        }
+    }
+
     /**
      * Uma frota em leasing ou renting levada ate Ganho pelo comercial: proposta,
      * aprovacao da direccao, aceitacao sem banco, viaturas escolhidas, contrato

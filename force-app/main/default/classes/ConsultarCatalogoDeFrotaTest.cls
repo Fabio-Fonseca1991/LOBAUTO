@@ -40,7 +40,8 @@ private class ConsultarCatalogoDeFrotaTest {
         Product2 plano = new Product2(
             Name = 'Teste Manutencao 48 meses',
             Family = 'Planos de Manutenção',
-            IsActive = true
+            IsActive = true,
+            DuracaoDoPlanoMeses__c = 48
         );
         Product2 foraDoCatalogo = new Product2(
             Name = 'Teste Fora do Catalogo',

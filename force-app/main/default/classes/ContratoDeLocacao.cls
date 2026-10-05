@@ -28,6 +28,19 @@ public without sharing class ContratoDeLocacao {
         description='Ao ganhar uma frota em leasing ou renting, cria e activa o contrato de locacao e liga-lhe as viaturas.'
     )
     public static void criarAoGanhar(List<Id> negocioIds) {
+        // Um negocio reaberto por um administrador e ganho outra vez ja tem o seu
+        // contrato: nao se cria outro, que duplicava a receita nos relatorios.
+        Set<Id> jaTemContrato = new Set<Id>();
+        for (Contract existente : [SELECT Negocio__c FROM Contract WHERE Negocio__c IN :negocioIds WITH SYSTEM_MODE]) {
+            jaTemContrato.add(existente.Negocio__c);
+        }
+        List<Id> semContrato = new List<Id>();
+        for (Id negocioId : negocioIds) {
+            if (!jaTemContrato.contains(negocioId)) {
+                semContrato.add(negocioId);
+            }
+        }
+
         List<Opportunity> negocios = [
             SELECT
                 Id,
@@ -49,7 +62,7 @@ public without sharing class ContratoDeLocacao {
                     WHERE Viatura__c != NULL
                 )
             FROM Opportunity
-            WHERE Id IN :negocioIds
+            WHERE Id IN :semContrato
             WITH SYSTEM_MODE
         ];
 
@@ -58,7 +71,7 @@ public without sharing class ContratoDeLocacao {
         for (Quote proposta : [
             SELECT OpportunityId, MensalidadeViaturas__c, TaxaAnual__c
             FROM Quote
-            WHERE OpportunityId IN :negocioIds AND Status = 'Accepted'
+            WHERE OpportunityId IN :semContrato AND Status = 'Accepted'
             WITH SYSTEM_MODE
         ]) {
             propostaAceite.put(proposta.OpportunityId, proposta);

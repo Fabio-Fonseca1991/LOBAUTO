@@ -8,7 +8,12 @@ private class CotacaoAceiteTest {
     @TestSetup
     static void criarProposta() {
         Product2 carrinha = new Product2(Name = 'Teste Sprinter', Family = 'Mercedes-Benz Vans', IsActive = true);
-        Product2 plano = new Product2(Name = 'Teste Plano', Family = 'Planos de Manutenção', IsActive = true);
+        Product2 plano = new Product2(
+            Name = 'Teste Plano',
+            Family = 'Planos de Manutenção',
+            IsActive = true,
+            DuracaoDoPlanoMeses__c = 36
+        );
         insert new List<Product2>{ carrinha, plano };
 
         Id catalogo = Test.getStandardPricebookId();

@@ -123,3 +123,36 @@ in App Builder (flexipages, layouts, paths) before deploying it, as its own step
   FLS (minimal package), Gestao_de_Frotas_B2B read access to the Contract's
   name, dates, term and description, and the Name at the top of the layout.
   Proposal label now "Manutenção incluída (por mês)".
+- 2026-10-06 Final review of the 8 lessor-model commits (code-review skill, high),
+  10 findings verified against the code and the org, one fix pass:
+  Final: fixed a plan product without a duration made Ganho crash — Product2
+  rule Plano_tem_duracao; umPlanoDeManutencaoTemDeTerDuracao RED->GREEN.
+  Final: fixed mixed plan durations ended every vehicle's coverage with the
+  first plan — each entitlement runs its own plan from delivery, a new
+  contract lasts the longest plan; cadaViaturaFicaCobertaOTempoDoSeuPlano
+  RED->GREEN.
+  Final: fixed winning a deal twice (admin reopen) made a second lease
+  Contract — ContratoDeLocacao skips deals that have one;
+  ganharOutraVezNaoCriaOutroContratoDeLocacao RED->GREEN.
+  Final: fixed acceptance copied lessor terms whatever the modality (a Credito
+  quote at 84 months could not be accepted; a cash deal kept a term and
+  residual) — only leasing/renting copy them, a credit keeps the bank's term,
+  cash clears them; umaCompraAceiteNaoFicaComCondicoesDeLocacao and
+  aceitarUmCreditoNaoMudaOPrazoDoBanco RED->GREEN. Suite 155/155, quick deploy.
+  Final: Ruling: modality change at the same total (finding 1) — not a defect:
+  a new quote clears the accepted value, so acceptance always changes it.
+  Final: Ruling: same model at different prices merged (finding 3) — not a
+  defect: Preco_de_catalogo forces the catalogue price on every quote line.
+  Final: Ruling: contract chosen after Ganho covers nothing (finding 4) — by the
+  user's decision, coverage comes from a plan sold; a deal with a plan already
+  has its contract at Ganho.
+  Final: Ruling: blank proposal state on old deals (finding 9) — none exist
+  after the clean-up; every fleet deal with a quote has it.
+  Final: minor (deferred): a model without a cost price would count as 0 in the
+  Contract's acquisition cost and inflate its margin; every active vehicle
+  model has one today.
+  Final: minor (deferred): the Contrato de Leasing/Renting page recalculates
+  start date, vehicle value and residual on its own; the CPCV gate gives it the
+  same inputs as ContratoDeLocacao, but one shared helper would be tidier.
+  Also: the repo's lead routing rule still named Marta Costa, who does not
+  exist; synced from the org (B2C leads go to Flavia Barros).

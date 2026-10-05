@@ -90,24 +90,34 @@ public with sharing class CotacaoAceite {
         // 3. As viaturas ja escolhidas voltam a entrar, nas linhas novas do mesmo modelo.
         update as system viaturasNasLinhasNovas(linhasAntigas, linhasNovas);
 
-        // 4. O negocio guarda o valor que o cliente aceitou, o desconto e as condicoes de pagamento.
+        // 4. O negocio guarda o valor que o cliente aceitou, o desconto e a modalidade.
+        //    As condicoes da proposta (prazo, residual, entrada, mensalidade) so contam
+        //    num leasing ou renting, os unicos em que a proposta as calcula. Num credito
+        //    quem as decide e o banco: o prazo e o residual ficam os que o comercial tem
+        //    no negocio. Numa compra a pronto nao ha condicoes nenhumas.
         Map<Id, Opportunity> negocios = new Map<Id, Opportunity>(
             [SELECT Id, Amount FROM Opportunity WHERE Id IN :negocioIds WITH SYSTEM_MODE]
         );
         List<Opportunity> aceites = new List<Opportunity>();
         for (Quote cotacao : cotacoes) {
-            aceites.add(
-                new Opportunity(
-                    Id = cotacao.OpportunityId,
-                    ValorAceite__c = negocios.get(cotacao.OpportunityId).Amount,
-                    DescontoDeVolume__c = cotacao.Discount,
-                    ModalidadeDeFinanciamento__c = cotacao.Modalidade__c,
-                    PrazoContratoMeses__c = cotacao.PrazoMeses__c,
-                    ValorResidual__c = cotacao.PercentagemResidual__c,
-                    ValorDeEntrada__c = cotacao.ValorDeEntrada__c,
-                    Mensalidade__c = cotacao.Mensalidade__c
-                )
+            Opportunity aceite = new Opportunity(
+                Id = cotacao.OpportunityId,
+                ValorAceite__c = negocios.get(cotacao.OpportunityId).Amount,
+                DescontoDeVolume__c = cotacao.Discount,
+                ModalidadeDeFinanciamento__c = cotacao.Modalidade__c,
+                ValorDeEntrada__c = null,
+                Mensalidade__c = null
             );
+            if (cotacao.Modalidade__c == 'Leasing' || cotacao.Modalidade__c == 'Renting') {
+                aceite.PrazoContratoMeses__c = cotacao.PrazoMeses__c;
+                aceite.ValorResidual__c = cotacao.PercentagemResidual__c;
+                aceite.ValorDeEntrada__c = cotacao.ValorDeEntrada__c;
+                aceite.Mensalidade__c = cotacao.Mensalidade__c;
+            } else if (cotacao.Modalidade__c == 'Pronto pagamento') {
+                aceite.PrazoContratoMeses__c = null;
+                aceite.ValorResidual__c = null;
+            }
+            aceites.add(aceite);
         }
         update as system aceites;
     }

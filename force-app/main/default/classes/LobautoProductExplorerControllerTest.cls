@@ -44,7 +44,8 @@ private class LobautoProductExplorerControllerTest {
             ProductCode = 'PLN-TST',
             Family = 'Planos de Manutenção',
             RecordTypeId = tipoDeRegisto('Ligeiro'),
-            IsActive = true
+            IsActive = true,
+            DuracaoDoPlanoMeses__c = 36
         );
         Product2 inactivo = new Product2(
             Name = 'Teste Carrinha Inactiva',

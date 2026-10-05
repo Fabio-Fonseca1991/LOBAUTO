@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Plano_tem_duracao</fullName>
+    <active>true</active>
+    <description
+    >Um plano de manutencao diz quantos meses dura. Ao ganhar uma frota e isso que define quanto tempo cada viatura fica coberta e quanto dura o contrato de servico.</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(Family, &quot;Planos de Manutenção&quot;),
+  OR(
+    ISBLANK(DuracaoDoPlanoMeses__c),
+    DuracaoDoPlanoMeses__c &lt;= 0
+  )
+)</errorConditionFormula>
+    <errorDisplayField>DuracaoDoPlanoMeses__c</errorDisplayField>
+    <errorMessage>Um plano de manutenção tem de dizer quantos meses dura (Duração do Plano).</errorMessage>
+</ValidationRule>

@@ -9,12 +9,14 @@
  * - cada viatura coberta e uma linha do contrato com o produto do plano, ao
  *   preco e ao desconto da linha do plano no negocio (nunca ao preco da
  *   viatura), e tem o seu entitlement, como nas vendas a particulares;
- * - o plano cobre tantas viaturas quantas a quantidade da sua linha.
+ * - o plano cobre tantas viaturas quantas a quantidade da sua linha;
+ * - cada viatura fica coberta o tempo do seu plano, a contar da entrega (sem
+ *   data de entrega, da data do CPCV).
  *
  * Se o comercial escolheu um contrato que o cliente ja tem, as viaturas entram
  * nesse (saltando as que ja la estao). Senao cria-se um contrato novo:
  * - comeca na entrega das viaturas; sem data de entrega, na data do CPCV;
- * - dura o plano vendido;
+ * - dura o plano mais longo vendido;
  * - tem o tipo de frota das viaturas, ou Mista quando sao de varios tipos.
  *
  * O contrato novo so fica ligado ao negocio no fim, depois de ter as linhas.
@@ -89,7 +91,7 @@ public without sharing class ContratoDeFrota {
         List<Id> contratoIds = contratoDoNegocio.values();
         Map<Id, ServiceContract> contratos = new Map<Id, ServiceContract>(
             [
-                SELECT Id, StartDate, EndDate, (SELECT AssetId FROM ContractLineItems)
+                SELECT Id, (SELECT AssetId FROM ContractLineItems)
                 FROM ServiceContract
                 WHERE Id IN :contratoIds
                 WITH SYSTEM_MODE
@@ -105,6 +107,7 @@ public without sharing class ContratoDeFrota {
                 continue;
             }
             ServiceContract contrato = contratos.get(contratoDoNegocio.get(negocio.Id));
+            Date inicio = inicioDaCobertura(negocio);
             Set<Id> jaCobertas = new Set<Id>();
             for (ContractLineItem existente : contrato.ContractLineItems) {
                 jaCobertas.add(existente.AssetId);
@@ -116,6 +119,8 @@ public without sharing class ContratoDeFrota {
                 }
             }
             for (OpportunityLineItem plano : linhasDePlano(negocio)) {
+                // Um contrato de 36 meses acaba na vespera do aniversario.
+                Date fim = inicio.addMonths(mesesDoPlano(plano)).addDays(-1);
                 for (Integer i = 0; i < plano.Quantity && !porCobrir.isEmpty(); i++) {
                     OpportunityLineItem viatura = porCobrir.remove(0);
                     ContractLineItem linhaDoContrato = new ContractLineItem(
@@ -134,8 +139,8 @@ public without sharing class ContratoDeFrota {
                             AccountId = negocio.AccountId,
                             AssetId = viatura.Viatura__c,
                             ServiceContractId = contrato.Id,
-                            StartDate = contrato.StartDate,
-                            EndDate = contrato.EndDate
+                            StartDate = inicio,
+                            EndDate = fim
                         )
                     );
                     viaturasCobertas.add(new Asset(Id = viatura.Viatura__c, ContratoFrota__c = contrato.Id));
@@ -170,11 +175,12 @@ public without sharing class ContratoDeFrota {
     }
 
     private static ServiceContract novoContrato(Opportunity negocio) {
-        Date inicio = negocio.DataPrevistaDeEntrega__c;
-        if (inicio == null) {
-            inicio = dataDaCompra(negocio);
+        Date inicio = inicioDaCobertura(negocio);
+        // O contrato dura o plano mais longo: e o tempo da viatura coberta mais tempo.
+        Integer meses = 0;
+        for (OpportunityLineItem plano : linhasDePlano(negocio)) {
+            meses = Math.max(meses, mesesDoPlano(plano));
         }
-        Integer meses = linhasDePlano(negocio)[0].Product2.DuracaoDoPlanoMeses__c.intValue();
         return new ServiceContract(
             Name = ('Frota — ' + negocio.Account.Name).left(80),
             AccountId = negocio.AccountId,
@@ -187,6 +193,19 @@ public without sharing class ContratoDeFrota {
             TipoDeFrota__c = tipoDeFrota(negocio),
             Description = 'Manutenção vendida no negócio ' + negocio.Name + '.'
         );
+    }
+
+    /** Quantos meses dura o plano (a regra Plano_tem_duracao garante que o diz). */
+    private static Integer mesesDoPlano(OpportunityLineItem plano) {
+        return plano.Product2.DuracaoDoPlanoMeses__c.intValue();
+    }
+
+    /** A cobertura comeca na entrega das viaturas; sem data de entrega, na data da compra. */
+    private static Date inicioDaCobertura(Opportunity negocio) {
+        if (negocio.DataPrevistaDeEntrega__c != null) {
+            return negocio.DataPrevistaDeEntrega__c;
+        }
+        return dataDaCompra(negocio);
     }
 
     /** A data do CPCV; sem ela, a data de fecho. */
