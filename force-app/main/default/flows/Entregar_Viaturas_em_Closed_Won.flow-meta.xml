@@ -22,24 +22,27 @@
     </assignments>
     <decisions>
         <description
-        >Guarda indispensável: sem viaturas na lista, o filtro Id Em lista deixaria de restringir alguma coisa e o fluxo arriscava-se a entregar viaturas que nada têm a ver com este negócio.</description>
-        <name>Ha_Viaturas</name>
-        <label>Há viaturas para entregar?</label>
-        <locationX>176</locationX>
-        <locationY>647</locationY>
-        <defaultConnectorLabel>Não há</defaultConnectorLabel>
+        >Num leasing ou renting de frota as viaturas não são vendidas: continuam da Lobauto e ficam com o cliente, em contrato. Numa compra são vendidas.</description>
+        <name>E_Locacao_de_Frota</name>
+        <label>É um leasing ou renting de frota?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Entregar_Viaturas</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não, é uma compra</defaultConnectorLabel>
         <rules>
-            <name>Ha</name>
+            <name>E_Locacao</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Ids_das_Viaturas</leftValueReference>
-                <operator>IsNull</operator>
+                <leftValueReference>Locacao_de_Frota</leftValueReference>
+                <operator>EqualTo</operator>
                 <rightValue>
-                    <booleanValue>false</booleanValue>
+                    <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Entregar_Viaturas</targetReference>
+                <targetReference>Entregar_em_Contrato</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
@@ -71,8 +74,32 @@
             <label>Sim</label>
         </rules>
     </decisions>
+    <decisions>
+        <description
+        >Guarda indispensável: sem viaturas na lista, o filtro Id Em lista deixaria de restringir alguma coisa e o fluxo arriscava-se a entregar viaturas que nada têm a ver com este negócio.</description>
+        <name>Ha_Viaturas</name>
+        <label>Há viaturas para entregar?</label>
+        <locationX>176</locationX>
+        <locationY>647</locationY>
+        <defaultConnectorLabel>Não há</defaultConnectorLabel>
+        <rules>
+            <name>Ha</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Ids_das_Viaturas</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>E_Locacao_de_Frota</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
     <description
-    >Ao ganhar o negócio, transfere cada viatura para o cliente, marca-a como Vendido e regista as datas de compra e de entrega. Numa venda a particular liga também a viatura ao contacto do cliente, para a oficina saber a quem telefonar. Todos os valores escritos são iguais para todas as viaturas do negócio, por isso não é preciso ler as viaturas nem percorrê-las: junta-se a lista de Ids e faz-se uma única escrita por condições. Gasta sempre uma leitura e poucas escritas, seja qual for o tamanho da frota.</description>
+    >Ao ganhar o negócio, transfere cada viatura para o cliente, marca-a como Vendido e regista as datas de compra e de entrega. Numa frota em leasing ou renting a viatura não é vendida: fica Em Contrato, só com a data de entrega. Numa venda a particular liga também a viatura ao contacto do cliente, para a oficina saber a quem telefonar. Todos os valores escritos são iguais para todas as viaturas do negócio, por isso não é preciso ler as viaturas nem percorrê-las: junta-se a lista de Ids e faz-se uma única escrita por condições. Gasta sempre uma leitura e poucas escritas, seja qual for o tamanho da frota.</description>
     <environments>Default</environments>
     <formulas>
         <description
@@ -88,6 +115,18 @@
         <dataType>Date</dataType>
         <expression
         >IF(ISBLANK({!$Record.DataPrevistaDeEntrega__c}), {!Data_da_Compra}, {!$Record.DataPrevistaDeEntrega__c})</expression>
+    </formulas>
+    <formulas>
+        <description>Uma frota em leasing ou renting: as viaturas ficam da Lobauto.</description>
+        <name>Locacao_de_Frota</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+  {!$Record.RecordType.DeveloperName} = &quot;Frota_B2B&quot;,
+  OR(
+    ISPICKVAL({!$Record.ModalidadeDeFinanciamento__c}, &quot;Leasing&quot;),
+    ISPICKVAL({!$Record.ModalidadeDeFinanciamento__c}, &quot;Renting&quot;)
+  )
+)</expression>
     </formulas>
     <interviewLabel>Entregar Viaturas em Ganho {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Entregar Viaturas em Ganho</label>
@@ -148,39 +187,6 @@
     </recordLookups>
     <recordUpdates>
         <description
-        >Liga a viatura ao contacto da pessoa que a comprou, para quem abre um caso ou uma ordem de trabalho ter logo a quem telefonar. Só nas vendas a particulares, e só nas viaturas deste cliente.</description>
-        <name>Ligar_Contacto_do_Cliente</name>
-        <label>Ligar as viaturas ao contacto do cliente</label>
-        <locationX>88</locationX>
-        <locationY>971</locationY>
-        <connector>
-            <targetReference>Completar_Data_de_Compra</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>In</operator>
-            <value>
-                <elementReference>Ids_das_Viaturas</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>AccountId</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>$Record.AccountId</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>ContactId</field>
-            <value>
-                <elementReference>$Record.Account.PersonContactId</elementReference>
-            </value>
-        </inputAssignments>
-        <object>Asset</object>
-    </recordUpdates>
-    <recordUpdates>
-        <description
         >A entrega acima nao toca em viaturas ja Vendidas, e bem: nao se reescreve a venda de outro cliente. So que assim uma viatura que ja estava Vendida nunca chegava a receber data de compra. Esta segunda escrita tapa apenas esse buraco: preenche a data em falta, e so quando a viatura ja e deste cliente. Nunca sobrepoe uma data existente nem muda de dono.</description>
         <name>Completar_Data_de_Compra</name>
         <label>Completar a data de compra em falta</label>
@@ -225,7 +231,68 @@
     </recordUpdates>
     <recordUpdates>
         <description
-        >Uma escrita só, para todas as viaturas do negócio. Não se mexe em viaturas já vendidas, para não reescrever a venda de outro cliente.</description>
+        >Num leasing ou renting a viatura vai para o cliente, que a usa, mas continua da Lobauto: fica Em Contrato, com a data de entrega e sem data de compra. O contrato de locação liga-a ao Contract. Não se mexe em viaturas já vendidas ou já em contrato com outro cliente.</description>
+        <name>Entregar_em_Contrato</name>
+        <label>Entregar as viaturas em contrato</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>In</operator>
+            <value>
+                <elementReference>Ids_das_Viaturas</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>EstadoDeStock__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Vendido</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>EstadoDeStock__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Em Contrato</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>EstadoAntesReserva__c</field>
+            <value>
+                <stringValue />
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>EstadoDeStock__c</field>
+            <value>
+                <stringValue>Em Contrato</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>InstallDate</field>
+            <value>
+                <elementReference>Data_de_Entrega</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Registered</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Asset</object>
+    </recordUpdates>
+    <recordUpdates>
+        <description
+        >Uma escrita só, para todas as viaturas do negócio. Não se mexe em viaturas já vendidas ou em contrato, para não reescrever o negócio de outro cliente.</description>
         <name>Entregar_Viaturas</name>
         <label>Entregar as viaturas</label>
         <locationX>176</locationX>
@@ -248,6 +315,13 @@
                 <stringValue>Vendido</stringValue>
             </value>
         </filters>
+        <filters>
+            <field>EstadoDeStock__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Em Contrato</stringValue>
+            </value>
+        </filters>
         <inputAssignments>
             <field>AccountId</field>
             <value>
@@ -261,15 +335,15 @@
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>InstallDate</field>
-            <value>
-                <elementReference>Data_de_Entrega</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
             <field>EstadoDeStock__c</field>
             <value>
                 <stringValue>Vendido</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>InstallDate</field>
+            <value>
+                <elementReference>Data_de_Entrega</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -282,6 +356,39 @@
             <field>Status</field>
             <value>
                 <stringValue>Registered</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Asset</object>
+    </recordUpdates>
+    <recordUpdates>
+        <description
+        >Liga a viatura ao contacto da pessoa que a comprou, para quem abre um caso ou uma ordem de trabalho ter logo a quem telefonar. Só nas vendas a particulares, e só nas viaturas deste cliente.</description>
+        <name>Ligar_Contacto_do_Cliente</name>
+        <label>Ligar as viaturas ao contacto do cliente</label>
+        <locationX>88</locationX>
+        <locationY>971</locationY>
+        <connector>
+            <targetReference>Completar_Data_de_Compra</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>In</operator>
+            <value>
+                <elementReference>Ids_das_Viaturas</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>$Record.Account.PersonContactId</elementReference>
             </value>
         </inputAssignments>
         <object>Asset</object>

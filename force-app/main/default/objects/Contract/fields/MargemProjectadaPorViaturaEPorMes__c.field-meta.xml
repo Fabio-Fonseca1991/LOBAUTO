@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MargemProjectadaPorViaturaEPorMes__c</fullName>
+    <description
+    >Margem projectada do ciclo a dividir pelos meses e pelas viaturas: compara contratos de tamanhos diferentes.</description>
+    <label>Margem Projectada por Viatura e por Mês</label>
+    <formula
+    >IF(AND(ContractTerm &gt; 0, NumeroDeViaturas__c &gt; 0), MargemProjectada__c / (ContractTerm * NumeroDeViaturas__c), 0)</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

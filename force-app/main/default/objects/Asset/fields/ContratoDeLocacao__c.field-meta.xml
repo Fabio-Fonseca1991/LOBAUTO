@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ContratoDeLocacao__c</fullName>
+    <description
+    >O contrato de leasing ou renting em que a viatura esta cedida ao cliente. A viatura continua da Lobauto (estado Em Contrato) enquanto o contrato durar.</description>
+    <inlineHelpText>O leasing ou renting em que a viatura está. Ela continua a ser da Lobauto.</inlineHelpText>
+    <label>Contrato de Locação</label>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>Contract</referenceTo>
+    <relationshipLabel>Viaturas</relationshipLabel>
+    <relationshipName>ViaturasEmContrato</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

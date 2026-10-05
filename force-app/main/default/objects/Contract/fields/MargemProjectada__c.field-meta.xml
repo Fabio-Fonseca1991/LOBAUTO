@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MargemProjectada__c</fullName>
+    <description
+    >Margem da locacao no ciclo completo: a receita prevista mais o valor residual (a opcao de compra do leasing, ou a revenda das viaturas devolvidas no renting) menos o custo de aquisicao. A margem da manutencao fica no contrato de servico.</description>
+    <label>Margem Projectada do Ciclo</label>
+    <formula>ReceitaPrevista__c + BLANKVALUE(ValorResidual__c, 0) - BLANKVALUE(CustoDeAquisicao__c, 0)</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

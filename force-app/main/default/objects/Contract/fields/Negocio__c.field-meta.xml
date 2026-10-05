@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Negocio__c</fullName>
+    <description>O negocio de frota ganho que criou este contrato de leasing ou renting.</description>
+    <label>Negócio</label>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>Opportunity</referenceTo>
+    <relationshipLabel>Contratos de Locação</relationshipLabel>
+    <relationshipName>ContratosDeLocacao</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

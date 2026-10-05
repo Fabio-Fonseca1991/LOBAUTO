@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MesesDecorridos__c</fullName>
+    <description>Meses desde o inicio do contrato, no maximo o prazo.</description>
+    <label>Meses Decorridos</label>
+    <formula>IF(ISBLANK(StartDate), 0, MAX(0, MIN(ContractTerm, FLOOR((TODAY() - StartDate) / 30.44))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

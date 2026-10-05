@@ -1320,6 +1320,143 @@ private with sharing class PercursoComercialB2BTest {
         }
     }
 
+    @IsTest
+    static void ganharUmLeasingDeixaAsViaturasDaLobauto() {
+        Id negocioId = frotaAlugadaGanha('Leasing', 48, false, 2);
+
+        Opportunity negocio = [
+            SELECT AccountId, Mensalidade__c, ValorDeEntrada__c, DataPrevistaDeEntrega__c, DataCPCV__c
+            FROM Opportunity
+            WHERE Id = :negocioId
+        ];
+        Contract contrato = [
+            SELECT
+                Status,
+                AccountId,
+                StartDate,
+                ContractTerm,
+                Modalidade__c,
+                Mensalidade__c,
+                PercentagemResidual__c,
+                ValorResidual__c,
+                NumeroDeViaturas__c,
+                CustoDeAquisicao__c
+            FROM Contract
+            WHERE Negocio__c = :negocioId
+        ];
+        System.assertEquals('Activated', contrato.Status, 'O contrato de leasing fica activo ao ganhar');
+        System.assertEquals(negocio.AccountId, contrato.AccountId, 'E do cliente');
+        System.assertEquals(48, contrato.ContractTerm, 'Dura o prazo aceite');
+        System.assertEquals(negocio.DataPrevistaDeEntrega__c, contrato.StartDate, 'Comeca na entrega');
+        System.assertEquals('Leasing', contrato.Modalidade__c, 'Diz a modalidade');
+        System.assertEquals(negocio.Mensalidade__c, contrato.Mensalidade__c, 'Com a mensalidade aceite');
+        System.assertEquals(30, contrato.PercentagemResidual__c, 'E o residual aceite');
+        System.assert(contrato.ValorResidual__c > 0, 'O residual em euros e o preco da opcao de compra');
+        System.assertEquals(2, contrato.NumeroDeViaturas__c, 'Cobre as duas viaturas');
+        System.assert(contrato.CustoDeAquisicao__c > 0, 'Sabe quanto a Lobauto pagou pelas viaturas');
+
+        Contract doNegocio = contrato;
+        for (Asset viatura : [
+            SELECT EstadoDeStock__c, AccountId, PurchaseDate, ContratoDeLocacao__c, ValorResidualEstimado__c
+            FROM Asset
+            WHERE Id IN (SELECT Viatura__c FROM OpportunityLineItem WHERE OpportunityId = :negocioId)
+        ]) {
+            System.assertEquals('Em Contrato', viatura.EstadoDeStock__c, 'A viatura continua da Lobauto, em contrato');
+            System.assertEquals(negocio.AccountId, viatura.AccountId, 'Fica com o cliente, que a usa');
+            System.assertNotEquals(negocio.DataCPCV__c, viatura.PurchaseDate, 'Nao foi comprada pelo cliente');
+            System.assertEquals(doNegocio.Id, viatura.ContratoDeLocacao__c, 'Aponta para o contrato de leasing');
+            System.assert(viatura.ValorResidualEstimado__c > 0, 'Com o valor que deve ter no fim');
+        }
+    }
+
+    @IsTest
+    static void ganharUmRentingCriaOContratoEAManutencao() {
+        Id negocioId = frotaAlugadaGanha('Renting', 48, true, 1);
+
+        Contract contrato = [SELECT Modalidade__c FROM Contract WHERE Negocio__c = :negocioId];
+        System.assertEquals('Renting', contrato.Modalidade__c, 'O renting tem o seu contrato de locacao');
+        Id manutencao = [SELECT ContratoDeServico__c FROM Opportunity WHERE Id = :negocioId].ContratoDeServico__c;
+        System.assertNotEquals(null, manutencao, 'E o contrato de servico da manutencao incluida');
+        System.assertEquals(
+            1,
+            [SELECT COUNT() FROM Asset WHERE ContratoFrota__c = :manutencao AND ContratoDeLocacao__c = :contrato.Id],
+            'A mesma viatura esta nos dois contratos: o da locacao e o da manutencao'
+        );
+    }
+
+    @IsTest
+    static void umaViaturaEmContratoNaoEntraNoutroNegocio() {
+        Id catalogo = [SELECT Id FROM Pricebook2 WHERE Name = 'Pricebook B2B Grandes Frotas' LIMIT 1].Id;
+        PricebookEntry modelo = modeloComStock(catalogo);
+        Id modeloId = modelo.Product2Id;
+        Asset alugada = [SELECT Id FROM Asset WHERE Product2Id = :modeloId AND EstadoDeStock__c = 'Em Stock' LIMIT 1];
+        update new Asset(Id = alugada.Id, EstadoDeStock__c = 'Em Contrato');
+
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - viatura em contrato');
+            propostaAceite(negocioId, modelo, 1);
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            OpportunityLineItem linha = [
+                SELECT Id
+                FROM OpportunityLineItem
+                WHERE OpportunityId = :negocioId AND Viatura__c = NULL
+                LIMIT 1
+            ];
+
+            Database.SaveResult gravou = Database.update(
+                new OpportunityLineItem(Id = linha.Id, Viatura__c = alugada.Id),
+                false
+            );
+
+            System.assert(!gravou.isSuccess(), 'Uma viatura alugada a um cliente nao se promete a outro');
+        }
+    }
+
+    /**
+     * Uma frota em leasing ou renting levada ate Ganho pelo comercial: proposta,
+     * aprovacao da direccao, aceitacao sem banco, viaturas escolhidas, contrato
+     * assinado e negocio ganho. O renting leva o plano de manutencao do prazo.
+     */
+    private static Id frotaAlugadaGanha(String modalidade, Integer meses, Boolean comPlano, Integer viaturas) {
+        Id negocioId;
+        Id cotacaoId;
+        PricebookEntry modelo;
+        System.runAs(comercialB2B()) {
+            negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - frota em ' + modalidade);
+            Id catalogo = catalogoDoNegocio(negocioId);
+            modelo = modeloComStock(catalogo);
+            PricebookEntry plano = comPlano ? planoDeMeses(catalogo, meses) : null;
+            cotacaoId = propostaDeLocacao(negocioId, modalidade, meses, modelo, viaturas, plano).Id;
+            System.assertEquals(null, submeterAAprovacao(cotacaoId), 'A proposta completa vai a aprovacao');
+        }
+        aprovarComoDireccao(cotacaoId);
+        System.runAs(comercialB2B()) {
+            update new Quote(Id = cotacaoId, Status = 'Accepted');
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            escolherViaturas(negocioId, modelo.Product2Id, viaturas);
+            update new Opportunity(
+                Id = negocioId,
+                StageName = 'CPCV',
+                DataPrevistaDeEntrega__c = Date.today().addDays(30)
+            );
+            update new Opportunity(Id = negocioId, StageName = 'Ganho');
+        }
+        return negocioId;
+    }
+
+    private static PricebookEntry planoDeMeses(Id catalogoId, Integer meses) {
+        return [
+            SELECT Id, UnitPrice, Product2Id
+            FROM PricebookEntry
+            WHERE
+                Pricebook2Id = :catalogoId
+                AND IsActive = TRUE
+                AND Product2.Family = 'Planos de Manutenção'
+                AND Product2.DuracaoDoPlanoMeses__c = :meses
+            LIMIT 1
+        ];
+    }
+
     /**
      * Uma proposta de leasing ou renting em memoria, sem gravar nada. O total e
      * o total dos planos sao calculados pela plataforma, por isso escrevem-se

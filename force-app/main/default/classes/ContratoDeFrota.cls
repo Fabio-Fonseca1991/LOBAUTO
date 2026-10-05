@@ -22,8 +22,12 @@
  * Le e escreve em modo de sistema ("WITH SYSTEM_MODE", "as system"): quem
  * ganha o negocio e o comercial, que nao ve todos os campos que o contrato
  * precisa, como a marca de plano de manutencao nas linhas.
+ *
+ * E "without sharing" porque mexe nas viaturas depois de elas passarem para o
+ * cliente: a partilha de uma viatura segue a da conta, e o comercial pode nao
+ * poder editar a conta do cliente. Corre so a partir do fluxo, ao ganhar.
  */
-public with sharing class ContratoDeFrota {
+public without sharing class ContratoDeFrota {
     private static final Set<String> TIPOS_DE_FROTA = new Set<String>{ 'Ligeiros', 'Comerciais Ligeiros', 'Pesados' };
     private static final String TIPO_DE_ENTITLEMENT = 'Plano de Manutenção';
 

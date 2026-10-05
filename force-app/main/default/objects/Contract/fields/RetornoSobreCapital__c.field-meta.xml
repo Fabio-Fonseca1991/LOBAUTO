@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RetornoSobreCapital__c</fullName>
+    <description
+    >Margem projectada do ciclo sobre o custo de aquisicao das viaturas: quanto rende cada euro que a Lobauto empatou.</description>
+    <label>Retorno sobre o Capital (%)</label>
+    <formula>IF(BLANKVALUE(CustoDeAquisicao__c, 0) = 0, 0, MargemProjectada__c / CustoDeAquisicao__c)</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

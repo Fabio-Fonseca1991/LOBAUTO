@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ReceitaPrevista__c</fullName>
+    <description
+    >O que a locacao das viaturas rende no prazo todo: a entrada mais a mensalidade das viaturas vezes os meses (sem a manutencao do renting).</description>
+    <label>Receita Prevista da Locação</label>
+    <formula>BLANKVALUE(ValorDeEntrada__c, 0) + BLANKVALUE(MensalidadeViaturas__c, 0) * ContractTerm</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

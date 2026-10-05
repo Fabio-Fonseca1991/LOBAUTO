@@ -26,7 +26,7 @@
         <fieldNames>ContratoDeServico__c</fieldNames>
         <fieldNames>DataPrevistaDeEntrega__c</fieldNames>
         <info
-        >&lt;p&gt;Todas as viaturas do negócio passam para o cliente e ficam Vendido. Se foi vendido um plano de manutenção, cada viatura entra no contrato de serviço ao preço do plano, com o seu entitlement para a oficina; sem plano não há contrato de serviço.&lt;/p&gt;</info>
+        >&lt;p&gt;Numa compra todas as viaturas passam para o cliente e ficam Vendido. Num leasing ou renting ficam com o cliente mas continuam da Lobauto (Em Contrato), e é criado o contrato de locação, em Contracts, com a mensalidade, o prazo e o residual. Se foi vendido um plano de manutenção (no renting está sempre incluído), cada viatura entra no contrato de serviço ao preço do plano, com o seu entitlement para a oficina; sem plano não há contrato de serviço.&lt;/p&gt;</info>
         <picklistValueName>Ganho</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>

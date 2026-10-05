@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NumeroDeViaturas__c</fullName>
+    <description
+    >Quantas viaturas o contrato cede ao cliente. Escrito ao criar o contrato: um campo de pesquisa nao permite um resumo.</description>
+    <label>N.º de Viaturas</label>
+    <precision>5</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

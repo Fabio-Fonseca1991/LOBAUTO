@@ -64,6 +64,10 @@
     <picklistValues>
         <picklist>EstadoDeStock__c</picklist>
         <values>
+            <fullName>Em Contrato</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Em Preparação</fullName>
             <default>false</default>
         </values>

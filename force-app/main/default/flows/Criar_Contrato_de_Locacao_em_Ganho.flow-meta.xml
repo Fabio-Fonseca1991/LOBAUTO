@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Cria e activa o contrato de locação e liga-lhe as viaturas.</description>
+        <name>Criar_o_Contrato</name>
+        <label>Criar o contrato de leasing ou renting</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>ContratoDeLocacao</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>negocioIds</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>ContratoDeLocacao</nameSegment>
+    </actionCalls>
+    <apiVersion>67.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description
+    >Ao ganhar uma frota em leasing ou renting, cria o contrato de locação (Contract) com as condições aceites: as viaturas continuam da Lobauto e ficam cedidas ao cliente durante o prazo, contra a mensalidade. Uma compra (pronto pagamento ou crédito) não tem contrato de locação.</description>
+    <environments>Default</environments>
+    <interviewLabel>Criar Contrato de Locação em Ganho {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Criar Contrato de Locação em Ganho</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Criar_o_Contrato</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterFormula>AND(
+  ISPICKVAL({!$Record.StageName}, &quot;Ganho&quot;),
+  {!$Record.RecordType.DeveloperName} = &quot;Frota_B2B&quot;,
+  OR(
+    ISPICKVAL({!$Record.ModalidadeDeFinanciamento__c}, &quot;Leasing&quot;),
+    ISPICKVAL({!$Record.ModalidadeDeFinanciamento__c}, &quot;Renting&quot;)
+  )
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

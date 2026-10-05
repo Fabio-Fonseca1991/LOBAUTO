@@ -27,7 +27,7 @@ in App Builder (flexipages, layouts, paths) before deploying it, as its own step
       acceptance copies the terms to the deal.
 - [x] T7 Quote PDF prints the leasing/renting terms; CPCV gate asks the sinal only
       on purchases; `Lobauto_Contrato_Locacao` generated at the CPCV stage.
-- [ ] T8 Ganho by modality: `Em Contrato`, `Asset.ContratoDeLocacao__c`, Contract
+- [x] T8 Ganho by modality: `Em Contrato`, `Asset.ContratoDeLocacao__c`, Contract
       created and activated (`ContratoDeLocacao`).
 - [ ] T9 Lessor money moved from ServiceContract to Contract; reports, report type
       and Asset formulas follow; access; paths.
@@ -71,3 +71,12 @@ in App Builder (flexipages, layouts, paths) before deploying it, as its own step
   were run first against the live org (RED: the gate demanded the sinal) and the
   controller unit tests came with the code they compile against.
   Pending: render the contract and proposal PDFs once the demo data exists.
+- 2026-10-05 T8 done: 149/149 local tests, quick deploy, org == repo. A fleet in
+  leasing or renting is handed over Em Contrato (no purchase date) and gets an
+  activated Contract (ContratoDeLocacao) with the accepted terms, the vehicles'
+  acquisition cost and each vehicle's expected residual.
+  Ruling: `ContratoDeFrota` and `ContratoDeLocacao` are without sharing — a
+  vehicle's sharing follows its account, and once the handover flow gives it to
+  the customer the salesperson may not edit it; the flows' order is not
+  guaranteed, so the classes must not depend on it.
+  Ruling: Em Contrato had to be added to the three Asset record types too.

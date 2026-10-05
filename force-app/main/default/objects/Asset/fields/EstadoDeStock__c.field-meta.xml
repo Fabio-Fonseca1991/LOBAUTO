@@ -25,6 +25,11 @@
                 <label>Vendido</label>
             </value>
             <value>
+                <fullName>Em Contrato</fullName>
+                <default>false</default>
+                <label>Em Contrato</label>
+            </value>
+            <value>
                 <fullName>Em Trânsito</fullName>
                 <default>false</default>
                 <label>Em Trânsito</label>
