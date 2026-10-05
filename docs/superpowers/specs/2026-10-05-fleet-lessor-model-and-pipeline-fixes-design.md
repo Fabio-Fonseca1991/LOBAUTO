@@ -59,7 +59,7 @@ private deal stays a sale.
   Contract. The account is who has the vehicle, which the workshop, cases and
   entitlements need; the state and the Contract say Lobauto owns it.
 - **The lessor money moves from the ServiceContract to the Contract**, as the
-  user set on 2026-09-25 ("Contract holds all the payments, ServiceContract
+  user set earlier ("Contract holds all the payments, ServiceContract
   manages all the maintenance"). The two profitability reports and the vehicle
   formulas that read it move with it.
 
