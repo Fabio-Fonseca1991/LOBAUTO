@@ -1,34 +1,37 @@
 /**
- * Ao ganhar um negocio de frota sem contrato de servico escolhido, cria o
- * contrato da frota, poe nele cada viatura vendida e liga-o ao negocio.
+ * Ao ganhar um negocio de frota com um plano de manutencao, poe cada viatura
+ * vendida no contrato de servico da frota, ao preco do plano.
  * Chamada pelo fluxo Criar_Contrato_de_Frota_em_Ganho.
  *
- * Quando o comercial escolhe um contrato que o cliente ja tem, quem poe as
- * viaturas no contrato e o fluxo Cobrir_Viaturas_no_Contrato. Aqui isso tem
- * de ser feito ja: o contrato so existe depois de o negocio ser gravado como
- * Ganho, e esse fluxo nao volta a correr na mesma gravacao. As viaturas entram
- * no contrato antes de ele ser ligado ao negocio; se o fluxo correr nessa
- * ligacao, encontra-as ja cobertas e nao as repete.
+ * O contrato de servico e a manutencao que a Lobauto se compromete a fazer.
+ * Por isso:
+ * - sem plano de manutencao vendido nao ha contrato nenhum;
+ * - cada viatura coberta e uma linha do contrato com o produto do plano, ao
+ *   preco e ao desconto da linha do plano no negocio (nunca ao preco da
+ *   viatura), e tem o seu entitlement, como nas vendas a particulares;
+ * - o plano cobre tantas viaturas quantas a quantidade da sua linha.
  *
- * O contrato novo:
+ * Se o comercial escolheu um contrato que o cliente ja tem, as viaturas entram
+ * nesse (saltando as que ja la estao). Senao cria-se um contrato novo:
  * - comeca na entrega das viaturas; sem data de entrega, na data do CPCV;
- * - dura o plano de manutencao vendido; sem plano, o prazo do contrato do
- *   negocio; sem nenhum dos dois, 36 meses, o plano mais curto;
+ * - dura o plano vendido;
  * - tem o tipo de frota das viaturas, ou Mista quando sao de varios tipos.
+ *
+ * O contrato novo so fica ligado ao negocio no fim, depois de ter as linhas.
  *
  * Le e escreve em modo de sistema ("WITH SYSTEM_MODE", "as system"): quem
  * ganha o negocio e o comercial, que nao ve todos os campos que o contrato
  * precisa, como a marca de plano de manutencao nas linhas.
  */
 public with sharing class ContratoDeFrota {
-    private static final Integer MESES_SEM_PLANO_NEM_PRAZO = 36;
     private static final Set<String> TIPOS_DE_FROTA = new Set<String>{ 'Ligeiros', 'Comerciais Ligeiros', 'Pesados' };
+    private static final String TIPO_DE_ENTITLEMENT = 'Plano de Manutenção';
 
     @InvocableMethod(
-        label='Criar o contrato da frota'
-        description='Cria o contrato de servico de uma frota ganha sem contrato e liga-o ao negocio.'
+        label='Pôr as viaturas no contrato de manutenção'
+        description='Ao ganhar uma frota com plano de manutenção, cobre cada viatura no contrato de serviço, ao preço do plano.'
     )
-    public static void criarAoGanhar(List<Id> negocioIds) {
+    public static void cobrirAoGanhar(List<Id> negocioIds) {
         List<Opportunity> negocios = [
             SELECT
                 Id,
@@ -40,62 +43,126 @@ public with sharing class ContratoDeFrota {
                 DataCPCV__c,
                 CloseDate,
                 DataPrevistaDeEntrega__c,
-                PrazoContratoMeses__c,
+                ContratoDeServico__c,
                 (
                     SELECT
                         EhPlanoDeManutencao__c,
                         Product2.DuracaoDoPlanoMeses__c,
                         Viatura__c,
+                        Viatura__r.Name,
                         Viatura__r.Segmento__c,
                         PricebookEntryId,
                         Quantity,
-                        UnitPrice
+                        UnitPrice,
+                        Discount
                     FROM OpportunityLineItems
+                    ORDER BY CreatedDate, Id
                 )
             FROM Opportunity
-            WHERE Id IN :negocioIds AND ContratoDeServico__c = NULL
+            WHERE Id IN :negocioIds
             WITH SYSTEM_MODE
         ];
 
-        // 1. O contrato de cada negocio.
-        Map<Id, ServiceContract> contratoDoNegocio = new Map<Id, ServiceContract>();
+        // 1. Os contratos novos, so para quem vendeu um plano e nao escolheu contrato.
+        Map<Id, ServiceContract> contratoNovo = new Map<Id, ServiceContract>();
         for (Opportunity negocio : negocios) {
-            contratoDoNegocio.put(negocio.Id, novoContrato(negocio));
+            if (!linhasDePlano(negocio).isEmpty() && negocio.ContratoDeServico__c == null) {
+                contratoNovo.put(negocio.Id, novoContrato(negocio));
+            }
         }
-        insert as system contratoDoNegocio.values();
+        insert as system contratoNovo.values();
 
-        // 2. Cada viatura vendida entra no contrato: uma linha de contrato por
-        //    viatura, e a viatura fica a apontar para o contrato.
+        // O contrato onde cada negocio poe as viaturas, e as viaturas que ele ja cobre.
+        Map<Id, Id> contratoDoNegocio = new Map<Id, Id>();
+        for (Opportunity negocio : negocios) {
+            if (contratoNovo.containsKey(negocio.Id)) {
+                contratoDoNegocio.put(negocio.Id, contratoNovo.get(negocio.Id).Id);
+            } else if (!linhasDePlano(negocio).isEmpty()) {
+                contratoDoNegocio.put(negocio.Id, negocio.ContratoDeServico__c);
+            }
+        }
+        // Numa consulta com sub-consulta so se pode usar uma variavel simples.
+        List<Id> contratoIds = contratoDoNegocio.values();
+        Map<Id, ServiceContract> contratos = new Map<Id, ServiceContract>(
+            [
+                SELECT Id, StartDate, EndDate, (SELECT AssetId FROM ContractLineItems)
+                FROM ServiceContract
+                WHERE Id IN :contratoIds
+                WITH SYSTEM_MODE
+            ]
+        );
+
+        // 2. Uma linha de contrato e um entitlement por viatura coberta.
         List<ContractLineItem> linhasDoContrato = new List<ContractLineItem>();
+        List<Entitlement> entitlements = new List<Entitlement>();
         List<Asset> viaturasCobertas = new List<Asset>();
         for (Opportunity negocio : negocios) {
-            Id contratoId = contratoDoNegocio.get(negocio.Id).Id;
+            if (!contratoDoNegocio.containsKey(negocio.Id)) {
+                continue;
+            }
+            ServiceContract contrato = contratos.get(contratoDoNegocio.get(negocio.Id));
+            Set<Id> jaCobertas = new Set<Id>();
+            for (ContractLineItem existente : contrato.ContractLineItems) {
+                jaCobertas.add(existente.AssetId);
+            }
+            List<OpportunityLineItem> porCobrir = new List<OpportunityLineItem>();
             for (OpportunityLineItem linha : negocio.OpportunityLineItems) {
-                if (linha.Viatura__c != null) {
-                    linhasDoContrato.add(
-                        new ContractLineItem(
-                            ServiceContractId = contratoId,
-                            AssetId = linha.Viatura__c,
-                            PricebookEntryId = linha.PricebookEntryId,
-                            Quantity = linha.Quantity,
-                            UnitPrice = linha.UnitPrice
+                if (linha.Viatura__c != null && !jaCobertas.contains(linha.Viatura__c)) {
+                    porCobrir.add(linha);
+                }
+            }
+            for (OpportunityLineItem plano : linhasDePlano(negocio)) {
+                for (Integer i = 0; i < plano.Quantity && !porCobrir.isEmpty(); i++) {
+                    OpportunityLineItem viatura = porCobrir.remove(0);
+                    ContractLineItem linhaDoContrato = new ContractLineItem(
+                        ServiceContractId = contrato.Id,
+                        AssetId = viatura.Viatura__c,
+                        PricebookEntryId = plano.PricebookEntryId,
+                        Quantity = 1,
+                        UnitPrice = plano.UnitPrice,
+                        Discount = plano.Discount
+                    );
+                    linhasDoContrato.add(linhaDoContrato);
+                    entitlements.add(
+                        new Entitlement(
+                            Name = ('Plano de Manutenção — ' + viatura.Viatura__r.Name).left(80),
+                            Type = TIPO_DE_ENTITLEMENT,
+                            AccountId = negocio.AccountId,
+                            AssetId = viatura.Viatura__c,
+                            ServiceContractId = contrato.Id,
+                            StartDate = contrato.StartDate,
+                            EndDate = contrato.EndDate
                         )
                     );
-                    viaturasCobertas.add(new Asset(Id = linha.Viatura__c, ContratoFrota__c = contratoId));
+                    viaturasCobertas.add(new Asset(Id = viatura.Viatura__c, ContratoFrota__c = contrato.Id));
                 }
             }
         }
         insert as system linhasDoContrato;
+        // Cada entitlement aponta para a linha do contrato da sua viatura, na mesma ordem.
+        for (Integer i = 0; i < entitlements.size(); i++) {
+            entitlements[i].ContractLineItemId = linhasDoContrato[i].Id;
+        }
+        insert as system entitlements;
         update as system viaturasCobertas;
 
-        // 3. So agora o negocio fica com o contrato.
+        // 3. So agora o negocio fica com o contrato novo.
         List<Opportunity> comContrato = new List<Opportunity>();
-        for (Id negocioId : contratoDoNegocio.keySet()) {
-            comContrato.add(
-                new Opportunity(Id = negocioId, ContratoDeServico__c = contratoDoNegocio.get(negocioId).Id)
-            );
+        for (Id negocioId : contratoNovo.keySet()) {
+            comContrato.add(new Opportunity(Id = negocioId, ContratoDeServico__c = contratoNovo.get(negocioId).Id));
         }
         update as system comContrato;
+    }
+
+    /** As linhas de plano de manutencao do negocio. */
+    private static List<OpportunityLineItem> linhasDePlano(Opportunity negocio) {
+        List<OpportunityLineItem> planos = new List<OpportunityLineItem>();
+        for (OpportunityLineItem linha : negocio.OpportunityLineItems) {
+            if (linha.EhPlanoDeManutencao__c) {
+                planos.add(linha);
+            }
+        }
+        return planos;
     }
 
     private static ServiceContract novoContrato(Opportunity negocio) {
@@ -103,7 +170,7 @@ public with sharing class ContratoDeFrota {
         if (inicio == null) {
             inicio = dataDaCompra(negocio);
         }
-        Integer meses = mesesDoContrato(negocio);
+        Integer meses = linhasDePlano(negocio)[0].Product2.DuracaoDoPlanoMeses__c.intValue();
         return new ServiceContract(
             Name = ('Frota — ' + negocio.Account.Name).left(80),
             AccountId = negocio.AccountId,
@@ -114,7 +181,7 @@ public with sharing class ContratoDeFrota {
             // Um contrato de 36 meses acaba na vespera do aniversario.
             EndDate = inicio.addMonths(meses).addDays(-1),
             TipoDeFrota__c = tipoDeFrota(negocio),
-            Description = 'Criado ao ganhar o negócio ' + negocio.Name + '.'
+            Description = 'Manutenção vendida no negócio ' + negocio.Name + '.'
         );
     }
 
@@ -124,19 +191,6 @@ public with sharing class ContratoDeFrota {
             return negocio.DataCPCV__c;
         }
         return negocio.CloseDate;
-    }
-
-    /** A duracao do plano vendido; sem plano, o prazo do negocio; sem nenhum, 36 meses. */
-    private static Integer mesesDoContrato(Opportunity negocio) {
-        for (OpportunityLineItem linha : negocio.OpportunityLineItems) {
-            if (linha.EhPlanoDeManutencao__c && linha.Product2.DuracaoDoPlanoMeses__c != null) {
-                return linha.Product2.DuracaoDoPlanoMeses__c.intValue();
-            }
-        }
-        if (negocio.PrazoContratoMeses__c != null) {
-            return negocio.PrazoContratoMeses__c.intValue();
-        }
-        return MESES_SEM_PLANO_NEM_PRAZO;
     }
 
     /** O tipo das viaturas vendidas, se for um so; senao Mista. Sem viaturas, fica em branco. */

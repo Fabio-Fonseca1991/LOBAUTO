@@ -18,7 +18,7 @@
         <fieldNames>DataPrevistaDeEntrega__c</fieldNames>
         <fieldNames>ValorDoSinal__c</fieldNames>
         <info
-        >&lt;p&gt;Ao passar para esta etapa o CPCV é gerado sozinho, em PDF, com a data de hoje, e fica em Files do negócio. Para ganhar o negócio falta a data do CPCV. Ao ganhar, as viaturas entram num contrato de serviço novo em nome do cliente; se o cliente já tem um contrato de frota onde devem entrar, escolha-o antes em Contrato de Serviço. Para mudar a proposta depois do CPCV, volte a Negociação e faça uma cotação nova: quando o cliente a aceitar, volte ao CPCV e o CPCV é gerado de novo.&lt;/p&gt;</info>
+        >&lt;p&gt;Ao passar para esta etapa o CPCV é gerado sozinho, em PDF, com a data de hoje, e fica em Files do negócio. Para ganhar o negócio falta a data do CPCV. Se foi vendido um plano de manutenção, ao ganhar cada viatura entra num contrato de serviço novo, ao preço do plano; se o cliente já tem um contrato de frota onde devem entrar, escolha-o antes em Contrato de Serviço. Para mudar a proposta depois do CPCV, volte a Negociação e faça uma cotação nova: a data do CPCV é apagada e, quando o cliente aceitar a nova, o CPCV é gerado de novo com a data desse dia.&lt;/p&gt;</info>
         <picklistValueName>CPCV</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
@@ -26,7 +26,7 @@
         <fieldNames>ContratoDeServico__c</fieldNames>
         <fieldNames>DataPrevistaDeEntrega__c</fieldNames>
         <info
-        >&lt;p&gt;Todas as viaturas do negócio passam para o cliente, ficam VENDIDO e são atribuídas à frota indicada. Activar o contrato de leasing e definir o Entitlement de assistência.&lt;/p&gt;</info>
+        >&lt;p&gt;Todas as viaturas do negócio passam para o cliente e ficam Vendido. Se foi vendido um plano de manutenção, cada viatura entra no contrato de serviço ao preço do plano, com o seu entitlement para a oficina; sem plano não há contrato de serviço.&lt;/p&gt;</info>
         <picklistValueName>Ganho</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
@@ -55,12 +55,13 @@
         <picklistValueName>Perdido</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
+        <fieldNames>EstadoDaProposta__c</fieldNames>
         <fieldNames>PrazoContratoMeses__c</fieldNames>
         <fieldNames>ValorResidual__c</fieldNames>
         <fieldNames>Amount</fieldNames>
         <fieldNames>ModalidadeDeFinanciamento__c</fieldNames>
         <info
-        >&lt;p&gt;A proposta faz-se numa cotação: use New Quote na lista Quotes. Na cotação escolhem-se os modelos e as quantidades, ao preço de catálogo, e dá-se o desconto em %. Até 5% de desconto e 1,5 milhões, a cotação fica Apresentada com Mark Status as Complete; acima disso vai à direcção comercial (Submit for Approval) e fica Apresentada quando for aprovada. Apresentada, o PDF fica na lista Quote PDFs, para enviar ao cliente com Email PDF e o modelo Proposta de Frota, e o negócio passa a valer a proposta. Para o cliente a poder aceitar, escolha a Modalidade de Financiamento. Depois passe o negócio a Negociação.&lt;/p&gt;</info>
+        >&lt;p&gt;A proposta faz-se numa cotação: use New Quote na lista Quotes. Na cotação escolhem-se os modelos e as quantidades, ao preço de catálogo, e dá-se o desconto em %. Até 5% de desconto e 1,5 milhões, a cotação fica Apresentada com Mark Status as Complete; acima disso vai à direcção comercial (Submit for Approval) e fica Apresentada quando for aprovada. Apresentada, o PDF fica na lista Quote PDFs, para enviar ao cliente com Email PDF e o modelo Proposta de Frota, e o negócio passa a valer a proposta. Para o cliente a poder aceitar, escolha a Modalidade de Financiamento. &lt;b&gt;Para passar a Negociação&lt;/b&gt;, a proposta tem de estar Apresentada: o Estado da Proposta mostra-o.&lt;/p&gt;</info>
         <picklistValueName>Proposta / Cotação</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>

@@ -1,35 +1,31 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Translations xmlns="http://soap.sforce.com/2006/04/metadata">
     <customApplications>
         <label><!-- LOBAUTO --></label>
         <name>LOBAUTO</name>
     </customApplications>
     <flowDefinitions>
-        <flows/>
-        <fullName>Cobrir_Viaturas_no_Contrato</fullName>
-    </flowDefinitions>
-    <flowDefinitions>
-        <flows/>
+        <flows />
         <fullName>Definir_Price_Book_por_Funil</fullName>
     </flowDefinitions>
     <flowDefinitions>
-        <flows/>
+        <flows />
         <fullName>Entregar_Viaturas_em_Closed_Won</fullName>
     </flowDefinitions>
     <flowDefinitions>
-        <flows/>
+        <flows />
         <fullName>Herdar_Dados_da_Lead_Convertida</fullName>
     </flowDefinitions>
     <flowDefinitions>
-        <flows/>
+        <flows />
         <fullName>Libertar_Viaturas_em_Closed_Lost</fullName>
     </flowDefinitions>
     <flowDefinitions>
-        <flows/>
+        <flows />
         <fullName>Reservar_Viaturas_em_Negociacao</fullName>
     </flowDefinitions>
     <flowDefinitions>
-        <flows/>
+        <flows />
         <fullName>sfdc_default_ReportExport_Protection_Flow</fullName>
     </flowDefinitions>
     <quickActions>

@@ -2,11 +2,11 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
         <description
-        >Cria o contrato e liga-o ao negocio; essa ligacao faz correr o fluxo Cobrir Viaturas no Contrato.</description>
+        >Poe as viaturas no contrato escolhido ou num contrato novo, ao preco do plano, com um entitlement cada. Sem plano nao faz nada.</description>
         <name>Criar_o_Contrato</name>
-        <label>Criar o contrato da frota</label>
-        <locationX>176</locationX>
-        <locationY>323</locationY>
+        <label>Por as viaturas no contrato de manutencao</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <actionName>ContratoDeFrota</actionName>
         <actionType>apex</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -21,7 +21,7 @@
     <apiVersion>67.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <description
-    >Ao ganhar uma frota sem contrato de servico, cria o contrato da frota em nome do cliente, como ja acontece nas vendas a particulares com plano. Se o comercial escolheu um contrato que o cliente ja tem, este fluxo nao corre e as viaturas entram nesse contrato.</description>
+    >Ao ganhar uma frota que comprou um plano de manutencao, cobre cada viatura no contrato de servico, ao preco do plano e com um entitlement, como nas vendas a particulares. Usa o contrato que o comercial escolheu, ou cria um novo em nome do cliente. Sem plano nao ha contrato: a Lobauto nao mantem a frota.</description>
     <environments>Default</environments>
     <interviewLabel>Criar Contrato de Frota em Ganho {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Criar Contrato de Frota em Ganho</label>
@@ -39,7 +39,7 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
-        <locationX>50</locationX>
+        <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Criar_o_Contrato</targetReference>
@@ -47,8 +47,7 @@
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
         <filterFormula>AND(
   ISPICKVAL({!$Record.StageName}, &quot;Ganho&quot;),
-  {!$Record.RecordType.DeveloperName} = &quot;Frota_B2B&quot;,
-  ISBLANK({!$Record.ContratoDeServico__c})
+  {!$Record.RecordType.DeveloperName} = &quot;Frota_B2B&quot;
 )</filterFormula>
         <object>Opportunity</object>
         <recordTriggerType>Update</recordTriggerType>

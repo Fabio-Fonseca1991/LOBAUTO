@@ -3022,6 +3022,11 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
+        <field>Opportunity.EstadoDaProposta__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>Opportunity.FaltaParaCPCV__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -5245,10 +5250,6 @@
         <field>WorkTypeGroup.IsActive</field>
         <readable>true</readable>
     </fieldPermissions>
-    <flowAccesses>
-        <enabled>false</enabled>
-        <flow>Cobrir_Viaturas_no_Contrato</flow>
-    </flowAccesses>
     <flowAccesses>
         <enabled>false</enabled>
         <flow>Definir_Price_Book_por_Funil</flow>

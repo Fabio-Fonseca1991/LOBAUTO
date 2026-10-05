@@ -136,11 +136,12 @@ private with sharing class PercursoComercialB2BTest {
                 'A lead de empresa tem de cair no funil de frota'
             );
 
-            // A proposta faz-se na cotacao. Quando o cliente a aceita, o
-            // negocio recebe uma linha por viatura.
+            // A proposta faz-se na cotacao, aqui com o plano de manutencao. Quando
+            // o cliente a aceita, o negocio recebe uma linha por viatura.
             PricebookEntry modelo = modeloComStock(negocio.Pricebook2Id);
             System.assertNotEquals(null, modelo, 'Faltam viaturas em stock de um modelo do catalogo B2B');
-            propostaAceite(negocioId, modelo, 2);
+            PricebookEntry plano = planoDoCatalogo(negocio.Pricebook2Id);
+            propostaAceiteComPlano(negocioId, modelo, plano, 2);
 
             // Na negociacao escolhe-se a viatura concreta de cada linha, que fica reservada.
             update new Opportunity(Id = negocioId, StageName = 'Negociação');
@@ -182,12 +183,23 @@ private with sharing class PercursoComercialB2BTest {
                 System.assertEquals(contrato.Id, vendida.ContratoFrota__c, 'A viatura entra no contrato');
             }
 
-            Integer linhasDoContrato = [
-                SELECT COUNT()
+            for (ContractLineItem linha : [
+                SELECT Product2Id, UnitPrice
                 FROM ContractLineItem
                 WHERE ServiceContractId = :contrato.Id
-            ];
-            System.assertEquals(viaturas.size(), linhasDoContrato, 'Cada viatura gera uma linha de contrato');
+            ]) {
+                System.assertEquals(
+                    plano.Product2Id,
+                    linha.Product2Id,
+                    'O contrato cobre a viatura com o plano vendido'
+                );
+                System.assertEquals(plano.UnitPrice, linha.UnitPrice, 'Ao preco do plano, nao ao da viatura');
+            }
+            System.assertEquals(
+                viaturas.size(),
+                [SELECT COUNT() FROM ContractLineItem WHERE ServiceContractId = :contrato.Id],
+                'Cada viatura gera uma linha no contrato escolhido'
+            );
         }
     }
 
@@ -280,35 +292,210 @@ private with sharing class PercursoComercialB2BTest {
     }
 
     @IsTest
-    static void ganharUmaFrotaSemContratoCriaOContrato() {
+    static void ganharUmaFrotaComPlanoCriaOContratoAoPrecoDoPlano() {
+        Id contratoId;
+        Id planoId;
+        List<Id> viaturas;
         System.runAs(comercialB2B()) {
             Account conta = contaDeEmpresa();
             Id negocioId = converterUmaLead(conta, 'Teste - contrato automatico');
-            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
-            propostaAceite(negocioId, modelo, 2);
+            Id catalogo = catalogoDoNegocio(negocioId);
+            PricebookEntry modelo = modeloComStock(catalogo);
+            PricebookEntry plano = planoDoCatalogo(catalogo);
+            propostaAceiteComPlano(negocioId, modelo, plano, 2);
             update new Opportunity(Id = negocioId, StageName = 'Negociação');
-            escolherViaturas(negocioId, modelo.Product2Id, 2);
+            viaturas = escolherViaturas(negocioId, modelo.Product2Id, 2);
             Date dataDoCpcv = Date.today();
             update prontoParaCpcv(negocioId, dataDoCpcv, dataDoCpcv.addDays(45));
 
             // Sem escolher contrato nenhum: o negocio ganha-se na mesma.
             update new Opportunity(Id = negocioId, StageName = 'Ganho');
 
-            Id contratoId = [SELECT ContratoDeServico__c FROM Opportunity WHERE Id = :negocioId].ContratoDeServico__c;
-            System.assertNotEquals(null, contratoId, 'Ao ganhar, a frota fica com um contrato de servico');
+            contratoId = [SELECT ContratoDeServico__c FROM Opportunity WHERE Id = :negocioId].ContratoDeServico__c;
+            System.assertNotEquals(null, contratoId, 'Com um plano vendido, a frota fica com um contrato de servico');
             ServiceContract contrato = [
-                SELECT AccountId, StartDate, Term, TipoDeFrota__c
+                SELECT AccountId, StartDate, Term, TipoDeFrota__c, GrandTotal
                 FROM ServiceContract
                 WHERE Id = :contratoId
             ];
+            planoId = plano.Product2Id;
+            Decimal duracaoDoPlano = [SELECT DuracaoDoPlanoMeses__c FROM Product2 WHERE Id = :planoId]
+            .DuracaoDoPlanoMeses__c;
             System.assertEquals(conta.Id, contrato.AccountId, 'O contrato e do cliente');
             System.assertEquals(dataDoCpcv.addDays(45), contrato.StartDate, 'O contrato comeca na entrega');
-            System.assertEquals(36, contrato.Term, 'Sem plano nem prazo no negocio, o contrato e de 36 meses');
+            System.assertEquals(duracaoDoPlano, contrato.Term, 'O contrato dura o plano vendido');
             System.assertNotEquals(null, contrato.TipoDeFrota__c, 'O tipo de frota vem das viaturas');
             System.assertEquals(
+                plano.UnitPrice * 2,
+                contrato.GrandTotal,
+                'O contrato vale o plano das duas viaturas, nao o preco delas'
+            );
+        }
+
+        // As linhas e os entitlements conferem-se como administrador: lidas como o
+        // comercial, a partilha do contrato trava a consulta das linhas.
+        for (ContractLineItem linha : [
+            SELECT Product2Id, AssetId
+            FROM ContractLineItem
+            WHERE ServiceContractId = :contratoId
+        ]) {
+            System.assertEquals(planoId, linha.Product2Id, 'Cada linha e o plano de uma viatura');
+            System.assert(viaturas.contains(linha.AssetId), 'Cada linha cobre uma das viaturas vendidas');
+        }
+        System.assertEquals(
+            2,
+            [SELECT COUNT() FROM Entitlement WHERE ServiceContractId = :contratoId AND AssetId IN :viaturas],
+            'Cada viatura coberta tem o seu entitlement, como nas vendas a particulares'
+        );
+    }
+
+    @IsTest
+    static void ganharUmaFrotaSemPlanoNaoCriaContrato() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - frota sem plano');
+            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            propostaAceite(negocioId, modelo, 1);
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            escolherViaturas(negocioId, modelo.Product2Id, 1);
+            Date dataDoCpcv = Date.today();
+            update prontoParaCpcv(negocioId, dataDoCpcv, dataDoCpcv.addDays(45));
+
+            update new Opportunity(Id = negocioId, StageName = 'Ganho');
+
+            System.assertEquals(
+                null,
+                [SELECT ContratoDeServico__c FROM Opportunity WHERE Id = :negocioId].ContratoDeServico__c,
+                'Sem plano de manutencao nao ha nada para a Lobauto manter: nao ha contrato'
+            );
+        }
+    }
+
+    @IsTest
+    static void voltarDoCpcvApagaADataDoCpcv() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - voltar do CPCV');
+            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            propostaAceite(negocioId, modelo, 1);
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            escolherViaturas(negocioId, modelo.Product2Id, 1);
+            update prontoParaCpcv(negocioId, Date.today().addDays(-10), Date.today().addDays(45));
+
+            // O cliente pede outra proposta: o negocio volta a Negociacao.
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            System.assertEquals(
+                null,
+                [SELECT DataCPCV__c FROM Opportunity WHERE Id = :negocioId].DataCPCV__c,
+                'O CPCV anterior deixa de valer: o proximo e datado quando for assinado'
+            );
+
+            update prontoParaCpcv(negocioId, null, Date.today().addDays(45));
+            System.assertEquals(
+                Date.today(),
+                [SELECT DataCPCV__c FROM Opportunity WHERE Id = :negocioId].DataCPCV__c,
+                'Ao voltar ao CPCV, o contrato novo leva a data de hoje'
+            );
+        }
+    }
+
+    @IsTest
+    static void soNegociaComUmaPropostaApresentada() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - negociar sem proposta');
+            Quote cotacao = novaCotacao(negocioId);
+            linhaNaCotacao(cotacao.Id, modeloComStock(catalogoDoNegocio(negocioId)), 1);
+
+            Database.SaveResult cedo = Database.update(
+                new Opportunity(Id = negocioId, StageName = 'Negociação'),
+                false
+            );
+            System.assert(!cedo.isSuccess(), 'Sem proposta apresentada ao cliente ainda nao ha nada para negociar');
+            System.assert(
+                cedo.getErrors()[0].getMessage().contains('Apresentada'),
+                'A mensagem tem de dizer que falta apresentar a proposta: ' + cedo.getErrors()
+            );
+
+            update new Quote(Id = cotacao.Id, Status = 'Presented');
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            System.assertEquals(
+                'Negociação',
+                [SELECT StageName FROM Opportunity WHERE Id = :negocioId].StageName,
+                'Com a proposta apresentada, o negocio passa a Negociacao'
+            );
+        }
+    }
+
+    @IsTest
+    static void oNegocioMostraOEstadoDaPropostaMaisRecente() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - estado da proposta');
+            Quote primeira = novaCotacao(negocioId);
+            update new Quote(Id = primeira.Id, Status = 'Presented');
+            System.assertEquals('Presented', estadoDaProposta(negocioId), 'O negocio mostra a proposta apresentada');
+
+            // A cotacao nova recusa a primeira; o negocio mostra a nova, nao a recusada.
+            novaCotacao(negocioId);
+            System.assertEquals('Draft', estadoDaProposta(negocioId), 'O negocio mostra a proposta mais recente');
+        }
+    }
+
+    @IsTest
+    static void linhasDoMesmoModeloFicamNumaSo() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - linhas agrupadas');
+            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            Quote cotacao = novaCotacao(negocioId);
+
+            // O que o New Quote faz num negocio que ja tem uma linha por viatura:
+            // copia nove linhas de uma viatura do mesmo modelo.
+            List<QuoteLineItem> copiadas = new List<QuoteLineItem>();
+            for (Integer i = 0; i < 9; i++) {
+                copiadas.add(
+                    new QuoteLineItem(
+                        QuoteId = cotacao.Id,
+                        PricebookEntryId = modelo.Id,
+                        Quantity = 1,
+                        UnitPrice = modelo.UnitPrice
+                    )
+                );
+            }
+            insert copiadas;
+            // E a seguir o comercial junta mais uma viatura do mesmo modelo.
+            linhaNaCotacao(cotacao.Id, modelo, 1);
+
+            List<QuoteLineItem> linhas = [SELECT Quantity FROM QuoteLineItem WHERE QuoteId = :cotacao.Id];
+            System.assertEquals(1, linhas.size(), 'Um modelo ao mesmo desconto fica numa so linha da proposta');
+            System.assertEquals(10, linhas[0].Quantity, 'Com a soma das viaturas');
+        }
+    }
+
+    @IsTest
+    static void linhasComDescontosDiferentesFicamSeparadas() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - descontos diferentes');
+            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            Quote cotacao = novaCotacao(negocioId);
+
+            insert new List<QuoteLineItem>{
+                new QuoteLineItem(
+                    QuoteId = cotacao.Id,
+                    PricebookEntryId = modelo.Id,
+                    Quantity = 2,
+                    UnitPrice = modelo.UnitPrice,
+                    Discount = 2
+                ),
+                new QuoteLineItem(
+                    QuoteId = cotacao.Id,
+                    PricebookEntryId = modelo.Id,
+                    Quantity = 3,
+                    UnitPrice = modelo.UnitPrice,
+                    Discount = 5
+                )
+            };
+
+            System.assertEquals(
                 2,
-                [SELECT COUNT() FROM ContractLineItem WHERE ServiceContractId = :contratoId],
-                'O contrato cobre cada viatura vendida'
+                [SELECT COUNT() FROM QuoteLineItem WHERE QuoteId = :cotacao.Id],
+                'O mesmo modelo com descontos diferentes sao duas linhas da proposta'
             );
         }
     }
@@ -741,8 +928,9 @@ private with sharing class PercursoComercialB2BTest {
             update new Quote(Id = cotacao.Id, DescontoDeVolume__c = 4);
             linhaNaCotacao(cotacao.Id, modelo, 1);
 
+            // A viatura juntada depois recebe o mesmo desconto e por isso junta-se a linha do seu modelo.
             List<QuoteLineItem> linhas = [SELECT Discount FROM QuoteLineItem WHERE QuoteId = :cotacao.Id];
-            System.assertEquals(3, linhas.size(), 'A cotacao tem tres linhas');
+            System.assertEquals(2, linhas.size(), 'A cotacao fica com a linha do modelo e a do plano');
             for (QuoteLineItem linha : linhas) {
                 System.assertEquals(
                     4,
@@ -977,6 +1165,26 @@ private with sharing class PercursoComercialB2BTest {
         update new Quote(Id = cotacao.Id, Status = 'Presented');
         update new Quote(Id = cotacao.Id, Status = 'Accepted');
         return cotacao;
+    }
+
+    /** Uma proposta de N viaturas com o plano de manutencao para cada uma, a pronto pagamento, aceite. */
+    private static Quote propostaAceiteComPlano(
+        Id negocioId,
+        PricebookEntry modelo,
+        PricebookEntry plano,
+        Integer viaturas
+    ) {
+        update new Opportunity(Id = negocioId, ModalidadeDeFinanciamento__c = 'Pronto pagamento');
+        Quote cotacao = novaCotacao(negocioId);
+        linhaNaCotacao(cotacao.Id, modelo, viaturas);
+        linhaNaCotacao(cotacao.Id, plano, viaturas);
+        update new Quote(Id = cotacao.Id, Status = 'Presented');
+        update new Quote(Id = cotacao.Id, Status = 'Accepted');
+        return cotacao;
+    }
+
+    private static String estadoDaProposta(Id negocioId) {
+        return [SELECT EstadoDaProposta__c FROM Opportunity WHERE Id = :negocioId].EstadoDaProposta__c;
     }
 
     /** Escolhe viaturas em stock do modelo para as linhas do negocio ainda sem viatura. */

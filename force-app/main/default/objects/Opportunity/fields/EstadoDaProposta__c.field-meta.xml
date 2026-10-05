@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EstadoDaProposta__c</fullName>
+    <description
+    >Estado da cotacao mais recente do negocio de frota, que e a proposta em curso (uma cotacao nova recusa as anteriores). Preenchido sozinho pelo fluxo Estado_da_Proposta_no_Negocio. Um negocio de frota so entra em Negociacao com a proposta Apresentada ou Aceite.</description>
+    <inlineHelpText
+    >Em que ponto está a proposta em curso. Para passar a Negociação, a proposta tem de estar Apresentada ao cliente (ou já Aceite).</inlineHelpText>
+    <label>Estado da Proposta</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Draft</fullName>
+                <default>false</default>
+                <label>Rascunho</label>
+            </value>
+            <value>
+                <fullName>In Review</fullName>
+                <default>false</default>
+                <label>Em Aprovação</label>
+            </value>
+            <value>
+                <fullName>Rejected</fullName>
+                <default>false</default>
+                <label>Não Aprovada</label>
+            </value>
+            <value>
+                <fullName>Presented</fullName>
+                <default>false</default>
+                <label>Apresentada</label>
+            </value>
+            <value>
+                <fullName>Accepted</fullName>
+                <default>false</default>
+                <label>Aceite</label>
+            </value>
+            <value>
+                <fullName>Denied</fullName>
+                <default>false</default>
+                <label>Recusada</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

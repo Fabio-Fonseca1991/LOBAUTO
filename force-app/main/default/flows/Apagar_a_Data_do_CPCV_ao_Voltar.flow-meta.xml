@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description
+        >Fica em branco: o CPCV que tinha esta data deixou de valer. O fluxo Datar o CPCV ao Entrar volta a pôr a data quando o negócio regressar ao CPCV.</description>
+        <name>Apagar_a_Data</name>
+        <label>Apagar a data do CPCV</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.DataCPCV__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+    </assignments>
+    <description
+    >Quando um negócio sai do CPCV para trás (por exemplo, para Negociação, porque o cliente pediu outra proposta), o CPCV assinado deixa de valer e a data dele é apagada. Sem isto, o próximo CPCV saía com a data antiga e o negócio fechava nesse dia. Ganhar ou perder o negócio a partir do CPCV mantém a data.</description>
+    <environments>Default</environments>
+    <interviewLabel>Apagar a Data do CPCV ao Voltar {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Apagar a Data do CPCV ao Voltar</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Apagar_a_Data</targetReference>
+        </connector>
+        <filterFormula>AND(
+  ISCHANGED({!$Record.StageName}),
+  TEXT({!$Record__Prior.StageName}) = &quot;CPCV&quot;,
+  NOT(ISPICKVAL({!$Record.StageName}, &quot;Ganho&quot;)),
+  NOT(ISPICKVAL({!$Record.StageName}, &quot;Perdido&quot;))
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Agrupar</name>
+        <label>Agrupar as linhas da cotação</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>AgruparLinhasDaCotacao</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>linhaIds</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>AgruparLinhasDaCotacao</nameSegment>
+    </actionCalls>
+    <apiVersion>67.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description
+    >Quando entram linhas numa cotação, junta numa só linha as do mesmo modelo e do mesmo desconto. O New Quote, num negócio que já tem uma linha por viatura, copia essas linhas uma a uma; assim a proposta volta a mostrar cada modelo uma vez, com a quantidade.</description>
+    <environments>Default</environments>
+    <interviewLabel>Agrupar Linhas da Cotação {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Agrupar Linhas da Cotação</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Agrupar</targetReference>
+        </connector>
+        <object>QuoteLineItem</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

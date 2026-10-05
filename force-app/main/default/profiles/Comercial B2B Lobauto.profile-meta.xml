@@ -5168,10 +5168,6 @@
     </fieldPermissions>
     <flowAccesses>
         <enabled>false</enabled>
-        <flow>Cobrir_Viaturas_no_Contrato</flow>
-    </flowAccesses>
-    <flowAccesses>
-        <enabled>false</enabled>
         <flow>Definir_Price_Book_por_Funil</flow>
     </flowAccesses>
     <flowAccesses>

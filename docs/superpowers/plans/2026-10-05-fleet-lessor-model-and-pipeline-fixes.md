@@ -1,0 +1,50 @@
+# Fleet Lessor Model and Pipeline Fixes — Plan
+
+Spec: `docs/superpowers/specs/2026-10-05-fleet-lessor-model-and-pipeline-fixes-design.md`
+(approved by the user on 2026-10-05, deletion list included).
+
+Every task: test first (watch it fail), code, all local tests in a validation
+(`sf project deploy validate --test-level RunLocalTests`), quick deploy, check on
+the real page where there is one, commit. Drift check of anything the user edits
+in App Builder (flexipages, layouts, paths) before deploying it, as its own step.
+
+## Phase 1 — fixes that do not need the lessor model
+
+- [x] T1 CPCV date cleared when a deal leaves CPCV backwards (both funnels).
+- [x] T2 `Opportunity.EstadoDaProposta__c` kept from the newest quote; fleet deal
+      enters Negociação only with a quote Apresentada or Aceite; path step.
+- [x] T3 New Quote on a deal with lines groups the copied lines per model and
+      discount.
+- [x] T4 Fleet maintenance contract only with a plan, lines at the plan price,
+      an Entitlement per vehicle; chosen contract follows the same rule; Ganho
+      path guidance.
+
+## Phase 2 — lessor model
+
+- [ ] T5 Setting `Condicoes_de_Locacao`; quote fields (modality, term, residual,
+      entry, rate, plan total, fee formulas) and their rules.
+- [ ] T6 Approval for every leasing/renting quote; bank only for Crédito;
+      acceptance copies the terms to the deal.
+- [ ] T7 Quote PDF prints the leasing/renting terms; CPCV gate asks the sinal only
+      on purchases; `Lobauto_Contrato_Locacao` generated at the CPCV stage.
+- [ ] T8 Ganho by modality: `Em Contrato`, `Asset.ContratoDeLocacao__c`, Contract
+      created and activated (`ContratoDeLocacao`).
+- [ ] T9 Lessor money moved from ServiceContract to Contract; reports, report type
+      and Asset formulas follow; access; paths.
+
+## Phase 3 — data
+
+- [ ] T10 Clean-up rehearsal (rolled back) with counts, then real.
+- [ ] T11 Demo set through the real process; final check of the pipeline.
+
+## Log
+
+- 2026-10-05 Phase 1 done: 133/133 local tests, quick deploy, org == repo
+  (flows synced to the org's canvas positions), Path checked on Aveiro's deal.
+  Ruling: `Cobrir_Viaturas_no_Contrato` is gone — deploying it Obsolete does not
+  deactivate it and a destructive deploy cannot delete an active flow; it was
+  deactivated (FlowDefinition activeVersionNumber 0) and its 8 versions deleted
+  through the Tooling API. `ContratoDeFrota` now covers chosen contracts too.
+  Ruling: copied quote lines are merged on insert (any draft quote), because
+  inserting a quote through the API copies nothing; only the screen's New Quote
+  copies, right after the quote.

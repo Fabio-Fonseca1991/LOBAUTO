@@ -3,6 +3,11 @@
     <description>Vê edita e cria Quotes</description>
     <fieldPermissions>
         <editable>false</editable>
+        <field>Opportunity.EstadoDaProposta__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>Opportunity.ValorAceite__c</field>
         <readable>true</readable>
     </fieldPermissions>

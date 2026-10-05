@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Negociacao_so_com_proposta_apresentada</fullName>
+    <active>true</active>
+    <description
+    >Uma frota so entra em Negociacao com uma proposta na mesa: a cotacao mais recente Apresentada ou Aceite (campo Estado da Proposta). Sem isto o negocio contava 90% sem nada apresentado ao cliente.</description>
+    <errorConditionFormula>AND(
+  RecordType.DeveloperName = &quot;Frota_B2B&quot;,
+  ISCHANGED(StageName),
+  ISPICKVAL(StageName, &quot;Negociação&quot;),
+  NOT(
+    OR(
+      ISPICKVAL(EstadoDaProposta__c, &quot;Presented&quot;),
+      ISPICKVAL(EstadoDaProposta__c, &quot;Accepted&quot;)
+    )
+  )
+)</errorConditionFormula>
+    <errorMessage
+    >Um negócio de frota só passa a Negociação com a proposta Apresentada ao cliente. Apresente primeiro a cotação: o Estado da Proposta mostra em que ponto ela está.</errorMessage>
+</ValidationRule>
