@@ -34,8 +34,8 @@ in App Builder (flexipages, layouts, paths) before deploying it, as its own step
 
 ## Phase 3 — data
 
-- [ ] T10 Clean-up rehearsal (rolled back) with counts, then real.
-- [ ] T11 Demo set through the real process; final check of the pipeline.
+- [x] T10 Clean-up rehearsal (rolled back) with counts, then real.
+- [x] T11 Demo set through the real process; final check of the pipeline.
 
 ## Log
 
@@ -94,3 +94,32 @@ in App Builder (flexipages, layouts, paths) before deploying it, as its own step
   added Ranking de Viaturas por Retorno); the org version was taken as the base.
   Note: my first scan missed the Asset formulas (wrapped `<formula` tags and
   `ContratoFrota__r.` references); the platform refused the deletion atomically.
+- 2026-10-05 T10 done: rehearsal rolled back with counts, then real. 34 incoherent
+  deals deleted with their 6 quotes; the 8 old maintenance contracts and their
+  entitlements deleted; 5 reserved vehicles back to Em Stock. Kept: vehicles
+  (224), accounts, contacts, 225 work orders, 32 cases.
+  Ruling: 4 deals were blocked by the delete guard; they were moved to Perdido
+  first.
+  User decision: the 23 cases tied to the old Assistência 24h entitlements were
+  unlinked and kept.
+- 2026-10-05 T11 done: 10 scenarios built through the real process (quotes
+  00000016-00000023): Farmácias presented (cash), Beira leasing in approval,
+  Cimentos credit in Negociação, Frescos leasing at CPCV, Aveiro renting won,
+  Atlântico cash with plan won, Silva credit won, Douro Norte lost, Ana Rodrigues
+  B2C at CPCV, Maria Santos B2C won. Fees hand-checked: renting 3 097,50 EUR,
+  leasing 3 425,52 EUR. 150/150 local tests, quick deploy.
+  Ruling: the Contrato de Leasing/Renting printed the three values it calculates
+  (vehicles, residual, total of fees) in en_US; the controller now formats them
+  as Portuguese euros (`emEuros`, tested). The closing section, signatures and
+  note stay together and spacing was tightened so a 3-vehicle renting with a
+  plan fits on one page.
+  Ruling: the demo quotes were created by the admin and printed him as account
+  manager; they now belong to the deal's salesperson, and the PDFs and both
+  contracts were generated again and checked rendered.
+  Ruling: the only Sprinter 317 in stock had no plate, VIN, colour or price and
+  the Aveiro renting delivered it; the record was completed like the other new
+  vans (AU-52-RC, cost price 41 200 EUR).
+  Ruling: the demo script could not read Contract.Name as admin; Admin profile
+  FLS (minimal package), Gestao_de_Frotas_B2B read access to the Contract's
+  name, dates, term and description, and the Name at the top of the layout.
+  Proposal label now "Manutenção incluída (por mês)".

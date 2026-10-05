@@ -88,6 +88,35 @@ public with sharing class LobautoContratoLocacaoController {
         return getRenting() ? 'Contrato de Renting' : 'Contrato de Leasing';
     }
 
+    public String getValorDasViaturasEmEuros() {
+        return emEuros(valorDasViaturas);
+    }
+
+    public String getValorResidualEmEuros() {
+        return emEuros(valorResidual);
+    }
+
+    public String getTotalDasMensalidadesEmEuros() {
+        return emEuros(totalDasMensalidades);
+    }
+
+    /**
+     * Escreve um valor como os campos de moeda do PDF o mostram: "249 900,00 €".
+     * Estes valores sao calculados aqui e nao sao campos, por isso a pagina nao
+     * os sabe formatar sozinha.
+     */
+    private static String emEuros(Decimal valor) {
+        String texto = String.valueOf(valor.setScale(2).abs());
+        String inteiros = texto.substringBefore('.');
+        String agrupados = '';
+        while (inteiros.length() > 3) {
+            agrupados = ' ' + inteiros.right(3) + agrupados;
+            inteiros = inteiros.left(inteiros.length() - 3);
+        }
+        String sinal = valor < 0 ? '-' : '';
+        return sinal + inteiros + agrupados + ',' + texto.substringAfter('.') + ' €';
+    }
+
     /**
      * Um negocio leva este contrato, e nao o CPCV, quando e uma frota em
      * leasing ou renting. Numa venda a particular o leasing e pago por inteiro a

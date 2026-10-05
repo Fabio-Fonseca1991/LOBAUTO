@@ -354,7 +354,7 @@
                     </tr>
                     <apex:outputPanel layout="none" rendered="{!Quote.Modalidade__c == 'Renting'}">
                         <tr>
-                            <td class="tk">Manutenção incluída</td>
+                            <td class="tk">Manutenção incluída (por mês)</td>
                             <td class="tv"><apex:outputField value="{!Quote.MensalidadeManutencao__c}" /></td>
                         </tr>
                     </apex:outputPanel>

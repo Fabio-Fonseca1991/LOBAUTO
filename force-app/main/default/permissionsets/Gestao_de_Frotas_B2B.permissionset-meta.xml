@@ -27,6 +27,31 @@
     <description>Acesso a Contratos de Servico, Linhas de Contrato e Entitlements, mais os tipos de registo empresariais. So para comerciais de frota - e a ausencia deste conjunto que impede o comercial B2C de ver frotas.</description>
     <fieldPermissions>
         <editable>false</editable>
+        <field>Contract.Name</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Contract.StartDate</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Contract.EndDate</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Contract.ContractTerm</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Contract.Description</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>Contract.CustoDeAquisicao__c</field>
         <readable>true</readable>
     </fieldPermissions>

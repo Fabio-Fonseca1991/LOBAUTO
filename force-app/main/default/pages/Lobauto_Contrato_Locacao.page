@@ -78,7 +78,7 @@
                     letter-spacing: 2px;
                     color: #0089be;
                     text-transform: uppercase;
-                    margin: 16px 0 6px 0;
+                    margin: 13px 0 6px 0;
                     padding-bottom: 3px;
                     border-bottom: 1px solid #b4bfc8;
                 }
@@ -133,7 +133,7 @@
                     font-weight: bold;
                 }
                 table.items td {
-                    padding: 6px 6px;
+                    padding: 5px 6px;
                     font-size: 8.5pt;
                     border-bottom: 1px solid #d3dae0;
                 }
@@ -147,7 +147,7 @@
                 table.totals {
                     width: 52%;
                     border-collapse: collapse;
-                    margin-top: 12px;
+                    margin-top: 8px;
                 }
                 table.totals td {
                     padding: 5px 8px;
@@ -167,10 +167,18 @@
                     padding: 8px;
                 }
 
+                /* O fim do contrato, as assinaturas e a nota ficam sempre juntos: se nao
+                   couberem na primeira pagina passam todos para a seguinte. */
+                div.fecho {
+                    page-break-inside: avoid;
+                }
+                p.fim {
+                    margin: 0;
+                }
                 table.sign {
                     width: 100%;
                     border-collapse: collapse;
-                    margin-top: 30px;
+                    margin-top: 18px;
                 }
                 table.sign td {
                     padding: 0 16px 0 0;
@@ -183,7 +191,7 @@
                     color: #5a646e;
                 }
                 .signspace {
-                    height: 46px;
+                    height: 38px;
                 }
 
                 p.cur {
@@ -194,7 +202,7 @@
                 p.note {
                     font-size: 7.5pt;
                     color: #7b8894;
-                    margin-top: 22px;
+                    margin-top: 14px;
                     line-height: 1.6;
                 }
 
@@ -309,11 +317,11 @@
             <h2 class="sec">Viaturas do contrato</h2>
             <table class="items">
                 <tr>
-                    <th style="width: 36%">Modelo</th>
-                    <th style="width: 13%">Matrícula</th>
-                    <th style="width: 23%">VIN</th>
-                    <th style="width: 12%">Cor</th>
-                    <th style="width: 16%" class="num">Valor</th>
+                    <th style="width: 40%">Modelo</th>
+                    <th style="width: 11%">Matrícula</th>
+                    <th style="width: 21%">VIN</th>
+                    <th style="width: 14%">Cor</th>
+                    <th style="width: 14%" class="num">Valor</th>
                 </tr>
                 <apex:variable var="linha" value="{!0}">
                     <apex:repeat value="{!viaturas}" var="item">
@@ -359,11 +367,7 @@
             <table class="totals">
                 <tr>
                     <td class="tk" style="width: 60%">Valor das viaturas</td>
-                    <td class="tv">
-                        <apex:outputText value="{0, number, #,##0.00}"
-                            ><apex:param value="{!valorDasViaturas}"
-                        /></apex:outputText>
-                    </td>
+                    <td class="tv">{!valorDasViaturasEmEuros}</td>
                 </tr>
                 <tr>
                     <td class="tk">Valor de entrada</td>
@@ -380,19 +384,11 @@
                         {!IF(renting, "Valor residual (as viaturas voltam à Lobauto)", "Opção de compra no fim (valor
                         residual)")}
                     </td>
-                    <td class="tv">
-                        <apex:outputText value="{0, number, #,##0.00}"
-                            ><apex:param value="{!valorResidual}"
-                        /></apex:outputText>
-                    </td>
+                    <td class="tv">{!valorResidualEmEuros}</td>
                 </tr>
                 <tr>
                     <td class="tk">Total das mensalidades</td>
-                    <td class="tv">
-                        <apex:outputText value="{0, number, #,##0.00}"
-                            ><apex:param value="{!totalDasMensalidades}"
-                        /></apex:outputText>
-                    </td>
+                    <td class="tv">{!totalDasMensalidadesEmEuros}</td>
                 </tr>
                 <tr class="grand">
                     <td>Mensalidade (EUR)</td>
@@ -401,37 +397,40 @@
             </table>
 
             <!-- ============ FIM DO CONTRATO ============ -->
-            <h2 class="sec">Fim do contrato</h2>
-            <p>
-                <apex:outputText
-                    rendered="{!renting}"
-                    value="No fim do prazo o cliente devolve as viaturas à Lobauto, que continua a ser a sua proprietária."
-                />
-                <apex:outputText
-                    rendered="{!NOT(renting)}"
-                    value="No fim do prazo o cliente pode comprar as viaturas pelo valor residual acima ou devolvê-las à Lobauto, que até lá continua a ser a sua proprietária."
-                />
-            </p>
+            <div class="fecho">
+                <h2 class="sec">Fim do contrato</h2>
+                <p class="fim">
+                    <apex:outputText
+                        rendered="{!renting}"
+                        value="No fim do prazo o cliente devolve as viaturas à Lobauto, que continua a ser a sua proprietária."
+                    />
+                    <apex:outputText
+                        rendered="{!NOT(renting)}"
+                        value="No fim do prazo o cliente pode comprar as viaturas pelo valor residual acima ou devolvê-las à Lobauto, que até lá continua a ser a sua proprietária."
+                    />
+                </p>
 
-            <!-- ============ ASSINATURAS ============ -->
-            <table class="sign">
-                <tr>
-                    <td style="width: 50%">
-                        <div class="signspace">&nbsp;</div>
-                        <div class="signline">Pela Lobauto — {!Opportunity.Owner.Name}</div>
-                    </td>
-                    <td style="width: 50%">
-                        <div class="signspace">&nbsp;</div>
-                        <div class="signline">Pelo cliente — {!Opportunity.Account.Name}</div>
-                    </td>
-                </tr>
-            </table>
+                <!-- ============ ASSINATURAS ============ -->
+                <table class="sign">
+                    <tr>
+                        <td style="width: 50%">
+                            <div class="signspace">&nbsp;</div>
+                            <div class="signline">Pela Lobauto — {!Opportunity.Owner.Name}</div>
+                        </td>
+                        <td style="width: 50%">
+                            <div class="signspace">&nbsp;</div>
+                            <div class="signline">Pelo cliente — {!Opportunity.Account.Name}</div>
+                        </td>
+                    </tr>
+                </table>
 
-            <p class="note">
-                Este documento resume as condições acordadas para as viaturas acima identificadas, cujas cláusulas
-                contratuais completas constam do documento anexo. As viaturas ficam reservadas ao cliente a partir da
-                assinatura e são entregues na data de início. Documento gerado a partir do registo {!Opportunity.Name}.
-            </p>
+                <p class="note">
+                    Este documento resume as condições acordadas para as viaturas acima identificadas, cujas cláusulas
+                    contratuais completas constam do documento anexo. As viaturas ficam reservadas ao cliente a partir
+                    da assinatura e são entregues na data de início. Documento gerado a partir do registo
+                    {!Opportunity.Name}.
+                </p>
+            </div>
         </body>
     </html>
 </apex:page>

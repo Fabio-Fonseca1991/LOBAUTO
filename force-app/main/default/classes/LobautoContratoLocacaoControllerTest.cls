@@ -98,6 +98,16 @@ private class LobautoContratoLocacaoControllerTest {
     }
 
     @IsTest
+    static void osValoresSaemComoEurosPortugueses() {
+        LobautoContratoLocacaoController contrato = controllerPara(leasing('Leasing').Id);
+
+        // Como os campos de moeda do PDF: espaco nos milhares, virgula nas casas decimais.
+        System.assertEquals('80 000,00 €', contrato.getValorDasViaturasEmEuros(), 'O valor das viaturas');
+        System.assertEquals('24 000,00 €', contrato.getValorResidualEmEuros(), 'O residual');
+        System.assertEquals('72 000,00 €', contrato.getTotalDasMensalidadesEmEuros(), 'As mensalidades');
+    }
+
+    @IsTest
     static void umRentingTemManutencaoIncluida() {
         LobautoContratoLocacaoController contrato = controllerPara(leasing('Renting').Id);
 
