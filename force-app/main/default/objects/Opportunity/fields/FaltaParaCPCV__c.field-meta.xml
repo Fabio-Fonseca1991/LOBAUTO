@@ -16,7 +16,7 @@
         BLANKVALUE(Amount, 0) &lt;&gt; BLANKVALUE(ValorAceite__c, -1)
       )),
       NOT(ISBLANK(DataPrevistaDeEntrega__c)),
-      NOT(ISBLANK(ValorDoSinal__c)),
+      OR(NOT(ISBLANK(ValorDoSinal__c)), AND(RecordType.DeveloperName = &quot;Frota_B2B&quot;, OR(ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;Leasing&quot;), ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;Renting&quot;)))),
       NOT(ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;&quot;)),
       BLANKVALUE(Amount, 0) &gt; 0,
       NOT(ISBLANK(Account.NIF__c)),
@@ -45,7 +45,7 @@
       &quot;&quot;
     )
     &amp; IF(ISBLANK(DataPrevistaDeEntrega__c), &quot;Data prevista de entrega. &quot;, &quot;&quot;)
-    &amp; IF(ISBLANK(ValorDoSinal__c), &quot;Valor do sinal. &quot;, &quot;&quot;)
+    &amp; IF(AND(ISBLANK(ValorDoSinal__c), NOT(AND(RecordType.DeveloperName = &quot;Frota_B2B&quot;, OR(ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;Leasing&quot;), ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;Renting&quot;))))), &quot;Valor do sinal. &quot;, &quot;&quot;)
     &amp; IF(ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;&quot;), &quot;Modalidade de financiamento. &quot;, &quot;&quot;)
     &amp; IF(BLANKVALUE(Amount, 0) &lt;= 0, &quot;Valor do negócio (vem dos produtos). &quot;, &quot;&quot;)
     &amp; IF(ISBLANK(Account.NIF__c), &quot;NIF do cliente (na conta). &quot;, &quot;&quot;)
@@ -66,12 +66,12 @@
         NOT(ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;Pronto pagamento&quot;)),
         NOT(FinanciamentoAprovado__c)
       ),
-      &quot;Aprovação do banco: aceitar a cotação com Aprovação do banco recebida. &quot;,
+      &quot;Financiamento aprovado: aceitar a cotação (num crédito, com Aprovação do banco recebida). &quot;,
       &quot;&quot;
     )
   )
 )</formula>
-    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
     <inlineHelpText>Actualiza-se sozinho. Enquanto aqui houver algo, o negócio não passa ao CPCV.</inlineHelpText>
     <label>Falta para o CPCV</label>
     <required>false</required>

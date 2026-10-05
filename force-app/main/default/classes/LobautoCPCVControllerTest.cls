@@ -68,4 +68,24 @@ private class LobautoCPCVControllerTest {
             'Sem modalidade escolhida nao ha nada para aprovar'
         );
     }
+
+    @IsTest
+    static void umLeasingDeFrotaAbreOContratoDeLeasing() {
+        Opportunity opp = negocio('Leasing', true);
+
+        PageReference destino = controllerPara(opp.Id).contratoDeLocacao();
+
+        System.assertNotEquals(null, destino, 'Num leasing de frota o documento nao e o CPCV');
+        System.assert(
+            destino.getUrl().containsIgnoreCase('Lobauto_Contrato_Locacao'),
+            'O botao Gerar CPCV leva ao Contrato de Leasing: ' + destino.getUrl()
+        );
+    }
+
+    @IsTest
+    static void umaCompraFicaNoCpcv() {
+        Opportunity opp = negocio('Crédito', true);
+
+        System.assertEquals(null, controllerPara(opp.Id).contratoDeLocacao(), 'Numa compra o documento e o CPCV');
+    }
 }

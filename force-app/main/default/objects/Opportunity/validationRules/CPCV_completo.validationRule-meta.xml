@@ -3,7 +3,7 @@
     <fullName>CPCV_completo</fullName>
     <active>true</active>
     <description
-    >O CPCV e gerado ao entrar nesta fase, por isso o que imprime tem de estar preenchido: a viatura de cada linha, a entrega, o sinal, o financiamento, o NIF e a morada; numa frota, o negocio tem de valer a proposta aceite.</description>
+    >O CPCV e gerado ao entrar nesta fase, por isso o que imprime tem de estar preenchido: a viatura de cada linha, a entrega, o sinal (nas compras), o financiamento, o NIF e a morada; numa frota, o negocio tem de valer a proposta aceite.</description>
     <errorConditionFormula>AND(
   ISPICKVAL(StageName, &quot;CPCV&quot;),
   ISCHANGED(StageName),
@@ -15,7 +15,7 @@
       BLANKVALUE(Amount, 0) &lt;&gt; BLANKVALUE(ValorAceite__c, -1)
     ),
     ISBLANK(DataPrevistaDeEntrega__c),
-    ISBLANK(ValorDoSinal__c),
+    AND(ISBLANK(ValorDoSinal__c), NOT(AND(RecordType.DeveloperName = &quot;Frota_B2B&quot;, OR(ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;Leasing&quot;), ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;Renting&quot;))))),
     ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;&quot;),
     BLANKVALUE(Amount, 0) &lt;= 0,
     ISBLANK(Account.NIF__c),

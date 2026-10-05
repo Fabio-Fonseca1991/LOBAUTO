@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ApexPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <availableInTouch>false</availableInTouch>
+    <confirmationTokenRequired>false</confirmationTokenRequired>
+    <description
+    >Contrato de Leasing ou de Renting de uma frota em PDF: o documento que o cliente assina na fase CPCV quando as viaturas ficam da Lobauto. Le o negocio, o cliente, as viaturas e os planos de manutencao.</description>
+    <label>Lobauto Contrato de Locação</label>
+</ApexPage>

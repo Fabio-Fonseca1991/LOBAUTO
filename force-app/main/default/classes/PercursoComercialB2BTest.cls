@@ -1247,6 +1247,79 @@ private with sharing class PercursoComercialB2BTest {
         }
     }
 
+    @IsTest
+    static void umLeasingNaoPedeSinalEAssinaOContratoDeLeasing() {
+        Id negocioId;
+        Id cotacaoId;
+        PricebookEntry modelo;
+        System.runAs(comercialB2B()) {
+            negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - contrato de leasing');
+            modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            cotacaoId = propostaDeLocacao(negocioId, 'Leasing', 48, modelo, 1, null).Id;
+            System.assertEquals(null, submeterAAprovacao(cotacaoId), 'Um leasing completo vai a aprovacao');
+        }
+        aprovarComoDireccao(cotacaoId);
+
+        System.runAs(comercialB2B()) {
+            update new Quote(Id = cotacaoId, Status = 'Accepted');
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            escolherViaturas(negocioId, modelo.Product2Id, 1);
+
+            // Sem sinal: num leasing nao ha compra, ha uma entrada opcional na proposta.
+            Test.startTest();
+            update new Opportunity(
+                Id = negocioId,
+                StageName = 'CPCV',
+                DataPrevistaDeEntrega__c = Date.today().addDays(30)
+            );
+            Test.stopTest();
+        }
+
+        System.assertEquals(
+            'CPCV',
+            [SELECT StageName FROM Opportunity WHERE Id = :negocioId].StageName,
+            'Um leasing chega a assinatura sem sinal'
+        );
+        String documento = [
+            SELECT ContentDocument.Title
+            FROM ContentDocumentLink
+            WHERE LinkedEntityId = :negocioId
+            LIMIT 1
+        ]
+        .ContentDocument.Title;
+        System.assert(
+            documento.startsWith('Contrato de Leasing'),
+            'O que se assina num leasing e o Contrato de Leasing, nao um CPCV: ' + documento
+        );
+    }
+
+    @IsTest
+    static void umaCompraContinuaAPedirOSinal() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - compra sem sinal');
+            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            propostaAceite(negocioId, modelo, 1);
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            escolherViaturas(negocioId, modelo.Product2Id, 1);
+
+            Database.SaveResult gravou = Database.update(
+                new Opportunity(
+                    Id = negocioId,
+                    StageName = 'CPCV',
+                    DataPrevistaDeEntrega__c = Date.today().addDays(30)
+                ),
+                false
+            );
+
+            System.assert(!gravou.isSuccess(), 'Uma compra so chega ao CPCV com o sinal');
+            String falta = [SELECT FaltaParaCPCV__c FROM Opportunity WHERE Id = :negocioId].FaltaParaCPCV__c;
+            System.assert(
+                falta.contains('sinal'),
+                'O campo Falta para o CPCV tem de pedir o sinal: ' + falta + ' / ' + gravou.getErrors()
+            );
+        }
+    }
+
     /**
      * Uma proposta de leasing ou renting em memoria, sem gravar nada. O total e
      * o total dos planos sao calculados pela plataforma, por isso escrevem-se

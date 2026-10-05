@@ -18,7 +18,7 @@
         <fieldNames>DataPrevistaDeEntrega__c</fieldNames>
         <fieldNames>ValorDoSinal__c</fieldNames>
         <info
-        >&lt;p&gt;Ao passar para esta etapa o CPCV é gerado sozinho, em PDF, com a data de hoje, e fica em Files do negócio. Para ganhar o negócio falta a data do CPCV. Se foi vendido um plano de manutenção, ao ganhar cada viatura entra num contrato de serviço novo, ao preço do plano; se o cliente já tem um contrato de frota onde devem entrar, escolha-o antes em Contrato de Serviço. Para mudar a proposta depois do CPCV, volte a Negociação e faça uma cotação nova: a data do CPCV é apagada e, quando o cliente aceitar a nova, o CPCV é gerado de novo com a data desse dia.&lt;/p&gt;</info>
+        >&lt;p&gt;Ao passar para esta etapa o contrato é gerado sozinho, em PDF, com a data de hoje, e fica em Files do negócio: o CPCV numa compra; o Contrato de Leasing ou de Renting quando as viaturas ficam da Lobauto. Se foi vendido um plano de manutenção, ao ganhar cada viatura entra num contrato de serviço novo, ao preço do plano; se o cliente já tem um contrato de frota onde devem entrar, escolha-o antes em Contrato de Serviço. Para mudar a proposta depois do CPCV, volte a Negociação e faça uma cotação nova: a data do CPCV é apagada e, quando o cliente aceitar a nova, o contrato é gerado de novo com a data desse dia.&lt;/p&gt;</info>
         <picklistValueName>CPCV</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
@@ -39,11 +39,11 @@
     <pathAssistantSteps>
         <fieldNames>FaltaParaCPCV__c</fieldNames>
         <fieldNames>ModalidadeDeFinanciamento__c</fieldNames>
+        <fieldNames>Mensalidade__c</fieldNames>
         <fieldNames>ValorDoSinal__c</fieldNames>
         <fieldNames>DataPrevistaDeEntrega__c</fieldNames>
-        <fieldNames>ValorAceite__c</fieldNames>
         <info
-        >&lt;p&gt;Quando o cliente aceita a cotação (num negócio financiado, com a carta do banco em Files da cotação e Aprovação do banco recebida marcada), o negócio recebe as linhas da proposta, uma por viatura. Use Escolher Viaturas: cada linha fica com uma viatura em stock do seu modelo, as mais antigas primeiro, e já reservada; para trocar uma, Edit na linha, campo Viatura. Se o cliente pedir outra proposta, faça uma cotação nova: a anterior fica Recusada, as viaturas já escolhidas mantêm-se nos modelos que continuam, e o banco tem de aprovar a nova. &lt;b&gt;Para passar ao CPCV&lt;/b&gt;, o campo Falta para o CPCV diz o que ainda falta.&lt;/p&gt;</info>
+        >&lt;p&gt;Quando o cliente aceita a cotação (num crédito, com a carta do banco em Files da cotação e Aprovação do banco recebida marcada), o negócio recebe as linhas da proposta, uma por viatura, e as condições de pagamento. Use Escolher Viaturas: cada linha fica com uma viatura em stock do seu modelo, as mais antigas primeiro, e já reservada; para trocar uma, Edit na linha, campo Viatura. Se o cliente pedir outra proposta, faça uma cotação nova: a anterior fica Recusada e as viaturas já escolhidas mantêm-se nos modelos que continuam. &lt;b&gt;Para passar ao CPCV&lt;/b&gt;, o campo Falta para o CPCV diz o que ainda falta: numa compra o sinal e a entrega; num leasing ou renting só a entrega.&lt;/p&gt;</info>
         <picklistValueName>Negociação</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
@@ -56,12 +56,10 @@
     </pathAssistantSteps>
     <pathAssistantSteps>
         <fieldNames>EstadoDaProposta__c</fieldNames>
-        <fieldNames>PrazoContratoMeses__c</fieldNames>
-        <fieldNames>ValorResidual__c</fieldNames>
         <fieldNames>Amount</fieldNames>
-        <fieldNames>ModalidadeDeFinanciamento__c</fieldNames>
+        <fieldNames>CloseDate</fieldNames>
         <info
-        >&lt;p&gt;A proposta faz-se numa cotação: use New Quote na lista Quotes. Na cotação escolhem-se os modelos e as quantidades, ao preço de catálogo, e dá-se o desconto em %. Até 5% de desconto e 1,5 milhões, a cotação fica Apresentada com Mark Status as Complete; acima disso vai à direcção comercial (Submit for Approval) e fica Apresentada quando for aprovada. Apresentada, o PDF fica na lista Quote PDFs, para enviar ao cliente com Email PDF e o modelo Proposta de Frota, e o negócio passa a valer a proposta. Para o cliente a poder aceitar, escolha a Modalidade de Financiamento. &lt;b&gt;Para passar a Negociação&lt;/b&gt;, a proposta tem de estar Apresentada: o Estado da Proposta mostra-o.&lt;/p&gt;</info>
+        >&lt;p&gt;A proposta faz-se numa cotação: use New Quote na lista Quotes. Na cotação escolhem-se os modelos e as quantidades, ao preço de catálogo, o desconto em % e a Modalidade: a pronto ou a crédito o cliente compra; em leasing ou renting as viaturas ficam da Lobauto e o cliente paga uma mensalidade, calculada na cotação. Leasing, renting, mais de 5% de desconto ou mais de 1,5 milhões vão à direcção comercial (Submit for Approval). Apresentada, o PDF fica na lista Quote PDFs, para enviar com Email PDF e o modelo Proposta de Frota, e o negócio passa a valer a proposta. &lt;b&gt;Para passar a Negociação&lt;/b&gt;, a proposta tem de estar Apresentada: o Estado da Proposta mostra-o.&lt;/p&gt;</info>
         <picklistValueName>Proposta / Cotação</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>

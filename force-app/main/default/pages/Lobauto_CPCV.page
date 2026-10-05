@@ -1,6 +1,7 @@
 <apex:page
     standardController="Opportunity"
     extensions="LobautoCPCVController"
+    action="{!contratoDeLocacao}"
     renderAs="pdf"
     applyHtmlTag="false"
     showHeader="false"

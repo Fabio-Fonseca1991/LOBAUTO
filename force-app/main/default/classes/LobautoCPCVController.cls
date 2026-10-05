@@ -20,10 +20,31 @@ public with sharing class LobautoCPCVController {
     // - mesmo simulando a URL com Test.setCurrentPageReference.
     public LobautoCPCVController(ApexPages.StandardController controller) {
         this.opp = [
-            SELECT ModalidadeDeFinanciamento__c, FinanciamentoAprovado__c
+            SELECT Id, RecordType.DeveloperName, ModalidadeDeFinanciamento__c, FinanciamentoAprovado__c
             FROM Opportunity
             WHERE Id = :controller.getId()
         ];
+    }
+
+    /**
+     * Numa frota em leasing ou renting as viaturas nao sao vendidas, por isso o
+     * documento e o Contrato de Leasing ou de Renting e nao o CPCV. O botao
+     * Gerar CPCV (PDF) abre esta pagina; para esses negocios ela passa para a
+     * pagina do contrato. Nos outros fica aqui (devolve null).
+     */
+    public PageReference contratoDeLocacao() {
+        if (
+            !LobautoContratoLocacaoController.eLocacaoDeFrota(
+                opp.RecordType.DeveloperName,
+                opp.ModalidadeDeFinanciamento__c
+            )
+        ) {
+            return null;
+        }
+        PageReference contrato = Page.Lobauto_Contrato_Locacao;
+        contrato.getParameters().put('id', opp.Id);
+        contrato.setRedirect(true);
+        return contrato;
     }
 
     /** True when the deal is financed and the bank has not approved it yet. */

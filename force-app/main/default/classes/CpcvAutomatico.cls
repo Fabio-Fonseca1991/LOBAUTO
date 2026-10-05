@@ -1,9 +1,12 @@
 /**
- * Gera o CPCV em PDF e guarda-o nos ficheiros do negocio (Notas e Anexos).
+ * Gera o contrato do negocio em PDF e guarda-o nos ficheiros do negocio (Notas
+ * e Anexos).
  *
  * E chamado pelo fluxo Gerar CPCV ao Entrar no CPCV, no momento em que o
- * negocio passa para essa fase. O PDF e a pagina Lobauto_CPCV, a mesma que o
- * botao "Gerar CPCV (PDF)" abre; aqui e transformada em ficheiro.
+ * negocio passa para essa fase. Numa compra o contrato e o CPCV (pagina
+ * Lobauto_CPCV, a mesma que o botao "Gerar CPCV (PDF)" abre); numa frota em
+ * leasing ou renting e o Contrato de Leasing ou de Renting (pagina
+ * Lobauto_Contrato_Locacao), porque as viaturas ficam da Lobauto.
  *
  * A pagina nao pode ser transformada em PDF dentro da gravacao do negocio (a
  * plataforma trata isso como uma chamada externa e proibe-a em triggers e
@@ -30,9 +33,14 @@ public with sharing class CpcvAutomatico {
         }
 
         public void execute(QueueableContext contexto) {
-            Opportunity dados = [SELECT Name, DataCPCV__c FROM Opportunity WHERE Id = :negocio];
+            Opportunity dados = [
+                SELECT Name, DataCPCV__c, RecordType.DeveloperName, ModalidadeDeFinanciamento__c
+                FROM Opportunity
+                WHERE Id = :negocio
+            ];
             Date dataDoContrato = dados.DataCPCV__c == null ? Date.today() : dados.DataCPCV__c;
-            String titulo = 'CPCV — ' + dados.Name + ' — ' + String.valueOf(dataDoContrato);
+            String documento = nomeDoDocumento(dados.RecordType.DeveloperName, dados.ModalidadeDeFinanciamento__c);
+            String titulo = documento + ' — ' + dados.Name + ' — ' + String.valueOf(dataDoContrato);
 
             // Voltar a entrar no CPCV no mesmo dia nao deixa dois ficheiros iguais.
             if (jaExiste(titulo)) {
@@ -42,7 +50,9 @@ public with sharing class CpcvAutomatico {
             insert new ContentVersion(
                 Title = titulo,
                 PathOnClient = titulo + '.pdf',
-                VersionData = renderizar(),
+                VersionData = renderizar(
+                    paginaDoDocumento(dados.RecordType.DeveloperName, dados.ModalidadeDeFinanciamento__c)
+                ),
                 FirstPublishLocationId = negocio
             );
         }
@@ -55,8 +65,7 @@ public with sharing class CpcvAutomatico {
                 ] > 0;
         }
 
-        private Blob renderizar() {
-            PageReference pagina = Page.Lobauto_CPCV;
+        private Blob renderizar(PageReference pagina) {
             pagina.getParameters().put('id', negocio);
             // Nos testes a plataforma nao renderiza paginas em PDF; fica um
             // ficheiro de texto so para o resto do caminho poder ser testado.
@@ -65,5 +74,21 @@ public with sharing class CpcvAutomatico {
             }
             return pagina.getContentAsPDF();
         }
+    }
+
+    /** O nome do documento: CPCV numa compra, Contrato de Leasing ou de Renting numa frota alugada. */
+    public static String nomeDoDocumento(String tipoDeRegisto, String modalidade) {
+        if (LobautoContratoLocacaoController.eLocacaoDeFrota(tipoDeRegisto, modalidade)) {
+            return 'Contrato de ' + modalidade;
+        }
+        return 'CPCV';
+    }
+
+    /** A pagina que desenha o documento. */
+    public static PageReference paginaDoDocumento(String tipoDeRegisto, String modalidade) {
+        if (LobautoContratoLocacaoController.eLocacaoDeFrota(tipoDeRegisto, modalidade)) {
+            return Page.Lobauto_Contrato_Locacao;
+        }
+        return Page.Lobauto_CPCV;
     }
 }

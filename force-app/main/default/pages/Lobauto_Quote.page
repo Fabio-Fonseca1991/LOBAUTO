@@ -309,10 +309,67 @@
                 </tr>
             </table>
 
+            <!-- ============ PAGAMENTO ============ -->
+            <!-- Num leasing ou renting as viaturas ficam da Lobauto e o cliente paga uma
+                 mensalidade: a proposta tem de dizer quanto, por quanto tempo e o que fica no fim. -->
+            <apex:variable
+                var="locacao"
+                value="{!OR(Quote.Modalidade__c == 'Leasing', Quote.Modalidade__c == 'Renting')}"
+            />
+            <h2 class="sec">Condições de pagamento</h2>
+            <table class="totals">
+                <tr>
+                    <td class="tk" style="width: 60%">Modalidade</td>
+                    <td class="tv">{!BLANKVALUE(Quote.Modalidade__c, "—")}</td>
+                </tr>
+                <apex:outputPanel layout="none" rendered="{!locacao}">
+                    <tr>
+                        <td class="tk">Prazo</td>
+                        <td class="tv">
+                            <apex:outputText value="{0, number, 0} meses"
+                                ><apex:param value="{!Quote.PrazoMeses__c}"
+                            /></apex:outputText>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tk">Valor de entrada</td>
+                        <td class="tv">
+                            <apex:outputField
+                                value="{!Quote.ValorDeEntrada__c}"
+                                rendered="{!NOT(ISBLANK(Quote.ValorDeEntrada__c))}"
+                            />
+                            <apex:outputText value="—" rendered="{!ISBLANK(Quote.ValorDeEntrada__c)}" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tk">Valor financiado</td>
+                        <td class="tv"><apex:outputField value="{!Quote.ValorFinanciado__c}" /></td>
+                    </tr>
+                    <tr>
+                        <td class="tk">
+                            {!IF(Quote.Modalidade__c == 'Renting', 'Valor residual (as viaturas voltam à Lobauto)',
+                            'Opção de compra no fim (valor residual)')}
+                        </td>
+                        <td class="tv"><apex:outputField value="{!Quote.ValorResidual__c}" /></td>
+                    </tr>
+                    <apex:outputPanel layout="none" rendered="{!Quote.Modalidade__c == 'Renting'}">
+                        <tr>
+                            <td class="tk">Manutenção incluída</td>
+                            <td class="tv"><apex:outputField value="{!Quote.MensalidadeManutencao__c}" /></td>
+                        </tr>
+                    </apex:outputPanel>
+                    <tr class="grand">
+                        <td>Mensalidade (EUR)</td>
+                        <td class="tv"><apex:outputField value="{!Quote.Mensalidade__c}" /></td>
+                    </tr>
+                </apex:outputPanel>
+            </table>
+
             <p class="note">
                 Esta proposta é válida até à data indicada acima e não constitui um contrato vinculativo. Após aceitação
-                pelo cliente, será emitido o Contrato Promessa de Compra e Venda (CPCV) com as condições finais do
-                negócio. Documento gerado a partir do registo {!Quote.Name}.
+                pelo cliente, será emitido o contrato com as condições finais do negócio: o Contrato Promessa de Compra
+                e Venda (CPCV) numa compra; o Contrato de Leasing ou de Renting quando as viaturas ficam da Lobauto.
+                Documento gerado a partir do registo {!Quote.Name}.
             </p>
         </body>
     </html>

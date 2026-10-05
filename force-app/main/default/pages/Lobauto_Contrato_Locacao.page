@@ -1,0 +1,437 @@
+<apex:page
+    standardController="Opportunity"
+    extensions="LobautoContratoLocacaoController"
+    renderAs="pdf"
+    applyHtmlTag="false"
+    showHeader="false"
+    sidebar="false"
+    cache="false"
+    title="Contrato de Locação Lobauto"
+>
+    <html>
+        <head>
+            <style type="text/css">
+                @page {
+                    size: A4;
+                    margin: 14mm 14mm 18mm 14mm;
+                    @bottom-left {
+                        content: 'Lobauto — Mercedes-Benz · Contrato de Locação de Frota';
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-size: 7.5pt;
+                        color: #7b8894;
+                    }
+                    @bottom-right {
+                        content: 'Página ' counter(page) ' de ' counter(pages);
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-size: 7.5pt;
+                        color: #7b8894;
+                    }
+                }
+                body {
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-size: 9.5pt;
+                    color: #12171c;
+                    margin: 0;
+                }
+
+                /* Cabeçalho: a faixa preta com a marca, como no site */
+                table.brandbar {
+                    width: 100%;
+                    background-color: #0b0e11;
+                    color: #dfe4e8;
+                }
+                table.brandbar td {
+                    padding: 10px 12px;
+                    vertical-align: middle;
+                }
+                td.brand-meta {
+                    text-align: right;
+                    font-size: 8pt;
+                    color: #9aa8b4;
+                    line-height: 1.6;
+                }
+                .brand-meta strong {
+                    color: #ffffff;
+                    font-size: 8.5pt;
+                }
+                .accent {
+                    height: 3px;
+                    background-color: #00adef;
+                    font-size: 1px;
+                    line-height: 3px;
+                }
+
+                h1.doctitle {
+                    font-size: 15pt;
+                    letter-spacing: 1.2px;
+                    margin: 16px 0 2px 0;
+                    color: #12171c;
+                }
+                p.docsub {
+                    margin: 0 0 14px 0;
+                    font-size: 8.5pt;
+                    color: #5a646e;
+                }
+
+                h2.sec {
+                    font-size: 8pt;
+                    letter-spacing: 2px;
+                    color: #0089be;
+                    text-transform: uppercase;
+                    margin: 16px 0 6px 0;
+                    padding-bottom: 3px;
+                    border-bottom: 1px solid #b4bfc8;
+                }
+
+                /* Pares campo/valor. Larguras fixas para as etiquetas ficarem sempre ao lado do valor. */
+                table.split {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
+                td.half {
+                    width: 50%;
+                    vertical-align: top;
+                    padding: 0 14px 0 0;
+                }
+                td.half-right {
+                    padding: 0 0 0 14px;
+                }
+                table.kv {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
+                table.kv td.k {
+                    width: 38%;
+                }
+                table.kv td {
+                    padding: 4px 6px 4px 0;
+                    vertical-align: top;
+                    font-size: 9pt;
+                }
+                td.k {
+                    color: #5a646e;
+                    font-size: 8pt;
+                }
+                td.v {
+                    color: #12171c;
+                    font-weight: bold;
+                }
+
+                table.items {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin-top: 4px;
+                }
+                table.items th {
+                    background-color: #12171c;
+                    color: #ffffff;
+                    font-size: 7.5pt;
+                    letter-spacing: 0.8px;
+                    text-transform: uppercase;
+                    text-align: left;
+                    padding: 6px 6px;
+                    font-weight: bold;
+                }
+                table.items td {
+                    padding: 6px 6px;
+                    font-size: 8.5pt;
+                    border-bottom: 1px solid #d3dae0;
+                }
+                table.items tr.alt td {
+                    background-color: #f2f5f7;
+                }
+                .num {
+                    text-align: right;
+                }
+
+                table.totals {
+                    width: 52%;
+                    border-collapse: collapse;
+                    margin-top: 12px;
+                }
+                table.totals td {
+                    padding: 5px 8px;
+                    font-size: 9pt;
+                }
+                table.totals td.tk {
+                    color: #5a646e;
+                }
+                table.totals td.tv {
+                    text-align: right;
+                    font-weight: bold;
+                }
+                table.totals tr.grand td {
+                    background-color: #12171c;
+                    color: #ffffff;
+                    font-size: 10.5pt;
+                    padding: 8px;
+                }
+
+                table.sign {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin-top: 30px;
+                }
+                table.sign td {
+                    padding: 0 16px 0 0;
+                    vertical-align: bottom;
+                    font-size: 8.5pt;
+                }
+                .signline {
+                    border-top: 1px solid #12171c;
+                    padding-top: 4px;
+                    color: #5a646e;
+                }
+                .signspace {
+                    height: 46px;
+                }
+
+                p.cur {
+                    font-size: 7.5pt;
+                    color: #7b8894;
+                    margin: 5px 0 0 0;
+                }
+                p.note {
+                    font-size: 7.5pt;
+                    color: #7b8894;
+                    margin-top: 22px;
+                    line-height: 1.6;
+                }
+
+                .blocknotice {
+                    margin-top: 18px;
+                    padding: 14px 16px;
+                    background-color: #fdf1ec;
+                    border: 1px solid #e2a084;
+                    border-radius: 3px;
+                }
+                .blocknotice p {
+                    margin: 0;
+                    font-size: 9.5pt;
+                    line-height: 1.6;
+                    color: #12171c;
+                }
+            </style>
+        </head>
+        <body>
+            <!-- ============ CABEÇALHO ============ -->
+            <table class="brandbar">
+                <tr>
+                    <td>
+                        <!-- O logotipo da barra do site, desenhado sobre a cor desta barra. -->
+                        <img
+                            src="{!URLFOR($Resource.LobautoPdfLogo)}"
+                            style="width: 215px; height: 56px"
+                            alt="Lobauto · Mercedes-Benz"
+                        />
+                    </td>
+                    <td class="brand-meta" style="width: 42%">
+                        <strong>{!titulo}</strong><br /> {!Opportunity.Name}<br /> Emitido em&nbsp;<apex:outputText
+                            value="{0,date,dd/MM/yyyy}"
+                            ><apex:param value="{!TODAY()}"
+                        /></apex:outputText>
+                    </td>
+                </tr>
+            </table>
+            <div class="accent">&nbsp;</div>
+
+            <h1 class="doctitle">{!UPPER(titulo)}</h1>
+            <p class="docsub">
+                A Lobauto, concessionário Mercedes-Benz e proprietária das viaturas abaixo identificadas, cede ao
+                cliente o uso delas durante o prazo do contrato, contra o pagamento da mensalidade<apex:outputText
+                    value=", com a manutenção incluída"
+                    rendered="{!renting}"
+                />.
+            </p>
+
+            <!-- ============ CLIENTE ============ -->
+            <h2 class="sec">Identificação do cliente</h2>
+            <table class="kv">
+                <tr>
+                    <td class="k" style="width: 18%">Cliente</td>
+                    <td class="v">{!Opportunity.Account.Name}</td>
+                </tr>
+                <tr>
+                    <td class="k">NIF</td>
+                    <td class="v">{!BLANKVALUE(Opportunity.Account.NIF__c, "—")}</td>
+                </tr>
+                <tr>
+                    <td class="k">Morada</td>
+                    <td class="v">
+                        {!BLANKVALUE(Opportunity.Account.BillingStreet, "—")}, {!Opportunity.Account.BillingPostalCode}
+                        {!Opportunity.Account.BillingCity}, {!BLANKVALUE(Opportunity.Account.BillingCountry, "—")}
+                    </td>
+                </tr>
+                <tr>
+                    <td class="k">Gestor de conta</td>
+                    <td class="v">{!Opportunity.Owner.Name}</td>
+                </tr>
+            </table>
+
+            <!-- ============ CONDIÇÕES ============ -->
+            <h2 class="sec">Prazo e condições</h2>
+            <table class="kv">
+                <tr>
+                    <td class="k" style="width: 19%">Assinatura</td>
+                    <td class="v">
+                        <apex:outputField
+                            value="{!Opportunity.DataCPCV__c}"
+                            rendered="{!NOT(ISBLANK(Opportunity.DataCPCV__c))}"
+                        />
+                        <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.DataCPCV__c)}" />
+                    </td>
+                    <td class="k" style="width: 19%">Prazo</td>
+                    <td class="v">
+                        <apex:outputText value="{0, number, 0} meses"
+                            ><apex:param value="{!Opportunity.PrazoContratoMeses__c}"
+                        /></apex:outputText>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="k">Início (entrega)</td>
+                    <td class="v">
+                        <apex:outputText value="{0,date,dd/MM/yyyy}" rendered="{!NOT(ISBLANK(inicioDoContrato))}"
+                            ><apex:param value="{!inicioDoContrato}"
+                        /></apex:outputText>
+                        <apex:outputText value="—" rendered="{!ISBLANK(inicioDoContrato)}" />
+                    </td>
+                    <td class="k">Fim</td>
+                    <td class="v">
+                        <apex:outputText value="{0,date,dd/MM/yyyy}" rendered="{!NOT(ISBLANK(fimDoContrato))}"
+                            ><apex:param value="{!fimDoContrato}"
+                        /></apex:outputText>
+                        <apex:outputText value="—" rendered="{!ISBLANK(fimDoContrato)}" />
+                    </td>
+                </tr>
+            </table>
+
+            <!-- ============ VIATURAS ============ -->
+            <h2 class="sec">Viaturas do contrato</h2>
+            <table class="items">
+                <tr>
+                    <th style="width: 36%">Modelo</th>
+                    <th style="width: 13%">Matrícula</th>
+                    <th style="width: 23%">VIN</th>
+                    <th style="width: 12%">Cor</th>
+                    <th style="width: 16%" class="num">Valor</th>
+                </tr>
+                <apex:variable var="linha" value="{!0}">
+                    <apex:repeat value="{!viaturas}" var="item">
+                        <tr class="{!IF(MOD(linha, 2) == 1, 'alt', '')}">
+                            <td>{!item.Product2.Name}</td>
+                            <td>{!BLANKVALUE(item.Viatura__r.Matricula__c, "—")}</td>
+                            <td>{!BLANKVALUE(item.Viatura__r.VIN__c, "—")}</td>
+                            <td>{!BLANKVALUE(item.Viatura__r.CorExterior__c, "—")}</td>
+                            <td class="num"><apex:outputField value="{!item.TotalPrice}" /></td>
+                        </tr>
+                        <apex:variable var="linha" value="{!linha + 1}" />
+                    </apex:repeat>
+                </apex:variable>
+            </table>
+
+            <!-- ============ MANUTENÇÃO ============ -->
+            <apex:outputPanel layout="none" rendered="{!planos.size > 0}">
+                <h2 class="sec">Manutenção</h2>
+                <table class="items">
+                    <tr>
+                        <th style="width: 60%">Plano</th>
+                        <th style="width: 12%" class="num">Viaturas</th>
+                        <th style="width: 28%">Pagamento</th>
+                    </tr>
+                    <apex:repeat value="{!planos}" var="plano">
+                        <tr>
+                            <td>{!plano.Product2.Name}</td>
+                            <td class="num">
+                                <apex:outputText value="{0, number, 0}"
+                                    ><apex:param value="{!plano.Quantity}"
+                                /></apex:outputText>
+                            </td>
+                            <td>{!IF(renting, "Incluída na mensalidade", "Vendida à parte")}</td>
+                        </tr>
+                    </apex:repeat>
+                </table>
+            </apex:outputPanel>
+
+            <p class="cur">Todos os valores em euros (EUR), sem IVA.</p>
+
+            <!-- ============ CONDIÇÕES FINANCEIRAS ============ -->
+            <h2 class="sec">Condições financeiras</h2>
+            <table class="totals">
+                <tr>
+                    <td class="tk" style="width: 60%">Valor das viaturas</td>
+                    <td class="tv">
+                        <apex:outputText value="{0, number, #,##0.00}"
+                            ><apex:param value="{!valorDasViaturas}"
+                        /></apex:outputText>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="tk">Valor de entrada</td>
+                    <td class="tv">
+                        <apex:outputField
+                            value="{!Opportunity.ValorDeEntrada__c}"
+                            rendered="{!NOT(ISBLANK(Opportunity.ValorDeEntrada__c))}"
+                        />
+                        <apex:outputText value="—" rendered="{!ISBLANK(Opportunity.ValorDeEntrada__c)}" />
+                    </td>
+                </tr>
+                <tr>
+                    <td class="tk">
+                        {!IF(renting, "Valor residual (as viaturas voltam à Lobauto)", "Opção de compra no fim (valor
+                        residual)")}
+                    </td>
+                    <td class="tv">
+                        <apex:outputText value="{0, number, #,##0.00}"
+                            ><apex:param value="{!valorResidual}"
+                        /></apex:outputText>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="tk">Total das mensalidades</td>
+                    <td class="tv">
+                        <apex:outputText value="{0, number, #,##0.00}"
+                            ><apex:param value="{!totalDasMensalidades}"
+                        /></apex:outputText>
+                    </td>
+                </tr>
+                <tr class="grand">
+                    <td>Mensalidade (EUR)</td>
+                    <td class="tv"><apex:outputField value="{!Opportunity.Mensalidade__c}" /></td>
+                </tr>
+            </table>
+
+            <!-- ============ FIM DO CONTRATO ============ -->
+            <h2 class="sec">Fim do contrato</h2>
+            <p>
+                <apex:outputText
+                    rendered="{!renting}"
+                    value="No fim do prazo o cliente devolve as viaturas à Lobauto, que continua a ser a sua proprietária."
+                />
+                <apex:outputText
+                    rendered="{!NOT(renting)}"
+                    value="No fim do prazo o cliente pode comprar as viaturas pelo valor residual acima ou devolvê-las à Lobauto, que até lá continua a ser a sua proprietária."
+                />
+            </p>
+
+            <!-- ============ ASSINATURAS ============ -->
+            <table class="sign">
+                <tr>
+                    <td style="width: 50%">
+                        <div class="signspace">&nbsp;</div>
+                        <div class="signline">Pela Lobauto — {!Opportunity.Owner.Name}</div>
+                    </td>
+                    <td style="width: 50%">
+                        <div class="signspace">&nbsp;</div>
+                        <div class="signline">Pelo cliente — {!Opportunity.Account.Name}</div>
+                    </td>
+                </tr>
+            </table>
+
+            <p class="note">
+                Este documento resume as condições acordadas para as viaturas acima identificadas, cujas cláusulas
+                contratuais completas constam do documento anexo. As viaturas ficam reservadas ao cliente a partir da
+                assinatura e são entregues na data de início. Documento gerado a partir do registo {!Opportunity.Name}.
+            </p>
+        </body>
+    </html>
+</apex:page>

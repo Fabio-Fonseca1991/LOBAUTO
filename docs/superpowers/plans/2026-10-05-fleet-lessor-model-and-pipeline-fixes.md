@@ -25,7 +25,7 @@ in App Builder (flexipages, layouts, paths) before deploying it, as its own step
       entry, rate, plan total, fee formulas) and their rules.
 - [x] T6 Approval for every leasing/renting quote; bank only for Crédito;
       acceptance copies the terms to the deal.
-- [ ] T7 Quote PDF prints the leasing/renting terms; CPCV gate asks the sinal only
+- [x] T7 Quote PDF prints the leasing/renting terms; CPCV gate asks the sinal only
       on purchases; `Lobauto_Contrato_Locacao` generated at the CPCV stage.
 - [ ] T8 Ganho by modality: `Em Contrato`, `Asset.ContratoDeLocacao__c`, Contract
       created and activated (`ContratoDeLocacao`).
@@ -59,3 +59,15 @@ in App Builder (flexipages, layouts, paths) before deploying it, as its own step
   renting 36/48/60) stay validation rules.
   Ruling: `CotacaoAceite` reads in system mode; this org enforces field access on
   Apex queries, and acceptance runs as whoever accepts.
+- 2026-10-05 T7 done: 146/146 local tests, quick deploy. The CPCV gate asks for
+  the sinal only on purchases; the CPCV stage files a Contrato de Leasing/Renting
+  (`Lobauto_Contrato_Locacao`) for fleet leasing and renting, and the CPCV page
+  redirects there; the proposal PDF prints the payment terms.
+  Ruling: `FaltaParaCPCV__c` treated blanks as zero, so a missing sinal never
+  showed while the gate refused it (pre-existing bug caught by the new test);
+  now BlankAsBlank — the other numbers it reads are roll-ups or wrapped in
+  BLANKVALUE.
+  Ruling: the contract code was written before its tests; the behaviour tests
+  were run first against the live org (RED: the gate demanded the sinal) and the
+  controller unit tests came with the code they compile against.
+  Pending: render the contract and proposal PDFs once the demo data exists.
