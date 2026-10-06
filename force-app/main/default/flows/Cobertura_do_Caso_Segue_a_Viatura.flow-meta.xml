@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>A cobertura em vigor da viatura e o contrato de manutenção a que ela pertence.</description>
+        <name>Com_Cobertura</name>
+        <label>Pôr a cobertura da viatura no caso</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.EntitlementId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Cobertura_da_Viatura.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.ServiceContractId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Cobertura_da_Viatura.ServiceContractId</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description
+        >Sem viatura, ou com uma viatura sem plano em vigor, o caso não tem cobertura. Apaga também a que viesse de outra viatura.</description>
+        <name>Sem_Cobertura</name>
+        <label>Tirar a cobertura do caso</label>
+        <locationX>578</locationX>
+        <locationY>539</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.EntitlementId</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.ServiceContractId</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Tem_Cobertura</name>
+        <label>A viatura tem um plano em vigor?</label>
+        <locationX>446</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Sem_Cobertura</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Com_Plano</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Cobertura_da_Viatura</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Com_Cobertura</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description
+        >Um caso sem viatura nunca procura coberturas: a procura por viatura vazia apanhava coberturas sem viatura.</description>
+        <name>Tem_Viatura</name>
+        <label>O caso tem viatura?</label>
+        <locationX>578</locationX>
+        <locationY>215</locationY>
+        <defaultConnector>
+            <targetReference>Sem_Cobertura</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Com_Viatura</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.AssetId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Cobertura_da_Viatura</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description
+    >Um caso sobre uma viatura fica com a cobertura dela: quando o caso é criado com uma viatura, ou a viatura do caso muda, o caso passa a ter o plano de manutenção em vigor dessa viatura (o entitlement) e o contrato de manutenção a que ele pertence. Se a viatura não tem plano em vigor, o caso fica sem cobertura, também quando a que tinha era de outra viatura. Se houver mais de um plano em vigor, fica o que acaba mais tarde. Mudar outros campos do caso não mexe na cobertura.</description>
+    <environments>Default</environments>
+    <interviewLabel>Cobertura do Caso Segue a Viatura {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Cobertura do Caso Segue a Viatura</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>O plano de manutenção em vigor da viatura; com mais de um, o que acaba mais tarde.</description>
+        <name>Cobertura_da_Viatura</name>
+        <label>Procurar o plano em vigor da viatura</label>
+        <locationX>446</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Tem_Cobertura</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AssetId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AssetId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Active</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Entitlement</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>ServiceContractId</queriedFields>
+        <sortField>EndDate</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>452</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Tem_Viatura</targetReference>
+        </connector>
+        <filterFormula>OR(
+  AND(ISNEW(), NOT(ISBLANK({!$Record.AssetId}))),
+  ISCHANGED({!$Record.AssetId})
+)</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>
