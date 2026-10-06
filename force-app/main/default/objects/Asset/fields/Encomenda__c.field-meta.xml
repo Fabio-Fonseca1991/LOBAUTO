@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Encomenda__c</fullName>
+    <description
+    >A encomenda à Mercedes-Benz que trouxe a viatura. Uma viatura encomendada nasce Em Trânsito, já na linha do negócio que a pediu, e ganha matrícula e VIN quando chega.</description>
+    <inlineHelpText>A encomenda à fábrica de onde a viatura vem.</inlineHelpText>
+    <label>Encomenda</label>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>Order</referenceTo>
+    <relationshipLabel>Viaturas</relationshipLabel>
+    <relationshipName>Viaturas</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

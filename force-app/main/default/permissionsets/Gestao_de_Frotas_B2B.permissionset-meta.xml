@@ -27,6 +27,16 @@
     <description>Acesso a Contratos de Servico, Linhas de Contrato e Entitlements, mais os tipos de registo empresariais. So para comerciais de frota - e a ausencia deste conjunto que impede o comercial B2C de ver frotas.</description>
     <fieldPermissions>
         <editable>false</editable>
+        <field>Asset.Encomenda__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Order.DataPrevistaDeChegada__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>Contract.Name</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -389,6 +399,15 @@
     </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Gestao de Frotas B2B</label>
+    <objectPermissions>
+        <allowCreate>false</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>false</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>Order</object>
+        <viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
     <objectPermissions>
         <allowCreate>false</allowCreate>
         <allowDelete>false</allowDelete>

@@ -69,3 +69,27 @@ receiving the order reserves the vehicles still on the deal and frees the
 others; a won deal's vehicles stay `Vendido`; the reservation flows leave
 `Em Trânsito` alone; the whole fleet journey still reaches Ganho. All local
 tests run in a validation before the deploy.
+
+## Confirmed 2026-10-06
+
+The user confirmed the seven proposed decisions ("Yes, as designed") after
+Delta- could not get vans from stock. Rulings made while building, against
+the lessor model that came after this design:
+
+- **Leasing and renting**: a vehicle still in transit at Ganho becomes
+  `Em Contrato` like the others (the handover flow already does it); the
+  Contract starts on the delivery date; on arrival it stays `Em Contrato`.
+  Decision 5's "stays Vendido" reads "stays as the won deal left it".
+- **Order statuses**: `Encomendada` is a Draft-category status and `Recebida`
+  an Activated one. Acceptance runs as the salesperson; activating an Order
+  needs the Activate Orders permission and locks its products, so the order is
+  placed in a status that needs neither, and becomes Activated when purchasing
+  marks it `Recebida`.
+- **Supplier account**: `Mercedes-Benz Portugal` is created by the first order
+  if it does not exist, so no data step is needed before the feature works.
+- **Cost**: an order product costs the model's `PrecoDeCusto__c`; a model
+  without one would show 0 (all 30 models have one).
+- **Ordered vehicle name**: `<model> — em encomenda`; whoever registers the
+  plate on arrival renames it to `<model> — <plate>`.
+- **Stock in the demo org**: before this, every model was topped up to 5
+  vehicles in stock (96 new vans and trucks), within the 5 MB data limit.

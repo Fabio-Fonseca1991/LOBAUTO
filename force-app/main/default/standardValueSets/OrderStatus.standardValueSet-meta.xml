@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <groupingStringEnum>OrderStatusCode</groupingStringEnum>
     <sorted>false</sorted>
@@ -12,6 +12,18 @@
         <fullName>Activated</fullName>
         <default>false</default>
         <label>Activated</label>
+        <groupingString>Activated</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>Encomendada</fullName>
+        <default>false</default>
+        <label>Encomendada</label>
+        <groupingString>Draft</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>Recebida</fullName>
+        <default>false</default>
+        <label>Recebida</label>
         <groupingString>Activated</groupingString>
     </standardValue>
 </StandardValueSet>
