@@ -3,7 +3,9 @@
  * viatura poe uma viatura em stock do mesmo modelo, primeiro as fabricadas ha
  * mais tempo, para o stock mais antigo sair primeiro. O comercial pode depois
  * trocar qualquer uma (Edit na linha, campo Viatura). Chamada pelo fluxo
- * Escolher_Viaturas, para um negocio de cada vez.
+ * Escolher_Viaturas, para um negocio de cada vez, e pela CotacaoAceite quando o
+ * cliente aceita a proposta: o que nao houver em stock encomenda-se a fabrica
+ * (EncomendaAFabrica).
  *
  * Ao entrar na linha, cada viatura fica reservada: quem o faz e o fluxo
  * Reservar_Viatura_ao_Entrar_na_Linha. Uma viatura que ja esta numa linha de
@@ -36,7 +38,7 @@ public without sharing class EscolherViaturas {
         return resultados;
     }
 
-    private static Resultado escolherNoNegocio(Id negocioId) {
+    public static Resultado escolherNoNegocio(Id negocioId) {
         // 1. As linhas de viatura ainda sem viatura, por modelo. Os planos de
         //    manutencao nao levam viatura.
         Map<Id, List<OpportunityLineItem>> linhasPorModelo = new Map<Id, List<OpportunityLineItem>>();

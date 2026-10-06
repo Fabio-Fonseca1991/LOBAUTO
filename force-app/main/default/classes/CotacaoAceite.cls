@@ -26,6 +26,11 @@
  * desse modelo, onde o fluxo Reservar_Viatura_ao_Entrar_na_Linha a volta a
  * reservar: numa proposta revista o comercial nao escolhe tudo outra vez.
  *
+ * No fim, as linhas de viatura que ficaram vazias levam uma viatura livre em
+ * stock, a mesma regra do botao Escolher Viaturas (EscolherViaturas), e o que
+ * nao houver em stock encomenda-se a Mercedes-Benz (EncomendaAFabrica): depois
+ * de aceitar, todas as linhas tem uma viatura, em stock ou a caminho.
+ *
  * Quem aceita a cotacao e o comercial, que so pode ler o valor aceite, o
  * desconto do negocio e o desconto das linhas: nao os pode escrever a mao.
  * E a aceitacao que os escreve por ele, por isso as leituras e as escritas
@@ -120,6 +125,12 @@ public with sharing class CotacaoAceite {
             aceites.add(aceite);
         }
         update as system aceites;
+
+        // 5. As linhas ainda vazias levam stock livre; o que faltar encomenda-se.
+        for (Id negocioId : negocioIds) {
+            EscolherViaturas.escolherNoNegocio(negocioId);
+        }
+        EncomendaAFabrica.encomendarOQueFalta(negocioIds);
     }
 
     /**

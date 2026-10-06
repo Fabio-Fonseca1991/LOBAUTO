@@ -203,23 +203,21 @@ private with sharing class PercursoComercialB2BTest {
     }
 
     @IsTest
-    static void escolherViaturasPoeEmCadaLinhaUmaViaturaEmStock() {
+    static void aceitarPoeEmCadaLinhaUmaViaturaEmStock() {
         PricebookEntry modelo;
         Date fabricoMaisRecente;
         System.runAs(comercialB2B()) {
             Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - escolher viaturas');
             modelo = modeloComStock(catalogoDoNegocio(negocioId));
-            propostaAceite(negocioId, modelo, 2);
-            update new Opportunity(Id = negocioId, StageName = 'Negociação');
 
-            String mensagem = EscolherViaturas.escolher(new List<Id>{ negocioId })[0].mensagem;
+            propostaAceite(negocioId, modelo, 2);
 
             for (OpportunityLineItem linha : [
                 SELECT Viatura__c, Viatura__r.Product2Id, Viatura__r.EstadoDeStock__c, Viatura__r.DataDeFabrico__c
                 FROM OpportunityLineItem
                 WHERE OpportunityId = :negocioId
             ]) {
-                System.assertNotEquals(null, linha.Viatura__c, 'Cada linha fica com uma viatura');
+                System.assertNotEquals(null, linha.Viatura__c, 'Ao aceitar, cada linha fica com uma viatura');
                 System.assertEquals(modelo.Product2Id, linha.Viatura__r.Product2Id, 'Uma viatura do modelo da linha');
                 System.assertEquals(
                     'Reservado',
@@ -231,7 +229,6 @@ private with sharing class PercursoComercialB2BTest {
                     fabricoMaisRecente = fabrico;
                 }
             }
-            System.assert(mensagem.contains('2 viaturas'), 'A mensagem diz quantas ficaram escolhidas: ' + mensagem);
         }
 
         // Confere-se como administrador, que ve as viaturas prometidas em todos os negocios.
@@ -256,28 +253,46 @@ private with sharing class PercursoComercialB2BTest {
     }
 
     @IsTest
+    static void escolherViaturasPreencheAsLinhasVazias() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - linhas vazias');
+            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            propostaAceite(negocioId, modelo, 2);
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            // O comercial tira as viaturas das linhas, por exemplo para trocar de cor.
+            tirarAViaturaDeUmaLinha(negocioId);
+            tirarAViaturaDeUmaLinha(negocioId);
+
+            String mensagem = EscolherViaturas.escolher(new List<Id>{ negocioId })[0].mensagem;
+
+            System.assertEquals(
+                0,
+                [SELECT COUNT() FROM OpportunityLineItem WHERE OpportunityId = :negocioId AND Viatura__c = NULL],
+                'O botao volta a por uma viatura em stock em cada linha vazia'
+            );
+            System.assert(mensagem.contains('2 viaturas'), 'A mensagem diz quantas ficaram escolhidas: ' + mensagem);
+        }
+    }
+
+    @IsTest
     static void escolherViaturasDizOQueNaoHaEmStock() {
         // O stock livre conta-se como administrador, que ve os negocios todos.
         Id catalogo = [SELECT Id FROM Pricebook2 WHERE Name = 'Pricebook B2B Grandes Frotas' LIMIT 1].Id;
         PricebookEntry modelo = modeloComStock(catalogo);
-        Id modeloId = modelo.Product2Id;
-        Integer livres = [
-            SELECT COUNT()
-            FROM Asset
-            WHERE
-                Product2Id = :modeloId
-                AND EstadoDeStock__c = 'Em Stock'
-                AND Id NOT IN (
-                    SELECT Viatura__c
-                    FROM OpportunityLineItem
-                    WHERE Opportunity.IsClosed = FALSE AND Viatura__c != NULL
-                )
-        ];
+        Integer livres = viaturasLivres(modelo.Product2Id);
 
         System.runAs(comercialB2B()) {
             Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - viaturas em falta');
             propostaAceite(negocioId, modelo, livres + 1);
             update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            // A linha da viatura encomendada fica vazia: ja nao ha stock livre para ela.
+            for (OpportunityLineItem linha : [
+                SELECT Id
+                FROM OpportunityLineItem
+                WHERE OpportunityId = :negocioId AND Viatura__r.EstadoDeStock__c = 'Em Trânsito'
+            ]) {
+                update new OpportunityLineItem(Id = linha.Id, Viatura__c = null);
+            }
 
             String mensagem = EscolherViaturas.escolher(new List<Id>{ negocioId })[0].mensagem;
 
@@ -1077,7 +1092,8 @@ private with sharing class PercursoComercialB2BTest {
             PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
             propostaAceite(negocioId, modelo, 2);
             update new Opportunity(Id = negocioId, StageName = 'Negociação');
-            escolherViaturas(negocioId, modelo.Product2Id, 1);
+            escolherViaturas(negocioId, modelo.Product2Id, 2);
+            tirarAViaturaDeUmaLinha(negocioId);
 
             Date hoje = Date.today();
             Database.SaveResult semTodas = Database.update(prontoParaCpcv(negocioId, hoje, hoje.addDays(45)), false);
@@ -1399,7 +1415,7 @@ private with sharing class PercursoComercialB2BTest {
             OpportunityLineItem linha = [
                 SELECT Id
                 FROM OpportunityLineItem
-                WHERE OpportunityId = :negocioId AND Viatura__c = NULL
+                WHERE OpportunityId = :negocioId
                 LIMIT 1
             ];
 
@@ -1527,6 +1543,195 @@ private with sharing class PercursoComercialB2BTest {
                 'Aceitar um credito nao muda o prazo do banco'
             );
         }
+    }
+
+    @IsTest
+    static void aceitarSemStockSuficienteEncomendaOQueFalta() {
+        Id catalogo = [SELECT Id FROM Pricebook2 WHERE Name = 'Pricebook B2B Grandes Frotas' LIMIT 1].Id;
+        PricebookEntry modelo = modeloComStock(catalogo);
+        Id modeloId = modelo.Product2Id;
+        Integer livres = viaturasLivres(modeloId);
+        Id negocioId;
+        System.runAs(comercialB2B()) {
+            negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - frota maior que o stock');
+
+            // O cliente quer mais duas viaturas do que as que estao livres em stock.
+            propostaAceite(negocioId, modelo, livres + 2);
+
+            System.assertEquals(
+                1,
+                [SELECT COUNT() FROM Order WHERE OpportunityId = :negocioId],
+                'O comercial ve a encomenda do seu negocio'
+            );
+        }
+
+        Order encomenda = [
+            SELECT Id, Status, Account.Name, (SELECT Product2Id, Quantity, UnitPrice FROM OrderItems)
+            FROM Order
+            WHERE OpportunityId = :negocioId
+        ];
+        System.assertEquals('Encomendada', encomenda.Status, 'A encomenda fica feita logo ao aceitar');
+        System.assertEquals('Mercedes-Benz Portugal', encomenda.Account.Name, 'Encomenda-se a Mercedes-Benz');
+        System.assertEquals(1, encomenda.OrderItems.size(), 'Uma linha por modelo em falta');
+        System.assertEquals(modeloId, encomenda.OrderItems[0].Product2Id, 'Do modelo que faltou');
+        System.assertEquals(2, encomenda.OrderItems[0].Quantity, 'So o que faltou');
+        System.assertEquals(
+            [SELECT PrecoDeCusto__c FROM Product2 WHERE Id = :modeloId].PrecoDeCusto__c,
+            encomenda.OrderItems[0].UnitPrice,
+            'Ao preco de custo do modelo'
+        );
+
+        Integer reservadas = 0;
+        Integer aCaminho = 0;
+        for (OpportunityLineItem linha : [
+            SELECT Viatura__c, Viatura__r.EstadoDeStock__c, Viatura__r.Encomenda__c
+            FROM OpportunityLineItem
+            WHERE OpportunityId = :negocioId
+        ]) {
+            System.assertNotEquals(null, linha.Viatura__c, 'Depois de aceitar, todas as linhas tem viatura');
+            if (linha.Viatura__r.EstadoDeStock__c == 'Reservado') {
+                reservadas++;
+            }
+            if (linha.Viatura__r.EstadoDeStock__c == 'Em Trânsito' && linha.Viatura__r.Encomenda__c == encomenda.Id) {
+                aCaminho++;
+            }
+        }
+        System.assertEquals(livres, reservadas, 'O stock livre sai primeiro, reservado para o negocio');
+        System.assertEquals(2, aCaminho, 'As que faltam vem na encomenda, Em Transito');
+    }
+
+    @IsTest
+    static void aceitarComStockSuficienteNaoEncomenda() {
+        Id negocioId;
+        System.runAs(comercialB2B()) {
+            negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - frota dentro do stock');
+            propostaAceite(negocioId, modeloComStock(catalogoDoNegocio(negocioId)), 1);
+        }
+
+        System.assertEquals(
+            0,
+            [SELECT COUNT() FROM Order WHERE OpportunityId = :negocioId],
+            'Com stock que chegue nao se encomenda nada'
+        );
+    }
+
+    @IsTest
+    static void receberAEncomendaReservaAsViaturasQueOsNegociosEsperam() {
+        Id catalogo = [SELECT Id FROM Pricebook2 WHERE Name = 'Pricebook B2B Grandes Frotas' LIMIT 1].Id;
+        PricebookEntry modelo = modeloComStock(catalogo);
+        Integer livres = viaturasLivres(modelo.Product2Id);
+        Id negocioId;
+        System.runAs(comercialB2B()) {
+            negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - encomenda que chega');
+            propostaAceite(negocioId, modelo, livres + 2);
+        }
+        Order encomenda = [SELECT Id FROM Order WHERE OpportunityId = :negocioId];
+        List<OpportunityLineItem> encomendadas = [
+            SELECT Id, Viatura__c
+            FROM OpportunityLineItem
+            WHERE OpportunityId = :negocioId AND Viatura__r.Encomenda__c = :encomenda.Id
+        ];
+        Id esperada = encomendadas[0].Viatura__c;
+        Id dispensada = encomendadas[1].Viatura__c;
+        // Uma das viaturas encomendadas sai da proposta: ja nenhum negocio a espera.
+        update new OpportunityLineItem(Id = encomendadas[1].Id, Viatura__c = null);
+
+        // As compras marcam a encomenda como recebida quando as viaturas chegam.
+        update new Order(Id = encomenda.Id, Status = 'Recebida');
+
+        Asset naLinha = [SELECT EstadoDeStock__c, EstadoAntesReserva__c FROM Asset WHERE Id = :esperada];
+        System.assertEquals(
+            'Reservado',
+            naLinha.EstadoDeStock__c,
+            'A viatura que um negocio espera chega reservada para ele'
+        );
+        System.assertEquals('Em Stock', naLinha.EstadoAntesReserva__c, 'Se o negocio se perder, volta ao stock');
+        System.assertEquals(
+            'Em Stock',
+            [SELECT EstadoDeStock__c FROM Asset WHERE Id = :dispensada].EstadoDeStock__c,
+            'A que nenhum negocio espera chega como stock livre'
+        );
+    }
+
+    @IsTest
+    static void umaFrotaGanhaComViaturasAindaEmEncomenda() {
+        Id catalogo = [SELECT Id FROM Pricebook2 WHERE Name = 'Pricebook B2B Grandes Frotas' LIMIT 1].Id;
+        PricebookEntry modelo = modeloComStock(catalogo);
+        Integer livres = viaturasLivres(modelo.Product2Id);
+        Id negocioId;
+        System.runAs(comercialB2B()) {
+            negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - ganha com viaturas a caminho');
+            propostaAceite(negocioId, modelo, livres + 1);
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+        }
+        System.assertEquals(
+            1,
+            [
+                SELECT COUNT()
+                FROM OpportunityLineItem
+                WHERE OpportunityId = :negocioId AND Viatura__r.EstadoDeStock__c = 'Em Trânsito'
+            ],
+            'Na Negociacao a viatura encomendada continua Em Transito: ainda nao ha nada para reservar'
+        );
+
+        System.runAs(comercialB2B()) {
+            Date hoje = Date.today();
+            update prontoParaCpcv(negocioId, hoje, hoje.addDays(60));
+            update new Opportunity(Id = negocioId, StageName = 'Ganho');
+        }
+
+        for (OpportunityLineItem linha : [
+            SELECT Viatura__r.EstadoDeStock__c
+            FROM OpportunityLineItem
+            WHERE OpportunityId = :negocioId
+        ]) {
+            System.assertEquals(
+                'Vendido',
+                linha.Viatura__r.EstadoDeStock__c,
+                'Ganho e a assinatura: as viaturas ainda a caminho ficam vendidas na mesma'
+            );
+        }
+        Order encomenda = [SELECT Id FROM Order WHERE OpportunityId = :negocioId];
+        update new Order(Id = encomenda.Id, Status = 'Recebida');
+        System.assertEquals(
+            0,
+            [
+                SELECT COUNT()
+                FROM Asset
+                WHERE Encomenda__c = :encomenda.Id AND EstadoDeStock__c != 'Vendido'
+            ],
+            'Ao chegar, a viatura de um negocio ganho continua vendida'
+        );
+    }
+
+    @IsTest
+    static void umLeasingComViaturasEmEncomendaFicaEmContrato() {
+        Id catalogo = [SELECT Id FROM Pricebook2 WHERE Name = 'Pricebook B2B Grandes Frotas' LIMIT 1].Id;
+        Integer livres = viaturasLivres(modeloComStock(catalogo).Product2Id);
+
+        Id negocioId = frotaAlugadaGanha('Leasing', 48, false, livres + 1);
+
+        System.assertEquals(
+            livres + 1,
+            [
+                SELECT COUNT()
+                FROM OpportunityLineItem
+                WHERE OpportunityId = :negocioId AND Viatura__r.EstadoDeStock__c = 'Em Contrato'
+            ],
+            'Num leasing todas as viaturas ficam da Lobauto, em contrato, tambem a que vem a caminho'
+        );
+        System.assertEquals(
+            livres + 1,
+            [SELECT NumeroDeViaturas__c FROM Contract WHERE Negocio__c = :negocioId].NumeroDeViaturas__c,
+            'O contrato conta a viatura encomendada'
+        );
+        Order encomenda = [SELECT Id FROM Order WHERE OpportunityId = :negocioId];
+        update new Order(Id = encomenda.Id, Status = 'Recebida');
+        System.assertEquals(
+            'Em Contrato',
+            [SELECT EstadoDeStock__c FROM Asset WHERE Encomenda__c = :encomenda.Id LIMIT 1].EstadoDeStock__c,
+            'Ao chegar continua em contrato'
+        );
     }
 
     /**
@@ -1702,27 +1907,77 @@ private with sharing class PercursoComercialB2BTest {
         return [SELECT EstadoDaProposta__c FROM Opportunity WHERE Id = :negocioId].EstadoDaProposta__c;
     }
 
-    /** Escolhe viaturas em stock do modelo para as linhas do negocio ainda sem viatura. */
+    /**
+     * As viaturas do modelo nas linhas do negocio. A aceitacao ja as escolhe;
+     * uma linha que ainda esteja vazia leva uma viatura livre em stock.
+     */
     private static List<Id> escolherViaturas(Id negocioId, Id modeloId, Integer quantas) {
-        List<OpportunityLineItem> linhas = [
+        List<OpportunityLineItem> vazias = [
             SELECT Id
             FROM OpportunityLineItem
             WHERE OpportunityId = :negocioId AND Product2Id = :modeloId AND Viatura__c = NULL
             LIMIT :quantas
         ];
-        List<Asset> emStock = [
-            SELECT Id
-            FROM Asset
-            WHERE Product2Id = :modeloId AND EstadoDeStock__c = 'Em Stock'
-            LIMIT :quantas
-        ];
-        List<Id> escolhidas = new List<Id>();
-        for (Integer i = 0; i < linhas.size(); i++) {
-            linhas[i].Viatura__c = emStock[i].Id;
-            escolhidas.add(emStock[i].Id);
+        if (!vazias.isEmpty()) {
+            Integer quantasVazias = vazias.size();
+            List<Asset> emStock = [
+                SELECT Id
+                FROM Asset
+                WHERE
+                    Product2Id = :modeloId
+                    AND EstadoDeStock__c = 'Em Stock'
+                    AND Id NOT IN (
+                        SELECT Viatura__c
+                        FROM OpportunityLineItem
+                        WHERE Opportunity.IsClosed = FALSE AND Viatura__c != NULL
+                    )
+                LIMIT :quantasVazias
+            ];
+            for (Integer i = 0; i < vazias.size(); i++) {
+                vazias[i].Viatura__c = emStock[i].Id;
+            }
+            update vazias;
         }
-        update linhas;
+        List<Id> escolhidas = new List<Id>();
+        for (OpportunityLineItem linha : [
+            SELECT Viatura__c
+            FROM OpportunityLineItem
+            WHERE OpportunityId = :negocioId AND Product2Id = :modeloId AND Viatura__c != NULL
+            ORDER BY CreatedDate, Id
+            LIMIT :quantas
+        ]) {
+            escolhidas.add(linha.Viatura__c);
+        }
         return escolhidas;
+    }
+
+    /** Tira a viatura de uma linha do negocio, como quando o comercial a desmarca para escolher outra. */
+    private static void tirarAViaturaDeUmaLinha(Id negocioId) {
+        List<OpportunityLineItem> comViatura = [
+            SELECT Id
+            FROM OpportunityLineItem
+            WHERE OpportunityId = :negocioId AND Viatura__c != NULL
+            LIMIT 1
+        ];
+        if (!comViatura.isEmpty()) {
+            update new OpportunityLineItem(Id = comViatura[0].Id, Viatura__c = null);
+        }
+    }
+
+    /** As viaturas do modelo em stock que nenhum negocio aberto tem. Conta-se como administrador, que os ve todos. */
+    private static Integer viaturasLivres(Id modeloId) {
+        return [
+            SELECT COUNT()
+            FROM Asset
+            WHERE
+                Product2Id = :modeloId
+                AND EstadoDeStock__c = 'Em Stock'
+                AND Id NOT IN (
+                    SELECT Viatura__c
+                    FROM OpportunityLineItem
+                    WHERE Opportunity.IsClosed = FALSE AND Viatura__c != NULL
+                )
+        ];
     }
 
     private static Id catalogoDoNegocio(Id negocioId) {

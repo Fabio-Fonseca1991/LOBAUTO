@@ -410,8 +410,14 @@
                         <apex:repeat value="{!Opportunity.OpportunityLineItems}" var="item">
                             <tr class="{!IF(MOD(linha, 2) == 1, 'alt', '')}">
                                 <td>{!item.Product2.Name}</td>
-                                <td>{!BLANKVALUE(item.Viatura__r.Matricula__c, "—")}</td>
-                                <td>{!BLANKVALUE(item.Viatura__r.VIN__c, "—")}</td>
+                                <td>
+                                    {!BLANKVALUE(item.Viatura__r.Matricula__c, IF(ISBLANK(item.Viatura__r.Encomenda__c),
+                                    "—", "Em encomenda"))}
+                                </td>
+                                <td>
+                                    {!BLANKVALUE(item.Viatura__r.VIN__c, IF(ISBLANK(item.Viatura__r.Encomenda__c), "—",
+                                    "Em encomenda"))}
+                                </td>
                                 <td>{!BLANKVALUE(item.Viatura__r.CorExterior__c, "—")}</td>
                                 <td class="num">
                                     <apex:outputText value="{0, number, 0}"

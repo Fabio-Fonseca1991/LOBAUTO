@@ -46,7 +46,7 @@
         <fieldNames>Mensalidade__c</fieldNames>
         <fieldNames>TotalPrice</fieldNames>
         <info
-        >&lt;p&gt;O negócio recebeu as linhas desta proposta, uma por viatura, e as condições de pagamento. No negócio, use Escolher Viaturas antes do CPCV. Esta cotação já não muda: se o cliente pedir outra proposta, crie uma cotação nova e esta fica Recusada sozinha.&lt;/p&gt;</info>
+        >&lt;p&gt;O negócio recebeu as linhas desta proposta, uma por viatura, e as condições de pagamento. Cada linha ficou com uma viatura: em stock e reservada, ou encomendada à Mercedes-Benz e Em Trânsito (a encomenda está na lista Orders do negócio). Esta cotação já não muda: se o cliente pedir outra proposta, crie uma cotação nova e esta fica Recusada sozinha.&lt;/p&gt;</info>
         <picklistValueName>Accepted</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>

@@ -41,6 +41,7 @@ public with sharing class LobautoContratoLocacaoController {
                         Product2.Name,
                         Viatura__r.Matricula__c,
                         Viatura__r.VIN__c,
+                        Viatura__r.Encomenda__c,
                         Viatura__r.CorExterior__c,
                         Quantity,
                         TotalPrice,

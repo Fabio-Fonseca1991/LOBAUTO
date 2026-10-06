@@ -77,7 +77,7 @@
         </rules>
     </decisions>
     <description
-    >Marca as viaturas do negócio como Reservado, guardando primeiro o estado anterior para que possa ser reposto se o negócio se perder. Trabalha por lotes e não viatura a viatura: lê as linhas, junta os Ids, lê todas as viaturas de uma vez e grava-as todas de uma vez. Assim gasta sempre duas leituras e uma escrita, quer a frota tenha três viaturas ou mil. A versão anterior consultava e gravava dentro do ciclo e rebentava os limites da plataforma a partir de cerca de 49 viaturas, que é pouco para uma frota.</description>
+    >Marca as viaturas do negócio como Reservado, guardando primeiro o estado anterior para que possa ser reposto se o negócio se perder. Trabalha por lotes e não viatura a viatura: lê as linhas, junta os Ids, lê todas as viaturas de uma vez e grava-as todas de uma vez. Assim gasta sempre duas leituras e uma escrita, quer a frota tenha três viaturas ou mil. A versão anterior consultava e gravava dentro do ciclo e rebentava os limites da plataforma a partir de cerca de 49 viaturas, que é pouco para uma frota. Uma viatura Em Trânsito (encomendada à fábrica) não se reserva: fica Em Trânsito na linha até chegar, e é a encomenda que a reserva quando chega.</description>
     <environments>Default</environments>
     <interviewLabel>Reservar Viaturas em Negociação {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Reservar Viaturas em Negociação</label>
@@ -188,6 +188,13 @@
             <operator>NotEqualTo</operator>
             <value>
                 <stringValue>Reservado</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>EstadoDeStock__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Em Trânsito</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>

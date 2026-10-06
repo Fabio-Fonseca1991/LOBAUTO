@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Cada viatura que chega fica reservada para o negócio que a espera, ou em stock.</description>
+        <name>Receber_as_Viaturas</name>
+        <label>Receber as viaturas da encomenda</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <actionName>EncomendaAFabrica</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>encomendaIds</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>EncomendaAFabrica</nameSegment>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description
+    >Quando as compras marcam uma encomenda à fábrica como Recebida, as viaturas dela chegaram: a que um negócio ainda aberto espera fica Reservada para ele, a que nenhum negócio espera fica Em Stock, e a de um negócio já ganho fica como está (Vendido ou Em Contrato). A matrícula e o VIN de cada viatura registam-se nela quando chega.</description>
+    <environments>Default</environments>
+    <interviewLabel>Receber Encomenda {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Receber Encomenda</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Receber_as_Viaturas</targetReference>
+        </connector>
+        <filterFormula>AND(
+  ISCHANGED({!$Record.Status}),
+  ISPICKVAL({!$Record.Status}, &quot;Recebida&quot;)
+)</filterFormula>
+        <object>Order</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

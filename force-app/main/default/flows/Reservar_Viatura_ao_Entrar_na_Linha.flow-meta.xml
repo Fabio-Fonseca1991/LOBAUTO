@@ -41,7 +41,7 @@
         </rules>
     </decisions>
     <description
-    >Reserva a viatura assim que ela entra numa linha de um negócio que já vai na fase de proposta ou adiante. O fluxo Reservar Viaturas em Negociação só corre quando o negócio muda de fase, por isso uma viatura acrescentada depois dessa mudança — ou trocada numa linha — ficava a constar como disponível no stand quando já estava prometida a um cliente.</description>
+    >Reserva a viatura assim que ela entra numa linha de um negócio que já vai na fase de proposta ou adiante. O fluxo Reservar Viaturas em Negociação só corre quando o negócio muda de fase, por isso uma viatura acrescentada depois dessa mudança — ou trocada numa linha — ficava a constar como disponível no stand quando já estava prometida a um cliente. Uma viatura Em Trânsito (encomendada à fábrica) não se reserva: fica Em Trânsito na linha até chegar, e é a encomenda que a reserva quando chega.</description>
     <environments>Default</environments>
     <interviewLabel>Reservar Viatura ao Entrar na Linha {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Reservar Viatura ao Entrar na Linha</label>
@@ -140,6 +140,13 @@
             <operator>NotEqualTo</operator>
             <value>
                 <stringValue>Reservado</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>EstadoDeStock__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Em Trânsito</stringValue>
             </value>
         </filters>
         <inputAssignments>

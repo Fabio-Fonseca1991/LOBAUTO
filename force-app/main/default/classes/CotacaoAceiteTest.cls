@@ -36,6 +36,12 @@ private class CotacaoAceiteTest {
             RecordTypeId = tipoDeRegisto(Account.SObjectType, 'Business_Account')
         );
         insert empresa;
+        // A conta que detem o stock: e la que ficam as viaturas que a aceitacao encomenda a fabrica.
+        insert new Account(
+            Name = 'Lobauto — Stock',
+            Type = 'Other',
+            RecordTypeId = tipoDeRegisto(Account.SObjectType, 'Business_Account')
+        );
 
         Opportunity negocio = new Opportunity(
             Name = 'Teste Cotacao Aceite - frota',
@@ -89,6 +95,22 @@ private class CotacaoAceiteTest {
         }
         System.assertEquals(3, linhasDeCarrinha, 'Tres carrinhas na cotacao sao tres linhas no negocio');
         System.assertEquals(4, linhas.size(), 'Tres linhas de carrinha e uma de plano');
+    }
+
+    @IsTest
+    static void semAContaDoStockAAceitacaoDizOQueFalta() {
+        // Nao ha carrinhas em stock, por isso a aceitacao encomenda-as; ficavam na conta do stock.
+        delete [SELECT Id FROM Account WHERE Name = 'Lobauto — Stock'];
+        Quote cotacao = aCotacao();
+
+        String mensagem = '';
+        try {
+            CotacaoAceite.passarParaONegocio(new List<Id>{ cotacao.Id });
+        } catch (Exception erro) {
+            mensagem = erro.getMessage();
+        }
+
+        System.assert(mensagem.contains('Lobauto — Stock'), 'O erro diz que conta falta: ' + mensagem);
     }
 
     @IsTest
