@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description
+        >Escreve o cliente no próprio caso antes de ele ser gravado, por isso não gasta nenhuma escrita extra.</description>
+        <name>Cliente_da_Viatura</name>
+        <label>Pôr o dono da viatura como cliente do caso</label>
+        <locationX>176</locationX>
+        <locationY>107</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.AccountId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Asset.AccountId</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description
+    >Um caso sobre uma viatura é do dono dela. Quando o caso é criado com uma viatura, ou a viatura do caso muda, o cliente do caso passa a ser a conta da viatura, mesmo que o contacto que ligou seja de outra empresa (por exemplo, quando a viatura mudou de dono). Assim o histórico de assistência fica no cliente que tem a viatura. Um caso sem viatura fica com o cliente escolhido, e mudar outros campos do caso não mexe no cliente.</description>
+    <environments>Default</environments>
+    <interviewLabel>Cliente do Caso Segue a Viatura {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Cliente do Caso Segue a Viatura</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Cliente_da_Viatura</targetReference>
+        </connector>
+        <filterFormula>AND(
+  NOT(ISBLANK({!$Record.AssetId})),
+  NOT(ISBLANK({!$Record.Asset.AccountId})),
+  OR(ISNEW(), ISCHANGED({!$Record.AssetId}))
+)</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>
