@@ -64,16 +64,16 @@
                 <drillToDetailEnabled>false</drillToDetailEnabled>
                 <enableHover>false</enableHover>
                 <expandOthers>false</expandOthers>
-                <footer>Receita prevista da locacao mais o residual, menos o custo das viaturas</footer>
+                <footer>Negocios em aberto, em euros, por etapa</footer>
                 <groupingSortProperties />
-                <header>Margem Projectada por Contrato de Locação</header>
-                <report>Lobauto/Rentabilidade_Frotas</report>
+                <header>Pipeline por Comercial</header>
+                <report>Lobauto/Pipeline_por_Comercial</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>true</showValues>
                 <sortBy>RowValueDescending</sortBy>
                 <sortLegendValues>false</sortLegendValues>
-                <useReportChart>false</useReportChart>
+                <useReportChart>true</useReportChart>
             </dashboardComponent>
             <rowIndex>0</rowIndex>
             <rowSpan>8</rowSpan>
@@ -116,8 +116,8 @@
                 <enableHover>false</enableHover>
                 <expandOthers>false</expandOthers>
                 <groupingSortProperties />
-                <header>Ranking de Viaturas por Retorno</header>
-                <report>Lobauto/Ranking_Viaturas_Retorno</report>
+                <header>Casos em Aberto</header>
+                <report>Lobauto/Casos_em_Aberto</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>false</showValues>
