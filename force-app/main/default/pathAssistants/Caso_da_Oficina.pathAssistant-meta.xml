@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Case</entityName>
+    <fieldName>Status</fieldName>
+    <masterLabel>Caso da Oficina</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>AssetId</fieldNames>
+        <fieldNames>ContactId</fieldNames>
+        <fieldNames>Type</fieldNames>
+        <fieldNames>Priority</fieldNames>
+        <fieldNames>Origin</fieldNames>
+        <info
+        >&lt;p&gt;Confirme a viatura (a matrícula) e quem contactou: o cliente e a cobertura do caso vêm da viatura. Diga o Tipo do pedido e a Prioridade, Alta quando a viatura está parada. Para começar a ver o problema, Mark Status as Complete.&lt;/p&gt;</info>
+        <picklistValueName>Novo</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Reason</fieldNames>
+        <fieldNames>EntitlementId</fieldNames>
+        <fieldNames>ServiceContractId</fieldNames>
+        <fieldNames>Priority</fieldNames>
+        <fieldNames>Description</fieldNames>
+        <info
+        >&lt;p&gt;Descubra o que falhou e registe-o em Case Reason. Veja a cobertura: com um plano de manutenção em vigor (Entitlement), a reparação é do contrato; sem plano, é paga pelo cliente. Se faltarem peças, passe a Aguarda peças; se precisar de uma resposta do cliente (aprovar o orçamento, trazer a viatura), a Aguarda cliente.&lt;/p&gt;</info>
+        <picklistValueName>Em diagnóstico</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Reason</fieldNames>
+        <fieldNames>Comments</fieldNames>
+        <fieldNames>Priority</fieldNames>
+        <info
+        >&lt;p&gt;Registe nos Internal Comments que peças faltam e quando chegam. Uma viatura parada à espera de peças pode precisar de uma viatura de substituição. Quando as peças chegarem, passe a Em reparação.&lt;/p&gt;</info>
+        <picklistValueName>Aguarda peças</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>EntitlementId</fieldNames>
+        <fieldNames>Comments</fieldNames>
+        <fieldNames>Description</fieldNames>
+        <info
+        >&lt;p&gt;A viatura está na oficina. Registe nos Internal Comments o trabalho feito. Quando a viatura estiver pronta e o cliente avisado, feche o caso com Close Case.&lt;/p&gt;</info>
+        <picklistValueName>Em reparação</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>ContactId</fieldNames>
+        <fieldNames>Comments</fieldNames>
+        <fieldNames>Priority</fieldNames>
+        <info
+        >&lt;p&gt;O caso está à espera do cliente: aprovar o orçamento, trazer ou levantar a viatura, ou responder a uma pergunta. Registe nos Internal Comments o que se pediu e quando. Quando o cliente responder, volte ao passo em que o caso estava.&lt;/p&gt;</info>
+        <picklistValueName>Aguarda cliente</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Comments</fieldNames>
+        <fieldNames>Description</fieldNames>
+        <info
+        >&lt;p&gt;O problema foi resolvido ou o pedido respondido. Fecha-se com Close Case, escolhendo Resolvido.&lt;/p&gt;</info>
+        <picklistValueName>Resolvido</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Comments</fieldNames>
+        <fieldNames>Description</fieldNames>
+        <info
+        >&lt;p&gt;O pedido ficou sem efeito: era um duplicado, ou o cliente desistiu. Fecha-se com Close Case, escolhendo Cancelado, e diz-se porquê nos Internal Comments.&lt;/p&gt;</info>
+        <picklistValueName>Cancelado</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>
