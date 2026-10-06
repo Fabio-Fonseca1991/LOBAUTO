@@ -1,0 +1,53 @@
+<template>
+    <lightning-card title="A Minha Agenda" icon-name="standard:event">
+        <lightning-button-icon
+            slot="actions"
+            icon-name="utility:refresh"
+            alternative-text="Atualizar"
+            title="Atualizar"
+            onclick={atualizar}
+        ></lightning-button-icon>
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={carregando}>
+                <div class="slds-is-relative slds-p-around_large">
+                    <lightning-spinner alternative-text="A carregar a agenda" size="small"></lightning-spinner>
+                </div>
+            </template>
+            <template lwc:if={errorMessage}>
+                <p class="slds-text-color_error">{errorMessage}</p>
+            </template>
+            <template lwc:if={vazia}>
+                <p class="slds-text-color_weak">Nada marcado para os próximos 14 dias.</p>
+            </template>
+            <template for:each={grupos} for:item="grupo">
+                <div key={grupo.titulo} class="slds-m-bottom_medium">
+                    <h3 class={grupo.classeDoTitulo}>{grupo.titulo}</h3>
+                    <ul class="slds-has-dividers_bottom-space">
+                        <template for:each={grupo.itens} for:item="item">
+                            <li key={item.chave} class="slds-item">
+                                <div class="slds-media slds-media_center">
+                                    <div class="slds-media__figure">
+                                        <lightning-icon
+                                            icon-name={item.icone}
+                                            size="small"
+                                            alternative-text={item.tipo}
+                                        ></lightning-icon>
+                                    </div>
+                                    <div class="slds-media__body">
+                                        <p class="slds-text-body_small slds-text-color_weak">
+                                            {item.tipo}<template lwc:if={item.mostraData}> · {item.quando}</template>
+                                        </p>
+                                        <a href={item.url} class="slds-text-heading_small">{item.titulo}</a>
+                                        <template lwc:if={item.detalhe}>
+                                            <p class="slds-text-body_small slds-truncate">{item.detalhe}</p>
+                                        </template>
+                                    </div>
+                                </div>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
