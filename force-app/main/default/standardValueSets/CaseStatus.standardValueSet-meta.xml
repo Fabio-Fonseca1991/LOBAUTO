@@ -1,28 +1,46 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <sorted>false</sorted>
     <standardValue>
-        <fullName>New</fullName>
+        <fullName>Novo</fullName>
         <default>true</default>
-        <label>New</label>
+        <label>Novo</label>
         <closed>false</closed>
     </standardValue>
     <standardValue>
-        <fullName>Working</fullName>
+        <fullName>Em diagnóstico</fullName>
         <default>false</default>
-        <label>Working</label>
+        <label>Em diagnóstico</label>
         <closed>false</closed>
     </standardValue>
     <standardValue>
-        <fullName>Escalated</fullName>
+        <fullName>Aguarda peças</fullName>
         <default>false</default>
-        <label>Escalated</label>
+        <label>Aguarda peças</label>
         <closed>false</closed>
     </standardValue>
     <standardValue>
-        <fullName>Closed</fullName>
+        <fullName>Em reparação</fullName>
         <default>false</default>
-        <label>Closed</label>
+        <label>Em reparação</label>
+        <closed>false</closed>
+    </standardValue>
+    <standardValue>
+        <fullName>Aguarda cliente</fullName>
+        <default>false</default>
+        <label>Aguarda cliente</label>
+        <closed>false</closed>
+    </standardValue>
+    <standardValue>
+        <fullName>Resolvido</fullName>
+        <default>false</default>
+        <label>Resolvido</label>
+        <closed>true</closed>
+    </standardValue>
+    <standardValue>
+        <fullName>Cancelado</fullName>
+        <default>false</default>
+        <label>Cancelado</label>
         <closed>true</closed>
     </standardValue>
 </StandardValueSet>
