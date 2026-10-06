@@ -1,46 +1,64 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <sorted>false</sorted>
     <standardValue>
-        <fullName>Installation</fullName>
+        <fullName>Motor e Transmissão</fullName>
         <default>false</default>
-        <label>Installation</label>
-        <cssExposed>false</cssExposed>
+        <label>Motor e Transmissão</label>
     </standardValue>
     <standardValue>
-        <fullName>Equipment Complexity</fullName>
+        <fullName>Elétrico e Bateria</fullName>
         <default>false</default>
-        <label>Equipment Complexity</label>
-        <cssExposed>false</cssExposed>
+        <label>Elétrico e Bateria</label>
     </standardValue>
     <standardValue>
-        <fullName>Performance</fullName>
+        <fullName>Eletrónica e Multimédia</fullName>
         <default>false</default>
-        <label>Performance</label>
-        <cssExposed>false</cssExposed>
+        <label>Eletrónica e Multimédia</label>
     </standardValue>
     <standardValue>
-        <fullName>Breakdown</fullName>
+        <fullName>Travões e Suspensão</fullName>
         <default>false</default>
-        <label>Breakdown</label>
-        <cssExposed>false</cssExposed>
+        <label>Travões e Suspensão</label>
     </standardValue>
     <standardValue>
-        <fullName>Equipment Design</fullName>
+        <fullName>Pneumático</fullName>
         <default>false</default>
-        <label>Equipment Design</label>
-        <cssExposed>false</cssExposed>
+        <label>Pneumático</label>
     </standardValue>
     <standardValue>
-        <fullName>Feedback</fullName>
+        <fullName>AdBlue e Emissões</fullName>
         <default>false</default>
-        <label>Feedback</label>
-        <cssExposed>false</cssExposed>
+        <label>AdBlue e Emissões</label>
     </standardValue>
     <standardValue>
-        <fullName>Other</fullName>
+        <fullName>Tacógrafo</fullName>
         <default>false</default>
-        <label>Other</label>
-        <cssExposed>false</cssExposed>
+        <label>Tacógrafo</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Climatização</fullName>
+        <default>false</default>
+        <label>Climatização</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Carroçaria e Chassis</fullName>
+        <default>false</default>
+        <label>Carroçaria e Chassis</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Equipamento (frio, basculante, grua)</fullName>
+        <default>false</default>
+        <label>Equipamento (frio, basculante, grua)</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Pneus</fullName>
+        <default>false</default>
+        <label>Pneus</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Outro</fullName>
+        <default>false</default>
+        <label>Outro</label>
     </standardValue>
 </StandardValueSet>
