@@ -1310,6 +1310,28 @@ private with sharing class PercursoComercialB2BTest {
     }
 
     @IsTest
+    static void umaFrotaProntaDizQueJaPodePassarAoCpcv() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - frota pronta para o CPCV');
+            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            propostaAceite(negocioId, modelo, 1);
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            escolherViaturas(negocioId, modelo.Product2Id, 1);
+            update new Opportunity(
+                Id = negocioId,
+                DataPrevistaDeEntrega__c = Date.today().addDays(45),
+                ValorDoSinal__c = 20000
+            );
+
+            System.assertEquals(
+                'Nada. Pode passar ao CPCV.',
+                [SELECT FaltaParaCPCV__c FROM Opportunity WHERE Id = :negocioId].FaltaParaCPCV__c,
+                'Uma frota nao tem test drive: sem ele, o campo tem de dizer que ja nada falta'
+            );
+        }
+    }
+
+    @IsTest
     static void umaCompraContinuaAPedirOSinal() {
         System.runAs(comercialB2B()) {
             Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - compra sem sinal');
