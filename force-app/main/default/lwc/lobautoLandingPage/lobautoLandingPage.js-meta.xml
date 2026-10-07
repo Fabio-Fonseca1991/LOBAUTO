@@ -56,9 +56,27 @@
                 default="/contactos"
             />
 
-            <property name="standUrl" type="String" label="Cartões — Destino do Stand" default="/stand" />
-            <property name="empresasUrl" type="String" label="Cartões — Destino das Frotas" default="/empresas" />
+            <property name="standUrl" type="String" label="Cartões — Destino do Stand" default="/veiculos" />
+            <property name="empresasUrl" type="String" label="Cartões — Destino das Frotas" default="/frota" />
             <property name="oficinaUrl" type="String" label="Cartões — Destino da Oficina" default="/contactos" />
+            <property
+                name="standImageUrl"
+                type="String"
+                label="Cartão Stand — Fotografia (URL)"
+                default="https://images.unsplash.com/photo-1748569748174-33f4ba3ddcdf?w=800&amp;q=70&amp;fm=jpg&amp;fit=crop"
+            />
+            <property
+                name="empresasImageUrl"
+                type="String"
+                label="Cartão Frotas — Fotografia (URL)"
+                default="https://images.unsplash.com/photo-1688619103602-35c5b27a6619?w=800&amp;q=70&amp;fm=jpg&amp;fit=crop"
+            />
+            <property
+                name="oficinaImageUrl"
+                type="String"
+                label="Cartão Oficina — Fotografia (URL)"
+                default="https://images.unsplash.com/photo-1771340012319-0b4fca008b54?w=800&amp;q=70&amp;fm=jpg&amp;fit=crop"
+            />
 
             <!-- A faixa final saiu da página. Estas três não fazem nada; ficam
                  aqui porque o Salesforce não deixa remover uma propriedade que

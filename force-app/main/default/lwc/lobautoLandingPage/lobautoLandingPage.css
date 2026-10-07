@@ -258,10 +258,12 @@
 }
 
 .card {
+    --card-pad: clamp(1.4rem, 2vw, 1.9rem);
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: clamp(1.4rem, 2vw, 1.9rem);
+    overflow: hidden;
+    padding: var(--card-pad);
     border: 1px solid var(--lp-line);
     border-radius: 18px;
     background: linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
@@ -273,6 +275,22 @@
 .card:hover {
     transform: translateY(-4px);
     border-color: rgba(255, 255, 255, 0.36);
+}
+
+/* Faixa de fotografia no topo do cartao, encostada as margens. O degrade de
+   fundo fica por baixo e aparece se a fotografia nao carregar. */
+.card__foto {
+    aspect-ratio: 16 / 9;
+    margin: calc(var(--card-pad) * -1) calc(var(--card-pad) * -1) var(--card-pad);
+    background-image: var(--card-foto), linear-gradient(100deg, #1a1e23, #8d9298);
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(0.45) contrast(1.05);
+    transition: filter 0.4s ease;
+}
+
+.card:hover .card__foto {
+    filter: grayscale(0.1) contrast(1.05);
 }
 
 .card__kicker {

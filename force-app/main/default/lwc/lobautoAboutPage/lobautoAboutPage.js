@@ -1,4 +1,5 @@
 import { LightningElement, api } from 'lwc';
+import { FOTOS, fundoCss } from 'c/lobautoFotos';
 
 /**
  * A pagina "Sobre nos" do site: quem e a Lobauto, o que faz (stand, oficina e
@@ -19,6 +20,21 @@ Estrada Nacional 10, km 32
     @api standUrl = '/veiculos';
     @api contactosUrl = '/contactos';
     @api frotasUrl = '/frota';
+
+    // ---- Fotografias (em branco = so o degrade) ----
+    @api heroImageUrl = FOTOS.bannerSobre;
+    @api standImageUrl = FOTOS.standDesportivo;
+    @api oficinaImageUrl = FOTOS.oficina;
+    @api frotasImageUrl = FOTOS.frotas;
+
+    // A fotografia passa para o CSS como custom property; sem ela fica o degrade.
+    get estiloDaAbertura() {
+        return `--ab-foto:${fundoCss(this.heroImageUrl) || 'none'}`;
+    }
+
+    estiloDaFoto(endereco) {
+        return `--ab-foto:${fundoCss(endereco) || 'none'}`;
+    }
 
     get linhasDaMorada() {
         return String(this.morada || '')
@@ -57,21 +73,24 @@ Estrada Nacional 10, km 32
                 titulo: 'Stand',
                 texto: 'Mercedes-Benz novos e usados certificados, test drive quando lhe der jeito e financiamento à medida.',
                 link: this.standUrl,
-                acao: 'Ver modelos'
+                acao: 'Ver modelos',
+                estiloDaFoto: this.estiloDaFoto(this.standImageUrl)
             },
             {
                 chave: 'oficina',
                 titulo: 'Oficina',
                 texto: 'Revisões, garantia e planos de manutenção Mercedes-Benz, com técnicos certificados pela marca.',
                 link: this.contactosUrl,
-                acao: 'Marcar revisão'
+                acao: 'Marcar revisão',
+                estiloDaFoto: this.estiloDaFoto(this.oficinaImageUrl)
             },
             {
                 chave: 'frotas',
                 titulo: 'Frotas',
                 texto: 'Ligeiros, comerciais e pesados para empresas, com compra, leasing ou renting e manutenção num só contrato.',
                 link: this.frotasUrl,
-                acao: 'Pedir proposta'
+                acao: 'Pedir proposta',
+                estiloDaFoto: this.estiloDaFoto(this.frotasImageUrl)
             }
         ];
     }

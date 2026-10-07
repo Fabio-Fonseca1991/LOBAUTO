@@ -1,4 +1,5 @@
 import { LightningElement, api } from 'lwc';
+import { FOTOS } from 'c/lobautoFotos';
 
 /**
  * A pagina de Frotas do site: so contacto. Um cartao de abertura, as tres
@@ -11,6 +12,7 @@ export default class LobautoFleetPage extends LightningElement {
     @api heroHeadline = 'A frota certa. O custo certo. Sempre a rolar.';
     @api heroSubheadline =
         'Ligeiros, comerciais e pesados Mercedes-Benz, com compra, leasing ou renting e manutenção num só contrato.';
+    @api heroImageUrl = FOTOS.bannerFrota;
     @api returnUrl = '/';
 
     vantagens = [

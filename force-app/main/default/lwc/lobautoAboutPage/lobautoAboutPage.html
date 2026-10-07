@@ -1,7 +1,8 @@
 <template>
     <div class="ab">
         <!-- ===== Abertura ===== -->
-        <header class="ab__abertura">
+        <header class="ab__abertura" style={estiloDaAbertura}>
+            <div class="ab__abertura-foto" aria-hidden="true"></div>
             <div class="ab__abertura-dentro">
                 <p class="ab__eyebrow">Sobre a Lobauto</p>
                 <h1 class="ab__titulo">A casa do seu Mercedes-Benz.</h1>
@@ -30,6 +31,7 @@
             <section class="ab__servicos" aria-label="O que fazemos">
                 <template for:each={servicos} for:item="servico">
                     <article key={servico.chave} class="ab__servico">
+                        <div class="ab__servico-foto" style={servico.estiloDaFoto} aria-hidden="true"></div>
                         <h3 class="ab__servico-titulo">{servico.titulo}</h3>
                         <p class="ab__servico-texto">{servico.texto}</p>
                         <a class="ab__servico-link" href={servico.link}>{servico.acao} →</a>

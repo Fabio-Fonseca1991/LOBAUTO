@@ -30,6 +30,13 @@
                 default="Ligeiros, comerciais e pesados Mercedes-Benz, com compra, leasing ou renting e manutenção num só contrato."
             />
             <property
+                name="heroImageUrl"
+                type="String"
+                label="Fotografia do banner (URL)"
+                default="https://images.unsplash.com/photo-1765461734605-34657fa04db2?w=1600&amp;q=70&amp;fm=jpg&amp;fit=crop"
+                description="Em branco, o banner fica só com o degradé."
+            />
+            <property
                 name="returnUrl"
                 type="String"
                 label="Página de agradecimento"

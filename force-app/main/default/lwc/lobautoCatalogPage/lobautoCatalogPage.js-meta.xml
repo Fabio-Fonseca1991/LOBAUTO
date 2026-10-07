@@ -52,6 +52,13 @@
                 label="Banner — Secondary button URL"
                 default="/contactos"
             />
+            <property
+                name="heroImageUrl"
+                type="String"
+                label="Banner — Fotografia (URL)"
+                default="https://images.unsplash.com/photo-1624749934381-9cf27499be12?w=1600&amp;q=70&amp;fm=jpg&amp;fit=crop"
+                description="Fotografia do lado direito do banner. Em branco, o banner fica só com o degradé."
+            />
 
             <property name="catalogHeading" type="String" label="Grid — Heading" default="Modelos disponíveis" />
             <property

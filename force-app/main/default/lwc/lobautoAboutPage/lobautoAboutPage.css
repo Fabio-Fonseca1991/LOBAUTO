@@ -15,6 +15,25 @@
     background: linear-gradient(100deg, #0a0a0a 0%, #0a0a0a 30%, #3a4148 70%, #c4c8cc 100%);
 }
 
+/* Fotografia do lado direito, por baixo de um degrade preto do lado do texto.
+   Se nao carregar (ou ficar em branco), ve-se o degrade do .ab__abertura. */
+.ab__abertura-foto {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(
+            100deg,
+            #0a0a0a 0%,
+            rgba(10, 10, 10, 0.88) 34%,
+            rgba(10, 10, 10, 0.3) 72%,
+            rgba(10, 10, 10, 0.08) 100%
+        ),
+        var(--ab-foto);
+    background-size: cover;
+    background-position: right center;
+    filter: grayscale(0.45) contrast(1.05);
+}
+
 .ab__abertura::after {
     content: '';
     position: absolute;
@@ -108,8 +127,20 @@
     content: '';
     position: absolute;
     inset: 0 0 auto 0;
+    z-index: 1;
     height: 3px;
     background: linear-gradient(90deg, #0a0a0a 0%, #59606a 60%, #c4c8cc 100%);
+}
+
+/* Faixa de fotografia no topo do cartao, encostada as margens. O degrade de
+   fundo fica por baixo e aparece se a fotografia nao carregar. */
+.ab__servico-foto {
+    aspect-ratio: 16 / 9;
+    margin: -24px -24px 20px;
+    background-image: var(--ab-foto), linear-gradient(100deg, #1a1e23, #c4c8cc);
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(0.45) contrast(1.05);
 }
 
 .ab__servico-titulo {
@@ -210,6 +241,14 @@
 .ab__contacto a:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;
+}
+
+/* No telemovel o texto ocupa a largura toda: escurece-se mais a fotografia. */
+@media (max-width: 640px) {
+    .ab__abertura-foto {
+        background-image:
+            linear-gradient(100deg, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.7) 100%), var(--ab-foto);
+    }
 }
 
 @media (max-width: 860px) {

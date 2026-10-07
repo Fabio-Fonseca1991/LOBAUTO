@@ -1,4 +1,5 @@
 import { LightningElement, api } from 'lwc';
+import { FOTOS } from 'c/lobautoFotos';
 
 /**
  * Pagina de catalogo pronta a usar do site Lobauto: um banner por cima da
@@ -26,6 +27,7 @@ export default class LobautoCatalogPage extends LightningElement {
     @api heroPrimaryUrl = '/contactos';
     @api heroSecondaryLabel = '';
     @api heroSecondaryUrl = '/contactos';
+    @api heroImageUrl = FOTOS.bannerStand;
 
     // ---- Grelha ----
     @api catalogHeading = 'Modelos disponíveis';
