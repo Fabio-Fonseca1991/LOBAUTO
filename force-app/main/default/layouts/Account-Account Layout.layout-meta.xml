@@ -368,6 +368,15 @@
         <relatedList>RelatedOpportunityList</relatedList>
     </relatedLists>
     <relatedLists>
+        <fields>ASSET.NAME</fields>
+        <fields>Matricula__c</fields>
+        <fields>EstadoDeStock__c</fields>
+        <fields>ASSET.INSTALL_DATE</fields>
+        <fields>ContratoDeLocacao__c</fields>
+        <fields>ContratoFrota__c</fields>
+        <relatedList>RelatedAssetList</relatedList>
+    </relatedLists>
+    <relatedLists>
         <fields>CASES.CASE_NUMBER</fields>
         <fields>NAME</fields>
         <fields>CASES.SUBJECT</fields>
