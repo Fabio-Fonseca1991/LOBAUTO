@@ -19,6 +19,7 @@
     <standardValue>
         <fullName>Purchased List</fullName>
         <default>false</default>
+        <isActive>false</isActive>
         <label>Lista comprada</label>
     </standardValue>
     <standardValue>
