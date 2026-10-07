@@ -65,15 +65,19 @@ first). All 212 local tests passed in the validation before the deploy.
 
 ## Retiring the old agents
 
-The flows `Pesquisar_Empresa` and `Sugerir_Frota` point to `Assistente_Comercial`. Then both old agents
-are deactivated, which also takes them off the chat list. A published agent cannot be deleted through
-the CLI or the Metadata API (circular dependencies between Bot, BotVersion and GenAiPlannerBundle), so
-full deletion is done in Setup if wanted.
+The flows `Pesquisar_Empresa` and `Sugerir_Frota` (version 3, active) point to `Assistente_Comercial`.
+Both old agents are deactivated, which takes them off the chat list. A published agent cannot be
+deleted through the CLI or the Metadata API: a check-only destructive deploy of their Bot,
+GenAiPlannerBundle and AiAuthoringBundle was refused with "invalid cross reference id". So they stay
+in the org, deactivated, and their authoring bundles stay in the repo to match the org. Deleting them
+completely is done in Setup, if wanted.
 
-## Status
+## Status (done 2026-10-07)
 
-- Done: formula fix, `Vendas_Base` Expected Revenue read, the five Apex classes and their tests, the
-  agent draft (compiled with `@sf-agentscript/agentforce` 2.9.27, 0 diagnostics; previewed live on
-  all six abilities, both button messages included).
-- Waiting for the user's go-ahead: publishing and activating the agent (the session's permission
-  system classed it as a production deploy); then access, flows and retiring the old agents.
+- Formula fix, `Vendas_Base` Expected Revenue read, the five Apex classes and their tests.
+- Agent compiled with `@sf-agentscript/agentforce` 2.9.27 (0 diagnostics), previewed live on all six
+  abilities (both button messages included), published and activated as version 1.
+- Access deployed and checked in the org: `Vendas_Base` grants the agent and its five classes;
+  `Gestao_de_Frotas_B2B` no longer lists the old agents; Flávia has `CopilotSalesforceUser` only.
+- The published agent answered "o que falta para fechar a Frescos do Minho" (a deal in CPCV) correctly.
+- Pending: the user's check of both buttons on a fleet lead, since they open a screen flow in the UI.

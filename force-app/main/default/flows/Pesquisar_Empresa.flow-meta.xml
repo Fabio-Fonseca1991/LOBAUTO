@@ -2,12 +2,12 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
         <description
-        >Pede a pesquisa ao agente Pesquisador de Empresas. So vao dados da empresa: o nome, o telefone e o e-mail da pessoa de contacto nunca saem daqui.</description>
+        >Pede a pesquisa ao agente Assistente Comercial (area Pesquisa de Empresa). So vao dados da empresa: o nome, o telefone e o e-mail da pessoa de contacto nunca saem daqui.</description>
         <name>Pesquisar</name>
         <label>Pesquisar a empresa na web</label>
         <locationX>176</locationX>
         <locationY>350</locationY>
-        <actionName>Pesquisador_de_Empresas</actionName>
+        <actionName>Assistente_Comercial</actionName>
         <actionType>generateAiAgentResponse</actionType>
         <connector>
             <targetReference>Ler_Resposta</targetReference>
@@ -50,7 +50,7 @@
     <apiVersion>67.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <description
-    >Botao Pesquisar Empresa da lead de frota: o agente Pesquisador de Empresas pesquisa a empresa na web, o comercial le e corrige o texto, e so ao carregar em Guardar ele fica na Pesquisa da Empresa. Fechar a janela deita o texto fora.</description>
+    >Botao Pesquisar Empresa da lead de frota: o agente Assistente Comercial pesquisa a empresa na web, o comercial le e corrige o texto, e so ao carregar em Guardar ele fica na Pesquisa da Empresa. Fechar a janela deita o texto fora.</description>
     <environments>Default</environments>
     <interviewLabel>Pesquisar Empresa {!$Flow.CurrentDateTime}</interviewLabel>
     <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>

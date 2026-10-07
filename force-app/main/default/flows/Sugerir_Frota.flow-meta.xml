@@ -2,12 +2,12 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
         <description
-        >Pede a sugestao ao agente Consultor de Frota, com as necessidades da lead e a pesquisa da empresa.</description>
+        >Pede a sugestao ao agente Assistente Comercial (area Sugestao de Frota), com as necessidades da lead e a pesquisa da empresa.</description>
         <name>Sugerir</name>
         <label>Pedir a sugestão de frota</label>
         <locationX>314</locationX>
         <locationY>458</locationY>
-        <actionName>Consultor_de_Frota</actionName>
+        <actionName>Assistente_Comercial</actionName>
         <actionType>generateAiAgentResponse</actionType>
         <connector>
             <targetReference>Ler_Resposta</targetReference>
@@ -84,7 +84,7 @@
         </rules>
     </decisions>
     <description
-    >Botao Sugestoes da lead de frota: o agente Consultor de Frota sugere a melhor frota do catalogo de frota, com precos e stock. O comercial le e corrige o texto, e so ao carregar em Guardar ele fica na Sugestao de Frota. Fechar a janela deita o texto fora.</description>
+    >Botao Sugestoes da lead de frota: o agente Assistente Comercial sugere a melhor frota do catalogo de frota, com precos e stock. O comercial le e corrige o texto, e so ao carregar em Guardar ele fica na Sugestao de Frota. Fechar a janela deita o texto fora.</description>
     <environments>Default</environments>
     <interviewLabel>Sugestões {!$Flow.CurrentDateTime}</interviewLabel>
     <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
