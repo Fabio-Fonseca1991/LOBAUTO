@@ -63,12 +63,7 @@
                 <div class="card__price">
                     <template lwc:if={hasPrice}>
                         <span class="card__price-label">PVP desde</span>
-                        <lightning-formatted-number
-                            value={vehicle.precoPvp}
-                            format-style="currency"
-                            currency-code="EUR"
-                            maximum-fraction-digits="0"
-                        ></lightning-formatted-number>
+                        <span class="card__price-valor">{precoTexto}</span>
                     </template>
                     <template lwc:else>
                         <span class="card__price-label">Sob consulta</span>
@@ -77,7 +72,7 @@
 
                 <div class="card__actions">
                     <template lwc:if={detailNavigation}>
-                        <a href="#" class="card__link" onclick={handleDetails}>Ver detalhes</a>
+                        <a href={detailUrl} class="card__link" onclick={handleDetails}>Ver detalhes</a>
                     </template>
                     <template lwc:if={hasCta}>
                         <a href={resolvedCtaUrl} class="card__cta" onclick={handleCta}>{ctaLabel}</a>

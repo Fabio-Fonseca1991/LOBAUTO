@@ -23,9 +23,9 @@ export default class LobautoCatalogPage extends LightningElement {
     @api heroHeadline = '';
     @api heroSubheadline = '';
     @api heroPrimaryLabel = '';
-    @api heroPrimaryUrl = '/contacto';
+    @api heroPrimaryUrl = '/contactos';
     @api heroSecondaryLabel = '';
-    @api heroSecondaryUrl = '/contacto';
+    @api heroSecondaryUrl = '/contactos';
 
     // ---- Grelha ----
     @api catalogHeading = 'Modelos disponíveis';
@@ -36,7 +36,7 @@ export default class LobautoCatalogPage extends LightningElement {
     @api showFilters = false;
     @api detailNavigation = false;
     @api ctaLabel = 'Pedir proposta';
-    @api ctaUrlPattern = '/contacto?modelo={id}';
+    @api ctaUrlPattern = '/contactos?mensagem=Tenho%20interesse%20no%20{name}.';
 
     // ---- Marca ----
     @api gradientFrom = '#0A0A0A';

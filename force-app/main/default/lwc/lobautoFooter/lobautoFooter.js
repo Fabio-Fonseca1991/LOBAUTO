@@ -58,24 +58,19 @@ export default class LobautoFooter extends NavigationMixin(LightningElement) {
     // ---- Colunas de links ----
     @api column1Title = 'Empresa';
     @api column1Links = `Sobre nós | /sobre
-Stands | /stand
-Soluções de frota | /frotas
-Trabalhar connosco | /carreiras
-Notícias | /noticias`;
+Stand | /veiculos
+Frotas | /frota
+Contactos | /contactos`;
 
-    @api column2Title = 'Veículos';
-    @api column2Links = `Modelos novos | /veiculos
-Usados certificados | /veiculos?tipo=usado
-Comerciais ligeiros | /veiculos?tipo=comercial
-Pesados | /veiculos?tipo=pesado
-Marcar test drive | /contacto`;
+    @api column2Title = 'Viaturas';
+    @api column2Links = `Modelos | /veiculos
+Marcar test drive | /contactos?mensagem=Gostava%20de%20marcar%20um%20test%20drive.
+Pedir proposta de frota | /frota`;
 
     @api column3Title = 'Serviços';
-    @api column3Links = `Manutenção e reparação | /servicos
-Peças e acessórios | /pecas
-Financiamento | /financiamento
-Seguros | /seguros
-Assistência em viagem | /assistencia`;
+    @api column3Links = `Oficina e manutenção | /contactos?mensagem=Gostava%20de%20marcar%20uma%20revis%C3%A3o.
+Simular financiamento | /veiculos
+Falar connosco | /contactos`;
 
     // ---- Contactos ----
     @api contactTitle = 'Contactos';
@@ -87,10 +82,7 @@ Estrada Nacional 10, km 32
     @api hours = 'Seg-Sex 9h-19h · Sáb 9h-13h';
 
     // ---- Barra legal ----
-    @api legalLinks = `Política de Privacidade | /privacidade
-Termos e Condições | /termos
-Política de Cookies | /cookies
-Livro de Reclamações | https://www.livroreclamacoes.pt/inicio
+    @api legalLinks = `Livro de Reclamações | https://www.livroreclamacoes.pt/inicio
 Resolução de Litígios | https://www.livroreclamacoes.pt/inicio`;
     @api legalNote = 'NIPC 500 000 000 · Capital social 1.000.000 €';
 

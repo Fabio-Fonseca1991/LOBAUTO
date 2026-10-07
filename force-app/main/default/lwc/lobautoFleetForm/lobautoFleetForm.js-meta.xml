@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>false</isExposed>
+    <description
+    >Formulário de contacto de frotas: faz POST directo para o Web-to-Lead e cria uma Lead do tipo Empresa B2B.</description>
+</LightningComponentBundle>

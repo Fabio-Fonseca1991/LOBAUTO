@@ -16,7 +16,7 @@
                 type="String"
                 label="Menu Items"
                 description="One item per line as &quot;Label | url&quot;. Indent a line (or start it with &gt;) to make it a sub-item of the line above. This single-line box also accepts &quot;;&quot; between items, e.g. Stand | /stand; Frotas | /frotas; Modelos | /veiculos; &gt; Ligeiros | /veiculos?tipo=ligeiro. A url starting with http opens in a new tab; add | blank to force it."
-                default="Stand | /stand; Frotas | /frotas; Modelos | /veiculos; Contacto | /contacto"
+                default="Modelos | /veiculos; Frotas | /frota; Sobre nós | /sobre; Contactos | /contactos"
             />
             <property
                 name="navigationMenuName"

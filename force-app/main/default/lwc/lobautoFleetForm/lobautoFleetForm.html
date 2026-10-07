@@ -1,0 +1,135 @@
+<template>
+    <form class="ff" action={formAction} method="POST">
+        <!-- Campos tecnicos do Web-to-Lead: nunca aparecem ao visitante. -->
+        <input type="hidden" name="oid" value={orgId} />
+        <input type="hidden" name="recordType" value={recordTypeId} />
+        <input type="hidden" name="retURL" value={returnUrlValue} />
+        <input type="hidden" name="lead_source" value="Web" />
+        <!-- Lead.InteresseComercial__c, tirado do tipo de frota escolhido. -->
+        <input type="hidden" name="00NgK00004oQQ04" value={gamaDeInteresse} />
+
+        <p class="ff__eyebrow">Pedido de proposta de frota</p>
+        <h2 class="ff__titulo">Fale com um gestor de frotas</h2>
+        <p class="ff__lede">Diga-nos o que a sua empresa precisa. Respondemos em 24 horas úteis.</p>
+
+        <div class="ff__grelha">
+            <div class="ff__campo ff__campo--inteiro">
+                <label class="ff__rotulo" for="company">Empresa</label>
+                <input
+                    class="ff__controlo"
+                    id="company"
+                    name="company"
+                    type="text"
+                    maxlength="255"
+                    autocomplete="organization"
+                    required
+                />
+            </div>
+
+            <div class="ff__campo">
+                <label class="ff__rotulo" for="firstName">Nome</label>
+                <input
+                    class="ff__controlo"
+                    id="firstName"
+                    name="first_name"
+                    type="text"
+                    maxlength="40"
+                    autocomplete="given-name"
+                />
+            </div>
+
+            <div class="ff__campo">
+                <label class="ff__rotulo" for="lastName">Apelido</label>
+                <input
+                    class="ff__controlo"
+                    id="lastName"
+                    name="last_name"
+                    type="text"
+                    maxlength="80"
+                    autocomplete="family-name"
+                    required
+                />
+            </div>
+
+            <div class="ff__campo">
+                <label class="ff__rotulo" for="email">Email</label>
+                <input
+                    class="ff__controlo"
+                    id="email"
+                    name="email"
+                    type="email"
+                    maxlength="80"
+                    autocomplete="email"
+                    required
+                />
+            </div>
+
+            <div class="ff__campo">
+                <label class="ff__rotulo" for="mobile">Telemóvel</label>
+                <input class="ff__controlo" id="mobile" name="mobile" type="tel" maxlength="40" autocomplete="tel" />
+            </div>
+
+            <div class="ff__campo">
+                <label class="ff__rotulo" for="city">Cidade</label>
+                <input
+                    class="ff__controlo"
+                    id="city"
+                    name="city"
+                    type="text"
+                    maxlength="40"
+                    autocomplete="address-level2"
+                />
+            </div>
+
+            <!-- Lead.DimensaoDaFrota__c -->
+            <div class="ff__campo">
+                <label class="ff__rotulo" for="fleetSize">Número de viaturas</label>
+                <input class="ff__controlo" id="fleetSize" name="00NgK00004oQQ03" type="number" min="1" max="9999" />
+            </div>
+
+            <!-- Lead.TipoDeFrotaPretendido__c -->
+            <div class="ff__campo">
+                <label class="ff__rotulo" for="fleetType">Tipo de frota</label>
+                <select class="ff__controlo" id="fleetType" name="00NgK00004oQQ0D" onchange={handleTipoDeFrota}>
+                    <option value="">Escolher…</option>
+                    <option value="Ligeiros">Ligeiros</option>
+                    <option value="Comerciais Ligeiros">Comerciais ligeiros</option>
+                    <option value="Pesados">Pesados</option>
+                    <option value="Mista">Mista</option>
+                </select>
+            </div>
+
+            <!-- Lead.PrazoDeDecisao__c -->
+            <div class="ff__campo">
+                <label class="ff__rotulo" for="decision">Quando pretende decidir?</label>
+                <select class="ff__controlo" id="decision" name="00NgK00004oQQ0B">
+                    <option value="">Escolher…</option>
+                    <option value="Imediato">Imediatamente</option>
+                    <option value="1 a 3 meses">1 a 3 meses</option>
+                    <option value="3 a 6 meses">3 a 6 meses</option>
+                    <option value="Mais de 6 meses">Mais de 6 meses</option>
+                </select>
+            </div>
+
+            <div class="ff__campo ff__campo--inteiro">
+                <label class="ff__rotulo" for="description">Mensagem (opcional)</label>
+                <textarea
+                    class="ff__controlo ff__controlo--area"
+                    id="description"
+                    name="description"
+                    maxlength="1000"
+                    placeholder="Que trabalho fazem as viaturas, onde ficam, se já tem frota..."
+                ></textarea>
+            </div>
+        </div>
+
+        <div class="ff__fecho">
+            <!-- Consentimento: fica so no navegador, nao segue para o Lead. -->
+            <label class="ff__consentimento">
+                <input type="checkbox" required />
+                <span>Autorizo a Lobauto a contactar a minha empresa sobre este pedido.</span>
+            </label>
+            <button class="ff__enviar" type="submit">Pedir proposta de frota</button>
+        </div>
+    </form>
+</template>

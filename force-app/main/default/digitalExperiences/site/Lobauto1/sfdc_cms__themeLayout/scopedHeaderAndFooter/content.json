@@ -45,7 +45,7 @@
                                                 "languageOptions": "pt_PT,en_US",
                                                 "logoAltText": "Lobauto",
                                                 "logoResourceName": "",
-                                                "menuItems": " Modelos | /veiculos; Frotas | /frota; Contacto | /contactos",
+                                                "menuItems": "Modelos | /veiculos; Frotas | /frota; Sobre nós | /sobre; Contactos | /contactos",
                                                 "navigationMenuName": "",
                                                 "searchPlaceholder": "Pesquisar modelos Mercedes-Benz...",
                                                 "searchResultsUrl": "/veiculos",

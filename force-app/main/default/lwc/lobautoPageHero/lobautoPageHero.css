@@ -154,7 +154,11 @@
     gap: 12px;
 }
 
-.hero__btn {
+/* O tema do site pinta todos os links (a:link) com a cor da marca e tira-lhes
+   o fundo. Repetir a classe com :link e :visited mantem as nossas cores. */
+.hero__btn,
+.hero__btn:link,
+.hero__btn:visited {
     display: inline-flex;
     align-items: center;
     padding: 12px 24px;
@@ -172,7 +176,9 @@
         background 0.2s ease;
 }
 
-.hero__btn--primary {
+.hero__btn--primary,
+.hero__btn--primary:link,
+.hero__btn--primary:visited {
     background: rgba(255, 255, 255, 0.96);
     color: #111111;
 }
@@ -184,7 +190,9 @@
     box-shadow: 0 10px 26px color-mix(in srgb, var(--ph-accent-hover) 60%, transparent);
 }
 
-.hero__btn--ghost {
+.hero__btn--ghost,
+.hero__btn--ghost:link,
+.hero__btn--ghost:visited {
     background: rgba(255, 255, 255, 0.06);
     border-color: rgba(255, 255, 255, 0.45);
     color: #dfe7ee;

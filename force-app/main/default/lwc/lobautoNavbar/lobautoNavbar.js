@@ -18,10 +18,10 @@ const MIN_SEARCH_LENGTH = 2;
 // "Label | url"; indent a line (or prefix it with ">") to make it a sub-item of
 // the line above. In Experience Builder, where the text box is single-line, use
 // ";" between items instead of new lines - both are accepted.
-const DEFAULT_MENU = `Stand | /stand
-Frotas | /frotas
-Modelos | /veiculos
-Contacto | /contacto`;
+const DEFAULT_MENU = `Modelos | /veiculos
+Frotas | /frota
+Sobre nós | /sobre
+Contactos | /contactos`;
 
 // Items in the "Bem-vindo {nome}" dropdown (Logout is always added after these).
 const DEFAULT_ACCOUNT_MENU = `A minha área | /area-cliente

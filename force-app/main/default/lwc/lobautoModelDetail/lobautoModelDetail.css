@@ -1,0 +1,291 @@
+:host {
+    --md-ink: #12161a;
+    --md-muted: #5c666e;
+    --md-line: rgba(18, 22, 26, 0.1);
+    --md-from: #0a0a0a;
+    --md-to: #c4c8cc;
+    display: block;
+    font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+    color: var(--md-ink);
+}
+
+.md {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 16px 64px;
+}
+
+/* O tema do site pinta todos os links (a:link) com a cor da marca e tira-lhes
+   o fundo. Repetir a classe com :link e :visited mantem as nossas cores. */
+.md__voltar,
+.md__voltar:link,
+.md__voltar:visited {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--md-muted);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.md__voltar:hover {
+    color: var(--md-ink);
+}
+
+/* ---------- estados ---------- */
+.md__estado {
+    padding: 48px 16px;
+    text-align: center;
+    color: var(--md-muted);
+}
+
+.md__estado-titulo {
+    margin: 0 0 8px;
+    font-size: 1.6rem;
+    color: var(--md-ink);
+}
+
+/* ---------- grelha ---------- */
+.md__grelha {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+    gap: 32px;
+    align-items: start;
+}
+
+.md__esquerda {
+    min-width: 0;
+}
+
+.md__direita {
+    position: sticky;
+    top: 96px;
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+}
+
+/* ---------- fotografia ---------- */
+.md__foto {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(100deg, var(--md-from) 0%, var(--md-from) 22%, var(--md-to) 100%);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+}
+
+.md__imagem {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.md__sem-imagem {
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    padding: 24px;
+}
+
+.md__sem-imagem-nome {
+    color: #f4f6f7;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.md__etiquetas {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.md__etiqueta {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(10, 10, 10, 0.6);
+    backdrop-filter: blur(6px);
+    color: #f4f6f7;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+}
+
+/* ---------- ficha tecnica ---------- */
+.md__seccao {
+    margin: 32px 0 16px;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.md__grupos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.md__grupo {
+    padding: 18px 20px;
+    border: 1px solid var(--md-line);
+    border-radius: 14px;
+    background: #fff;
+}
+
+.md__grupo-titulo {
+    margin: 0 0 10px;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--md-muted);
+}
+
+.md__linhas {
+    margin: 0;
+}
+
+.md__linha {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--md-line);
+    font-size: 0.92rem;
+}
+
+.md__linha:last-child {
+    border-bottom: none;
+}
+
+.md__linha dt {
+    color: var(--md-muted);
+}
+
+.md__linha dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* ---------- cartao do preco ---------- */
+.md__cartao {
+    padding: 24px;
+    border: 1px solid var(--md-line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.md__serie {
+    margin: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--md-muted);
+}
+
+.md__nome {
+    margin: 4px 0 16px;
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.md__preco-rotulo {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--md-muted);
+}
+
+.md__preco {
+    margin: 2px 0 12px;
+    font-size: 2rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.md__disponibilidade {
+    display: inline-block;
+    margin: 0 0 18px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #eef0f2;
+    color: var(--md-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.md__disponibilidade--stock {
+    background: #e2f2e9;
+    color: #1f6b45;
+}
+
+.md__acoes {
+    display: grid;
+    gap: 10px;
+}
+
+.md__botao,
+.md__botao:link,
+.md__botao:visited {
+    display: block;
+    padding: 13px 18px;
+    border: 1px solid var(--md-ink);
+    border-radius: 10px;
+    color: var(--md-ink);
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.md__botao:hover {
+    background: #eef0f2;
+}
+
+.md__botao--principal,
+.md__botao--principal:link,
+.md__botao--principal:visited {
+    border-color: transparent;
+    background: linear-gradient(100deg, var(--md-from) 0%, #2b3137 70%, #59606a 100%);
+    color: #f4f6f7;
+}
+
+.md__botao--principal:hover {
+    background: linear-gradient(100deg, #1a1e23 0%, #3a4148 70%, #6b737b 100%);
+}
+
+.md__botao:focus-visible,
+.md__voltar:focus-visible {
+    outline: 2px solid var(--md-ink);
+    outline-offset: 2px;
+}
+
+/* ---------- telemovel ---------- */
+@media (max-width: 900px) {
+    .md__grelha {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .md__direita {
+        position: static;
+    }
+}
+
+@media (max-width: 560px) {
+    .md__grupos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .md__botao {
+        transition: none;
+    }
+}

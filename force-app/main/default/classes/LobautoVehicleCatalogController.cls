@@ -55,6 +55,7 @@ public with sharing class LobautoVehicleCatalogController {
                 EmissoesCO2GKm__c,
                 ConsumoCombinadoL100km__c,
                 GarantiaMeses__c,
+                ViaturasEmStock__c,
                 RecordType.DeveloperName
             FROM Product2
             WHERE IsActive = TRUE AND SerieModeloMercedes__c != NULL AND RecordType.DeveloperName IN :types
@@ -183,6 +184,9 @@ public with sharing class LobautoVehicleCatalogController {
         public Decimal consumo;
         @AuraEnabled
         public Integer garantiaMeses;
+        /** Quantas viaturas do modelo estao em stock (0 = por encomenda). */
+        @AuraEnabled
+        public Integer emStock;
         @AuraEnabled
         public String imageUrl;
         @AuraEnabled
@@ -211,6 +215,7 @@ public with sharing class LobautoVehicleCatalogController {
             this.emissoesCo2 = p.EmissoesCO2GKm__c;
             this.consumo = p.ConsumoCombinadoL100km__c;
             this.garantiaMeses = p.GarantiaMeses__c == null ? null : p.GarantiaMeses__c.intValue();
+            this.emStock = p.ViaturasEmStock__c == null ? 0 : p.ViaturasEmStock__c.intValue();
             this.imageUrl = String.isNotBlank(p.ImagemURL__c) ? p.ImagemURL__c : p.DisplayUrl;
             this.recordType = p.RecordType == null ? null : p.RecordType.DeveloperName;
             this.vehicleType = toVehicleType(this.recordType);

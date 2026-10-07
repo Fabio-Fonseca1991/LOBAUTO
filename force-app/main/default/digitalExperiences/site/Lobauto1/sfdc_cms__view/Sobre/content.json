@@ -1,0 +1,82 @@
+{
+    "type": "sfdc_cms__view",
+    "title": "Sobre nós",
+    "contentBody": {
+        "component": {
+            "children": [
+                {
+                    "children": [
+                        {
+                            "attributes": {
+                                "backgroundImageConfig": "",
+                                "backgroundImageOverlay": "rgba(0,0,0,0)",
+                                "componentSpacerSize": "",
+                                "dxpStyle": {},
+                                "layoutDirectionDesktop": "row",
+                                "layoutDirectionMobile": "column",
+                                "layoutDirectionTablet": "column",
+                                "maxContentWidth": "",
+                                "sectionColumnGutterWidth": "",
+                                "sectionConfig": "{\"UUID\":\"c6e07046-a177-4e58-8477-2938ec866970\",\"columns\":[{\"UUID\":\"ba05ce28-cab3-46be-914a-76da65b505de\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":[]}]}",
+                                "sectionMinHeight": "",
+                                "sectionVerticalAlign": "flex-start"
+                            },
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "attributes": {
+                                                "dxpStyle": {}
+                                            },
+                                            "definition": "c:lobautoAboutPage",
+                                            "id": "cfca3588-4cb3-4543-97f9-886a66ab9517",
+                                            "type": "component"
+                                        }
+                                    ],
+                                    "id": "ba05ce28-cab3-46be-914a-76da65b505de",
+                                    "name": "col1",
+                                    "title": "Column 1",
+                                    "type": "region"
+                                }
+                            ],
+                            "definition": "community_layout:section",
+                            "id": "c6e07046-a177-4e58-8477-2938ec866970",
+                            "type": "component"
+                        }
+                    ],
+                    "id": "697ffb2e-d22e-40b2-b6e6-84c5f27dbdff",
+                    "name": "content",
+                    "title": "Content",
+                    "type": "region"
+                },
+                {
+                    "children": [
+                        {
+                            "attributes": {
+                                "customHeadTags": "",
+                                "description": "",
+                                "dxpStyle": {},
+                                "pageTitle": "Sobre nós",
+                                "recordId": "{!recordId}"
+                            },
+                            "definition": "community_builder:seoAssistant",
+                            "id": "104bea7b-d285-44f3-9d06-f055154cf58f",
+                            "type": "component"
+                        }
+                    ],
+                    "id": "cd546cdb-e22a-4549-9e28-5adc0bb14dd2",
+                    "name": "sfdcHiddenRegion",
+                    "title": "sfdcHiddenRegion",
+                    "type": "region"
+                }
+            ],
+            "definition": "community_layout:sldsFlexibleLayout",
+            "id": "b1365fef-c45f-40fe-b3a9-7dac67a1b7f1",
+            "type": "component"
+        },
+        "dataProviders": [],
+        "themeLayoutType": "Inner",
+        "viewType": "custom-sobre"
+    },
+    "urlName": "sobre"
+}

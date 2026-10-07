@@ -28,16 +28,16 @@
                                             "attributes": {
                                                 "backgroundImageUrl": "",
                                                 "dxpStyle": {},
-                                                "empresasUrl": "/empresas",
+                                                "empresasUrl": "/frota",
                                                 "heroEyebrow": "Concessionário e oficina Mercedes-Benz",
-                                                "heroHeadline": "A casa do seu                  Mercede-Benz",
+                                                "heroHeadline": "A casa do seu                  Mercedes-Benz",
                                                 "heroLede": "Stand, oficina e gestão de frotas na mesma morada — e a mesma equipa do primeiro contacto à entrega.",
                                                 "heroPrimaryLabel": "Ver viaturas",
                                                 "heroPrimaryUrl": "/veiculos",
                                                 "heroSecondaryLabel": "Falar connosco",
                                                 "heroSecondaryUrl": "/contactos",
                                                 "oficinaUrl": "/contactos",
-                                                "standUrl": "/stand"
+                                                "standUrl": "/veiculos"
                                             },
                                             "definition": "c:lobautoLandingPage",
                                             "id": "8118e193-c6ac-4dfd-804f-441455f0fc57",

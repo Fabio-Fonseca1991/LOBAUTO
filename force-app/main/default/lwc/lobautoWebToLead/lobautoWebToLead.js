@@ -1,4 +1,5 @@
-import { LightningElement, api } from 'lwc';
+import { LightningElement, api, wire } from 'lwc';
+import { CurrentPageReference } from 'lightning/navigation';
 
 // Endereco do Web-to-Lead e identificadores do org. Sao dados de ligacao e nao
 // conteudo, por isso ficam aqui em vez de propriedades do Experience Builder.
@@ -49,6 +50,27 @@ export default class LobautoWebToLead extends LightningElement {
     progress = 0;
     // A altura so precisa de ser medida uma vez depois do primeiro desenho.
     hasMeasured = false;
+    // Mensagem que chega no endereco (?mensagem=...), vinda da pagina de um
+    // modelo ou do simulador. Fica escrita na caixa da mensagem.
+    mensagemInicial = '';
+
+    @wire(CurrentPageReference)
+    lerEndereco(pagina) {
+        this.mensagemInicial = pagina && pagina.state && pagina.state.mensagem ? pagina.state.mensagem : '';
+        this.escreverMensagemInicial();
+    }
+
+    /**
+     * Escreve a mensagem do endereco na caixa, so se o visitante ainda nao
+     * escreveu nada. Numa textarea o texto e a propriedade value, que se escreve
+     * aqui e nao no template.
+     */
+    escreverMensagemInicial() {
+        const caixa = this.template.querySelector('textarea[name="description"]');
+        if (caixa && this.mensagemInicial && !caixa.value) {
+            caixa.value = this.mensagemInicial;
+        }
+    }
 
     /**
      * Da a seccao a altura que sobra do ecra a partir do sitio onde ela comeca,
@@ -79,6 +101,7 @@ export default class LobautoWebToLead extends LightningElement {
     }
 
     renderedCallback() {
+        this.escreverMensagemInicial();
         if (this.hasMeasured) {
             return;
         }

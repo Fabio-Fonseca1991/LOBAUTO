@@ -3,16 +3,23 @@
     <apiVersion>62.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <description
-    >As leads que entram pelo formulário do site são sempre de particulares, e por isso ficam sempre com o tipo de registo Particular B2C. O Web-to-Lead do Salesforce não põe o tipo de registo: o formulário envia o campo recordType e a plataforma até o recebe, mas grava a lead na mesma sem tipo de registo nenhum. Uma lead assim abre com a disposição errada e não se encaixa nas regras de encaminhamento, que olham para o tipo de registo. Este fluxo fecha esse buraco na criação. Só actua quando ninguém escolheu um tipo de registo, para nunca reescrever uma lead B2B que alguém tenha criado à mão com origem Web.</description>
+    >As leads que entram pelos formulários do site ficam com o tipo de registo certo: a do formulário de contactos (sem empresa) é de um particular, Particular B2C; a do formulário de frotas (com empresa) é de uma empresa, Empresa B2B, e segue para o comercial de frotas. O Web-to-Lead do Salesforce não põe o tipo de registo: o formulário envia o campo recordType e a plataforma até o recebe, mas grava a lead na mesma sem tipo de registo nenhum. Uma lead assim abre com a disposição errada e não se encaixa nas regras de encaminhamento, que olham para o tipo de registo. Este fluxo fecha esse buraco na criação. Só actua quando ninguém escolheu um tipo de registo, para nunca reescrever uma lead que alguém tenha criado à mão com origem Web.</description>
     <environments>Default</environments>
-    <interviewLabel>Marcar Leads da Web como B2C {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Marcar Leads da Web como B2C</label>
+    <formulas>
+        <description
+        >Com empresa, a lead veio do formulario de frotas; sem empresa, do formulario de particulares.</description>
+        <name>TipoDeRegistoDaLead</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Company}), &quot;Particular_B2C&quot;, &quot;Empresa_B2B&quot;)</expression>
+    </formulas>
+    <interviewLabel>Marcar o Tipo das Leads da Web {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Marcar o Tipo das Leads da Web</label>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
         <description
         >Procura-se o tipo de registo pelo nome de API e não pelo Id, para o fluxo continuar a funcionar noutra org sem reescrever nada.</description>
-        <name>Obter_Tipo_de_Registo_B2C</name>
-        <label>Obter o tipo de registo Particular B2C</label>
+        <name>Obter_Tipo_de_Registo</name>
+        <label>Obter o tipo de registo da lead</label>
         <locationX>176</locationX>
         <locationY>287</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
@@ -31,7 +38,7 @@
             <field>DeveloperName</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Particular_B2C</stringValue>
+                <elementReference>TipoDeRegistoDaLead</elementReference>
             </value>
         </filters>
         <filters>
@@ -49,13 +56,13 @@
         <description
         >Actualiza a própria lead que despoletou o fluxo. Tem de ser depois da gravação: um tipo de registo escrito antes de gravar é ignorado pela plataforma, ao contrário dos outros campos.</description>
         <name>Por_o_Tipo_de_Registo</name>
-        <label>Pôr o tipo de registo Particular B2C</label>
+        <label>Pôr o tipo de registo na lead</label>
         <locationX>176</locationX>
         <locationY>407</locationY>
         <inputAssignments>
             <field>RecordTypeId</field>
             <value>
-                <elementReference>Obter_Tipo_de_Registo_B2C.Id</elementReference>
+                <elementReference>Obter_Tipo_de_Registo.Id</elementReference>
             </value>
         </inputAssignments>
         <inputReference>$Record</inputReference>
@@ -64,7 +71,7 @@
         <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Obter_Tipo_de_Registo_B2C</targetReference>
+            <targetReference>Obter_Tipo_de_Registo</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>

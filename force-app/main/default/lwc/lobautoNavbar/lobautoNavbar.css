@@ -438,7 +438,11 @@
     color: #fff;
 }
 
-.navbar__cta {
+/* O tema do site pinta todos os links (a:link) com a cor da marca e tira-lhes
+   o fundo. Repetir a classe com :link e :visited mantem as nossas cores. */
+.navbar__cta,
+.navbar__cta:link,
+.navbar__cta:visited {
     display: inline-flex;
     align-items: center;
     padding: 9px 18px;
@@ -465,7 +469,9 @@
     box-shadow: 0 6px 20px color-mix(in srgb, var(--nav-accent) 55%, transparent);
 }
 
-.navbar__cta--ghost {
+.navbar__cta--ghost,
+.navbar__cta--ghost:link,
+.navbar__cta--ghost:visited {
     background: transparent;
     color: var(--nav-text-light);
     border-color: rgba(0, 0, 0, 0.4);

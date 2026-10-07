@@ -1,0 +1,89 @@
+<template>
+    <section class="md">
+        <a class="md__voltar" href={standUrl}>← Voltar aos modelos</a>
+
+        <template lwc:if={aCarregar}>
+            <p class="md__estado">A carregar o modelo…</p>
+        </template>
+
+        <template lwc:elseif={naoEncontrado}>
+            <div class="md__estado">
+                <h1 class="md__estado-titulo">Modelo não encontrado</h1>
+                <p>Este modelo já não está disponível no stand.</p>
+                <a class="md__botao md__botao--principal" href={standUrl}>Ver os modelos disponíveis</a>
+            </div>
+        </template>
+
+        <template lwc:else>
+            <div class="md__grelha">
+                <!-- ===== Fotografia e ficha tecnica ===== -->
+                <div class="md__esquerda">
+                    <figure class="md__foto">
+                        <template lwc:if={mostrarImagem}>
+                            <img
+                                class="md__imagem"
+                                src={modelo.imageUrl}
+                                alt={modelo.name}
+                                decoding="async"
+                                onerror={handleImagemFalhou}
+                            />
+                        </template>
+                        <template lwc:else>
+                            <div class="md__sem-imagem" aria-hidden="true">
+                                <span class="md__sem-imagem-nome">{modelo.name}</span>
+                            </div>
+                        </template>
+                        <div class="md__etiquetas">
+                            <template for:each={etiquetas} for:item="etiqueta">
+                                <span key={etiqueta} class="md__etiqueta">{etiqueta}</span>
+                            </template>
+                        </div>
+                    </figure>
+
+                    <h2 class="md__seccao">Ficha técnica</h2>
+                    <div class="md__grupos">
+                        <template for:each={grupos} for:item="grupo">
+                            <section key={grupo.titulo} class="md__grupo">
+                                <h3 class="md__grupo-titulo">{grupo.titulo}</h3>
+                                <dl class="md__linhas">
+                                    <template for:each={grupo.linhas} for:item="linha">
+                                        <div key={linha.rotulo} class="md__linha">
+                                            <dt>{linha.rotulo}</dt>
+                                            <dd>{linha.valor}</dd>
+                                        </div>
+                                    </template>
+                                </dl>
+                            </section>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- ===== Preco, stock, contactos e simulador ===== -->
+                <aside class="md__direita">
+                    <div class="md__cartao">
+                        <p class="md__serie">{modelo.modelo}</p>
+                        <h1 class="md__nome">{modelo.name}</h1>
+                        <p class="md__preco-rotulo">PVP desde</p>
+                        <p class="md__preco">{precoTexto}</p>
+                        <p class={disponibilidadeClasse}>{disponibilidade}</p>
+                        <div class="md__acoes">
+                            <a class="md__botao md__botao--principal" data-acao="test-drive" href={testDriveUrl}
+                                >Marcar test drive</a
+                            >
+                            <a class="md__botao" data-acao="interesse" href={interesseUrl}>Tenho interesse</a>
+                        </div>
+                    </div>
+
+                    <template lwc:if={temPreco}>
+                        <c-lobauto-financing-simulator
+                            preco={modelo.precoPvp}
+                            nome-do-modelo={modelo.name}
+                            taxa-anual={taxaAnual}
+                            contactos-url={contactosUrl}
+                        ></c-lobauto-financing-simulator>
+                    </template>
+                </aside>
+            </div>
+        </template>
+    </section>
+</template>

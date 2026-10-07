@@ -207,7 +207,11 @@
     gap: 6px;
 }
 
-.card__link {
+/* O tema do site pinta todos os links (a:link) com a cor da marca e tira-lhes
+   o fundo. Repetir a classe com :link e :visited mantem as nossas cores. */
+.card__link,
+.card__link:link,
+.card__link:visited {
     font-size: 0.8rem;
     font-weight: 700;
     color: var(--vc-ink);
@@ -220,7 +224,9 @@
     color: var(--vc-accent);
 }
 
-.card__cta {
+.card__cta,
+.card__cta:link,
+.card__cta:visited {
     display: inline-flex;
     align-items: center;
     padding: 8px 14px;
@@ -229,7 +235,8 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
     text-decoration: none;
-    color: #fff;
+    /* Texto escuro: le-se bem tanto no acento prateado do stand como no azul. */
+    color: var(--vc-ink);
     background: var(--vc-accent);
     border-radius: 999px;
     white-space: nowrap;
