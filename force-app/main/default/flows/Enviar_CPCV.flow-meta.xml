@@ -2,7 +2,7 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
         <description
-        >Envia ao cliente o email CPCV Particular com o PDF do CPCV mais recente do negocio em anexo (Apex EnviarCpcv).</description>
+        >Envia ao cliente o email do CPCV (CPCV Particular ou CPCV Empresa) com o PDF mais recente do contrato do negocio em anexo (Apex EnviarCpcv).</description>
         <name>Enviar</name>
         <label>Enviar o CPCV ao cliente</label>
         <locationX>176</locationX>
@@ -27,7 +27,7 @@
     <apiVersion>67.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <description
-    >Botao Enviar CPCV do negocio de particular: envia ao cliente o email CPCV Particular, com a viatura escolhida e o PDF do CPCV mais recente em anexo, e guarda o email nas actividades do negocio.</description>
+    >Botao Enviar CPCV do negocio, de particular e de frota: envia ao cliente o email do CPCV com as viaturas escolhidas e o PDF mais recente do contrato em anexo (numa frota em leasing ou renting, o contrato de leasing ou renting), e guarda o email nas actividades do negocio.</description>
     <environments>Default</environments>
     <interviewLabel>Enviar CPCV {!$Flow.CurrentDateTime}</interviewLabel>
     <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
@@ -47,7 +47,7 @@
         <fields>
             <name>Texto_Do_Pedido</name>
             <fieldText
-            >&lt;p&gt;Vai enviar ao cliente deste negócio o email &lt;strong&gt;CPCV Particular&lt;/strong&gt;, com a viatura escolhida e o PDF do CPCV mais recente em anexo.&lt;/p&gt;&lt;p&gt;O email vai para o email do cliente na conta e fica nas actividades do negócio.&lt;/p&gt;</fieldText>
+            >&lt;p&gt;Vai enviar ao cliente deste negócio o email do &lt;strong&gt;CPCV&lt;/strong&gt;, com as viaturas escolhidas e o PDF mais recente do contrato em anexo (numa frota em leasing ou renting, o contrato de leasing ou renting).&lt;/p&gt;&lt;p&gt;Num particular o email vai para o email do cliente na conta; numa frota, para o contacto principal do negócio (Contact Roles). Fica nas actividades do negócio.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Enviar</nextOrFinishButtonLabel>

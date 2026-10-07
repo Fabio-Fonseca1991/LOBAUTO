@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <classAccesses>
+        <apexClass>EnviarCpcv</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>EscolherViaturas</apexClass>
         <enabled>true</enabled>
     </classAccesses>
@@ -378,6 +382,10 @@
         <field>ServiceContract.TotalPrice</field>
         <readable>true</readable>
     </fieldPermissions>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>Enviar_CPCV</flow>
+    </flowAccesses>
     <flowAccesses>
         <enabled>true</enabled>
         <flow>Escolher_Viaturas</flow>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
     <description
-    >Envia ao cliente particular o email CPCV Particular com o PDF do CPCV mais recente em anexo.</description>
+    >Envia ao cliente o email do CPCV com o PDF mais recente do contrato em anexo: ao particular o CPCV Particular, ao contacto principal de uma frota o CPCV Empresa.</description>
     <flowDefinition>Enviar_CPCV</flowDefinition>
     <label>Enviar CPCV</label>
     <optionsCreateFeedItem>false</optionsCreateFeedItem>
