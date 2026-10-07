@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Case LOBAUTO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --tinta: #12161a;
+  --texto: #2b3137;
+  --suave: #5b636b;
+  --linha: #dfe3e7;
+  --painel: #f4f6f7;
+  --aco: #59606a;
+  --prata: #c4c8cc;
+  --preto: #0a0a0a;
+}
+@page {
+  size: A4;
+  margin: 17mm 16mm 18mm 16mm;
+  @bottom-left { content: "Business Case LOBAUTO · outubro de 2026"; font-family: Inter, Arial, sans-serif; font-size: 7.5pt; color: #7a838b; }
+  @bottom-right { content: counter(page) " / " counter(pages); font-family: Inter, Arial, sans-serif; font-size: 7.5pt; color: #7a838b; }
+}
+@page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+@page horizontal { size: A4 landscape; margin: 13mm 15mm 15mm 15mm; }
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: Inter, Arial, sans-serif; font-size: 9.3pt; line-height: 1.5; color: var(--texto); background: #fff; }
+b, strong { color: var(--tinta); font-weight: 600; }
+p { margin: 0 0 8px; }
+ul { margin: 0; padding-left: 15px; }
+li { margin: 0 0 3px; }
+
+/* ---------- capa ---------- */
+.capa {
+  width: 210mm; height: 297mm; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; padding: 20mm 20mm 18mm;
+  color: #f4f6f7;
+  /* Comeca na cor de fundo do logotipo (#0b0e11), para ele nao ficar dentro de uma caixa. */
+  background: linear-gradient(100deg, #0b0e11 0%, #0b0e11 45%, #262b31 70%, #6f767d 92%, #a9aeb3 100%);
+}
+.capa__logo { width: 74mm; display: block; }
+.capa__eyebrow { margin-top: 58mm; font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 9pt; letter-spacing: .34em; text-transform: uppercase; color: var(--prata); }
+.capa h1 { font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 33pt; line-height: 1.06; letter-spacing: -.015em; margin: 5mm 0 6mm; color: #fff; max-width: 150mm; }
+.capa__sub { font-size: 12.5pt; line-height: 1.5; color: #dfe3e7; max-width: 128mm; margin: 0; }
+.capa__fio { width: 60mm; height: 2px; margin: 9mm 0 0; background: linear-gradient(90deg, #f4f6f7, #59606a); }
+.capa__rodape { margin-top: auto; font-size: 9.2pt; line-height: 1.6; color: #dfe3e7; }
+.capa__rodape b { color: #fff; font-weight: 600; }
+.capa__aviso { margin-top: 7mm; max-width: 125mm; font-size: 7.6pt; line-height: 1.5; color: #9aa1a8; }
+
+/* ---------- secções ---------- */
+.sec { break-before: page; }
+.sec--horizontal { page: horizontal; }
+.cab { display: flex; align-items: baseline; gap: 12px; padding-bottom: 7px; margin: 0 0 13px; border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, #0a0a0a, #59606a 60%, #c4c8cc) 1; }
+.cab__num { font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 25pt; line-height: 1; color: var(--prata); }
+.cab h2 { font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 19pt; line-height: 1.1; letter-spacing: -.01em; margin: 0; color: var(--tinta); }
+h3 { font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 11pt; color: var(--tinta); margin: 15px 0 6px; break-after: avoid; }
+h3 .h3__n { color: var(--aco); margin-right: 6px; }
+.intro { font-size: 10pt; color: var(--texto); }
+.miudo { font-size: 8pt; color: var(--suave); }
+.evitar { break-inside: avoid; }
+
+/* ---------- tabelas ---------- */
+.tabela { width: 100%; border-collapse: collapse; font-size: 8.6pt; line-height: 1.42; margin: 4px 0 10px; }
+.tabela th { background: var(--tinta); color: #fff; text-align: left; font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 7.8pt; letter-spacing: .02em; padding: 6px 8px; vertical-align: bottom; }
+.tabela td { padding: 6px 8px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+.tabela tr { break-inside: avoid; }
+.tabela td.num, .tabela th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tabela tr.grupo td { background: var(--painel); font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 7.8pt; letter-spacing: .04em; text-transform: uppercase; color: var(--aco); padding: 5px 8px; }
+.tabela tr.total td { border-top: 2px solid var(--tinta); border-bottom: 0; font-weight: 700; color: var(--tinta); background: #fff; }
+.tabela td b { font-weight: 600; }
+.tabela .fraco { color: var(--suave); }
+.neg { color: #8a2f2f; }
+
+/* ---------- números de destaque ---------- */
+.numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 12px; }
+.numero { background: #0f1215; color: #f4f6f7; border-radius: 6px; padding: 11px 12px 10px; }
+.numero b { display: block; font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 16.5pt; line-height: 1.1; color: #fff; margin-bottom: 3px; }
+.numero span { font-size: 7.9pt; line-height: 1.35; color: var(--prata); display: block; }
+
+.recomendacao { border: 1px solid var(--tinta); border-left: 5px solid var(--tinta); padding: 10px 14px; margin: 6px 0 14px; }
+.recomendacao b { display: block; font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--aco); margin-bottom: 3px; }
+.nota { background: var(--painel); border-left: 3px solid var(--aco); padding: 8px 12px; font-size: 8.6pt; color: var(--texto); margin: 8px 0 10px; }
+.nota b { color: var(--tinta); }
+
+.indice { columns: 2; column-gap: 24px; font-size: 9pt; margin-top: 4px; }
+.indice div { padding: 4px 0; border-bottom: 1px solid var(--linha); break-inside: avoid; }
+.indice span { display: inline-block; width: 20px; font-family: Montserrat, Arial, sans-serif; font-weight: 700; color: var(--aco); }
+
+/* ---------- cartões ---------- */
+.cartoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 10px; }
+.cartoes--3 { grid-template-columns: 1fr 1fr 1fr; }
+.cartao { border: 1px solid var(--linha); border-top: 3px solid var(--tinta); padding: 9px 11px 8px; break-inside: avoid; background: #fff; }
+.cartao h4 { font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 9.4pt; margin: 0 0 4px; color: var(--tinta); }
+.cartao h4 .n { color: var(--aco); margin-right: 5px; }
+.cartao p { margin: 0 0 4px; font-size: 8.5pt; line-height: 1.45; }
+.cartoes--apertados { gap: 6px; }
+.cartoes--apertados .cartao { padding: 7px 10px 6px; }
+.cartoes--apertados .cartao p { font-size: 8.2pt; line-height: 1.4; margin-bottom: 3px; }
+.tabela--compacta { font-size: 8.2pt; line-height: 1.36; }
+.tabela--compacta td { padding: 4px 8px; }
+.tabela--compacta th { padding: 5px 8px; }
+.quebra { break-before: page; }
+.cartao .efeito { font-size: 8.2pt; color: var(--tinta); font-weight: 500; }
+.cartao .efeito::before { content: "→ "; color: var(--aco); }
+.cartao .area { font-size: 7.4pt; letter-spacing: .1em; text-transform: uppercase; color: var(--aco); font-weight: 600; margin-bottom: 2px; }
+.cartao ul { font-size: 8.4pt; line-height: 1.42; }
+
+/* ---------- escada Objetivo > Meta > KPI > Métricas ---------- */
+.escada { margin: 6px 0 4px; }
+.degrau { display: grid; grid-template-columns: 30mm 1fr; align-items: center; gap: 12px; margin-bottom: 5px; break-inside: avoid; }
+.degrau__rotulo { color: #fff; font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 8.6pt; text-align: center; padding: 7px 4px 11px; clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%); }
+.degrau:nth-child(1) .degrau__rotulo { background: #0a0a0a; }
+.degrau:nth-child(2) .degrau__rotulo { background: #2b3137; }
+.degrau:nth-child(3) .degrau__rotulo { background: #4a525a; }
+.degrau:nth-child(4) .degrau__rotulo { background: #7a838b; }
+.degrau__texto { font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 10pt; color: var(--tinta); }
+
+/* ---------- arquitetura ---------- */
+.arq { display: grid; grid-template-columns: 33mm 18mm 1fr 8mm 37mm; align-items: stretch; margin: 8px 0 6px; font-size: 8pt; line-height: 1.38; }
+.arq__col { display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+.arq__seta { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; color: var(--aco); font-size: 6.6pt; text-align: center; line-height: 1.2; white-space: nowrap; }
+.arq__seta i { font-style: normal; font-size: 15pt; line-height: 1; color: var(--tinta); }
+.bloco { border: 1px solid #b9bfc5; border-radius: 5px; padding: 7px 8px; background: #fff; }
+.bloco b { display: block; font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 8.4pt; color: var(--tinta); }
+.bloco span { display: block; color: var(--suave); font-size: 7.5pt; }
+.bloco ul { padding-left: 12px; margin-top: 3px; }
+.bloco li { margin: 0 0 1px; }
+.bloco--escuro { background: #0f1215; border-color: #0f1215; color: #dfe3e7; }
+.bloco--escuro b { color: #fff; }
+.bloco--escuro span { color: var(--prata); }
+.bloco--futuro { border-style: dashed; background: var(--painel); }
+.org { border: 2px solid var(--tinta); border-radius: 7px; padding: 0 7px 7px; background: #fbfbfc; }
+.org__titulo { margin: 0 -7px 7px; padding: 6px 10px; background: var(--tinta); color: #fff; font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 8.6pt; border-radius: 5px 5px 0 0; }
+.org__grelha { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.org__base { margin-top: 6px; }
+.legenda { display: flex; gap: 16px; font-size: 7.6pt; color: var(--suave); margin: 4px 0 10px; }
+.legenda span::before { content: ""; display: inline-block; width: 16px; height: 9px; margin-right: 5px; vertical-align: -1px; border: 1px solid #b9bfc5; border-radius: 2px; }
+.legenda .l-futuro::before { border-style: dashed; background: var(--painel); }
+.legenda .l-site::before { background: #0f1215; border-color: #0f1215; }
+
+.estatisticas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0 8px; }
+.estatistica { background: var(--painel); padding: 7px 9px; border-radius: 4px; }
+.estatistica b { display: block; font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 13pt; color: var(--tinta); line-height: 1.1; }
+.estatistica span { font-size: 7.6pt; color: var(--suave); }
+
+/* ---------- benefícios do plano financeiro ---------- */
+.ben { border: 1px solid var(--linha); padding: 9px 12px 8px; margin: 0 0 7px; break-inside: avoid; display: grid; grid-template-columns: 1fr 34mm; gap: 12px; align-items: center; }
+.ben dl { margin: 0; display: grid; grid-template-columns: 20mm 1fr; gap: 1px 8px; font-size: 8.5pt; line-height: 1.42; }
+.ben dt { font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 7.8pt; color: var(--aco); padding-top: 1px; }
+.ben dd { margin: 0; }
+.ben__valor { text-align: right; }
+.ben__valor b { display: block; font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 15pt; color: var(--tinta); line-height: 1.1; }
+.ben__valor span { font-size: 7.6pt; color: var(--suave); }
+
+.formula { text-align: center; margin: 8px 0 10px; }
+.formula b { display: block; font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 13pt; color: var(--tinta); }
+.formula span { font-size: 8.4pt; color: var(--suave); }
+.destaque { border: 2px solid var(--tinta); padding: 10px 14px; text-align: center; margin: 8px 0 10px; break-inside: avoid; }
+.destaque b { display: block; font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 14pt; color: var(--tinta); }
+.destaque span { font-size: 9pt; color: var(--texto); }
+.grafico { margin: 4px 0 2px; break-inside: avoid; }
+.grafico svg { width: 100%; height: auto; display: block; }
+
+/* ---------- plano (página horizontal) ---------- */
+.gantt { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-size: 7.2pt; line-height: 1.26; margin: 2px 0 4px; }
+.gantt td.equipa { background: var(--painel); border-radius: 3px; padding: 4px 6px; font-size: 7.2pt; color: var(--texto); }
+.gantt td.equipa b { font-weight: 600; }
+.gantt th { font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 7.6pt; color: #fff; background: var(--tinta); padding: 5px 6px; text-align: left; vertical-align: top; border-radius: 3px; }
+.gantt th small { display: block; font-family: Inter, Arial, sans-serif; font-weight: 400; font-size: 6.9pt; color: var(--prata); margin-top: 1px; }
+.gantt th.fase { background: var(--painel); color: var(--tinta); text-align: center; font-size: 7.6pt; letter-spacing: .08em; text-transform: uppercase; }
+.gantt th.fase--feita { background: #2b3137; color: #fff; }
+.gantt th.vazio { background: transparent; }
+.gantt td { vertical-align: top; padding: 0; }
+.gantt td.rotulo { font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 7.4pt; color: var(--aco); padding: 6px 4px 0 0; text-transform: uppercase; letter-spacing: .04em; }
+.tarefa { border: 1px solid #b9bfc5; border-radius: 3px; padding: 3px 5px; background: #fff; margin-bottom: 3px; }
+.tarefa--feita { background: #eef0f2; border-color: #c4c8cc; }
+.tarefa--marco { background: var(--tinta); color: #fff; border-color: var(--tinta); font-weight: 600; }
+.tarefa--futuro { border-style: dashed; background: var(--painel); }
+.faixa { background: var(--tinta); color: #fff; text-align: center; font-weight: 600; border-radius: 3px; padding: 4px; }
+.fases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+.fases .cartao p { font-size: 8.2pt; }
+
+/* ---------- anexo ---------- */
+.fontes { font-size: 8.3pt; line-height: 1.45; padding-left: 16px; }
+.fontes li { margin-bottom: 5px; }
+.fontes a { color: var(--tinta); overflow-wrap: anywhere; }
+.glossario { display: grid; grid-template-columns: 30mm 1fr; gap: 4px 12px; font-size: 8.5pt; line-height: 1.45; }
+.glossario dt { font-weight: 600; color: var(--tinta); }
+.glossario dd { margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- ============================== CAPA ============================== -->
+<section class="capa">
+  <img class="capa__logo" src="data:image/png;base64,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" alt="LOBAUTO · Mercedes-Benz">
+  <div class="capa__eyebrow">Business Case</div>
+  <h1>CRM Salesforce para a Lobauto</h1>
+  <p class="capa__sub">Stand, frotas e oficina Mercedes-Benz numa só plataforma: o que custa, o que rende e como se implementa.</p>
+  <div class="capa__fio"></div>
+  <div class="capa__rodape">
+    <div>Preparado por <b>Fábio Fonseca</b>, consultor Salesforce</div>
+    <div>Academia CESAE Digital + LOBA · Fundamentos de Negócio e CRM</div>
+    <div>Outubro de 2026 · Versão 1.0</div>
+    <p class="capa__aviso">Caso de estudo. A Lobauto é uma empresa fictícia, e os números são estimativas fundamentadas: os pressupostos estão no capítulo 6 e as fontes no anexo.</p>
+  </div>
+</section>
+
+<!-- ============================== 1 ============================== -->
+<section class="sec" id="resumo">
+  <header class="cab"><span class="cab__num">1</span><h2>Resumo Executivo</h2></header>
+
+  <p class="intro">A <b>Lobauto</b> é um concessionário e oficina Mercedes-Benz com dois negócios muito diferentes: a venda de viaturas a particulares no stand e a venda ou o aluguer de frotas a empresas. Hoje enfrenta <b>dificuldades na gestão do processo comercial</b>. As leads do site e do telefone ficam em emails e folhas de Excel. O stock é controlado à parte, e a mesma viatura pode ser prometida a dois clientes. Os descontos são dados sem aprovação, e o CPCV, as propostas de frota e os contratos são escritos à mão em Word. A oficina não sabe que planos de manutenção cada cliente comprou, e a direção não tem uma visão única do pipeline. Esta falta de visibilidade <b>traduz-se em leads perdidas, margem que se perde em descontos, tempo administrativo elevado e dificuldade em prever a faturação.</b></p>
+
+  <p class="intro">Propõe-se a implementação do <b>LOBAUTO</b>, uma solução <b>Salesforce</b> na edição Core: Sales Cloud para as vendas, Service Cloud para a oficina, um site público em Experience Cloud e o assistente de IA Agentforce. O LOBAUTO junta numa só plataforma o site, as leads, os dois funis de venda, o stock real de viaturas, as propostas e os contratos, os planos de manutenção e a oficina. A solução já está construída e testada num ambiente de desenvolvimento. Falta passá-la a produção, o que leva seis semanas.</p>
+
+  <p class="intro">O <b>investimento</b> estimado para o primeiro ano é de <b>61 240 €</b> (licenças, implementação, migração de dados, formação, tempo interno e suporte). O <b>benefício estimado é de 89 758 € por ano</b> a partir do segundo ano, e vem de quatro fontes: mais vendas a particulares, mais planos de manutenção, uma frota a mais por ano e tempo administrativo devolvido à venda. O <b>retorno do investimento (ROI)</b> a três anos é estimado em <b>70 %</b>, com um período de recuperação (<b>payback</b>) de <b>14 meses</b> desde o arranque, cerca de 10 meses depois de a solução entrar em produção.</p>
+
+  <div class="numeros">
+    <div class="numero"><b>61 240 €</b><span>investimento no ano 1</span></div>
+    <div class="numero"><b>89 758 €</b><span>benefício por ano, a partir do ano 2</span></div>
+    <div class="numero"><b>70 %</b><span>ROI a 3 anos</span></div>
+    <div class="numero"><b>14 meses</b><span>payback, desde o arranque</span></div>
+  </div>
+
+  <div class="recomendacao">
+    <b>Recomendação</b>
+    Aprovar a Fase 2, a passagem a produção, com arranque a 19 de outubro e go-live a 30 de novembro de 2026. O investimento paga-se em três anos mesmo que só se concretizem 59 % dos benefícios estimados.
+  </div>
+
+  <h3>Conteúdo</h3>
+  <div class="indice">
+    <div><span>1</span>Resumo Executivo</div>
+    <div><span>2</span>Necessidades e problemas</div>
+    <div><span>3</span>Objetivos</div>
+    <div><span>4</span>Solução proposta</div>
+    <div><span>5</span>Benefícios</div>
+    <div><span>6</span>Plano financeiro</div>
+    <div><span>7</span>Riscos</div>
+    <div><span>8</span>Análise de stakeholders</div>
+    <div><span>9</span>Plano de implementação</div>
+    <div><span>A</span>Anexo: fontes e glossário</div>
+  </div>
+</section>
+
+<!-- ============================== 2 ============================== -->
+<section class="sec" id="problemas">
+  <header class="cab"><span class="cab__num">2</span><h2>Necessidades e Problemas</h2></header>
+
+  <p class="intro">A Lobauto tem três áreas que hoje trabalham separadas: o <b>stand</b>, que vende viaturas novas e usadas a particulares; as <b>frotas</b>, que vendem e alugam ligeiros, comerciais e pesados a empresas; e a <b>oficina</b>, que faz as revisões e cumpre os planos de manutenção. O levantamento identificou sete problemas.</p>
+
+  <div class="cartoes cartoes--apertados">
+    <div class="cartao">
+      <h4><span class="n">1</span>Leads dispersas e lentas</h4>
+      <p>Os pedidos do site, do telefone e do stand chegam por email e ficam em Excel. Ninguém sabe quantas leads entraram, de onde vieram, nem quanto tempo demorou a primeira resposta.</p>
+      <p class="efeito">Leads esquecidas e clientes que compram noutro concessionário.</p>
+    </div>
+    <div class="cartao">
+      <h4><span class="n">2</span>Dois negócios, um método informal</h4>
+      <p>Uma venda a um particular fecha em dias. Uma frota leva meses, com cotações, aprovação da direção, crédito, leasing ou renting. Hoje os dois seguem o mesmo método informal, sem etapas definidas.</p>
+      <p class="efeito">A direção não consegue prever a faturação.</p>
+    </div>
+    <div class="cartao">
+      <h4><span class="n">3</span>Stock sem controlo</h4>
+      <p>O stock vive numa folha de cálculo. A mesma viatura pode ser prometida a dois clientes, e as viaturas mais antigas ficam paradas.</p>
+      <p class="efeito">Clientes desiludidos e capital parado em stock.</p>
+    </div>
+    <div class="cartao">
+      <h4><span class="n">4</span>Descontos sem aprovação</h4>
+      <p>Cada comercial decide o desconto. A direção só sabe depois de o cliente ter a proposta na mão.</p>
+      <p class="efeito">Margem perdida em cada negócio.</p>
+    </div>
+    <div class="cartao">
+      <h4><span class="n">5</span>Documentos feitos à mão</h4>
+      <p>O CPCV, as propostas de frota e os contratos de leasing e de renting são escritos em Word, um a um, e enviados do email pessoal de cada comercial.</p>
+      <p class="efeito">Erros de preço, de NIF ou de viatura, e horas de trabalho repetitivo.</p>
+    </div>
+    <div class="cartao">
+      <h4><span class="n">6</span>Venda e oficina desligadas</h4>
+      <p>O plano de manutenção só é vendido em cerca de 20 % das viaturas novas, e a oficina não sabe que cobertura tem cada viatura. As retomas entram à mão no stock de usados.</p>
+      <p class="efeito">Receita de pós-venda que fica por fazer.</p>
+    </div>
+    <div class="cartao">
+      <h4><span class="n">7</span>A informação é de cada comercial</h4>
+      <p>O histórico de cada cliente está na caixa de email e no telemóvel de quem o atendeu.</p>
+      <p class="efeito">Quando um comercial sai, leva os clientes com ele.</p>
+    </div>
+  </div>
+
+  <h3>Hoje e com o LOBAUTO</h3>
+  <table class="tabela tabela--compacta evitar">
+    <thead><tr><th style="width:50%">Hoje, sem CRM</th><th>Com o LOBAUTO</th></tr></thead>
+    <tbody>
+      <tr><td>A lead fica no email de quem a recebeu.</td><td>A lead entra no Salesforce e é atribuída logo ao comercial certo, de particulares ou de frotas.</td></tr>
+      <tr><td>O stock está num Excel.</td><td>Cada viatura é um registo único, reservado assim que entra num negócio.</td></tr>
+      <tr><td>O desconto é decidido pelo comercial.</td><td>Acima de 5 % vai à direção comercial, acima de 10 % ao CEO.</td></tr>
+      <tr><td>O CPCV é escrito em Word.</td><td>O CPCV é gerado em PDF e enviado ao cliente com um botão.</td></tr>
+      <tr><td>A oficina não vê o que foi vendido.</td><td>A oficina vê a viatura, o cliente e o plano de manutenção em cada caso.</td></tr>
+      <tr><td>O comercial sai e leva os clientes.</td><td>O histórico pertence à empresa.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================== 3 ============================== -->
+<section class="sec" id="objetivos">
+  <header class="cab"><span class="cab__num">3</span><h2>Objetivos</h2></header>
+
+  <p class="intro">Cada problema tem um objetivo com uma meta, um prazo e um indicador, no formato <b>Objetivo → Meta → KPI → Métricas</b>. As metas contam 12 meses a partir do go-live, salvo indicação em contrário. Os valores de partida são estimativas do levantamento, descritas nos pressupostos do capítulo 6.</p>
+
+  <table class="tabela">
+    <thead><tr><th style="width:19%">Objetivo</th><th style="width:28%">Meta</th><th style="width:21%">KPI: o número que se olha primeiro</th><th>Métricas do dia a dia</th><th style="width:8%">Resolve</th></tr></thead>
+    <tbody>
+      <tr><td><b>O1 · Vender mais a particulares</b></td><td>+5 % de viaturas vendidas a particulares: de 240 para 252 por ano</td><td>Taxa de conversão lead → venda, de 10 % para 10,5 %</td><td>Tempo até ao primeiro contacto, test drives marcados, leads por origem</td><td>1, 7</td></tr>
+      <tr><td><b>O2 · Aumentar a receita da oficina</b></td><td>Plano de manutenção em 30 % das vendas de viaturas novas (hoje 20 %)</td><td>% de vendas de novos com plano</td><td>Planos ativos, receita dos planos, casos com cobertura</td><td>6</td></tr>
+      <tr><td><b>O3 · Crescer nas frotas</b></td><td>Ganhar mais uma frota por ano: de 12 para 13</td><td>Taxa de ganho das cotações de frota</td><td>Dias da qualificação à proposta, cotações aprovadas, viaturas encomendadas à fábrica</td><td>2</td></tr>
+      <tr><td><b>O4 · Proteger a margem e o stock</b></td><td>Desde o go-live: nenhuma viatura prometida a dois clientes e todos os descontos acima de 5 % aprovados</td><td>Número de conflitos de reserva</td><td>Desconto médio por negócio, dias em stock, propostas à espera de aprovação</td><td>3, 4</td></tr>
+      <tr><td><b>O5 · Reduzir o trabalho administrativo</b></td><td>Devolver 680 horas por ano à equipa comercial, cerca de 2 horas por semana por comercial</td><td>Horas administrativas por venda</td><td>CPCV, propostas e contratos gerados automaticamente, emails enviados pelo botão</td><td>5</td></tr>
+    </tbody>
+  </table>
+
+  <h3>O objetivo principal, passo a passo</h3>
+  <div class="escada">
+    <div class="degrau"><div class="degrau__rotulo">Objetivo</div><div class="degrau__texto">Vender mais a particulares</div></div>
+    <div class="degrau"><div class="degrau__rotulo">Meta</div><div class="degrau__texto">+5 % de viaturas vendidas, 12 meses depois do go-live</div></div>
+    <div class="degrau"><div class="degrau__rotulo">KPI</div><div class="degrau__texto">Taxa de conversão lead → venda (10 % → 10,5 %)</div></div>
+    <div class="degrau"><div class="degrau__rotulo">Métricas</div><div class="degrau__texto">Tempo até ao primeiro contacto, test drives marcados, leads por origem</div></div>
+  </div>
+
+  <div class="nota"><b>Porque é que a rapidez conta.</b> Num estudo publicado na Harvard Business Review, as empresas que contactaram a lead na primeira hora tiveram quase 7 vezes mais probabilidade de a qualificar do que as que a contactaram uma hora depois. Por isso, no LOBAUTO, a lead é atribuída ao comercial certo assim que chega, e o Assistente Comercial põe as leads mais quentes no topo da lista.</div>
+</section>
+
+<!-- ============================== 4 ============================== -->
+<section class="sec" id="solucao">
+  <header class="cab"><span class="cab__num">4</span><h2>Solução Proposta</h2></header>
+
+  <p class="intro">O LOBAUTO é construído na plataforma Salesforce, na edição <b>Core</b>. A Salesforce lançou esta edição a 3 de setembro de 2026 para substituir a antiga Enterprise. A Core já inclui o Agentforce (com 500 000 Flex Credits por ano), o Slack, o Tableau Next, o suporte Premier e um sandbox Partial Copy para ensaios.</p>
+
+  <table class="tabela">
+    <thead><tr><th style="width:22%">Produto</th><th style="width:32%">Para quem</th><th>Para quê</th></tr></thead>
+    <tbody>
+      <tr><td><b>Sales Cloud Core</b></td><td>10 utilizadores: CEO, diretora comercial, 5 comerciais de particulares, 2 comerciais de frotas e o administrador</td><td>Leads, clientes, negócios, cotações, contratos, encomendas, aprovações, relatórios</td></tr>
+      <tr><td><b>Service Cloud Core</b></td><td>2 utilizadores da oficina</td><td>Casos da oficina, planos de manutenção e coberturas</td></tr>
+      <tr><td><b>Experience Cloud</b></td><td>Visitantes do site</td><td>Site público com catálogo e formulários. O visitante entra sem login, por isso não precisa de licença.</td></tr>
+      <tr><td><b>Agentforce</b></td><td>Os 7 comerciais e a diretora comercial</td><td>Assistente Comercial. Corre sobre os Flex Credits que a Core já inclui.</td></tr>
+    </tbody>
+  </table>
+
+  <h3><span class="h3__n">4.1</span>Funcionalidades</h3>
+  <div class="cartoes cartoes--3">
+    <div class="cartao">
+      <div class="area">Experience Cloud</div>
+      <h4>Site e captação</h4>
+      <ul>
+        <li>Catálogo de modelos com preço e stock</li>
+        <li>Página de cada modelo com simulador de financiamento</li>
+        <li>Formulários que criam a lead certa, de particular ou de empresa</li>
+        <li>Atribuição automática e aviso de cliente duplicado</li>
+      </ul>
+    </div>
+    <div class="cartao">
+      <div class="area">Sales Cloud · funil B2C</div>
+      <h4>Venda a particulares</h4>
+      <ul>
+        <li>Cliente com NIF obrigatório e test drives na agenda</li>
+        <li>Caminho guiado, com o campo "Falta para o CPCV"</li>
+        <li>A viatura física fica reservada no negócio</li>
+        <li>CPCV gerado em PDF e enviado com um botão</li>
+        <li>No fecho: viatura entregue, plano ativado, retoma no stock</li>
+      </ul>
+    </div>
+    <div class="cartao">
+      <div class="area">Sales Cloud · funil B2B</div>
+      <h4>Frotas</h4>
+      <ul>
+        <li>Pesquisa da empresa e sugestão de frota com IA</li>
+        <li>Cotação em PDF com aprovação em dois níveis</li>
+        <li>Pronto pagamento, crédito, leasing ou renting, com a mensalidade calculada</li>
+        <li>Na aceitação: escolhe as viaturas mais antigas e encomenda à fábrica o que falta</li>
+        <li>A frota fica visível na conta da empresa</li>
+      </ul>
+    </div>
+    <div class="cartao">
+      <div class="area">Service Cloud</div>
+      <h4>Oficina e pós-venda</h4>
+      <ul>
+        <li>Plano de manutenção como contrato de serviço, com cobertura</li>
+        <li>Cada caso mostra a viatura, o cliente e a cobertura</li>
+        <li>Casos de frota com resposta em 4 horas e aviso uma hora antes do limite</li>
+        <li>Custo de manutenção por viatura</li>
+      </ul>
+    </div>
+    <div class="cartao">
+      <div class="area">Agentforce</div>
+      <h4>Assistente Comercial</h4>
+      <ul>
+        <li>As 10 leads e os 10 negócios mais importantes</li>
+        <li>Os próximos test drives</li>
+        <li>O que falta para fechar cada negócio</li>
+        <li>Os dados vêm sempre do Salesforce: o assistente lê, mas nunca grava</li>
+      </ul>
+    </div>
+    <div class="cartao">
+      <div class="area">Plataforma</div>
+      <h4>Gestão e segurança</h4>
+      <ul>
+        <li>Página inicial de cada comercial, com a sua agenda</li>
+        <li>Dashboard da direção: pipeline por comercial e casos abertos</li>
+        <li>Acesso mínimo: cada comercial só vê os seus clientes</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="arquitetura">
+  <h3 style="margin-top:0"><span class="h3__n">4.2</span>Arquitetura de solução</h3>
+  <div class="arq">
+    <div class="arq__col">
+      <div class="bloco bloco--escuro"><b>Site público</b><span>Experience Cloud</span>
+        <ul><li>Catálogo e páginas de modelo</li><li>Simulador de financiamento</li><li>Contacto e pedido de frota</li></ul></div>
+      <div class="bloco"><b>Visitante</b><span>Sem login e sem licença</span></div>
+    </div>
+    <div class="arq__seta"><i>→</i>Web-to-Lead</div>
+    <div class="org">
+      <div class="org__titulo">Org Salesforce da Lobauto · edição Core</div>
+      <div class="org__grelha">
+        <div class="bloco"><b>Sales Cloud</b>
+          <ul><li>Leads e atribuição</li><li>Contas: empresas e particulares</li><li>Negócios B2C e B2B</li><li>Produtos e tabelas de preços</li><li>Cotações e aprovações</li><li>Contratos de leasing e renting</li><li>Encomendas à fábrica</li></ul></div>
+        <div class="bloco"><b>Service Cloud</b>
+          <ul><li>Viaturas, do stock ao cliente</li><li>Planos de manutenção</li><li>Coberturas e prazos de resposta</li><li>Casos da oficina</li></ul></div>
+        <div class="bloco"><b>Agentforce</b>
+          <ul><li>Assistente Comercial: vendas, pesquisa de empresa e sugestão de frota</li></ul></div>
+        <div class="bloco"><b>Relatórios e dashboards</b>
+          <ul><li>Pipeline por funil e por comercial</li><li>Agenda de cada comercial</li></ul></div>
+      </div>
+      <div class="bloco org__base"><b>Plataforma</b><span>49 flows · 24 classes Apex · 24 componentes LWC · 3 documentos PDF · 2 processos de aprovação · 48 regras de validação · segurança por permission sets</span></div>
+    </div>
+    <div class="arq__seta"><i>⇄</i></div>
+    <div class="arq__col">
+      <div class="bloco"><b>Email dos clientes</b><span>CPCV, propostas e contratos</span></div>
+      <div class="bloco"><b>Web</b><span>Pesquisa de empresas feita pelo agente</span></div>
+      <div class="bloco bloco--futuro"><b>Mercedes-Benz Portugal</b><span>Encomendas de viaturas. Integração na Fase 3.</span></div>
+      <div class="bloco bloco--futuro"><b>Bancos</b><span>Aprovação de crédito. Integração na Fase 3.</span></div>
+      <div class="bloco bloco--futuro"><b>Faturação (ERP)</b><span>Fora do âmbito do ano 1.</span></div>
+    </div>
+  </div>
+  <div class="legenda"><span class="l-site">Site público</span><span>Componente em produção no go-live</span><span class="l-futuro">Integração futura</span></div>
+
+  <p>Até às integrações da Fase 3, a encomenda à Mercedes-Benz é registada no Salesforce como uma encomenda (Order), e a aprovação do banco é a carta anexada à cotação. O processo já funciona assim, sem esperar pelas integrações.</p>
+
+  <h3><span class="h3__n">4.3</span>Como está construída</h3>
+  <p>A regra foi usar primeiro o que a Salesforce já oferece, e só depois construir à medida. Cada peça do negócio vive num objeto standard:</p>
+  <table class="tabela evitar">
+    <thead><tr><th style="width:30%">No negócio da Lobauto</th><th style="width:30%">No Salesforce</th><th>Porquê</th></tr></thead>
+    <tbody>
+      <tr><td>Modelo do catálogo</td><td>Produto (Product2)</td><td>Preços por tabela: stand e grandes frotas</td></tr>
+      <tr><td>Viatura física, com VIN e matrícula</td><td>Ativo (Asset)</td><td>É a mesma viatura do stock à oficina e de volta como retoma</td></tr>
+      <tr><td>Proposta de frota</td><td>Cotação (Quote)</td><td>PDF, envio por email e aprovação já incluídos</td></tr>
+      <tr><td>Contrato de leasing ou renting</td><td>Contrato (Contract)</td><td>Ativação e prazo standard</td></tr>
+      <tr><td>Plano de manutenção</td><td>Contrato de serviço (ServiceContract)</td><td>Coberturas e prazos de resposta para a oficina</td></tr>
+      <tr><td>Encomenda à fábrica</td><td>Encomenda (Order)</td><td>Estados e linhas por modelo</td></tr>
+    </tbody>
+  </table>
+
+  <div class="estatisticas">
+    <div class="estatistica"><b>49</b><span>flows e nenhum trigger: a automação lê-se sem código</span></div>
+    <div class="estatistica"><b>24</b><span>classes Apex, só onde o flow não chega</span></div>
+    <div class="estatistica"><b>+220</b><span>testes Apex automáticos, com 92 % de cobertura</span></div>
+    <div class="estatistica"><b>116</b><span>alterações registadas no Git, cada uma descrita</span></div>
+  </div>
+</section>
+
+<!-- ============================== 5 ============================== -->
+<section class="sec" id="beneficios">
+  <header class="cab"><span class="cab__num">5</span><h2>Benefícios</h2></header>
+
+  <p class="intro">Os benefícios dividem-se em dois grupos. Os <b>quantificáveis</b> têm valor em euros e entram no plano financeiro. Os <b>qualitativos</b> não entram no cálculo, por prudência, mas pesam na decisão.</p>
+
+  <h3><span class="h3__n">5.1</span>Do objetivo à funcionalidade</h3>
+  <table class="tabela">
+    <thead><tr><th style="width:22%">Objetivo</th><th style="width:28%">Benefício</th><th>Funcionalidades que o entregam</th></tr></thead>
+    <tbody>
+      <tr><td><b>O1 · Vender mais a particulares</b></td><td>Mais 12 viaturas vendidas por ano</td><td>Site com catálogo e simulador, lead atribuída logo ao comercial certo, agenda de test drives, Assistente Comercial com as leads mais quentes primeiro</td></tr>
+      <tr><td><b>O2 · Aumentar a receita da oficina</b></td><td>Mais 18 planos de manutenção por ano</td><td>Plano proposto em cada venda de viatura nova e ativado sozinho no fecho, cobertura visível em cada caso da oficina</td></tr>
+      <tr><td><b>O3 · Crescer nas frotas</b></td><td>Mais uma frota ganha por ano</td><td>Pesquisa da empresa e sugestão de frota com IA, cotação com aprovação e PDF, leasing e renting calculados, encomenda automática à fábrica</td></tr>
+      <tr><td><b>O4 · Proteger a margem e o stock</b></td><td>Nenhuma viatura vendida duas vezes e nenhum desconto fora de controlo (não entra no cálculo)</td><td>Reserva automática da viatura, regras que impedem a mesma viatura em dois negócios, aprovações em dois níveis</td></tr>
+      <tr><td><b>O5 · Reduzir o trabalho administrativo</b></td><td>680 horas por ano devolvidas à venda</td><td>CPCV, propostas e contratos em PDF automáticos, envio do CPCV com um botão, entrega e retoma registadas sozinhas no fecho</td></tr>
+    </tbody>
+  </table>
+
+  <h3><span class="h3__n">5.2</span>Benefícios qualitativos</h3>
+  <div class="cartoes cartoes--3">
+    <div class="cartao"><h4>Visão 360º do cliente</h4><p>Leads, test drives, negócios, viaturas, planos e casos da oficina no mesmo registo.</p></div>
+    <div class="cartao"><h4>Stock fiável</h4><p>Cada viatura é única e nunca é prometida a dois clientes. Nas frotas, as mais antigas saem primeiro.</p></div>
+    <div class="cartao"><h4>Margem protegida</h4><p>Nenhuma proposta com desconto acima do limite chega ao cliente sem aprovação.</p></div>
+    <div class="cartao"><h4>Decisões baseadas em dados</h4><p>Pipeline por funil e por comercial, e uma previsão que pesa cada negócio pela probabilidade da sua etapa.</p></div>
+    <div class="cartao"><h4>Colaboração entre equipas</h4><p>Stand, frotas, oficina e direção trabalham sobre a mesma informação.</p></div>
+    <div class="cartao"><h4>A informação pertence à empresa</h4><p>Quando um comercial sai, o histórico dos clientes fica.</p></div>
+  </div>
+</section>
+
+<!-- ============================== 6 ============================== -->
+<section class="sec" id="financeiro">
+  <header class="cab"><span class="cab__num">6</span><h2>Plano Financeiro</h2></header>
+
+  <p class="intro">O plano compara três anos de custos com três anos de benefícios. Os preços da Salesforce são os de tabela em outubro de 2026. Os outros valores são estimativas para um concessionário de média dimensão, escolhidas para não sobrestimar o retorno.</p>
+
+  <h3><span class="h3__n">6.1</span>Pressupostos</h3>
+  <table class="tabela tabela--compacta">
+    <thead><tr><th style="width:24%">Pressuposto</th><th style="width:52%">Valor</th><th>Fonte</th></tr></thead>
+    <tbody>
+      <tr><td>Utilizadores</td><td>12: 10 de Sales Cloud e 2 de Service Cloud</td><td>Estimativa</td></tr>
+      <tr><td>Licença Salesforce Core</td><td>195 € por utilizador por mês, faturação anual</td><td>Tabela Salesforce, set. 2026</td></tr>
+      <tr><td>Agentforce</td><td>Incluído: 500 000 Flex Credits por ano na Core; uso estimado de 420 000</td><td>Tabela Salesforce; anexo</td></tr>
+      <tr><td>Site público</td><td>Sem licenças: o visitante não faz login</td><td>Salesforce</td></tr>
+      <tr><td>Dia de consultor</td><td>350 €</td><td>Estimativa (júnior)</td></tr>
+      <tr><td>Hora de trabalho interno</td><td>20 €, com encargos</td><td>Estimativa</td></tr>
+      <tr><td>Vendas a particulares</td><td>2 400 leads por ano, conversão de 10 %: 240 viaturas (180 novas, 60 usadas)</td><td>Estimativa</td></tr>
+      <tr><td>Preço médio de um ligeiro</td><td>73 990 €</td><td>Catálogo LOBAUTO</td></tr>
+      <tr><td>Margem por viatura</td><td>5 % do preço, 3 700 €: um terço dos 15 % entre preço e custo no catálogo</td><td>Estimativa prudente</td></tr>
+      <tr><td>Plano de manutenção</td><td>4 500 € a 7 000 €; margem de 1 200 € por plano</td><td>Preços LOBAUTO; estimativa</td></tr>
+      <tr><td>Frotas</td><td>12 ganhas por ano, valor médio de 203 168 €, margem de 5 %</td><td>Negócios LOBAUTO; estimativa</td></tr>
+    </tbody>
+  </table>
+
+  <h3><span class="h3__n">6.2</span>Custos</h3>
+  <table class="tabela tabela--compacta evitar">
+    <thead><tr><th style="width:27%">Custo</th><th style="width:34%">Cálculo</th><th class="num">Ano 1</th><th class="num">Ano 2</th><th class="num">Ano 3</th></tr></thead>
+    <tbody>
+      <tr class="grupo"><td colspan="5">Custos diretos</td></tr>
+      <tr><td><b>Licenciamento</b></td><td>12 utilizadores × 195 € × 12 meses</td><td class="num">28 080 €</td><td class="num">28 080 €</td><td class="num">28 080 €</td></tr>
+      <tr><td><b>Implementação</b></td><td>52 dias × 350 €: construção (40 dias) e passagem a produção (12 dias)</td><td class="num">18 200 €</td><td class="num fraco">—</td><td class="num fraco">—</td></tr>
+      <tr><td><b>Migração de dados</b></td><td>5 dias × 350 €: stock, clientes, contratos e planos ativos</td><td class="num">1 750 €</td><td class="num fraco">—</td><td class="num fraco">—</td></tr>
+      <tr><td><b>Formação das equipas</b></td><td>3 dias × 350 €: stand, frotas, oficina e direção</td><td class="num">1 050 €</td><td class="num fraco">—</td><td class="num fraco">—</td></tr>
+      <tr class="grupo"><td colspan="5">Custos indiretos</td></tr>
+      <tr><td><b>Tempo das equipas internas</b></td><td>216 h × 20 €: um dia de formação para todos e 5 dias de cada um dos 3 key users</td><td class="num">4 320 €</td><td class="num fraco">—</td><td class="num fraco">—</td></tr>
+      <tr><td><b>Curva de adoção</b></td><td>112 h × 20 €: 7 comerciais a 80 % durante as 2 primeiras semanas</td><td class="num">2 240 €</td><td class="num fraco">—</td><td class="num fraco">—</td></tr>
+      <tr><td><b>Manutenção e evolução</b></td><td>2 dias por mês × 350 €, a partir do go-live (8 meses no ano 1)</td><td class="num">5 600 €</td><td class="num">8 400 €</td><td class="num">8 400 €</td></tr>
+      <tr class="total"><td>Total</td><td></td><td class="num">61 240 €</td><td class="num">36 480 €</td><td class="num">36 480 €</td></tr>
+    </tbody>
+  </table>
+  <p class="miudo">A construção (Fase 1) foi feita num ambiente de desenvolvimento gratuito, por isso as licenças só se pagam a partir da passagem a produção. Por prudência, o ano 1 conta um ano inteiro de licenças.</p>
+
+  <h3 class="quebra" style="margin-top:0"><span class="h3__n">6.3</span>Benefícios quantificáveis</h3>
+  <div class="ben">
+    <dl>
+      <dt>Objetivo</dt><dd><b>O1 · Vender mais a particulares</b></dd>
+      <dt>Meta</dt><dd>+5 % de viaturas vendidas</dd>
+      <dt>Métricas</dt><dd>2 400 leads por ano; conversão de 10 % para 10,5 %; margem de 3 700 € por viatura</dd>
+      <dt>Resultado</dt><dd>de 240 para 252 viaturas: +12 × 3 700 €</dd>
+    </dl>
+    <div class="ben__valor"><b>44 400 €</b><span>por ano</span></div>
+  </div>
+  <div class="ben">
+    <dl>
+      <dt>Objetivo</dt><dd><b>O2 · Aumentar a receita da oficina</b></dd>
+      <dt>Meta</dt><dd>Plano de manutenção em 30 % das vendas de viaturas novas</dd>
+      <dt>Métricas</dt><dd>180 viaturas novas por ano; de 20 % para 30 %; margem de 1 200 € por plano</dd>
+      <dt>Resultado</dt><dd>de 36 para 54 planos: +18 × 1 200 €</dd>
+    </dl>
+    <div class="ben__valor"><b>21 600 €</b><span>por ano</span></div>
+  </div>
+  <div class="ben">
+    <dl>
+      <dt>Objetivo</dt><dd><b>O3 · Crescer nas frotas</b></dd>
+      <dt>Meta</dt><dd>Mais uma frota ganha por ano</dd>
+      <dt>Métricas</dt><dd>valor médio de uma frota de 203 168 €; margem de 5 %</dd>
+      <dt>Resultado</dt><dd>de 12 para 13 frotas: +1 × 10 158 €</dd>
+    </dl>
+    <div class="ben__valor"><b>10 158 €</b><span>por ano</span></div>
+  </div>
+  <div class="ben">
+    <dl>
+      <dt>Objetivo</dt><dd><b>O5 · Reduzir o trabalho administrativo</b></dd>
+      <dt>Meta</dt><dd>680 horas por ano devolvidas à venda</dd>
+      <dt>Métricas</dt><dd>CPCV, reserva e entrega: 1 h × 240 vendas = 240 h. Propostas, contratos e encomendas de frota: 150 h. Prioridades e agenda: 1 h por semana × 7 comerciais × 42 semanas ≈ 290 h</dd>
+      <dt>Resultado</dt><dd>680 h × 20 €</dd>
+    </dl>
+    <div class="ben__valor"><b>13 600 €</b><span>por ano</span></div>
+  </div>
+  <table class="tabela evitar">
+    <tbody><tr class="total"><td>Total dos benefícios quantificáveis, por ano</td><td class="num">89 758 €</td></tr></tbody>
+  </table>
+  <p class="miudo">O ano 1 conta só 8 meses de benefícios, desde o go-live. Os 3 primeiros contam a 50 %, enquanto a equipa se adapta: 48 619 € no ano 1.</p>
+
+  <h3><span class="h3__n">6.4</span>Retorno do investimento</h3>
+  <div class="formula"><b>ROI (%) = ((Benefícios − Custos) / Custos) × 100</b><span>Payback = tempo necessário até o benefício acumulado igualar o investimento</span></div>
+
+  <table class="tabela evitar">
+    <thead><tr><th style="width:28%"></th><th class="num">Ano 1</th><th class="num">Ano 2</th><th class="num">Ano 3</th><th class="num">3 anos</th></tr></thead>
+    <tbody>
+      <tr><td><b>Custos</b></td><td class="num">61 240 €</td><td class="num">36 480 €</td><td class="num">36 480 €</td><td class="num">134 200 €</td></tr>
+      <tr><td><b>Benefícios</b></td><td class="num">48 619 €</td><td class="num">89 758 €</td><td class="num">89 758 €</td><td class="num">228 135 €</td></tr>
+      <tr><td><b>Resultado</b></td><td class="num neg">−12 621 €</td><td class="num">53 278 €</td><td class="num">53 278 €</td><td class="num">93 935 €</td></tr>
+      <tr class="total"><td>ROI</td><td class="num neg">−20,6 %</td><td class="num">146,0 %</td><td class="num">146,0 %</td><td class="num">70,0 %</td></tr>
+    </tbody>
+  </table>
+
+  <div class="destaque">
+    <b>ROI a 3 anos = ((228 135 − 134 200) / 134 200) × 100 = 70,0 %</b>
+    <span>Payback no mês 14 desde o arranque, cerca de 10 meses depois do go-live</span>
+  </div>
+
+  <p>O ano 1 é negativo porque concentra a implementação e só tem 8 meses de benefícios. A partir do ano 2, cada euro gasto devolve 2,46 €.</p>
+
+  <div class="grafico evitar">
+    <svg viewBox="0 0 700 276" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Custos e benefícios acumulados em 36 meses"><line x1="78" y1="232" x2="684" y2="232" stroke="#12161a" stroke-width="1.2"/><text x="70" y="235.5" text-anchor="end" font-size="10" fill="#5b636b" font-family="Inter, Arial, sans-serif">0 €</text><line x1="78" y1="182" x2="684" y2="182" stroke="#dfe3e7" stroke-width="1"/><text x="70" y="185.5" text-anchor="end" font-size="10" fill="#5b636b" font-family="Inter, Arial, sans-serif">60 000 €</text><line x1="78" y1="132" x2="684" y2="132" stroke="#dfe3e7" stroke-width="1"/><text x="70" y="135.5" text-anchor="end" font-size="10" fill="#5b636b" font-family="Inter, Arial, sans-serif">120 000 €</text><line x1="78" y1="82" x2="684" y2="82" stroke="#dfe3e7" stroke-width="1"/><text x="70" y="85.5" text-anchor="end" font-size="10" fill="#5b636b" font-family="Inter, Arial, sans-serif">180 000 €</text><line x1="78" y1="32" x2="684" y2="32" stroke="#dfe3e7" stroke-width="1"/><text x="70" y="35.5" text-anchor="end" font-size="10" fill="#5b636b" font-family="Inter, Arial, sans-serif">240 000 €</text><line x1="280" y1="26" x2="280" y2="232" stroke="#c4c8cc" stroke-width="1"/><line x1="482" y1="26" x2="482" y2="232" stroke="#c4c8cc" stroke-width="1"/><text x="179" y="20" text-anchor="middle" font-size="10.5" font-weight="700" fill="#59606a" font-family="Inter, Arial, sans-serif">Ano 1</text><text x="381" y="20" text-anchor="middle" font-size="10.5" font-weight="700" fill="#59606a" font-family="Inter, Arial, sans-serif">Ano 2</text><text x="583" y="20" text-anchor="middle" font-size="10.5" font-weight="700" fill="#59606a" font-family="Inter, Arial, sans-serif">Ano 3</text><line x1="145.33333333333331" y1="32" x2="145.33333333333331" y2="232" stroke="#59606a" stroke-width="1" stroke-dasharray="3 3"/><text x="150.33333333333331" y="132" font-size="9.5" fill="#59606a" font-family="Inter, Arial, sans-serif">go-live</text><text x="150.33333333333331" y="144" font-size="9.5" fill="#59606a" font-family="Inter, Arial, sans-serif">30 nov</text><polyline points="78.0,232.0 94.8,232.0 111.7,232.0 128.5,232.0 145.3,232.0 162.2,228.9 179.0,225.8 195.8,222.7 212.7,216.4 229.5,210.2 246.3,204.0 263.2,197.7 280.0,191.5 296.8,185.3 313.7,179.0 330.5,172.8 347.3,166.6 364.2,160.3 381.0,154.1 397.8,147.9 414.7,141.6 431.5,135.4 448.3,129.2 465.2,122.9 482.0,116.7 498.8,110.5 515.7,104.2 532.5,98.0 549.3,91.8 566.2,85.5 583.0,79.3 599.8,73.1 616.7,66.8 633.5,60.6 650.3,54.4 667.2,48.1 684.0,41.9" fill="none" stroke="#8d9298" stroke-width="3.2" stroke-linejoin="round"/><polyline points="78.0,232.0 94.8,226.2 111.7,220.3 128.5,192.2 145.3,187.5 162.2,185.1 179.0,184.5 195.8,183.9 212.7,183.3 229.5,182.7 246.3,182.1 263.2,181.6 280.0,181.0 296.8,180.4 313.7,179.8 330.5,155.8 347.3,155.2 364.2,154.7 381.0,154.1 397.8,153.5 414.7,152.9 431.5,152.3 448.3,151.7 465.2,151.2 482.0,150.6 498.8,150.0 515.7,149.4 532.5,125.4 549.3,124.8 566.2,124.3 583.0,123.7 599.8,123.1 616.7,122.5 633.5,121.9 650.3,121.3 667.2,120.8 684.0,120.2" fill="none" stroke="#12161a" stroke-width="2" stroke-linejoin="round"/><circle cx="313.66666666666663" cy="179.0178472222222" r="4" fill="#fff" stroke="#12161a" stroke-width="2"/><text x="320.66666666666663" y="196.0178472222222" font-size="9.5" font-weight="700" fill="#12161a" font-family="Inter, Arial, sans-serif">mês 14</text><text x="320.66666666666663" y="208.0178472222222" font-size="9.5" fill="#2b3137" font-family="Inter, Arial, sans-serif">investimento inicial pago</text><circle cx="397.8333333333333" cy="147.851875" r="4" fill="#fff" stroke="#12161a" stroke-width="2"/><text x="389.8333333333333" y="125.851875" text-anchor="end" font-size="9.5" font-weight="700" fill="#12161a" font-family="Inter, Arial, sans-serif">mês 19</text><text x="389.8333333333333" y="137.851875" text-anchor="end" font-size="9.5" fill="#2b3137" font-family="Inter, Arial, sans-serif">saldo positivo de vez</text><text x="686" y="35.88756944444438" text-anchor="end" font-size="9.5" font-weight="700" fill="#59606a" font-family="Inter, Arial, sans-serif">228 135 €</text><text x="686" y="136.16666666666669" text-anchor="end" font-size="9.5" font-weight="700" fill="#12161a" font-family="Inter, Arial, sans-serif">134 200 €</text><line x1="78" y1="232" x2="78" y2="236" stroke="#12161a"/><text x="78" y="248" text-anchor="middle" font-size="10" fill="#5b636b" font-family="Inter, Arial, sans-serif">0</text><line x1="179" y1="232" x2="179" y2="236" stroke="#12161a"/><text x="179" y="248" text-anchor="middle" font-size="10" fill="#5b636b" font-family="Inter, Arial, sans-serif">6</text><line x1="280" y1="232" x2="280" y2="236" stroke="#12161a"/><text x="280" y="248" text-anchor="middle" font-size="10" fill="#5b636b" font-family="Inter, Arial, sans-serif">12</text><line x1="381" y1="232" x2="381" y2="236" stroke="#12161a"/><text x="381" y="248" text-anchor="middle" font-size="10" fill="#5b636b" font-family="Inter, Arial, sans-serif">18</text><line x1="482" y1="232" x2="482" y2="236" stroke="#12161a"/><text x="482" y="248" text-anchor="middle" font-size="10" fill="#5b636b" font-family="Inter, Arial, sans-serif">24</text><line x1="583" y1="232" x2="583" y2="236" stroke="#12161a"/><text x="583" y="248" text-anchor="middle" font-size="10" fill="#5b636b" font-family="Inter, Arial, sans-serif">30</text><line x1="684" y1="232" x2="684" y2="236" stroke="#12161a"/><text x="684" y="248" text-anchor="middle" font-size="10" fill="#5b636b" font-family="Inter, Arial, sans-serif">36</text><text x="381" y="266" text-anchor="middle" font-size="10" fill="#5b636b" font-family="Inter, Arial, sans-serif">meses desde o arranque do projeto (12 de agosto de 2026)</text><line x1="161.33333333333331" y1="46" x2="185.33333333333331" y2="46" stroke="#12161a" stroke-width="2"/><text x="191.33333333333331" y="49.5" font-size="10" fill="#12161a" font-family="Inter, Arial, sans-serif">Custos acumulados</text><line x1="161.33333333333331" y1="62" x2="185.33333333333331" y2="62" stroke="#8d9298" stroke-width="3.2"/><text x="191.33333333333331" y="65.5" font-size="10" fill="#12161a" font-family="Inter, Arial, sans-serif">Benefícios acumulados</text></svg>
+  </div>
+  <p class="miudo">O investimento inicial (61 240 €) fica pago no mês 14. No mês 15 paga-se o segundo ano de licenças, que fica pago no mês 19. A partir daí, o saldo acumulado é sempre positivo.</p>
+
+  <h3><span class="h3__n">6.5</span>E se os benefícios forem menores?</h3>
+  <table class="tabela evitar">
+    <thead><tr><th style="width:46%">Cenário</th><th class="num">Benefícios em 3 anos</th><th class="num">ROI a 3 anos</th></tr></thead>
+    <tbody>
+      <tr><td>Estimado</td><td class="num">228 135 €</td><td class="num">70,0 %</td></tr>
+      <tr><td>Prudente: só 75 % dos benefícios</td><td class="num">171 101 €</td><td class="num">27,5 %</td></tr>
+      <tr><td>Ponto de equilíbrio: 59 % dos benefícios</td><td class="num">134 200 €</td><td class="num">0 %</td></tr>
+    </tbody>
+  </table>
+  <p>O add-on Agentforce for Sales (125 € por utilizador por mês, com uso ilimitado) fica de fora: só compensa se o uso passar muito dos créditos incluídos. Se o uso passar dos 500 000 créditos, cada 100 000 créditos extra custam 500 USD, o que dá para 5 000 ações.</p>
+</section>
+
+<!-- ============================== 7 ============================== -->
+<section class="sec" id="riscos">
+  <header class="cab"><span class="cab__num">7</span><h2>Riscos</h2></header>
+
+  <p class="intro">Estes são os riscos que podem atrasar o projeto ou reduzir os benefícios, com a ação que os reduz.</p>
+
+  <table class="tabela">
+    <thead><tr><th style="width:27%">Risco</th><th style="width:15%">Probabilidade · impacto</th><th>Ação de mitigação</th></tr></thead>
+    <tbody>
+      <tr><td><b>Os comerciais continuarem no Excel e no email</b></td><td>Média · alto</td><td>Envolver os key users (Flávia Barros e Ricardo Fonseca) desde os primeiros testes. O sistema faz trabalho por eles: o CPCV, as propostas e a agenda. Sem o negócio no Salesforce não há CPCV. A direção acompanha a utilização no dashboard.</td></tr>
+      <tr><td><b>Dados de stock e de clientes com erros na migração</b></td><td>Média · alto</td><td>Limpar os dados antes de migrar, ensaiar a migração no sandbox Partial Copy, manter as regras de duplicados ativas e validar uma amostra com a direção.</td></tr>
+      <tr><td><b>A IA dar uma resposta errada ou gastar mais créditos do que o previsto</b></td><td>Baixa · médio</td><td>O assistente lê dados reais do Salesforce e nunca grava. Nos botões das leads, o comercial confirma o texto antes de o guardar. O agente só trabalha quando alguém lhe pergunta, e o consumo de créditos é revisto todos os meses.</td></tr>
+      <tr><td><b>Integrações com a Mercedes-Benz e com os bancos mais complexas do que o previsto</b></td><td>Média · médio</td><td>Ficam na Fase 3, separadas do go-live. Até lá o processo funciona com objetos standard. A documentação das APIs pede-se logo no arranque da Fase 3.</td></tr>
+      <tr><td><b>Personalização excessiva, difícil de manter</b></td><td>Baixa · alto</td><td>Usar primeiro o standard: objetos standard, 49 flows e nenhum trigger. Apex só onde o flow não chega, com mais de 220 testes. Cada decisão está escrita num documento de design no repositório.</td></tr>
+      <tr><td><b>RGPD: o consentimento do formulário ainda não fica guardado</b></td><td>Alta, se nada for feito · alto</td><td>Antes do go-live (Sprint 5), gravar o consentimento com data e finalidade, nos objetos standard de consentimento, e ativar o reCAPTCHA no formulário. O acesso já é mínimo: cada comercial só vê os seus clientes.</td></tr>
+      <tr><td><b>Conhecimento concentrado num só consultor</b></td><td>Média · médio</td><td>Código e histórico no Git, documentos de design e testes automáticos. Formar um administrador interno e manter um contrato de suporte de 2 dias por mês.</td></tr>
+      <tr><td><b>Subida do preço das licenças</b></td><td>Média · baixo</td><td>Contrato anual com preço fixo e revisão anual do número de licenças por função. A Salesforce subiu os preços 6 % em agosto de 2025 e mudou de edições em setembro de 2026.</td></tr>
+      <tr><td><b>Uso da marca Mercedes-Benz no site sem autorização</b></td><td>Baixa · médio</td><td>Pedir a aprovação da marca ao importador. O logótipo é um ficheiro que se troca sem mexer no código.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================== 8 ============================== -->
+<section class="sec" id="stakeholders">
+  <header class="cab"><span class="cab__num">8</span><h2>Análise de Stakeholders</h2></header>
+
+  <p class="intro">Quem está envolvido no projeto, o que faz e como se contacta.</p>
+
+  <table class="tabela">
+    <thead><tr><th style="width:22%">Função</th><th style="width:21%">Nome</th><th>Papel no projeto</th><th style="width:25%">Contacto</th></tr></thead>
+    <tbody>
+      <tr class="grupo"><td colspan="4">Empresa cliente · Lobauto, S.A.</td></tr>
+      <tr><td><b>Business Executive</b> (patrocinador)</td><td>Rui Lobato, CEO</td><td>Aprova o investimento e é o último nível de aprovação dos descontos</td><td>rui.lobato@lobauto.pt</td></tr>
+      <tr><td><b>Project Owner</b></td><td>Helena Costa, diretora comercial</td><td>Define as prioridades, valida cada sprint e coordena as equipas</td><td>helena.costa@lobauto.pt</td></tr>
+      <tr><td><b>Key user</b> · particulares</td><td>Flávia Barros, comercial</td><td>Testa o funil de particulares e forma os colegas do stand</td><td>flavia.barros@lobauto.pt</td></tr>
+      <tr><td><b>Key user</b> · frotas</td><td>Ricardo Fonseca, comercial</td><td>Testa o funil de frotas, as cotações e a IA</td><td>ricardo.fonseca@lobauto.pt</td></tr>
+      <tr><td><b>Key user</b> · oficina</td><td>Paulo Ribeiro, diretor de oficina</td><td>Valida os casos, os planos e as coberturas</td><td>paulo.ribeiro@lobauto.pt</td></tr>
+      <tr class="grupo"><td colspan="4">Implementação</td></tr>
+      <tr><td><b>Consultor e developer Salesforce</b></td><td>Fábio Fonseca</td><td>Desenho da solução, desenvolvimento, testes, migração, formação e suporte</td><td>fonsecafabio1337@gmail.com</td></tr>
+      <tr class="grupo"><td colspan="4">Fornecedores</td></tr>
+      <tr><td><b>Salesforce</b></td><td>Account Executive, a designar</td><td>Licenças e suporte Premier</td><td class="fraco">—</td></tr>
+      <tr><td><b>Mercedes-Benz Portugal</b></td><td>Gestor de rede, a designar</td><td>Encomendas de viaturas; integração na Fase 3</td><td class="fraco">—</td></tr>
+      <tr><td><b>Bancos parceiros</b></td><td>A designar</td><td>Crédito automóvel; integração na Fase 3</td><td class="fraco">—</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cartoes cartoes--3">
+    <div class="cartao"><h4>Quem decide?</h4><p>O CEO aprova o investimento com base neste business case. A diretora comercial decide o âmbito de cada sprint.</p></div>
+    <div class="cartao"><h4>Quem coordena as equipas?</h4><p>A diretora comercial, como Project Owner, com o consultor. Os três key users representam o stand, as frotas e a oficina.</p></div>
+    <div class="cartao"><h4>Quem gere os fornecedores?</h4><p>A diretora comercial gere a Salesforce e a Mercedes-Benz. O CEO gere os bancos.</p></div>
+  </div>
+  <p class="miudo">Os nomes da direção e da oficina são fictícios. Flávia Barros e Ricardo Fonseca são os utilizadores do ambiente de demonstração.</p>
+</section>
+
+<!-- ============================== 9 ============================== -->
+<section class="sec sec--horizontal" id="plano">
+  <header class="cab"><span class="cab__num">9</span><h2>Plano de Implementação</h2></header>
+
+  <p>O projeto tem três fases. A <b>Fase 1</b> está concluída: a solução foi construída e testada num ambiente de desenvolvimento entre agosto e outubro de 2026. A <b>Fase 2</b> põe-na em produção em seis semanas. A <b>Fase 3</b> traz as integrações e as melhorias seguintes.</p>
+
+  <table class="gantt">
+    <colgroup><col style="width:8%"><col><col><col><col><col><col><col><col style="width:14%"></colgroup>
+    <thead>
+      <tr>
+        <th class="vazio"></th>
+        <th class="fase fase--feita" colspan="4">Fase 1 · Construção (concluída)</th>
+        <th class="fase" colspan="3">Fase 2 · Passagem a produção</th>
+        <th class="fase">Fase 3 · Evolução</th>
+      </tr>
+      <tr>
+        <th class="vazio"></th>
+        <th>Sprint 1<small>12 – 31 ago</small></th>
+        <th>Sprint 2<small>1 – 14 set</small></th>
+        <th>Sprint 3<small>15 – 28 set</small></th>
+        <th>Sprint 4<small>29 set – 7 out</small></th>
+        <th>Sprint 5<small>19 – 30 out</small></th>
+        <th>Sprint 6<small>2 – 13 nov</small></th>
+        <th>Sprint 7<small>16 – 27 nov</small></th>
+        <th>A partir de 2027</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="rotulo">Base</td>
+        <td><div class="tarefa tarefa--feita">Ferramentas (CLI, VS Code, Git) e modelo de dados: modelo, viatura e contas</div></td>
+        <td><div class="tarefa tarefa--feita">Acessos mínimos: perfis e permission sets por função</div></td>
+        <td></td>
+        <td></td>
+        <td><div class="tarefa">Org de produção (Core), sandboxes e pipeline de deploy</div></td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="rotulo">Vendas</td>
+        <td></td>
+        <td><div class="tarefa tarefa--feita">Funis de particulares e de frotas, com regras</div></td>
+        <td><div class="tarefa tarefa--feita">CPCV automático em PDF; etapas e "Falta para o CPCV"</div></td>
+        <td><div class="tarefa tarefa--feita">Cotações com aprovação; leasing e renting; encomendas à fábrica; envio do CPCV</div></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><div class="tarefa tarefa--futuro">Integrações com a Mercedes-Benz e com os bancos</div></td>
+      </tr>
+      <tr>
+        <td class="rotulo">Pós-venda</td>
+        <td></td>
+        <td><div class="tarefa tarefa--feita">Plano de manutenção e retoma no fecho</div></td>
+        <td></td>
+        <td><div class="tarefa tarefa--feita">Casos da oficina com viatura e cobertura</div></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><div class="tarefa tarefa--futuro">Fim dos contratos de leasing e renting; renovação dos planos 90 dias antes</div></td>
+      </tr>
+      <tr>
+        <td class="rotulo">Site e IA</td>
+        <td></td>
+        <td></td>
+        <td><div class="tarefa tarefa--feita">Catálogo no site; pesquisa de empresa e sugestão de frota com IA</div></td>
+        <td><div class="tarefa tarefa--feita">Assistente Comercial; site com modelos, frotas e "Sobre nós"</div></td>
+        <td><div class="tarefa">RGPD: consentimento guardado e reCAPTCHA</div></td>
+        <td></td>
+        <td></td>
+        <td><div class="tarefa tarefa--futuro">Área de cliente no site</div></td>
+      </tr>
+      <tr>
+        <td class="rotulo">Gestão</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><div class="tarefa tarefa--feita">Agenda do comercial e dashboard da direção</div></td>
+        <td><div class="tarefa">Aprovadores reais na hierarquia</div></td>
+        <td></td>
+        <td></td>
+        <td><div class="tarefa tarefa--futuro">Preço da manutenção pelo histórico da frota</div></td>
+      </tr>
+      <tr>
+        <td class="rotulo">Dados e pessoas</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><div class="tarefa">Migração de dados; testes de aceitação com os key users</div></td>
+        <td><div class="tarefa">Formação e ensaio geral</div><div class="tarefa tarefa--marco">Go-live a 30 nov</div></td>
+        <td><div class="tarefa">Acompanhamento até 11 dez</div></td>
+      </tr>
+      <tr>
+        <td class="rotulo">Sempre</td>
+        <td colspan="8"><div class="faixa">Segurança dos dados e testes automáticos em todos os sprints</div></td>
+      </tr>
+      <tr>
+        <td class="rotulo">Equipa</td>
+        <td class="equipa" colspan="4"><b>Consultor</b>: desenha, constrói e testa com um utilizador de cada perfil. Marco: solução validada a 7 out.</td>
+        <td class="equipa" colspan="3"><b>Consultor, 3 key users e diretora comercial</b>, que valida cada sprint. Marco: go-live a 30 nov.</td>
+        <td class="equipa"><b>Consultor</b>, com a Mercedes-Benz e os bancos.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================== ANEXO ============================== -->
+<section class="sec" id="anexo">
+  <header class="cab"><span class="cab__num">A</span><h2>Anexo: fontes e glossário</h2></header>
+
+  <h3>Fontes</h3>
+  <ol class="fontes">
+    <li>Salesforce, preços do Sales Cloud para a Europa (edição Core: 195 € por utilizador por mês, faturação anual, 500 000 Flex Credits por org por ano, um sandbox Partial Copy). Consultado a 7 de outubro de 2026. <a href="https://www.salesforce.com/eu/sales/pricing/">salesforce.com/eu/sales/pricing</a></li>
+    <li>Salesforce, preços do Service Cloud para a Europa (edição Core: 195 € por utilizador por mês). Consultado a 7 de outubro de 2026. <a href="https://www.salesforce.com/eu/service/pricing/">salesforce.com/eu/service/pricing</a></li>
+    <li>Salesforce, "Salesforce simplifies editions", 3 de setembro de 2026: as edições Core, Advanced e Max substituem a Enterprise e a Unlimited. <a href="https://www.salesforce.com/news/stories/salesforce-simplifies-editions-2026/">salesforce.com/news/stories/salesforce-simplifies-editions-2026</a></li>
+    <li>Salesforce, preços do Agentforce: 500 USD por 100 000 Flex Credits, 20 créditos por ação standard; add-on de 125 USD por utilizador por mês, com uso ilimitado. <a href="https://www.salesforce.com/agentforce/pricing/">salesforce.com/agentforce/pricing</a></li>
+    <li>Oldroyd, J., McElheran, K. e Elkington, D., "The Short Life of Online Sales Leads", Harvard Business Review, março de 2011. <a href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads">hbr.org/2011/03/the-short-life-of-online-sales-leads</a></li>
+    <li>Ambiente LOBAUTO (Salesforce Developer Edition), consultado a 7 de outubro de 2026: preço médio dos 10 ligeiros do catálogo (73 990 €), valor médio das frotas ganhas (203 168 €) e tabela de planos de manutenção (4 500 € a 7 000 €).</li>
+  </ol>
+
+  <h3>Uso estimado do Agentforce</h3>
+  <p>8 utilizadores × 8 perguntas por dia × 220 dias ≈ 14 000 perguntas por ano. Com até 1,5 ações por pergunta, são cerca de 21 000 ações × 20 créditos ≈ 420 000 créditos, abaixo dos 500 000 incluídos na Core.</p>
+
+  <h3>Glossário</h3>
+  <dl class="glossario">
+    <dt>CPCV</dt><dd>Contrato-promessa de compra e venda: o documento que o cliente assina antes da entrega da viatura.</dd>
+    <dt>Lead</dt><dd>Um potencial cliente que mostrou interesse, por exemplo pelo formulário do site.</dd>
+    <dt>Negócio</dt><dd>Uma venda em curso, da qualificação ao fecho (Opportunity, no Salesforce).</dd>
+    <dt>Funil ou pipeline</dt><dd>As etapas por que passa um negócio até ser ganho ou perdido.</dd>
+    <dt>KPI</dt><dd>Key Performance Indicator: a métrica mais importante, escolhida para acompanhar uma meta.</dd>
+    <dt>ROI</dt><dd>Retorno do investimento: ((benefícios − custos) / custos) × 100.</dd>
+    <dt>Payback</dt><dd>Tempo necessário até o benefício acumulado igualar o investimento.</dd>
+    <dt>Go-live</dt><dd>O dia em que a solução passa a ser usada no trabalho real.</dd>
+    <dt>Key user</dt><dd>Utilizador que representa a sua equipa no projeto: testa, valida e ajuda a formar os colegas.</dd>
+    <dt>Sandbox</dt><dd>Cópia do ambiente Salesforce para testar sem mexer nos dados reais.</dd>
+    <dt>Flex Credits</dt><dd>Créditos que o Agentforce consome por cada ação.</dd>
+  </dl>
+</section>
+
+</body>
+</html>

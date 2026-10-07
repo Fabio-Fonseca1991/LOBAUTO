@@ -15,3 +15,8 @@ coverage/
 # e virgula colado, o que impede o deploy. Formata-los nao traz nada e estraga-os.
 force-app/main/default/profiles/
 force-app/main/default/permissionsets/
+
+# O business case e um documento gerado, com o logotipo em base64 e o grafico em SVG
+# embutidos. O PDF foi impresso a partir deste HTML tal como esta: formata-lo so o
+# afastaria do PDF.
+docs/business-case/
