@@ -26,10 +26,11 @@
                                     "children": [
                                         {
                                             "attributes": {
-                                                "dxpStyle": {}
+                                                "dxpStyle": {},
+                                                "glassOpacity": "0.01"
                                             },
                                             "definition": "c:lobautoWebToLead",
-                                            "id": "8d661975-8dec-4d00-8f39-4433787933e3",
+                                            "id": "3b1298a3-c57a-4adb-8ec0-e4a70bc6192b",
                                             "type": "component"
                                         }
                                     ],

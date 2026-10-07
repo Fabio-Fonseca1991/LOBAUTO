@@ -6,7 +6,7 @@
         "configurationTags": [],
         "pageAccess": "UseParent",
         "routeType": "custom-stand",
-        "urlPrefix": "stand"
+        "urlPrefix": "veiculos"
     },
     "urlName": "stand"
 }

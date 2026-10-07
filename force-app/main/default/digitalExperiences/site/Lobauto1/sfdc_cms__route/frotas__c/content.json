@@ -1,12 +1,12 @@
 {
     "type": "sfdc_cms__route",
-    "title": "Frotas",
+    "title": "Empresas",
     "contentBody": {
         "activeViewId": "Frotas",
         "configurationTags": [],
         "pageAccess": "UseParent",
         "routeType": "custom-frotas",
-        "urlPrefix": "frotas"
+        "urlPrefix": "empresas"
     },
     "urlName": "frotas"
 }

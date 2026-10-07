@@ -31,20 +31,24 @@
                                     "children": [
                                         {
                                             "attributes": {
-                                                "accentColor": "#DFE7EE",
+                                                "accentColor": "#C8CDD2",
+                                                "accountMenuItems": "A minha área | /area-cliente; As minhas propostas | /area-cliente?tab=propostas; Test drives | /area-cliente?tab=test-drives; Favoritos | /area-cliente?tab=favoritos; Definições | /area-cliente?tab=definicoes",
+                                                "brandSubline": "Mercedes-Benz",
                                                 "ctaLabel": "",
                                                 "ctaUrl": "",
                                                 "dxpStyle": {},
                                                 "enableShimmer": true,
                                                 "enableSpeedLines": true,
-                                                "gradientFrom": "#0A0A0A",
+                                                "gradientFrom": "rgb(0, 0, 0)",
                                                 "gradientTo": "#C4C8CC",
                                                 "homeUrl": "/",
                                                 "languageOptions": "pt_PT,en_US",
                                                 "logoAltText": "Lobauto",
                                                 "logoResourceName": "",
-                                                "menuItems": "Stand | /stand; Frotas | /frotas; Modelos | /veiculos; Contacto | /contacto",
-                                                "searchPlaceholder": "Search stands, fleets, models...",
+                                                "menuItems": " Modelos | /veiculos; Frotas | /frota; Contacto | /contactos",
+                                                "navigationMenuName": "",
+                                                "searchPlaceholder": "Pesquisar modelos Mercedes-Benz...",
+                                                "searchResultsUrl": "/veiculos",
                                                 "showLanguageSelector": true,
                                                 "showSearch": true,
                                                 "shrinkOnScroll": true,
@@ -53,7 +57,7 @@
                                                 "textColorLight": "#12161A"
                                             },
                                             "definition": "c:lobautoNavbar",
-                                            "id": "266961dc-276c-4850-9a4f-fb76122816e2",
+                                            "id": "952a597e-c8b9-42ce-8c0c-1f5d08726471",
                                             "type": "component"
                                         }
                                     ],
@@ -95,7 +99,9 @@
                                     "children": [
                                         {
                                             "attributes": {
-                                                "dxpStyle": {}
+                                                "accentColor": "rgb(15, 221, 229)",
+                                                "dxpStyle": {},
+                                                "legalNote": ""
                                             },
                                             "definition": "c:lobautoFooter",
                                             "id": "02d9ee17-b893-4687-978c-4182244f9054",
