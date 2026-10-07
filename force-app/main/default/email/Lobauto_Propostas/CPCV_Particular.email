@@ -1,0 +1,114 @@
+<messaging:emailTemplate subject="CPCV Lobauto · {!relatedTo.Name}" recipientType="Contact" relatedToType="Opportunity" language="pt_PT">
+<messaging:htmlEmailBody>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>CPCV Lobauto</title>
+</head>
+<body style="margin:0;padding:0;background-color:#eef0f2;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eef0f2" style="background-color:#eef0f2;">
+<tr>
+<td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:600px;background-color:#ffffff;border-collapse:collapse;">
+<tr>
+<td bgcolor="#0a0a0a" style="background-color:#0a0a0a;padding:0;line-height:0;">
+<a href="https://mercedeslobauto-dev-ed.develop.my.site.com/" style="text-decoration:none;"><img src="https://mercedeslobauto-dev-ed.develop.my.site.com/sfsites/c/resource/LobautoEmailLogo" width="600" alt="LOBAUTO · Mercedes-Benz" style="display:block;width:100%;max-width:600px;height:auto;border:0;color:#f4f6f7;font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:bold;letter-spacing:4px;line-height:96px;"/></a>
+</td>
+</tr>
+<tr>
+<td style="padding:36px 40px 8px 40px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:24px;color:#12161a;">
+<p style="margin:0 0 16px 0;">Exmo(a). Sr(a). {!relatedTo.Account.Name},</p>
+<p style="margin:0;">Junto enviamos, em PDF, o Contrato Promessa de Compra e Venda (CPCV) da sua nova viatura Mercedes-Benz, com os dados que acordámos. A viatura abaixo fica reservada em seu nome.</p>
+</td>
+</tr>
+<apex:repeat value="{!relatedTo.OpportunityLineItems}" var="linha">
+<apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(linha.Viatura__c))}">
+<tr>
+<td style="padding:20px 40px 0 40px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#5b636b;">A sua viatura</td>
+</tr>
+<tr>
+<td style="padding:8px 40px 8px 40px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;border:1px solid #dfe3e7;">
+<tr>
+<td colspan="2" bgcolor="#f4f6f7" style="background-color:#f4f6f7;padding:14px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;font-weight:600;color:#12161a;">{!linha.Product2.Name}</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:#5b636b;">Matrícula</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;color:#12161a;">{!IF(ISBLANK(linha.Viatura__r.Matricula__c), 'Em encomenda', linha.Viatura__r.Matricula__c)}</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:#5b636b;">VIN</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;color:#12161a;">{!IF(ISBLANK(linha.Viatura__r.VIN__c), 'Em encomenda', linha.Viatura__r.VIN__c)}</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:#5b636b;">Cor exterior / interior</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;color:#12161a;">{!BLANKVALUE(linha.Viatura__r.CorExterior__c, '—')} / {!BLANKVALUE(linha.Viatura__r.CorInterior__c, '—')}</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:#5b636b;">Estado</td>
+<td align="right" style="padding:12px 18px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;color:#12161a;">{!linha.Viatura__r.Condicao__c}</td>
+</tr>
+</table>
+</td>
+</tr>
+</apex:outputPanel>
+</apex:repeat>
+<tr>
+<td style="padding:20px 40px 0 40px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#5b636b;">O contrato</td>
+</tr>
+<tr>
+<td style="padding:8px 40px 8px 40px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;border:1px solid #dfe3e7;">
+<apex:repeat value="{!relatedTo.OpportunityLineItems}" var="extra">
+<apex:outputPanel layout="none" rendered="{!ISBLANK(extra.Viatura__c)}">
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:#5b636b;">Incluído</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;color:#12161a;">{!extra.Product2.Name}</td>
+</tr>
+</apex:outputPanel>
+</apex:repeat>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:#5b636b;">Valor total</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;color:#12161a;"><c:LobautoEuros valor="{!relatedTo.Amount}"/></td>
+</tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:#5b636b;">Sinal</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;color:#12161a;"><c:LobautoEuros valor="{!relatedTo.ValorDoSinal__c}"/></td>
+</tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:#5b636b;">Pagamento</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;color:#12161a;">{!relatedTo.ModalidadeDeFinanciamento__c}</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:#5b636b;">Data do CPCV</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #dfe3e7;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;color:#12161a;"><apex:outputText value="{0, date, dd/MM/yyyy}"><apex:param value="{!relatedTo.DataCPCV__c}"/></apex:outputText></td>
+</tr>
+<tr>
+<td style="padding:12px 18px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:#5b636b;">Entrega prevista</td>
+<td align="right" style="padding:12px 18px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;color:#12161a;"><apex:outputText value="{0, date, dd/MM/yyyy}"><apex:param value="{!relatedTo.DataPrevistaDeEntrega__c}"/></apex:outputText></td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td style="padding:24px 40px 8px 40px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:24px;color:#12161a;">
+<p style="margin:0 0 16px 0;">Pedimos que leia o contrato com atenção. Se estiver tudo certo, basta responder a este email; se quiser mudar alguma coisa, diga-nos e enviamos uma versão nova.</p>
+<p style="margin:0 0 4px 0;">Com os melhores cumprimentos,</p>
+<p style="margin:0 0 28px 0;"><strong>{!$User.FirstName} {!$User.LastName}</strong><br/>Lobauto · Stand Mercedes-Benz<br/><a href="mailto:{!$User.Email}" style="color:#12161a;">{!$User.Email}</a></p>
+</td>
+</tr>
+<tr>
+<td bgcolor="#f4f6f7" style="background-color:#f4f6f7;border-top:1px solid #e3e6e9;padding:18px 40px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#6b737b;">
+Lobauto · Concessionário e Oficina Mercedes-Benz<br/>
+<a href="https://mercedeslobauto-dev-ed.develop.my.site.com/" style="color:#6b737b;">Visite o nosso site</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</body>
+</html>
+</messaging:htmlEmailBody>
+</messaging:emailTemplate>

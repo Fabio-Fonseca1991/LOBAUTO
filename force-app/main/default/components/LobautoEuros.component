@@ -1,0 +1,4 @@
+<apex:component controller="LobautoEurosController" access="global">
+    <apex:attribute name="valor" type="Decimal" assignTo="{!valorDoEmail}" description="O valor a escrever em euros." />
+    {!texto}
+</apex:component>
