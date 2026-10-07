@@ -52,9 +52,9 @@ returns plain text, one line per record, through the shared `FormatoDoAssistente
   match (or an exact name) gives the stage, value, close date, financing and "Falta para o CPCV"; several
   give a list to choose from. The formula's "—" (already in CPCV) becomes a sentence.
 
-Tests run as the real B2C and B2B salespeople: 25 new methods, plus
+Tests run as the real B2C and B2B salespeople: 31 new methods in four classes, plus
 `PercursoComercialB2BTest.umaFrotaProntaDizQueJaPodePassarAoCpcv` for the formula fix (seen failing
-first). All 212 local tests passed in the validation before the deploy.
+first). The validation before the deploy ran all local tests; the final run after every change: 223 tests, all passing, 92% org coverage.
 
 ## Access
 
