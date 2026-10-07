@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description
+        >Envia ao cliente o email CPCV Particular com o PDF do CPCV mais recente do negocio em anexo (Apex EnviarCpcv).</description>
+        <name>Enviar</name>
+        <label>Enviar o CPCV ao cliente</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <actionName>EnviarCpcv</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Resultado</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Erro</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>negocio</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>67.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description
+    >Botao Enviar CPCV do negocio de particular: envia ao cliente o email CPCV Particular, com a viatura escolhida e o PDF do CPCV mais recente em anexo, e guarda o email nas actividades do negocio.</description>
+    <environments>Default</environments>
+    <interviewLabel>Enviar CPCV {!$Flow.CurrentDateTime}</interviewLabel>
+    <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
+    <label>Enviar CPCV</label>
+    <processType>Flow</processType>
+    <screens>
+        <name>Confirmar</name>
+        <label>Enviar CPCV</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Enviar</targetReference>
+        </connector>
+        <fields>
+            <name>Texto_Do_Pedido</name>
+            <fieldText
+            >&lt;p&gt;Vai enviar ao cliente deste negócio o email &lt;strong&gt;CPCV Particular&lt;/strong&gt;, com a viatura escolhida e o PDF do CPCV mais recente em anexo.&lt;/p&gt;&lt;p&gt;O email vai para o email do cliente na conta e fica nas actividades do negócio.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Enviar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Erro</name>
+        <label>Erro</label>
+        <locationX>440</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Texto_Do_Erro</name>
+            <fieldText
+            >&lt;p&gt;Não foi possível enviar o CPCV.&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Resultado</name>
+        <label>Enviar CPCV</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Texto_Do_Resultado</name>
+            <fieldText>&lt;p&gt;{!Enviar.resultado}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Confirmar</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>O Id do negocio. A accao rapida preenche-o sozinha.</description>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>
