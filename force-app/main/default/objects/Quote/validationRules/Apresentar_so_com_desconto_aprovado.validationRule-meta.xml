@@ -7,7 +7,7 @@
     <errorConditionFormula>AND(
   ISPICKVAL(Status, &quot;Presented&quot;),
   OR(ISNEW(), ISCHANGED(Status)),
-  OR(Discount &gt; 0.05, TotalPrice &gt; 1500000, OR(ISPICKVAL(Modalidade__c, &quot;Leasing&quot;), ISPICKVAL(Modalidade__c, &quot;Renting&quot;)))
+  PrecisaDeAprovacao__c
 )</errorConditionFormula>
     <errorDisplayField>Status</errorDisplayField>
     <errorMessage

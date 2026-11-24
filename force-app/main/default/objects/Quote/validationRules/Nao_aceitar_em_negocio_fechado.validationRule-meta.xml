@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nao_aceitar_em_negocio_fechado</fullName>
+    <active>true</active>
+    <description
+    >Uma proposta so e aceite com o negocio aberto. Aceitar refaz as linhas do negocio, reserva viaturas e encomenda as que faltam: num negocio ja ganho ou perdido isso reservava e encomendava carros para uma venda que nao existe.</description>
+    <errorConditionFormula>AND(
+  ISCHANGED(Status),
+  ISPICKVAL(Status, &quot;Accepted&quot;),
+  Opportunity.IsClosed
+)</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage
+    >Este negócio já está fechado: uma proposta de um negócio ganho ou perdido já não pode ser aceite. Para voltar a vender a este cliente, crie um negócio novo.</errorMessage>
+</ValidationRule>

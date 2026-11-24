@@ -140,6 +140,26 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.PrecisaDeAprovacao__c</fieldItem>
+                <identifier>RecordPrecisaDeAprovacao_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.FaltaParaApresentar__c</fieldItem>
+                <identifier>RecordFaltaParaApresentar_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.DescontoDeVolume__c</fieldItem>
@@ -154,6 +174,26 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.AprovacaoDoBancoRecebida__c</fieldItem>
                 <identifier>RecordAprovacaoDoBancoRecebida_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.MotivoDaRecusa__c</fieldItem>
+                <identifier>RecordMotivoDaRecusa_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.PalavrasDoCliente__c</fieldItem>
+                <identifier>RecordPalavrasDoCliente_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>

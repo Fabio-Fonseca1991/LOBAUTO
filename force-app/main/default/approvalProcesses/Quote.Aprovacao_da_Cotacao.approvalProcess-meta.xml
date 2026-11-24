@@ -22,7 +22,7 @@
         <allowDelegate>false</allowDelegate>
         <assignedApprover>
             <approver>
-                <name>fonsecafabio1337.b5b93a59c496@agentforce.com</name>
+                <name>fabio@lobauto.com</name>
                 <type>user</type>
             </approver>
             <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
@@ -36,7 +36,7 @@
         <allowDelegate>false</allowDelegate>
         <assignedApprover>
             <approver>
-                <name>fonsecafabio1337.b5b93a59c496@agentforce.com</name>
+                <name>fabio@lobauto.com</name>
                 <type>user</type>
             </approver>
             <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
@@ -61,12 +61,7 @@
     <entryCriteria>
         <formula>AND(
   OR(ISPICKVAL(Status, &quot;Draft&quot;), ISPICKVAL(Status, &quot;Rejected&quot;)),
-  OR(
-    Discount &gt; 0.05,
-    TotalPrice &gt; 1500000,
-    ISPICKVAL(Modalidade__c, &quot;Leasing&quot;),
-    ISPICKVAL(Modalidade__c, &quot;Renting&quot;)
-  )
+  PrecisaDeAprovacao__c
 )</formula>
     </entryCriteria>
     <finalApprovalActions>

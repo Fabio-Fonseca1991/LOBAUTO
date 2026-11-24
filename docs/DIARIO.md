@@ -201,6 +201,21 @@ O último dia antes da apresentação à LOBA.
     - [Business Case em PDF](business-case/Business-Case-LOBAUTO.pdf), nas 9 secções da professora: investimento de 61 240 € no ano 1, 89 758 € de benefício por ano, ROI de 70 % a 3 anos e payback em 14 meses.
     - Este diário.
 
+## Novembro
+
+### 24 de novembro · A cotação diz o que falta, e o fecho ficou mais apertado
+
+Quatro melhorias que nasceram do trabalho com os agentes LOBA: antes de um agente escrever propostas, um teste percorreu a cotação de frota do princípio ao fim, como o Ricardo e como o administrador, e mostrou onde o processo deixava passar o que não devia.
+
+- **A cotação diz se precisa de aprovação e o que falta para apresentar.** Dois campos novos, calculados: **Precisa de aprovação** (leasing ou renting, mais de 5 % de desconto, ou mais de 1,5 milhões) e **Falta para apresentar**, no estilo do «Falta para o CPCV»: lista tudo o que o flow Proposta Completa recusaria (modalidade, prazo e residual, planos do renting, entrada) e, quando não falta nada, diz «Nada. Pode apresentar.» ou «Nada. Segue para aprovação.». Os limites ficaram escritos num só sítio: a regra Apresentar só com desconto aprovado e a entrada do processo de aprovação passaram a ler o campo. O flow Cotação sem Aprovação fica Apresentada guarda os mesmos limites por extenso, porque corre antes de gravar, quando uma fórmula ainda mostra o valor antigo.
+- **Uma frota só é ganha depois do CPCV** (regra nova, Ganho só depois do CPCV). Antes podia saltar da Negociação para Ganho, sem contrato-promessa e sem data do CPCV. E no Ganho passou a exigir-se uma viatura em **cada** linha de viatura, como no CPCV: bastava uma.
+- **Uma proposta de um negócio fechado já não pode ser aceite** (regra nova). Aceitar reserva viaturas e encomenda as que faltam; num negócio perdido isso encomendava carros para uma venda que não existe.
+- **A conta Mercedes-Benz Portugal não é um cliente.** A primeira encomenda à fábrica criava-a como uma conta de empresa qualquer, e o comercial podia editá-la. Passou a ter Type = Other, como a conta do stock: o comercial vê a conta e a encomenda, mas não as edita. O script `scripts/apex/criar-conta-do-fornecedor.apex` cria-a antes da primeira encomenda.
+- **A recusa guarda o motivo.** Dois campos novos na cotação, **Motivo da Recusa** (os motivos de perda do negócio) e **Palavras do Cliente**. Não são obrigatórios, porque uma cotação também fica Recusada sozinha quando se cria uma nova, e podem ser preenchidos depois.
+- **O que não foi preciso:** deixar o administrador enviar a proposta de um comercial para aprovação. O teste mostrou que a Salesforce já deixa passar um administrador.
+- **Testes:** sete casos novos no percurso do comercial B2B, 105 testes do lado das frotas a passar. Os campos novos chegam ao Ricardo pelo grupo Comercial B2B, que a Salesforce recalcula em segundo plano; num teste é preciso pedir esse recálculo (`Test.calculatePermissionSetGroup`).
+- **Ficou à vista:** os testes do lado dos particulares não correm enquanto não houver um utilizador ativo com o perfil Comercial B2C. E o processo de aprovação da cotação no repositório tinha um nome de utilizador que já não existe; ficou igual ao da org.
+
 ---
 
 ## As decisões que ficaram como regra

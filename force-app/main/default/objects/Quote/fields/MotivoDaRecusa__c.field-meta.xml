@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MotivoDaRecusa__c</fullName>
+    <description
+    >Porque é que o cliente recusou esta proposta. Usa os mesmos motivos do Motivo de Perda do negócio, para se poder analisar as propostas recusadas com as mesmas palavras dos negócios perdidos. Não é obrigatório: uma cotação também fica Recusada sozinha quando se cria uma nova, e nessa altura não há motivo do cliente a registar. Pode ser preenchido depois de a cotação estar Recusada.</description>
+    <inlineHelpText
+    >Preencha quando o cliente recusa a proposta. Fica em branco quando a cotação foi substituída por uma nova.</inlineHelpText>
+    <label>Motivo da Recusa</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Preco</fullName>
+                <default>false</default>
+                <label>Preço</label>
+            </value>
+            <value>
+                <fullName>Prazo de entrega</fullName>
+                <default>false</default>
+                <label>Prazo de entrega</label>
+            </value>
+            <value>
+                <fullName>Condicoes de financiamento</fullName>
+                <default>false</default>
+                <label>Condições de financiamento</label>
+            </value>
+            <value>
+                <fullName>Escolheu concorrente</fullName>
+                <default>false</default>
+                <label>Escolheu concorrente</label>
+            </value>
+            <value>
+                <fullName>Adiou a decisao</fullName>
+                <default>false</default>
+                <label>Adiou a decisão</label>
+            </value>
+            <value>
+                <fullName>Sem resposta do cliente</fullName>
+                <default>false</default>
+                <label>Sem resposta do cliente</label>
+            </value>
+            <value>
+                <fullName>Viatura indisponivel</fullName>
+                <default>false</default>
+                <label>Viatura indisponível</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
