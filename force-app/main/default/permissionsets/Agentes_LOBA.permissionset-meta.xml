@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Campo Local dos eventos (Event.Location) para o comercial: os agentes LOBA escrevem a morada nas reunioes que marcam. Atribuir a quem usa os agentes comerciais. Nao da acesso a DescontoComercial__c.</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Event.Location</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Agentes LOBA</label>
+</PermissionSet>
