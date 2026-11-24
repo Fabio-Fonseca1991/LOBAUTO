@@ -28,18 +28,18 @@ All values verified with read-only queries and describes against LobautoOrg on 2
 
 | Permission set | Content | Who gets it | When |
 | --- | --- | --- | --- |
-| `Agentes_LOBA` (Agentes LOBA) | Read and edit on `Event.Location`. | Every rep who uses the agents (Ricardo Fonseca; the group Comercial_B2B or the user). | With `agentes-loba.xml`. |
+| `Agentes_LOBA` (Agentes LOBA) | Read and edit on `Event.Location`; read on `Opportunity.DescontoComercial__c` (Fábio's decision, 2026-11-24). | Every rep who uses the agents (Ricardo Fonseca; the group Comercial_B2B or the user). | With `agentes-loba.xml`. |
 | `Agentes_LOBA_Acesso` (Agentes LOBA (acesso aos agentes)) | Agent access to `Gestor_de_Propostas`, same element as `Vendas_Base` uses for `Assistente_Comercial`. | The same reps. | Only after the agent `Gestor_de_Propostas` is published. Not in the manifest. |
 | `LOBA_AC_Campos` (product) | Access to the three neutral fields (`Activity.LOBA_Resultado__c`, `Activity.LOBA_Plano_Semana__c`, `Contact.LOBA_Canal_Preferido__c`). | Reps. | With the product. |
 | `LOBA_Assistente_Comercial` (product) | Apex classes and the config type for the actions. | Reps. | With the product. |
 | `LOBA_Assistente_Comercial_Equipa` (product) | Custom permission `LOBA_AC_Ver_Equipa` (team view). | Managers only. | With the product. |
-| `LOBA_Leitura_Propostas` (product) | Read of the proposal side. Not in the product package yet at the time of writing. | Reps. | To confirm with the product lane. |
+| `LOBA_Leitura_Propostas` (product) | Apex classes `LOBA_PR_ConsultarPropostas` and `LOBA_PR_VerProposta` (list and read proposals). | Reps. | With the product. |
 
 Ricardo's existing sets (profile Comercial B2B Lobauto, group Comercial_B2B) give no access to `Event.Location` (FieldPermissions checked): the week status query and every meeting the agent writes fail whole without it.
 
 ## Left empty on purpose
 
-- `Opportunity.DescontoComercial__c` is in `Campos_Extra_Oportunidade` but NOT granted. Ricardo cannot read it (only `Particulares_B2C` grants it). An unreadable field in a user-mode query would fail the whole query, so the reader has to check `isAccessible()` and drop it: the agent then says nothing about the commercial discount. Decision for the owner: grant read in `Agentes_LOBA` or leave it out.
+- `Opportunity.DescontoComercial__c` is in `Campos_Extra_Oportunidade`. Ricardo could not read it (only `Particulares_B2C` granted it), and the product drops any extra field the running user cannot read, so the agent said nothing about the commercial discount. Fábio decided on 2026-11-24 that the rep may see it: `Agentes_LOBA` now grants read. Remove that field permission to take it back.
 - `Tipo_Registo_Contacto_Cliente`: see above.
 - Decision-maker fact: no contact role has a Role, so the agent says there is no decision-maker on record ("sem dados").
 
