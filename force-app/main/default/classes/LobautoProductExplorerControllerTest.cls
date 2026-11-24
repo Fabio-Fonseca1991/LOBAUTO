@@ -137,12 +137,7 @@ private class LobautoProductExplorerControllerTest {
 
     @IsTest
     static void aComercialB2CVeOsPrecosEAsCaracteristicas() {
-        User comercial = [
-            SELECT Id
-            FROM User
-            WHERE Profile.Name = 'Comercial B2C Lobauto' AND IsActive = TRUE
-            LIMIT 1
-        ];
+        User comercial = UtilizadoresDeTeste.comPerfil('Comercial B2C Lobauto');
 
         Map<String, LobautoProductExplorerController.ProductDTO> produtos;
         System.runAs(comercial) {

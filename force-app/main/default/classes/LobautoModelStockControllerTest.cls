@@ -144,12 +144,7 @@ private class LobautoModelStockControllerTest {
 
     @IsTest
     static void aComercialB2CVeOStock() {
-        User comercial = [
-            SELECT Id
-            FROM User
-            WHERE Profile.Name = 'Comercial B2C Lobauto' AND IsActive = TRUE
-            LIMIT 1
-        ];
+        User comercial = UtilizadoresDeTeste.comPerfil('Comercial B2C Lobauto');
         // Num teste, as regras de partilha por criterio nao se aplicam aos
         // registos criados no teste. Por isso a conta do stock passa a ser dela:
         // este teste prova que ela le todos os campos do cartao. A regra de

@@ -13,12 +13,7 @@ private with sharing class PercursoComercialB2CTest {
     private static final String CATALOGO_DO_STAND = 'Stand Viaturas';
 
     private static User comercialB2C() {
-        return [
-            SELECT Id
-            FROM User
-            WHERE Profile.Name = 'Comercial B2C Lobauto' AND IsActive = TRUE
-            LIMIT 1
-        ];
+        return UtilizadoresDeTeste.comPerfil('Comercial B2C Lobauto');
     }
 
     /** Uma viatura em stock que o stand possa mesmo vender. */

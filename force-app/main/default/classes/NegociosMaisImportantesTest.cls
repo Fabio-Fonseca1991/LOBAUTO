@@ -11,7 +11,7 @@
 @IsTest
 private class NegociosMaisImportantesTest {
     private static User comercial(String perfil) {
-        return [SELECT Id FROM User WHERE Profile.Name = :perfil AND IsActive = TRUE LIMIT 1];
+        return UtilizadoresDeTeste.comPerfil(perfil);
     }
 
     private static Id tipo(SObjectType objeto, String nome) {

@@ -214,7 +214,9 @@ Quatro melhorias que nasceram do trabalho com os agentes LOBA: antes de um agent
 - **A recusa guarda o motivo.** Dois campos novos na cotação, **Motivo da Recusa** (os motivos de perda do negócio) e **Palavras do Cliente**. Não são obrigatórios, porque uma cotação também fica Recusada sozinha quando se cria uma nova, e podem ser preenchidos depois.
 - **O que não foi preciso:** deixar o administrador enviar a proposta de um comercial para aprovação. O teste mostrou que a Salesforce já deixa passar um administrador.
 - **Testes:** sete casos novos no percurso do comercial B2B, 105 testes do lado das frotas a passar. Os campos novos chegam ao Ricardo pelo grupo Comercial B2B, que a Salesforce recalcula em segundo plano; num teste é preciso pedir esse recálculo (`Test.calculatePermissionSetGroup`).
-- **Ficou à vista:** os testes do lado dos particulares não correm enquanto não houver um utilizador ativo com o perfil Comercial B2C. E o processo de aprovação da cotação no repositório tinha um nome de utilizador que já não existe; ficou igual ao da org.
+- **Em produção no mesmo dia:** validação só de verificação com os 105 testes das frotas, depois o deploy dessa mesma validação, e a conta Mercedes-Benz Portugal criada pelo script.
+- **Os testes deixaram de depender de uma pessoa.** A comercial de particulares deixou de existir como utilizadora, e os 41 testes desse lado procuravam um utilizador ativo com o perfil dela: deixaram todos de correr. Um utilizador inativo não serve (o `System.runAs` recusa-o, e nenhum registo pode ficar em seu nome). A classe nova `UtilizadoresDeTeste` usa o utilizador ativo do perfil quando existe e, quando não existe, cria um só para o teste, com o mesmo perfil, papel e grupo de permissões; criar um utilizador num teste não gasta licença. Onze classes de teste passaram a pedir o utilizador a essa classe; 78 testes a passar.
+- **Ficou à vista:** o processo de aprovação da cotação no repositório tinha um nome de utilizador que já não existe; ficou igual ao da org.
 
 ---
 

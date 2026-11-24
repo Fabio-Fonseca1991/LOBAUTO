@@ -10,11 +10,11 @@
 @IsTest
 private class EnviarCpcvTest {
     private static User comercialB2C() {
-        return [SELECT Id FROM User WHERE Profile.Name = 'Comercial B2C Lobauto' AND IsActive = TRUE LIMIT 1];
+        return UtilizadoresDeTeste.comPerfil('Comercial B2C Lobauto');
     }
 
     private static User comercialB2B() {
-        return [SELECT Id FROM User WHERE Profile.Name = 'Comercial B2B Lobauto' AND IsActive = TRUE LIMIT 1];
+        return UtilizadoresDeTeste.comPerfil('Comercial B2B Lobauto');
     }
 
     private static Id tipo(SObjectType objeto, String nome) {

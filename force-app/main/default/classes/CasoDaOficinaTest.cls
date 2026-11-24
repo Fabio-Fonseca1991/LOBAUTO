@@ -14,7 +14,7 @@
 @IsTest(SeeAllData=true)
 private with sharing class CasoDaOficinaTest {
     private static User comercial(String perfil) {
-        return [SELECT Id FROM User WHERE Profile.Name = :perfil AND IsActive = TRUE LIMIT 1];
+        return UtilizadoresDeTeste.comPerfil(perfil);
     }
 
     /** Uma viatura de um cliente: de um particular ou de uma empresa (fora o stock do stand). */

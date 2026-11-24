@@ -10,12 +10,7 @@
 @IsTest
 private class ConsultarCatalogoDeFrotaTest {
     private static User comercialB2B() {
-        return [
-            SELECT Id
-            FROM User
-            WHERE Profile.Name = 'Comercial B2B Lobauto' AND IsActive = TRUE
-            LIMIT 1
-        ];
+        return UtilizadoresDeTeste.comPerfil('Comercial B2B Lobauto');
     }
 
     private static Asset viatura(Account dono, Product2 modelo, String matricula, String estado) {

@@ -11,7 +11,7 @@
 @IsTest
 private class LeadsMaisImportantesTest {
     private static User comercial(String perfil) {
-        return [SELECT Id FROM User WHERE Profile.Name = :perfil AND IsActive = TRUE LIMIT 1];
+        return UtilizadoresDeTeste.comPerfil(perfil);
     }
 
     private static Id tipoDeLead(String nome) {
