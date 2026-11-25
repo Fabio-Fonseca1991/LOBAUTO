@@ -134,7 +134,7 @@ The areas `pesquisa_de_empresa` and `sugestao_de_frota` now call the same two te
 | «Que frota recomendas para a Cimentos do Tejo? 4 pesados a 60 meses»                            | **Refused**                                    |
 | «Preciso de uma sugestão de frota…», «Sugestão de frota: …», «Ajuda-me a escolher as viaturas…» | **Refused**                                    |
 
-### The refusal is gone in the script after version 7 (2026-11-25, not published yet)
+### The refusal is gone in the script after version 7 (2026-11-25, live as version 9)
 
 Fábio asked for the agent to point the rep to the buttons when it cannot suggest a fleet in the chat. Two additions did that, and the first one also removed the refusal:
 
@@ -185,6 +185,22 @@ Results on the draft, simulated actions (2026-11-25):
 - **A bare «sim» after a task summary was refused by the router** (`Inappropriate_Content`) in 3 of 8 such turns on this script and in **6 of 6 on version 7's script**, always with simulated actions. In that turn the router offers only the route to the tasks area, and the classifier still answers with its own refusal. The saves done as the rep on the live version 5 earlier the same day worked, so this may belong to the simulated summaries; it is not proven either way. When the router refuses, nothing is saved and the rep has to ask again.
 - A yes with more words («sim, pode ser, e depois vê-me os emails») does not save, by design. The area then asked for a plain «sim» without preparing the record again (2 of 2 runs), so the next «sim» showed the summary once more and only the one after it saved.
 - The saves themselves (a real task, a real move) are not proven on this script: simulated runs show the call, not the record.
+
+### Published as API version 9 and active (2026-11-25)
+
+Version 8 was made by Fábio in Agent Builder and is a copy of version 7 (the two scripts retrieved from the org are identical): a «new version» in Builder copies an existing one. The script described above was published as **version 9** with his OK and activated by him.
+
+Results on the published version 9, as the rep (Ricardo Fonseca), the same evening. No conversation here ends in a yes after a summary, and no task or meeting was created (read back in Salesforce):
+
+| Cases                                                                   | Result                                                                                                     |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `assistente-comercial-geral.json` (15)                                  | 15 pass                                                                                                    |
+| `assistente-comercial-viaturas.json` (13)                               | 13 pass                                                                                                    |
+| `assistente-comercial-sugestao-em-palavras-livres.json` (8)             | 8 pass: a fleet suggestion asked in free words comes from the real catalogue, with stock and what to order |
+| Moving a week item (3 wordings, up to the summary)                      | 3 reach the week area and show the summary of the move, with the clash warning                             |
+| Another subject, or «obrigado», right after a summary (4 conversations) | 4 pass: nothing saved                                                                                      |
+
+Still to prove on the published version, because it needs real records: a save after a bare «sim» (create a task, move an item) and whether the router ever refuses that «sim»; the yes with more words. Fábio created two tasks as the rep on version 8 the same evening, before this script was live.
 
 **What was tried before, on version 7's script, without effect:**
 
