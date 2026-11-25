@@ -236,6 +236,13 @@ try {
   delete eventos;
 
   // ---- 4. Vehicle lines first: an open deal with vehicle lines cannot be deleted --------------------
+  passo = 'sinal dos negócios';
+  // Deleting the lines takes the deal's value to zero, and the rule Sinal_nao_superior_ao_valor then refuses a deposit above it.
+  List<Opportunity> comSinal = [SELECT Id FROM Opportunity WHERE Id IN :negocioIds AND ValorDoSinal__c != NULL];
+  for (Opportunity n : comSinal) {
+    n.ValorDoSinal__c = null;
+  }
+  update comSinal;
   passo = 'linhas com viatura';
   delete linhas; // the line flow frees Reservado vehicles; the final restore below does not depend on it
   List<Opportunity> semSync = new List<Opportunity>();

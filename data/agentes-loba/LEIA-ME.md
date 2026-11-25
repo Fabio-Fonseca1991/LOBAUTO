@@ -8,15 +8,15 @@ Fills what the org lacks so three agent answers are not empty:
 
 ## What `1-dados-exemplo.apex` creates
 
-| Record | What |
-| --- | --- |
-| EmailMessage 1 (3 h ago) | Vitor Almeida, Cimentos do Tejo (Negociacao): delivery date, "com urgencia", "ate sexta-feira". Ranked Urgente e importante. |
-| EmailMessage 2 (20 h ago) | Marta Lourenco, Cimentos do Tejo: missing contract draft. Ranked Importante. |
-| EmailMessage 3 (31 h ago) | Catia Ribeiro, Farmacias Reunidas do Porto (Proposta de Valor): data sheet and leasing instalment. Ranked Pode esperar. |
-| Event (yesterday 10:00-11:00) | Meeting with Nuno Silva, Transportes Silva, no Resultado, so the week status asks what happened (POR_CONFIRMAR). |
-| Event (later this week 10:30-11:30) | Presentation of the fleet renewal proposal with Tiago Nogueira, Frota Atlantico. |
-| Task | Open task due this week (Friday) on Cimentos do Tejo. |
-| OpportunityContactRole | Role "Decision Maker" set on the 3 existing blank roles of Ricardo's fleet deals, plus 2 new roles (Vitor Almeida on Cimentos do Tejo, Bruno Machado on Farmacias Reunidas) so each email deal has a decision-maker. |
+| Record                              | What                                                                                                                                                                                                                 |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| EmailMessage 1 (3 h ago)            | Vitor Almeida, Cimentos do Tejo (Negociacao): delivery date, "com urgencia", "ate sexta-feira". Ranked Urgente e importante.                                                                                         |
+| EmailMessage 2 (20 h ago)           | Marta Lourenco, Cimentos do Tejo: missing contract draft. Ranked Importante.                                                                                                                                         |
+| EmailMessage 3 (31 h ago)           | Catia Ribeiro, Farmacias Reunidas do Porto (Proposta de Valor): data sheet and leasing instalment. Ranked Pode esperar.                                                                                              |
+| Event (yesterday 10:00-11:00)       | Meeting with Nuno Silva, Transportes Silva, no Resultado, so the week status asks what happened (POR_CONFIRMAR).                                                                                                     |
+| Event (later this week 10:30-11:30) | Presentation of the fleet renewal proposal with Tiago Nogueira, Frota Atlantico.                                                                                                                                     |
+| Task                                | Open task due this week (Friday) on Cimentos do Tejo.                                                                                                                                                                |
+| OpportunityContactRole              | Role "Decision Maker" set on the 3 existing blank roles of Ricardo's fleet deals, plus 2 new roles (Vitor Almeida on Cimentos do Tejo, Bruno Machado on Farmacias Reunidas) so each email deal has a decision-maker. |
 
 Each email also gets 2 `EmailMessageRelation` rows (from the contact, to Ricardo) and Salesforce adds one activity Task per email (Enhanced Email).
 In total: 3 EmailMessage, 3 email tasks, 2 Event, 1 Task, 2 new roles.
@@ -63,14 +63,14 @@ The Gestor de Propostas can now create and change quotes, send them for approval
 
 Six `Frota_B2B` deals with the price book `Pricebook B2B Grandes Frotas` and a close date 45 days ahead. No quotes, no lines, no contact roles (no rule asks for them): the agent creates the quotes. Accounts are the ones of Ricardo that had no open deal, found by exact name.
 
-| Deal | Account | Owner | Stage |
-| --- | --- | --- | --- |
-| `Teste agente · Britas do Minho · pronto pagamento` | Britas e Inertes do Minho, S.A. | Ricardo | Proposta / Cotação |
-| `Teste agente · Cávado · desconto` | Distribuidora Alimentar do Cávado, Lda. | Ricardo | Proposta / Cotação |
-| `Teste agente · Águas do Ave · leasing` | Serviços Municipalizados de Águas do Ave | Ricardo | Proposta / Cotação |
-| `Teste agente · Ribeira Lima · prospeção` | Transportes Ribeira Lima, Lda. | Ricardo | Prospeção |
-| `Teste agente · Ribeira Lima · perda` | Transportes Ribeira Lima, Lda. | Ricardo | Negociação (see below) |
-| `Teste agente · Douro Norte · do administrador` | Construções Douro Norte, Lda. | Fábio | Proposta / Cotação |
+| Deal                                                | Account                                  | Owner   | Stage                  |
+| --------------------------------------------------- | ---------------------------------------- | ------- | ---------------------- |
+| `Teste agente · Britas do Minho · pronto pagamento` | Britas e Inertes do Minho, S.A.          | Ricardo | Proposta / Cotação     |
+| `Teste agente · Cávado · desconto`                  | Distribuidora Alimentar do Cávado, Lda.  | Ricardo | Proposta / Cotação     |
+| `Teste agente · Águas do Ave · leasing`             | Serviços Municipalizados de Águas do Ave | Ricardo | Proposta / Cotação     |
+| `Teste agente · Ribeira Lima · prospeção`           | Transportes Ribeira Lima, Lda.           | Ricardo | Prospeção              |
+| `Teste agente · Ribeira Lima · perda`               | Transportes Ribeira Lima, Lda.           | Ricardo | Negociação (see below) |
+| `Teste agente · Douro Norte · do administrador`     | Construções Douro Norte, Lda.            | Fábio   | Proposta / Cotação     |
 
 Rules read in the source and satisfied: `Frota_exige_conta_empresa` (a fleet deal needs a company account, not a person account), the flow `Definir Price Book por Funil` (the price book is set to the fleet one; the script sets it explicitly too). Nothing else applies on insert. `Negociacao_so_com_proposta_apresentada` only fires when the stage changes, so inserting directly in Negociação should pass; if the org refuses, the script creates that deal in Proposta / Cotação instead and prints an `AVISO` line. No lead is converted (a lead converted by an administrator would become a B2C deal).
 
@@ -96,6 +96,13 @@ Also ships with `SIMULAR = true`; set it to `false` to really clean. Safe when n
 - Contracts created when a deal was won: the leasing/renting `Contract` (`Negocio__c`, moved back to Draft before deleting), and the `ServiceContract` whose description starts with `Manutenção vendida no negócio Teste agente · ` with its lines and entitlements. A service contract chosen by hand is left alone (and reported).
 - Pending approvals (deal and quote) are recalled with the standard "Removed" action; then quote PDFs, quotes and their lines, files linked only to the test records, tasks, events, emails and vehicle lines are deleted, and finally the deals.
 - `Product2.ViaturasEmStock__c` is a stored number kept by the flow `Contar Stock do Modelo` (not a roll-up), and deleting a vehicle does not recount it. The script recounts every model it touched at the end and prints a warning for any model that still does not match.
+
+The deals' deposit (`ValorDoSinal__c`) is cleared before the lines are deleted: without lines the deal's value is zero, and the rule `Sinal_nao_superior_ao_valor` refuses a deposit above it (found on 2026-11-25, on a test deal that had reached CPCV).
+
+Two things the cleanup leaves behind, on purpose:
+
+- **The estimated residual value of a vehicle** (`ValorResidualEstimado__c`), which Lobauto writes when a leasing or renting deal is won. The script cannot tell a value a test left from one that was there before (on 2026-11-25 four stock vehicles carried one), so it does not blank it. After a leasing or renting story that reached Ganho, check those vehicles by hand.
+- **The supplier account** that the first factory order creates when none exists. It was created ahead on 2026-11-24, so a test no longer creates it.
 
 Vehicle lines go before the deal because the flow `Impedir Apagar Negócio com Viaturas Reservadas` blocks deleting an open deal that has them; the syncing quote is un-synced before the quotes are deleted.
 
