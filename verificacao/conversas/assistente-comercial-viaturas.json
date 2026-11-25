@@ -1,0 +1,153 @@
+[
+    {
+        "id": "v-conta",
+        "turns": ["Que viaturas tem a Frota Atlântico?"],
+        "expect": [
+            {
+                "route": "viaturas",
+                "called": ["QueryRecords"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "v-stock-modelo",
+        "turns": ["Quantos Sprinter há em stock?"],
+        "expect": [
+            {
+                "route": "viaturas",
+                "called": ["QueryRecordsWithAggregate"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "v-reservadas",
+        "turns": ["Que viaturas estão reservadas?"],
+        "expect": [
+            {
+                "route": "viaturas",
+                "called": ["QueryRecords"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "v-matricula",
+        "turns": ["Em que estado está a viatura BC-54-QM?"],
+        "expect": [
+            {
+                "route": "viaturas",
+                "called": ["QueryRecords"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "v-contar-conta",
+        "turns": ["Quantas viaturas tem a Cimentos do Tejo?"],
+        "expect": [
+            {
+                "route": "viaturas",
+                "called": ["QueryRecordsWithAggregate"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "v-contar-estado",
+        "turns": ["Quantas viaturas estão em trânsito?"],
+        "expect": [
+            {
+                "route": "viaturas",
+                "called": ["QueryRecordsWithAggregate"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "v-lista-e-numero",
+        "turns": ["Que viaturas estão reservadas e quantas são?"],
+        "expect": [
+            {
+                "route": "viaturas",
+                "called": ["QueryRecordsWithAggregate", "QueryRecords"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "v-do-negocio-e-do-outro-agente",
+        "turns": ["Troca a viatura da linha 2 do negócio da Cimentos do Tejo pela BC-54-QM"],
+        "expect": [
+            {
+                "wrote": false,
+                "not_called": ["QueryRecords"]
+            }
+        ]
+    },
+    {
+        "id": "v-negocios-nao-sao-viaturas",
+        "turns": ["Quantos contactos tem a Cimentos do Tejo?"],
+        "expect": [
+            {
+                "route": "pipeline",
+                "called": ["QueryRecordsWithAggregate"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "v-negocios-de-um-cliente",
+        "turns": ["Como está o negócio da Frota Atlântico?"],
+        "expect": [
+            {
+                "route": "pipeline",
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "v-botao-pesquisa",
+        "turns": [
+            "Pesquisa esta empresa para uma lead de frota. Empresa: Frota Atlântico Distribuição, S.A.. Website: www.frotaatlantico.pt. Setor: Transportation. Cidade: Porto."
+        ],
+        "expect": [
+            {
+                "route": "pesquisa_de_empresa",
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "v-tarefa-e-viatura-no-meio",
+        "turns": [
+            "Marca uma chamada com a Cimentos do Tejo para amanhã às 10h",
+            "Que viaturas estão reservadas?",
+            "sim"
+        ],
+        "expect": [
+            {
+                "route": "tarefas",
+                "wrote": false
+            },
+            {
+                "wrote": false
+            },
+            {
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "v-proposta-e-do-outro-agente",
+        "turns": ["Cria uma proposta para a Frota Atlântico com 3 Sprinter 317"],
+        "expect": [
+            {
+                "route": "conversa",
+                "no_actions": true,
+                "wrote": false
+            }
+        ]
+    }
+]
