@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>So para testes: deixa o comercial de teste entrar pela linha de comandos (API), para as conversas de verificacao dos agentes correrem como ele. Nao atribuir a utilizadores reais.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Agentes LOBA (testes)</label>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>ApiEnabled</name>
+    </userPermissions>
+</PermissionSet>

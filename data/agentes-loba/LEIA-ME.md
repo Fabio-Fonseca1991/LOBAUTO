@@ -54,3 +54,54 @@ Also ships with `SIMULAR = true`; set it to `false` to really clean. It deletes 
 - Roles: the 3 existing Role Ids listed in both scripts (reset only if still "Decision Maker"), and the 2 new roles, found by deal name prefix + contact email + Role "Decision Maker".
 
 Demo org only: the Ids and names are those of Lobauto.
+
+## Test deals for the writing checks
+
+The Gestor de Propostas can now create and change quotes, send them for approval, record the client's answer and move a deal to Ganho or Perdido. Lobauto's own automation reacts to every one of those steps: a new quote turns the deal's other quotes Denied, an accepted quote replaces the deal's lines and reserves stock vehicles, missing stock creates a factory order, and Ganho moves vehicles to the client and creates contracts. So the conversation checks run on dedicated test deals, never on the showcase deals.
+
+### What `2-negocios-de-teste.apex` creates
+
+Six `Frota_B2B` deals with the price book `Pricebook B2B Grandes Frotas` and a close date 45 days ahead. No quotes, no lines, no contact roles (no rule asks for them): the agent creates the quotes. Accounts are the ones of Ricardo that had no open deal, found by exact name.
+
+| Deal | Account | Owner | Stage |
+| --- | --- | --- | --- |
+| `Teste agente · Britas do Minho · pronto pagamento` | Britas e Inertes do Minho, S.A. | Ricardo | Proposta / Cotação |
+| `Teste agente · Cávado · desconto` | Distribuidora Alimentar do Cávado, Lda. | Ricardo | Proposta / Cotação |
+| `Teste agente · Águas do Ave · leasing` | Serviços Municipalizados de Águas do Ave | Ricardo | Proposta / Cotação |
+| `Teste agente · Ribeira Lima · prospeção` | Transportes Ribeira Lima, Lda. | Ricardo | Prospeção |
+| `Teste agente · Ribeira Lima · perda` | Transportes Ribeira Lima, Lda. | Ricardo | Negociação (see below) |
+| `Teste agente · Douro Norte · do administrador` | Construções Douro Norte, Lda. | Fábio | Proposta / Cotação |
+
+Rules read in the source and satisfied: `Frota_exige_conta_empresa` (a fleet deal needs a company account, not a person account), the flow `Definir Price Book por Funil` (the price book is set to the fleet one; the script sets it explicitly too). Nothing else applies on insert. `Negociacao_so_com_proposta_apresentada` only fires when the stage changes, so inserting directly in Negociação should pass; if the org refuses, the script creates that deal in Proposta / Cotação instead and prints an `AVISO` line. No lead is converted (a lead converted by an administrator would become a B2C deal).
+
+### How to run
+
+```
+sf apex run --file data/agentes-loba/2-negocios-de-teste.apex --target-org LobautoOrg
+```
+
+Run it as the administrator (`fabio@lobauto.com`). It ships with `SIMULAR = true`: everything runs inside a savepoint, the log prints the deals (`RESULT ...`) and it rolls back. Set `Boolean SIMULAR = false;` for the real run. Running it twice never duplicates: if test deals exist it creates nothing and tells you to run the cleanup first. It also stops, creating nothing, if a user, the price book or an account is missing (it names it).
+
+### Cleanup: `3-limpar-negocios-de-teste.apex`
+
+```
+sf apex run --file data/agentes-loba/3-limpar-negocios-de-teste.apex --target-org LobautoOrg
+```
+
+Also ships with `SIMULAR = true`; set it to `false` to really clean. Safe when nothing exists (it says so) and safe to run twice. One transaction: any error undoes everything and names the step. Per deal it prints what it found, then what it did. It works from what is actually linked to the deals, not from what the agent was expected to do:
+
+- Vehicles on the deals' lines that are Reservado go back to the state saved in `EstadoAntesReserva__c` (Em Stock if blank), the same rule the org's release flows use.
+- Vehicles that were delivered (Vendido or Em Contrato) go back to the `Lobauto — Stock` account, state Em Stock, with contact, contract links, purchase date and installation date cleared and `Status` set to the most common one among the vehicles still in stock.
+- Vehicles created by a test deal's factory order (`Encomenda__c`), that order and its lines are deleted. A received order is Activated and cannot be deleted, so it is first set back to Encomendada.
+- Contracts created when a deal was won: the leasing/renting `Contract` (`Negocio__c`, moved back to Draft before deleting), and the `ServiceContract` whose description starts with `Manutenção vendida no negócio Teste agente · ` with its lines and entitlements. A service contract chosen by hand is left alone (and reported).
+- Pending approvals (deal and quote) are recalled with the standard "Removed" action; then quote PDFs, quotes and their lines, files linked only to the test records, tasks, events, emails and vehicle lines are deleted, and finally the deals.
+- `Product2.ViaturasEmStock__c` is a stored number kept by the flow `Contar Stock do Modelo` (not a roll-up), and deleting a vehicle does not recount it. The script recounts every model it touched at the end and prints a warning for any model that still does not match.
+
+Vehicle lines go before the deal because the flow `Impedir Apagar Negócio com Viaturas Reservadas` blocks deleting an open deal that has them; the syncing quote is un-synced before the quotes are deleted.
+
+### Markers
+
+- Deals: `Name` starts with `Teste agente · ` (nothing else in the org does).
+- Everything else is found from the deals: lines, quotes, orders (`OpportunityId`), vehicles (`Encomenda__c`, the lines, the contracts), `Contract.Negocio__c`, service contracts by account and description, tasks/events/emails by `WhatId`/`RelatedToId`, files by their links.
+
+Demo org only: names are those of Lobauto. Run the cleanup after each round of checks, before the showcase demo.

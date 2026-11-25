@@ -12,10 +12,30 @@
         <members>LOBA_Config_Org.Horario_Empresa</members>
         <members>LOBA_Config_Org.Campos_Extra_Oportunidade</members>
         <members>LOBA_Config_Org.Campos_Extra_Proposta</members>
+        <members>LOBA_Config_Org.Tipos_Registo_Com_Proposta</members>
+        <members>LOBA_Config_Org.Etapas_Com_Proposta</members>
+        <members>LOBA_Config_Org.Campos_Condicoes_Proposta</members>
+        <members>LOBA_Config_Org.Campos_Proposta_Apos_Apresentar</members>
+        <members>LOBA_Config_Org.Campos_Recusa_Proposta</members>
+        <members>LOBA_Config_Org.Campos_Perda</members>
+        <members>LOBA_Config_Org.Campos_Negocio_Escrita</members>
+        <members>LOBA_Config_Org.Campo_Desconto_Proposta</members>
+        <members>LOBA_Config_Org.Campo_Precisa_Aprovacao</members>
+        <members>LOBA_Config_Org.Campo_Falta_Proposta</members>
+        <members>LOBA_Config_Org.Campo_Stock_Produto</members>
+        <members>LOBA_Config_Org.Aviso_Nova_Proposta</members>
+        <members>LOBA_Config_Org.Pagina_Pdf_Proposta</members>
+        <members>LOBA_Config_Org.Etapa_Ganha</members>
+        <members>LOBA_Config_Org.Etapa_Perdida</members>
+        <members>LOBA_Config_Org.Campo_Ativo_Linha</members>
+        <members>LOBA_Config_Org.Campo_Estado_Ativo</members>
+        <members>LOBA_Config_Org.Campos_Extra_Ativo</members>
+        <members>LOBA_Config_Org.Previsao_Com_Ensaio</members>
         <name>CustomMetadata</name>
     </types>
     <types>
         <members>Agentes_LOBA</members>
+        <members>Agentes_LOBA_Testes</members>
         <name>PermissionSet</name>
     </types>
     <version>67.0</version>

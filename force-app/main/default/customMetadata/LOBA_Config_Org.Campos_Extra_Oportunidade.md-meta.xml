@@ -8,6 +8,6 @@
     <protected>false</protected>
     <values>
         <field>LOBA_Valor__c</field>
-        <value xsi:type="xsd:string">TipoDeFrotaPretendido__c;DimensaoDaFrota__c;ModalidadeDeFinanciamento__c;PrazoContratoMeses__c;DescontoComercial__c;DescontoDeVolume__c;EstadoDaAprovacao__c;FaltaParaCPCV__c;DataCPCV__c</value>
+        <value xsi:type="xsd:string">TipoDeFrotaPretendido__c;DimensaoDaFrota__c;ModalidadeDeFinanciamento__c;PrazoContratoMeses__c;DescontoComercial__c;DescontoDeVolume__c;EstadoDaAprovacao__c;FaltaParaCPCV__c;DataCPCV__c;EstadoDaProposta__c;ValorAceite__c</value>
     </values>
 </CustomMetadata>
