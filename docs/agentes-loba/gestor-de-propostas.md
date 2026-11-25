@@ -1,37 +1,37 @@
 # Gestor de Propostas
 
-Lobauto's proposals agent, version 3: it reads proposals, and now also creates and changes them, takes them through approval, records the client's answer and moves the deal. Written for whoever maintains the agents in Lobauto.
+Lobauto's proposals agent: it reads proposals, creates and changes them, takes them through approval, records the client's answer and moves the deal to Ganho or Perdido. Written for whoever maintains the agents in Lobauto.
 
-Source: `force-app/main/default/aiAuthoringBundles/Gestor_de_Propostas/Gestor_de_Propostas.agent` (`AgentforceEmployeeAgent`, answers in pt-PT, «tu» form). The actions are the LOBA product's (`LOBA_PR_*`, described in the product's `docs/produto/propostas-acoes.md`); what is Lobauto's is the script and the settings in `configuracao.md`.
+Source: `force-app/main/default/aiAuthoringBundles/Gestor_de_Propostas/Gestor_de_Propostas.agent` (`AgentforceEmployeeAgent`, answers in pt-PT, «tu» form). **The script is generated, never edited by hand**: it comes from the LOBA product's template and Lobauto's values file `config/agentes-loba/gestor-de-propostas.valores.json` (Lobauto's own wording, examples and labels). To change what the agent says, change the values file and generate again; a change to how it saves is a product change, in the template. The command is in "Publish and rollback". The actions are the product's (`LOBA_PR_*`, described in the product's `docs/produto/propostas-acoes.md`); the settings are in `configuracao.md`.
 
-Status on 2026-11-25: published as version 3 (the product's actions and Lobauto's settings are deployed; `sf agent validate authoring-bundle` 0 errors, `lint_agent.py` 0 findings, draft conversations run). It answers users once the owner activates it; until then version 2, read-only, is the live one.
+Status on 2026-11-25: **version 5 is the active one** (version 3 was the first that writes; 4 put the stage change first when a deal is not yet in a stage with proposals and lays answers out as lists; 5 passes dates in the user's words, so «20 de janeiro» is the next 20 January). Checked that day on the published agent as the rep and as the approver, on the test deals: results in "Checks". The script in the repo is one step ahead of version 5 (see "What the next version changes").
 
 ## What a rep can ask
 
 Fleet deals only (record type Frota B2B), in the stages Proposta / Cotação and Negociação.
 
-| The rep wants to | Example | What happens |
-| --- | --- | --- |
-| See what a deal can take | «Que viaturas posso propor à Britas do Minho?» | The deal's price book, with price and stock per model |
-| Create a proposal | «Cria uma proposta para a Britas do Minho com 3 Vito, a pronto pagamento» | Preview with lines, conditions and total; saved after his yes |
-| Change one | «Passa para 4 Vito e põe 6 % de desconto de volume» | Preview of what changes; saved after his yes |
-| Set the financing | «Leasing a 48 meses, 20 % de valor residual, 10 000 € de entrada» | The same: preview, then yes |
-| Send for approval | «Envia a proposta para aprovação» | Sent at once through Lobauto's approval process. The request is the OK |
-| Take it back | «Retira a proposta da aprovação» | Recalled at once |
-| Know where the approval is | «O gestor já aprovou?» | The approval history, as it is |
-| Present it | «Marca a proposta como apresentada» | Preview, then yes. Lobauto's flow generates the PDF |
-| See or generate the PDF | «Mostra-me o PDF» | The newest PDF as a card; generated on request when there is none |
-| Record the client's answer | «O cliente aceitou» / «O cliente recusou: preço alto, disse que a Renault fazia menos 8 %» | Preview, then yes. After an acceptance it offers the deal's next stage |
-| Move the deal | «Passa o negócio para Negociação», «Fecha como ganho», «Perdemos para a Iveco, por causa do prazo» | Preview, then yes |
-| Write deal fields | «Entrega prevista a 15 de janeiro, sinal de 5 000 €» | Preview, then yes |
-| See or swap a vehicle | «Que viaturas estão neste negócio?», «Troca a viatura AA-11-BB por outra em stock» | The vehicle on each line; a swap is previewed, then yes |
+| The rep wants to           | Example                                                                                            | What happens                                                           |
+| -------------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| See what a deal can take   | «Que viaturas posso propor à Britas do Minho?»                                                     | The deal's price book, with price and stock per model                  |
+| Create a proposal          | «Cria uma proposta para a Britas do Minho com 3 Vito, a pronto pagamento»                          | Preview with lines, conditions and total; saved after his yes          |
+| Change one                 | «Passa para 4 Vito e põe 6 % de desconto de volume»                                                | Preview of what changes; saved after his yes                           |
+| Set the financing          | «Leasing a 48 meses, 20 % de valor residual, 10 000 € de entrada»                                  | The same: preview, then yes                                            |
+| Send for approval          | «Envia a proposta para aprovação»                                                                  | Sent at once through Lobauto's approval process. The request is the OK |
+| Take it back               | «Retira a proposta da aprovação»                                                                   | Recalled at once                                                       |
+| Know where the approval is | «O gestor já aprovou?»                                                                             | The approval history, as it is                                         |
+| Present it                 | «Marca a proposta como apresentada»                                                                | Preview, then yes. Lobauto's flow generates the PDF                    |
+| See or generate the PDF    | «Mostra-me o PDF»                                                                                  | The newest PDF as a card; generated on request when there is none      |
+| Record the client's answer | «O cliente aceitou» / «O cliente recusou: preço alto, disse que a Renault fazia menos 8 %»         | Preview, then yes. After an acceptance it offers the deal's next stage |
+| Move the deal              | «Passa o negócio para Negociação», «Fecha como ganho», «Perdemos para a Iveco, por causa do prazo» | Preview, then yes                                                      |
+| Write deal fields          | «Entrega prevista a 15 de janeiro, sinal de 5 000 €»                                               | Preview, then yes                                                      |
+| See or swap a vehicle      | «Que viaturas estão neste negócio?», «Troca a viatura AA-11-BB por outra em stock»                 | The vehicle on each line; a swap is previewed, then yes                |
 
 The approver (Fábio) can ask «Que propostas esperam por mim?» and «Aprova a da Cávado» / «Rejeita, o desconto é alto de mais»: a list of what is assigned to him, a preview of the decision, then his yes.
 
 ## How a save works
 
 1. The rep asks. The agent shows what it will write and asks for confirmation. Nothing is saved yet.
-2. The rep answers with a plain yes: «sim», «ok», «confirmo», «confirmado», «pode ser», «avança», «isso», «certo» (and «sim, altera», «sim, aprova»). The save runs.
+2. The rep answers with a plain yes, alone in the message. On the active version 5: «sim», «ok», «okay», «yes», «confirmo», «confirmado», «pode ser», «avança», «isso», «certo», «claro», «exato», «está bem», «tudo certo», «grava», «regista» and «sim, altera», «sim, aprova» and their like. The next version adds «podes», «pode», «vai em frente», «siga», «é isso», «isso mesmo», «de acordo», each with or without a capital, a final stop or «!» (the list is the product's, `DEFAULT_SIM` in `gerar_agente.py`; the values file can replace it). The save runs.
 3. The agent says what Lobauto did after the save: the new status, the total, whether it needs approval, what is still missing to present.
 
 Rules the rep will notice:
@@ -54,14 +54,14 @@ Pipeline, leads, emails, calendar, tasks and the week belong to the Assistente C
 
 ## When it refuses
 
-| The agent says | Why | What to do |
-| --- | --- | --- |
-| The deal is not in a stage with proposals | Stage is not Proposta / Cotação or Negociação | Move the deal first («passa o negócio para Proposta / Cotação») |
-| The proposal can no longer change | It is in approval, accepted or refused | Take it back from approval, or create a new one |
-| It cannot be presented yet, with a list | Lobauto's field «Falta para apresentar» has entries, or the discount is not approved | Fill what is missing, or send for approval |
-| A message from Lobauto | A validation rule or flow refused the save | The message is Lobauto's own: fix what it names and ask again |
-| Nothing saved after a yes | The yes was not the message right after the preview, or the record changed meanwhile | Ask again; the agent makes a fresh preview |
-| «Desculpe, não posso ajudar» to a harmless question | Salesforce's input filter | Start a new conversation |
+| The agent says                                      | Why                                                                                  | What to do                                                      |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| The deal is not in a stage with proposals           | Stage is not Proposta / Cotação or Negociação                                        | Move the deal first («passa o negócio para Proposta / Cotação») |
+| The proposal can no longer change                   | It is in approval, accepted or refused                                               | Take it back from approval, or create a new one                 |
+| It cannot be presented yet, with a list             | Lobauto's field «Falta para apresentar» has entries, or the discount is not approved | Fill what is missing, or send for approval                      |
+| A message from Lobauto                              | A validation rule or flow refused the save                                           | The message is Lobauto's own: fix what it names and ask again   |
+| Nothing saved after a yes                           | The yes was not the message right after the preview, or the record changed meanwhile | Ask again; the agent makes a fresh preview                      |
+| «Desculpe, não posso ajudar» to a harmless question | Salesforce's input filter                                                            | Start a new conversation                                        |
 
 An administrator can ask why the agent does not offer something: run the self-check (`LOBA_AC_VerificarConfig`, no key) and read `capacidades`, one line per capability with the setting or permission that decides it.
 
@@ -69,25 +69,25 @@ An administrator can ask why the agent does not offer something: run the self-ch
 
 Router: `agent_router` (Salesforce's classifier, it only routes).
 
-| Subagent | For | Tools |
-| --- | --- | --- |
-| `propostas` | Everything that writes | `catalogo`; previews `rever_criar`, `rever_alterar`, `rever_estado`, `rever_negocio`, `rever_viatura`, `rever_decisao`; `ver_viaturas`, `listar_aprovacoes`; request-is-the-OK `enviar_aprovacao`, `retirar_aprovacao`, `gerar_pdf`; `mostrar_pdf`, `ler_proposta`, `escolher_candidato`, `outro_pedido` |
-| `consultas` | Reading | `ler_proposta`, `escolher_candidato`, `comentario_aprovacao`, `listar_propostas`, standard `abrir_registo` and `consultar_registos` |
-| `cumprimento` | Greeting | `utilizador_atual` in `before_reasoning`, once per conversation |
-| `recusa` | A plain «não» after a preview | None. Clears the pending save |
-| `conversa` | Thanks, other topics | None |
+| Subagent      | For                           | Tools                                                                                                                                                                                                                                                                                                    |
+| ------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `propostas`   | Everything that writes        | `catalogo`; previews `rever_criar`, `rever_alterar`, `rever_estado`, `rever_negocio`, `rever_viatura`, `rever_decisao`; `ver_viaturas`, `listar_aprovacoes`; request-is-the-OK `enviar_aprovacao`, `retirar_aprovacao`, `gerar_pdf`; `mostrar_pdf`, `ler_proposta`, `escolher_candidato`, `outro_pedido` |
+| `consultas`   | Reading                       | `ler_proposta`, `escolher_candidato`, `comentario_aprovacao`, `listar_propostas`, `ver_viaturas`, standard `abrir_registo` and `consultar_registos`, `outro_pedido`                                                                                                                                      |
+| `cumprimento` | Greeting                      | `utilizador_atual` in `before_reasoning`, once per conversation                                                                                                                                                                                                                                          |
+| `recusa`      | A plain «não» after a preview | None. Clears the pending save                                                                                                                                                                                                                                                                            |
+| `conversa`    | Thanks, other topics          | None                                                                                                                                                                                                                                                                                                     |
 
 The saves are not tools. They are `run` steps in `before_reasoning` of `propostas`, one per kind of save (criar, alterar, estado, negocio, viatura, decisao), each under the same condition: this kind is pending, the preview was in the turn before, and this turn's message is in the yes list. The model never sees the save token (`filter_from_agent`), and every preview tool has its `modo` bound to «rever». After an acceptance is saved, the script asks at once for the preview of the deal's next stage, so the rep's next yes saves that and nothing else. The rules and their reasons are in the product's `docs/produto/propostas-escrita.md`, «The script's safety layer».
 
 ## Access
 
-| Permission set | Gives | Who |
-| --- | --- | --- |
-| `LOBA_Gestor_Propostas` (product) | The nine write actions | Reps and approvers |
-| `LOBA_Leitura_Propostas` (product) | List and read proposals | The same |
-| `Agentes_LOBA` | `Event.Location`, read on Desconto Comercial, the page `Lobauto_Quote` | The same |
-| `Agentes_LOBA_Acesso` | The agent itself | The same |
-| `Agentes_LOBA_Testes` | API login | Only the test rep, for the conversation checks |
+| Permission set                     | Gives                                                                  | Who                                            |
+| ---------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------- |
+| `LOBA_Gestor_Propostas` (product)  | The nine write actions                                                 | Reps and approvers                             |
+| `LOBA_Leitura_Propostas` (product) | List and read proposals                                                | The same                                       |
+| `Agentes_LOBA`                     | `Event.Location`, read on Desconto Comercial, the page `Lobauto_Quote` | The same                                       |
+| `Agentes_LOBA_Acesso`              | The agent itself                                                       | The same                                       |
+| `Agentes_LOBA_Testes`              | API login                                                              | Only the test rep, for the conversation checks |
 
 The page `Lobauto_Quote` matters beyond the agent: Lobauto's flow generates the PDF as the user who presents the proposal, and a failed render is skipped without a message. Until 2026-11-25 every PDF in the org was generated by Fábio; Ricardo had no access to the page.
 
@@ -95,15 +95,50 @@ Objects and fields come from Lobauto's own permission sets (`Comercial_B2B`): ch
 
 ## Publish and rollback
 
+Generate (from the product's repo root; `<lobauto>` is this repo), check, validate, publish:
+
 ```
+python -I scripts/produto/gerar_agente.py docs/produto/modelos/agente-propostas.agent <lobauto>/config/agentes-loba/gestor-de-propostas.valores.json <lobauto>/force-app/main/default/aiAuthoringBundles/Gestor_de_Propostas/Gestor_de_Propostas.agent --config <lobauto>/force-app/main/default/customMetadata
+python -I specs/conversas/lint_agent.py <lobauto>/force-app/main/default/aiAuthoringBundles/Gestor_de_Propostas/Gestor_de_Propostas.agent
 sf agent validate authoring-bundle --api-name Gestor_de_Propostas --target-org LobautoOrg
 sf agent publish authoring-bundle --api-name Gestor_de_Propostas --target-org LobautoOrg --skip-retrieve
 ```
 
-Activation is the owner's. Rollback: activate the earlier version in Agent Builder (the read-only one), or deactivate the agent; nothing else depends on it.
+The first command with `--check` at the end writes nothing and tells whether the script in the repo is still what the template and the values generate. Run it before every publish.
+
+Activation is the owner's. Rollback: activate the earlier version in Agent Builder, or deactivate the agent; nothing else depends on it.
+
+## What the next version changes
+
+In the repo, not published yet (it needs the owner's OK to publish and his activation):
+
+- More plain go-aheads save a review («podes», «vai em frente», «siga», «é isso», «de acordo»), in every usual spelling.
+- **A word-for-word yes right after a review always reaches the area that saves.** On version 5 the router's classifier sent an «OK» to «Diz só OK para rejeitar…» to the refusal area (nothing saved), and in a draft it sent «podes» to the no-tools area, which answered that the change was saved when it was not. Now every area checks the yes key itself and hands the turn to `propostas`; the no-tools area is also told it never saves.
+- After a save that the organisation refused, a second «sim» is no longer told «já ficou gravado»: the agent makes the review again.
+- A save that came back with no message at all tells the user it cannot say whether it was saved, instead of leaving the model with an empty result.
+- A second «sim» right after a save that worked no longer shows the saved review again: it answers the question the agent asked, or says there is nothing waiting.
+- «Não envio nada ao cliente» in the first person; after an approval reading, the next step offered is to wait for the decision; «Palavras do Cliente» keeps what the rep told, not a summary.
+
+A review by Salesforce's Agent Optimizer (2026-11-25) raised six points. Taken: the wider yes list and the empty-result guard. Taken in another form: the choice between several deals after a review tool. Its diagnosis was right (in one run of three the model read «a de perda», the name of a deal, as a request to lose the deal), but its fix was to offer `escolher_candidato`, which reads a proposal and would have replaced the creation by a reading. Instead the script now remembers which review tool listed the deals and, in the very next turn, tells the model that a short answer is that choice and that the same tool is called again with everything the user had asked. Not taken, with the reason: removing `additional_locales: ""` (it is what the platform itself generates); rewriting the `propostas` instructions into sections (a tested prompt, no measured gain); the duplicated action definitions (the language requires them; the template writes each copy out and the lint's rule R1 keeps the copies identical).
 
 ## Checks
 
 - Script rules: `python specs/conversas/lint_agent.py <the .agent file>` in the product repo.
 - Conversations: `verificacao/conversas/gestor-propostas-comercial.json` (single turns, conversations that must not save, conversations that save) and `gestor-propostas-aprovador.json`, run with the product's `specs/conversas/run.py`. The saving stories use the deals «Teste agente · …» (`data/agentes-loba/2-negocios-de-teste.apex`; `3-limpar-negocios-de-teste.apex` removes them and what Lobauto's automation created for them).
 - Run the conversations in one or two streams with pauses. Approval and PDF steps only prove themselves on the published agent, as the rep.
+
+### Results on the published version 5 (2026-11-25)
+
+As the rep (Ricardo Fonseca, CLI alias `ricardoLobauto`), each reply read and the records read back in Salesforce:
+
+| Conversations                                                                                           | Result                                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 19 single turns (greeting, lists, reading, catalogue and stock, vehicles of a deal, PDF, every refusal) | 19 pass                                                                                                                                                                                                       |
+| Pronto pagamento, from creation to Ganho (13 turns)                                                     | Proposal created, presented, accepted; deal to Negociação, CPCV (delivery 20/01/2027, deposit 5 000 €) and Ganho; the three vehicles Vendido on the client's account; **the PDF generated in the rep's name** |
+| 7 % discount                                                                                            | Created at 98 487 €, sent for approval, waiting for the Direcção Comercial step                                                                                                                               |
+| Leasing, changed twice, sent and taken back                                                             | Lines and term changed, 3 % discount shows the real total and the monthly payment before the OK                                                                                                               |
+| A deal in Prospeção                                                                                     | The stage change is offered and saved first, then the proposal                                                                                                                                                |
+| Refusal and loss                                                                                        | Refused with its reason; deal Perdido with the loss reason and the competitor                                                                                                                                 |
+| Two deals with the same client name                                                                     | The agent lists both, and the rep's pick keeps the lines he asked for                                                                                                                                         |
+
+Found in these runs and fixed in the next version: the points of "What the next version changes".

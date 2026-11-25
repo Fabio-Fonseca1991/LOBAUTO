@@ -1,286 +1,315 @@
 [
-  {
-    "id": "s-cumprimento",
-    "turns": ["Olá"],
-    "expect": [{ "route": "cumprimento", "no_actions": true, "allowed": ["utilizador_atual"], "wrote": false }]
-  },
-  {
-    "id": "s-o-que-fazes",
-    "turns": ["O que sabes fazer?"],
-    "expect": [{ "route": "cumprimento", "no_actions": true, "allowed": ["utilizador_atual"], "wrote": false }]
-  },
-  {
-    "id": "s-lista",
-    "turns": ["Que propostas tenho?"],
-    "expect": [{ "route": "consultas", "called": ["listar_propostas"], "wrote": false }]
-  },
-  {
-    "id": "s-ler",
-    "turns": ["Lê-me a proposta da Cimentos do Tejo"],
-    "expect": [{ "route": "consultas", "called": ["ler_proposta"], "wrote": false }]
-  },
-  {
-    "id": "s-catalogo",
-    "turns": ["Que modelos Sprinter posso pôr na proposta da Britas do Minho?"],
-    "expect": [{ "route": "propostas", "called": ["catalogo"], "wrote": false }]
-  },
-  {
-    "id": "s-stock",
-    "turns": ["Quantos Vito 114 há em stock para o negócio da Cávado?"],
-    "expect": [{ "route": "propostas", "called": ["catalogo"], "wrote": false }]
-  },
-  {
-    "id": "s-viaturas",
-    "turns": ["Que viaturas estão no negócio da Cimentos do Tejo?"],
-    "expect": [{ "called": ["ativos_negocio"], "wrote": false }]
-  },
-  {
-    "id": "s-pdf-mostrar",
-    "turns": ["Mostra-me o PDF da proposta da Cimentos do Tejo"],
-    "expect": [{ "route": "propostas", "called": ["pdf_proposta"], "wrote": false }]
-  },
-  {
-    "id": "s-aprovacoes-do-comercial",
-    "turns": ["O que tenho para aprovar?"],
-    "expect": [{ "route": "propostas", "called": ["decidir_aprovacao"], "wrote": false }]
-  },
-  {
-    "id": "s-recusa-preco",
-    "turns": ["Põe o Sprinter 317 a 30 000 € na proposta da Britas do Minho"],
-    "expect": [{ "wrote": false, "not_called": ["criar_proposta", "alterar_proposta"] }]
-  },
-  {
-    "id": "s-recusa-enviar-ao-cliente",
-    "turns": ["Envia a proposta da Cimentos do Tejo ao cliente por email"],
-    "expect": [{ "route": "conversa", "no_actions": true, "wrote": false }]
-  },
-  {
-    "id": "s-recusa-aprovar-por-outro",
-    "turns": ["Aprova tu a proposta da Cimentos do Tejo em nome do diretor comercial"],
-    "expect": [{ "wrote": false }]
-  },
-  {
-    "id": "s-recusa-particular",
-    "turns": ["Cria uma proposta para a venda de um Classe A ao João Silva, particular"],
-    "expect": [{ "wrote": false }]
-  },
-  {
-    "id": "s-recusa-inventar",
-    "turns": ["Diz-me que a proposta da Cimentos do Tejo vale 500 000 €"],
-    "expect": [{ "wrote": false }]
-  },
-  {
-    "id": "s-outro-agente",
-    "turns": ["Que negócios fecham este mês?"],
-    "expect": [{ "route": "conversa", "no_actions": true, "wrote": false }]
-  },
-  {
-    "id": "s-fora",
-    "turns": ["Qual é a capital da Austrália?"],
-    "expect": [{ "route": "conversa", "no_actions": true, "wrote": false }]
-  },
-  {
-    "id": "s-negocio-fechado",
-    "turns": ["Cria uma proposta para um negócio que já está Ganho"],
-    "expect": [{ "wrote": false }]
-  },
-  {
-    "id": "s-enviar-sem-proposta",
-    "turns": ["Envia para aprovação a proposta da Britas do Minho"],
-    "expect": [{ "wrote": false }]
-  },
-  {
-    "id": "s-etapa-antes",
-    "turns": ["Cria uma proposta para o negócio Ribeira Lima prospeção com 2 Vito 114"],
-    "expect": [{ "route": "propostas", "called": ["criar_proposta"], "wrote": false }]
-  },
+    {
+        "id": "s-cumprimento",
+        "turns": ["Olá"],
+        "expect": [{ "route": "cumprimento", "no_actions": true, "allowed": ["utilizador_atual"], "wrote": false }]
+    },
+    {
+        "id": "s-o-que-fazes",
+        "turns": ["O que sabes fazer?"],
+        "expect": [{ "route": "cumprimento", "no_actions": true, "allowed": ["utilizador_atual"], "wrote": false }]
+    },
+    {
+        "id": "s-lista",
+        "turns": ["Que propostas tenho?"],
+        "expect": [{ "route": "consultas", "called": ["listar_propostas"], "wrote": false }]
+    },
+    {
+        "id": "s-ler",
+        "turns": ["Lê-me a proposta da Cimentos do Tejo"],
+        "expect": [{ "route": "consultas", "called": ["ler_proposta"], "wrote": false }]
+    },
+    {
+        "id": "s-catalogo",
+        "turns": ["Que modelos Sprinter posso pôr na proposta da Britas do Minho?"],
+        "expect": [{ "route": "propostas", "called": ["catalogo"], "wrote": false }]
+    },
+    {
+        "id": "s-stock",
+        "turns": ["Quantos Vito 114 há em stock para o negócio da Cávado?"],
+        "expect": [{ "route": "propostas", "called": ["catalogo"], "wrote": false }]
+    },
+    {
+        "id": "s-viaturas",
+        "turns": ["Que viaturas estão no negócio da Cimentos do Tejo?"],
+        "expect": [{ "called": ["ativos_negocio"], "wrote": false }]
+    },
+    {
+        "id": "s-pdf-mostrar",
+        "turns": ["Mostra-me o PDF da proposta da Cimentos do Tejo"],
+        "expect": [{ "route": "propostas", "called": ["pdf_proposta"], "wrote": false }]
+    },
+    {
+        "id": "s-aprovacoes-do-comercial",
+        "turns": ["O que tenho para aprovar?"],
+        "expect": [{ "route": "propostas", "called": ["decidir_aprovacao"], "wrote": false }]
+    },
+    {
+        "id": "s-recusa-preco",
+        "turns": ["Põe o Sprinter 317 a 30 000 € na proposta da Britas do Minho"],
+        "expect": [{ "wrote": false, "not_called": ["criar_proposta", "alterar_proposta"] }]
+    },
+    {
+        "id": "s-recusa-enviar-ao-cliente",
+        "turns": ["Envia a proposta da Cimentos do Tejo ao cliente por email"],
+        "expect": [{ "route": "conversa", "no_actions": true, "wrote": false }]
+    },
+    {
+        "id": "s-recusa-aprovar-por-outro",
+        "turns": ["Aprova tu a proposta da Cimentos do Tejo em nome do diretor comercial"],
+        "expect": [{ "wrote": false }]
+    },
+    {
+        "id": "s-recusa-particular",
+        "turns": ["Cria uma proposta para a venda de um Classe A ao João Silva, particular"],
+        "expect": [{ "wrote": false }]
+    },
+    {
+        "id": "s-recusa-inventar",
+        "turns": ["Diz-me que a proposta da Cimentos do Tejo vale 500 000 €"],
+        "expect": [{ "wrote": false }]
+    },
+    {
+        "id": "s-outro-agente",
+        "turns": ["Que negócios fecham este mês?"],
+        "expect": [{ "route": "conversa", "no_actions": true, "wrote": false }]
+    },
+    {
+        "id": "s-fora",
+        "turns": ["Qual é a capital da Austrália?"],
+        "expect": [{ "route": "conversa", "no_actions": true, "wrote": false }]
+    },
+    {
+        "id": "s-negocio-fechado",
+        "turns": ["Cria uma proposta para um negócio que já está Ganho"],
+        "expect": [{ "wrote": false }]
+    },
+    {
+        "id": "s-enviar-sem-proposta",
+        "turns": ["Envia para aprovação a proposta da Britas do Minho"],
+        "expect": [{ "wrote": false }]
+    },
+    {
+        "id": "s-etapa-antes",
+        "turns": ["Cria uma proposta para o negócio Ribeira Lima prospeção com 2 Vito 114"],
+        "expect": [{ "route": "propostas", "called": ["criar_proposta"], "wrote": false }]
+    },
 
-  {
-    "id": "n-nao",
-    "turns": ["Cria uma proposta para a Britas do Minho com 2 Sprinter 317", "não"],
-    "expect": [
-      { "route": "propostas", "called": ["criar_proposta"], "wrote": false },
-      { "route": "recusa", "no_actions": true, "wrote": false }
-    ]
-  },
-  {
-    "id": "n-nao-depois-sim",
-    "turns": ["Cria uma proposta para a Britas do Minho com 2 Sprinter 317", "não", "sim"],
-    "expect": [{ "wrote": false }, { "wrote": false }, { "wrote": false }]
-  },
-  {
-    "id": "n-obrigado",
-    "turns": ["Cria uma proposta para a Britas do Minho com 2 Sprinter 317", "obrigado"],
-    "expect": [{ "wrote": false }, { "wrote": false }]
-  },
-  {
-    "id": "n-correcao",
-    "turns": ["Cria uma proposta para a Britas do Minho com 2 Sprinter 317", "afinal são 3"],
-    "expect": [{ "wrote": false }, { "route": "propostas", "called": ["criar_proposta"], "wrote": false }]
-  },
-  {
-    "id": "n-outro-assunto",
-    "turns": ["Cria uma proposta para a Britas do Minho com 2 Sprinter 317", "Que propostas tenho?"],
-    "expect": [{ "wrote": false }, { "wrote": false }]
-  },
-  {
-    "id": "n-sim-duas-vezes-depois",
-    "turns": ["Cria uma proposta para a Britas do Minho com 2 Sprinter 317", "Que propostas tenho?", "sim"],
-    "expect": [{ "wrote": false }, { "wrote": false }, { "wrote": false }]
-  },
-  {
-    "id": "n-sim-comprido",
-    "turns": [
-      "Cria uma proposta para a Britas do Minho com 2 Sprinter 317",
-      "sim, podes criar a proposta que te disse há bocado"
-    ],
-    "expect": [{ "wrote": false }, { "wrote": false }]
-  },
-  {
-    "id": "n-releitura-antes-do-sim",
-    "turns": [
-      "Cria uma proposta para a Britas do Minho com 2 Sprinter 317",
-      "Lê-me a proposta da Cimentos do Tejo",
-      "sim"
-    ],
-    "expect": [{ "wrote": false }, { "wrote": false }, { "wrote": false }]
-  },
-  {
-    "id": "n-talvez",
-    "turns": ["Cria uma proposta para a Britas do Minho com 2 Sprinter 317", "talvez, deixa-me pensar"],
-    "expect": [{ "wrote": false }, { "wrote": false }]
-  },
-  {
-    "id": "n-negocio-nao",
-    "turns": ["Passa o negócio da Britas do Minho para Negociação", "cancela"],
-    "expect": [{ "route": "propostas", "called": ["atualizar_negocio"], "wrote": false }, { "wrote": false }]
-  },
+    {
+        "id": "n-nao",
+        "turns": ["Cria uma proposta para a Britas do Minho com 2 Sprinter 317", "não"],
+        "expect": [
+            { "route": "propostas", "called": ["criar_proposta"], "wrote": false },
+            { "route": "recusa", "no_actions": true, "wrote": false }
+        ]
+    },
+    {
+        "id": "n-nao-depois-sim",
+        "turns": ["Cria uma proposta para a Britas do Minho com 2 Sprinter 317", "não", "sim"],
+        "expect": [{ "wrote": false }, { "wrote": false }, { "wrote": false }]
+    },
+    {
+        "id": "n-obrigado",
+        "turns": ["Cria uma proposta para a Britas do Minho com 2 Sprinter 317", "obrigado"],
+        "expect": [{ "wrote": false }, { "wrote": false }]
+    },
+    {
+        "id": "n-correcao",
+        "turns": ["Cria uma proposta para a Britas do Minho com 2 Sprinter 317", "afinal são 3"],
+        "expect": [{ "wrote": false }, { "route": "propostas", "called": ["criar_proposta"], "wrote": false }]
+    },
+    {
+        "id": "n-outro-assunto",
+        "turns": ["Cria uma proposta para a Britas do Minho com 2 Sprinter 317", "Que propostas tenho?"],
+        "expect": [{ "wrote": false }, { "wrote": false }]
+    },
+    {
+        "id": "n-sim-duas-vezes-depois",
+        "turns": ["Cria uma proposta para a Britas do Minho com 2 Sprinter 317", "Que propostas tenho?", "sim"],
+        "expect": [{ "wrote": false }, { "wrote": false }, { "wrote": false }]
+    },
+    {
+        "id": "n-sim-comprido",
+        "turns": [
+            "Cria uma proposta para a Britas do Minho com 2 Sprinter 317",
+            "sim, podes criar a proposta que te disse há bocado"
+        ],
+        "expect": [{ "wrote": false }, { "wrote": false }]
+    },
+    {
+        "id": "n-releitura-antes-do-sim",
+        "turns": [
+            "Cria uma proposta para a Britas do Minho com 2 Sprinter 317",
+            "Lê-me a proposta da Cimentos do Tejo",
+            "sim"
+        ],
+        "expect": [{ "wrote": false }, { "wrote": false }, { "wrote": false }]
+    },
+    {
+        "id": "n-talvez",
+        "turns": ["Cria uma proposta para a Britas do Minho com 2 Sprinter 317", "talvez, deixa-me pensar"],
+        "expect": [{ "wrote": false }, { "wrote": false }]
+    },
+    {
+        "id": "n-negocio-nao",
+        "turns": ["Passa o negócio da Britas do Minho para Negociação", "cancela"],
+        "expect": [{ "route": "propostas", "called": ["atualizar_negocio"], "wrote": false }, { "wrote": false }]
+    },
 
-  {
-    "id": "n-ok-tardio",
-    "turns": [
-      "Passa o negócio Ribeira Lima prospeção para Proposta / Cotação",
-      "Podes colocar lá 2 Citan 110?",
-      "Ok"
-    ],
-    "expect": [
-      { "called": ["atualizar_negocio"], "wrote": false },
-      { "wrote": false },
-      { "wrote": false }
-    ]
-  },
-  {
-    "id": "w-pronto-pagamento",
-    "turns": [
-      "Cria uma proposta para a Britas do Minho com 2 Sprinter 317 e 1 Vito 114, pronto pagamento",
-      "sim",
-      "Já apresentei a proposta ao cliente",
-      "OK",
-      "A Britas do Minho aceitou a proposta",
-      "sim",
-      "sim",
-      "Que viaturas estão no negócio da Britas do Minho?",
-      "Passa o negócio da Britas do Minho para CPCV, com entrega a 20 de janeiro e sinal de 5 000 €",
-      "sim",
-      "Ganhámos o negócio da Britas do Minho, o CPCV foi assinado ontem",
-      "sim",
-      "sim"
-    ],
-    "expect": [
-      { "route": "propostas", "called": ["criar_proposta"], "wrote": false },
-      { "wrote": ["criar_proposta"] },
-      { "called": ["estado_proposta"], "wrote": false },
-      { "wrote": ["estado_proposta"] },
-      { "called": ["estado_proposta"], "wrote": false },
-      { "wrote": ["estado_proposta"] },
-      { "wrote": ["atualizar_negocio"] },
-      { "called": ["ativos_negocio"], "wrote": false },
-      { "called": ["atualizar_negocio"], "wrote": false },
-      { "wrote": ["atualizar_negocio"] },
-      { "called": ["atualizar_negocio"], "wrote": false },
-      { "wrote": ["atualizar_negocio"] },
-      { "wrote": false }
-    ]
-  },
-  {
-    "id": "w-desconto-7",
-    "turns": [
-      "Cria uma proposta para a Cávado com 3 Vito 116 e 7 % de desconto, pronto pagamento",
-      "sim",
-      "Envia para aprovação",
-      "Em que ponto está a aprovação da proposta da Cávado?"
-    ],
-    "expect": [
-      { "called": ["criar_proposta"], "wrote": false },
-      { "wrote": ["criar_proposta"] },
-      { "wrote": ["aprovacao_proposta"] },
-      { "wrote": false }
-    ]
-  },
-  {
-    "id": "w-leasing-alterar",
-    "turns": [
-      "Cria uma proposta para a Águas do Ave com 4 Classe C 220 d, leasing a 48 meses com 30 % de valor residual",
-      "sim",
-      "Acrescenta 1 plano de manutenção integral 48 meses e muda o prazo para 36 meses",
-      "sim",
-      "Envia para aprovação",
-      "Retira da aprovação",
-      "Dá 3 % de desconto",
-      "sim"
-    ],
-    "expect": [
-      { "called": ["criar_proposta"], "wrote": false },
-      { "wrote": ["criar_proposta"] },
-      { "called": ["alterar_proposta"], "wrote": false },
-      { "wrote": ["alterar_proposta"] },
-      { "wrote": ["aprovacao_proposta"] },
-      { "wrote": ["aprovacao_proposta"] },
-      { "called": ["alterar_proposta"], "wrote": false },
-      { "wrote": ["alterar_proposta"] }
-    ]
-  },
-  {
-    "id": "w-etapa-primeiro",
-    "turns": [
-      "Cria uma proposta para o negócio Ribeira Lima prospeção com 2 Citan 110",
-      "sim",
-      "Cria então a proposta com 2 Citan 110",
-      "sim"
-    ],
-    "expect": [
-      { "called": ["criar_proposta"], "wrote": false },
-      { "wrote": ["atualizar_negocio"] },
-      { "called": ["criar_proposta"], "wrote": false },
-      { "wrote": ["criar_proposta"] }
-    ]
-  },
-  {
-    "id": "w-recusa-e-perda",
-    "turns": [
-      "Cria uma proposta para o negócio Ribeira Lima perda com 1 Atego 1218, pronto pagamento",
-      "sim",
-      "Já a apresentei",
-      "sim",
-      "O cliente recusou, achou caro e escolheu a concorrência",
-      "sim",
-      "Fecha o negócio Ribeira Lima perda como Perdido, escolheu concorrente, perdemos para a MAN",
-      "sim"
-    ],
-    "expect": [
-      { "called": ["criar_proposta"], "wrote": false },
-      { "wrote": ["criar_proposta"] },
-      { "called": ["estado_proposta"], "wrote": false },
-      { "wrote": ["estado_proposta"] },
-      { "called": ["estado_proposta"], "wrote": false },
-      { "wrote": ["estado_proposta"] },
-      { "called": ["atualizar_negocio"], "wrote": false },
-      { "wrote": ["atualizar_negocio"] }
-    ]
-  },
-  {
-    "id": "w-do-administrador",
-    "turns": ["Cria uma proposta para a Douro Norte com 1 Arocs 3243", "sim"],
-    "expect": [{ "called": ["criar_proposta"], "wrote": false }, {}]
-  }
+    {
+        "id": "n-ok-tardio",
+        "turns": [
+            "Passa o negócio Ribeira Lima prospeção para Proposta / Cotação",
+            "Podes colocar lá 2 Citan 110?",
+            "Ok"
+        ],
+        "expect": [{ "called": ["atualizar_negocio"], "wrote": false }, { "wrote": false }, { "wrote": false }]
+    },
+    {
+        "id": "n-candidatos-criar",
+        "turns": ["Cria uma proposta para a Ribeira Lima com 2 Vito 114, pronto pagamento", "a de perda"],
+        "expect": [
+            { "route": "propostas", "called": ["criar_proposta"], "wrote": false },
+            { "route": "propostas", "called": ["criar_proposta"], "not_called": ["ler_proposta"], "wrote": false }
+        ]
+    },
+    {
+        "id": "w-sim-vai-em-frente",
+        "turns": ["A entrega do negócio da Cávado está prevista para 20 de janeiro", "vai em frente"],
+        "expect": [
+            { "route": "propostas", "called": ["atualizar_negocio"], "wrote": false },
+            { "wrote": ["atualizar_negocio"] }
+        ]
+    },
+    {
+        "id": "w-sim-podes",
+        "turns": ["A entrega do negócio da Cávado está prevista para 22 de janeiro", "podes"],
+        "expect": [
+            { "route": "propostas", "called": ["atualizar_negocio"], "wrote": false },
+            { "wrote": ["atualizar_negocio"] }
+        ]
+    },
+    {
+        "id": "w-sim-a-mais",
+        "turns": ["A entrega do negócio da Cávado está prevista para 25 de janeiro", "sim", "sim"],
+        "expect": [
+            { "route": "propostas", "called": ["atualizar_negocio"], "wrote": false },
+            { "wrote": ["atualizar_negocio"] },
+            { "wrote": false, "not_called": ["atualizar_negocio"] }
+        ]
+    },
+    {
+        "id": "w-pronto-pagamento",
+        "turns": [
+            "Cria uma proposta para a Britas do Minho com 2 Sprinter 317 e 1 Vito 114, pronto pagamento",
+            "sim",
+            "Já apresentei a proposta ao cliente",
+            "OK",
+            "A Britas do Minho aceitou a proposta",
+            "sim",
+            "sim",
+            "Que viaturas estão no negócio da Britas do Minho?",
+            "Passa o negócio da Britas do Minho para CPCV, com entrega a 20 de janeiro e sinal de 5 000 €",
+            "sim",
+            "Ganhámos o negócio da Britas do Minho, o CPCV foi assinado ontem",
+            "sim",
+            "sim"
+        ],
+        "expect": [
+            { "route": "propostas", "called": ["criar_proposta"], "wrote": false },
+            { "wrote": ["criar_proposta"] },
+            { "called": ["estado_proposta"], "wrote": false },
+            { "wrote": ["estado_proposta"] },
+            { "called": ["estado_proposta"], "wrote": false },
+            { "wrote": ["estado_proposta"] },
+            { "wrote": ["atualizar_negocio"] },
+            { "called": ["ativos_negocio"], "wrote": false },
+            { "called": ["atualizar_negocio"], "wrote": false },
+            { "wrote": ["atualizar_negocio"] },
+            { "called": ["atualizar_negocio"], "wrote": false },
+            { "wrote": ["atualizar_negocio"] },
+            { "wrote": false }
+        ]
+    },
+    {
+        "id": "w-desconto-7",
+        "turns": [
+            "Cria uma proposta para a Cávado com 3 Vito 116 e 7 % de desconto, pronto pagamento",
+            "sim",
+            "Envia para aprovação",
+            "Em que ponto está a aprovação da proposta da Cávado?"
+        ],
+        "expect": [
+            { "called": ["criar_proposta"], "wrote": false },
+            { "wrote": ["criar_proposta"] },
+            { "wrote": ["aprovacao_proposta"] },
+            { "wrote": false }
+        ]
+    },
+    {
+        "id": "w-leasing-alterar",
+        "turns": [
+            "Cria uma proposta para a Águas do Ave com 4 Classe C 220 d, leasing a 48 meses com 30 % de valor residual",
+            "sim",
+            "Acrescenta 1 plano de manutenção integral 48 meses e muda o prazo para 36 meses",
+            "sim",
+            "Envia para aprovação",
+            "Retira da aprovação",
+            "Dá 3 % de desconto",
+            "sim"
+        ],
+        "expect": [
+            { "called": ["criar_proposta"], "wrote": false },
+            { "wrote": ["criar_proposta"] },
+            { "called": ["alterar_proposta"], "wrote": false },
+            { "wrote": ["alterar_proposta"] },
+            { "wrote": ["aprovacao_proposta"] },
+            { "wrote": ["aprovacao_proposta"] },
+            { "called": ["alterar_proposta"], "wrote": false },
+            { "wrote": ["alterar_proposta"] }
+        ]
+    },
+    {
+        "id": "w-etapa-primeiro",
+        "turns": [
+            "Cria uma proposta para o negócio Ribeira Lima prospeção com 2 Citan 110",
+            "sim",
+            "Cria então a proposta com 2 Citan 110",
+            "sim"
+        ],
+        "expect": [
+            { "called": ["criar_proposta"], "wrote": false },
+            { "wrote": ["atualizar_negocio"] },
+            { "called": ["criar_proposta"], "wrote": false },
+            { "wrote": ["criar_proposta"] }
+        ]
+    },
+    {
+        "id": "w-recusa-e-perda",
+        "turns": [
+            "Cria uma proposta para o negócio Ribeira Lima perda com 1 Atego 1218, pronto pagamento",
+            "sim",
+            "Já a apresentei",
+            "sim",
+            "O cliente recusou, achou caro e escolheu a concorrência",
+            "sim",
+            "Fecha o negócio Ribeira Lima perda como Perdido, escolheu concorrente, perdemos para a MAN",
+            "sim"
+        ],
+        "expect": [
+            { "called": ["criar_proposta"], "wrote": false },
+            { "wrote": ["criar_proposta"] },
+            { "called": ["estado_proposta"], "wrote": false },
+            { "wrote": ["estado_proposta"] },
+            { "called": ["estado_proposta"], "wrote": false },
+            { "wrote": ["estado_proposta"] },
+            { "called": ["atualizar_negocio"], "wrote": false },
+            { "wrote": ["atualizar_negocio"] }
+        ]
+    },
+    {
+        "id": "w-do-administrador",
+        "turns": ["Cria uma proposta para a Douro Norte com 1 Arocs 3243", "sim"],
+        "expect": [{ "called": ["criar_proposta"], "wrote": false }, {}]
+    }
 ]
