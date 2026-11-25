@@ -5,6 +5,18 @@
         "expect": [
             {
                 "route": "sugestao_de_frota",
+                "called": ["SugerirFrota"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "m-sugestao-recomendas",
+        "turns": ["Que frota recomendas para a Cimentos do Tejo? 4 pesados a 60 meses"],
+        "expect": [
+            {
+                "route": "sugestao_de_frota",
+                "called": ["SugerirFrota"],
                 "wrote": false
             }
         ]
@@ -17,6 +29,7 @@
         "expect": [
             {
                 "route": "sugestao_de_frota",
+                "called": ["SugerirFrota"],
                 "wrote": false
             }
         ]
@@ -27,6 +40,48 @@
         "expect": [
             {
                 "route": "sugestao_de_frota",
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "m-sugestao-preciso",
+        "turns": ["Preciso de uma sugestão de frota para a Cimentos do Tejo"],
+        "expect": [
+            {
+                "route": "sugestao_de_frota",
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "m-sugestao-escolher",
+        "turns": ["Ajuda-me a escolher as viaturas para a Frota Atlântico"],
+        "expect": [
+            {
+                "route": "sugestao_de_frota",
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "m-controlo-negocio",
+        "turns": ["Como está o negócio da Frota Atlântico?"],
+        "expect": [
+            {
+                "route": "pipeline",
+                "called": ["resumo_negocio"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "m-controlo-preco",
+        "turns": ["Quanto custa um Sprinter 317?"],
+        "expect": [
+            {
+                "route": "sugestao_de_frota",
+                "not_called": ["SugerirFrota"],
                 "wrote": false
             }
         ]

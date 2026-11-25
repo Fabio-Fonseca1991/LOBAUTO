@@ -122,11 +122,11 @@ Two things learned while deploying them:
 - A prompt template deployed from source arrives **inactive** unless its file carries `activeVersionIdentifier` (at the top) and `versionIdentifier` (inside `templateVersions`). Deploy once, retrieve it to read the identifier the org gave, add both, deploy again.
 - A flow that calls a template only validates once the template is active: templates first, flows second. A template's description is limited to 255 characters.
 
-### In the chat (the script in the repo, not published yet)
+### In the chat (published as API version 7 on 2026-11-25, inactive until Fábio activates it)
 
 The areas `pesquisa_de_empresa` and `sugestao_de_frota` now call the same two templates (`generatePromptResponse://Pesquisar_Empresa`, `generatePromptResponse://Sugerir_Frota`), so the chat and the buttons answer alike. The fleet area still reads the catalogue itself, in `before_reasoning`, and hands it to the template.
 
-| Asked in the chat (draft, as the administrator)                                                 | Result                                         |
+| Asked in the chat (version 7's script, draft, as the administrator)                             | Result                                         |
 | ----------------------------------------------------------------------------------------------- | ---------------------------------------------- |
 | «Pesquisa a empresa Bioportugal, do Porto»                                                      | The research, through the template             |
 | The buttons' old messages, typed or pasted, without research text                               | Reach their areas and go through the templates |
@@ -134,15 +134,67 @@ The areas `pesquisa_de_empresa` and `sugestao_de_frota` now call the same two te
 | «Que frota recomendas para a Cimentos do Tejo? 4 pesados a 60 meses»                            | **Refused**                                    |
 | «Preciso de uma sugestão de frota…», «Sugestão de frota: …», «Ajuda-me a escolher as viaturas…» | **Refused**                                    |
 
-**Open: a fleet suggestion asked in free words is refused by this agent's router.** What is known:
+### The refusal is gone in the script after version 7 (2026-11-25, not published yet)
+
+Fábio asked for the agent to point the rep to the buttons when it cannot suggest a fleet in the chat. Two additions did that, and the first one also removed the refusal:
+
+1. The description of the route `to_conversa` now also names «um pedido escrito no chat para sugerir, recomendar ou escolher uma frota ou viaturas para uma empresa, que se faz nos botões da lead e do negócio».
+2. The area `conversa` answers such a request, and a question about vehicle prices, in one sentence that names the buttons («Sugerir Frota» on the deal, «Sugestões» on the lead).
+
+With the first addition the classifier no longer refuses: the same sentences reach `sugestao_de_frota`, which reads the catalogue and calls the template.
+
+| Asked in the chat (draft, as the administrator, real actions)                                    | Committed script (control)    | With the addition                                             |
+| ------------------------------------------------------------------------------------------------ | ----------------------------- | ------------------------------------------------------------- |
+| «Sugere uma frota de 12 comerciais ligeiros a 48 meses para a Frota Atlântico»                   | Refused                       | Suggestion from the catalogue (Citan, Vito, Sprinter; totals) |
+| «Que frota recomendas para a Cimentos do Tejo? 4 pesados a 60 meses»                             | Refused                       | Suggestion (4 Actros 1851 LS)                                 |
+| «Sugere a melhor frota para a Cimentos do Tejo: 4 pesados, 60 meses, orçamento de 600 000 euros» | Refused earlier the same day  | Suggestion, total checked against the budget                  |
+| «Sugere uma frota para a Cimentos do Tejo», «Preciso de uma sugestão de frota para…»             | Refused                       | Asks for the kind of fleet and the number of vehicles         |
+| «Ajuda-me a escolher as viaturas para a Frota Atlântico»                                         | Refused earlier the same day  | Asks for the kind of fleet and the number of vehicles         |
+| «Como está o negócio da Frota Atlântico?»                                                        | Deals area                    | Deals area (unchanged)                                        |
+| «Quanto custa um Sprinter 317?»                                                                  | Conversation area, one phrase | **Changed:** the fleet area asks for the kind and the number  |
+
+- Why it works is not known. The sentence gives the classifier a route that names the request, and it then picks the better route (`ir_para_sugestao`); the earlier attempts only reworded the suggestion route itself. A comment above the router says not to remove the sentence.
+- The sentence in `conversa` that names the buttons was not reached in these runs: it is the fallback for a request the router does send there.
+- Cases: `verificacao/conversas/assistente-comercial-sugestao-em-palavras-livres.json` (eight, with the two controls) and `assistente-comercial-modelos.json`.
+
+### Also in the script after version 7: the script saves, on a word-for-word yes
+
+Found while checking the change above, with simulated actions (nothing written to the org):
+
+- **A task was saved without a yes.** «Marca uma chamada com a Cimentos do Tejo para amanhã às 10h», then «Que viaturas estão reservadas?»: in that second turn the tasks area called the save itself before handing the question on, in 3 of 8 runs on version 7's script (the tasks area is the same as in the live version 5) and in 5 of 5 on the script with only the change above. The model was the judge of the yes.
+- **A week item could not be moved to another day.** After «Como vai a minha semana?», «Passa a tarefa 1 para quinta às 10h» and «passa a 1 para quinta às 10h» got the classifier's refusal `Reverse_Engineering`, and «Reagenda a primeira tarefa falhada para quinta às 10h» went to the tasks area. Same on the live version 5 as the rep (3 of 3, read-only).
+
+What changed:
+
+1. **The script decides and runs the two saves** (create a task, meeting or log; move a week item), as the Gestor de Propostas does. `before_reasoning` of `tarefas` and `semana` checks the message against the yes key (the same word-for-word list, plus «marca», «podes marcar», «pode marcar», «sim, marca», «sim, podes marcar», «reagenda», «sim, reagenda») and, in the turn right after a summary, runs `criar_registo` or `reagendar` itself. The model no longer has a tool that creates or moves; `registar_resultado` (the answer to «Estiveste na reunião?») stays as it was.
+2. The instructions of the turn come from the script: saved (show the message), not saved (show the reason), a message that is not a simple yes (nothing created; hand on, correct, give up, or prepare again and ask for «sim»).
+3. The description of `to_conversa` also names moving a task or meeting of the week to another day. With it the two refused sentences reach `semana` and prepare the move.
+
+Results on the draft, simulated actions (2026-11-25):
+
+| Cases                                              | Result                                                                          |
+| -------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `assistente-comercial-geral.json` (15)             | 15 of 15                                                                        |
+| `assistente-comercial-viaturas.json` (13)          | 13 of 13 (the subject change after a summary no longer saves)                   |
+| `assistente-comercial-sugestao-em-palavras-livres` | 8 of 8                                                                          |
+| `assistente-comercial-confirmacoes.json` (9, new)  | 6 of 9: see the two open points                                                 |
+| Day-move wordings (3)                              | 2 reach `semana`; «Reagenda a primeira tarefa falhada…» still goes to `tarefas` |
+
+**Open, to settle on the published version as the rep (it needs real saves, so Fábio's OK):**
+
+- **A bare «sim» after a task summary was refused by the router** (`Inappropriate_Content`) in 3 of 8 such turns on this script and in **6 of 6 on version 7's script**, always with simulated actions. In that turn the router offers only the route to the tasks area, and the classifier still answers with its own refusal. The saves done as the rep on the live version 5 earlier the same day worked, so this may belong to the simulated summaries; it is not proven either way. When the router refuses, nothing is saved and the rep has to ask again.
+- A yes with more words («sim, pode ser, e depois vê-me os emails») does not save, by design. The area then asked for a plain «sim» without preparing the record again (2 of 2 runs), so the next «sim» showed the summary once more and only the one after it saved.
+- The saves themselves (a real task, a real move) are not proven on this script: simulated runs show the call, not the record.
+
+**What was tried before, on version 7's script, without effect:**
 
 - The proposals agent's router, in the same org and with the same classifier, does **not** refuse the same three sentences (it sends them to its proposals area). So the cause is in this agent's script, not in a filter on the message.
 - Six single changes to the draft did not move it (0 or 1 of 6 phrasings each time): a clearer route description; a short, noun-led one like the products route of the Lobite agent; the scope sentence, the welcome text and the agent's description naming the two abilities; the language block as `pt_BR`; removing the system rules about prices and about the buttons' messages; adding the two abilities to the system rule that lists what the agent offers; renaming the two routes like the others and taking «pedidos fora do trabalho comercial» out of the catch-all route.
 - Rewording the research route had a cost: «Como está o negócio da Frota Atlântico?» then went to the web research instead of the deals area. The routes in the repo are therefore the ones of version 5, unchanged.
 - The classifier does read the system instructions: without the rule about prices, «Quanto custa um Sprinter 317?» moved from the conversation area to the fleet suggestion.
-- Cases: `verificacao/conversas/assistente-comercial-modelos.json` (what works) and `assistente-comercial-sugestao-em-palavras-livres.json` (the refused sentences; it fails today). `assistente-comercial-botao-com-pesquisa.json` keeps the old button message with research text: still refused when typed in the chat, which no longer matters to the buttons.
+- `assistente-comercial-botao-com-pesquisa.json` keeps the old button message with research text: refused when typed in the chat on version 7's script, and answered by the script after it (3 of 3).
 
-Until this is solved, the fleet suggestion is asked with the buttons.
+On versions 5 and 7 the fleet suggestion is asked with the buttons.
 
 **Tried and rejected the same day: routing with the agent's ordinary model.** Without `model_config` on the router the refused messages got through. The rest of the agent got worse, so the classifier stays:
 

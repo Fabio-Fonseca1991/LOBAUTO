@@ -56,6 +56,14 @@ variables:
     # is prepared again), and in that turn the router offers only the route to the subagent that prepared it.
     turno: mutable number = 0
         description: "Número da vez do comercial nesta conversa."
+    confirmado_turno: mutable number = 0
+        description: "Vez em que a mensagem do comercial foi, palavra por palavra, um sim simples."
+    gravado_turno: mutable number = -1
+        description: "Vez em que o guião criou ou mudou o que estava preparado (-1: nunca)."
+    gravado_resultado: mutable string = ""
+        description: "A mensagem dessa gravação, para mostrar ao comercial."
+    gravado_ok: mutable boolean = False
+        description: "Verdadeiro quando essa gravação ficou feita."
     registo_pedido: mutable string = ""
         description: "Tarefa, reunião ou registo preparado (JSON), à espera do OK do comercial."
     registo_turno: mutable number = -1
@@ -91,6 +99,12 @@ language:
 # semana prepared a move, the other routes are removed: the rep's answer (an OK, a correction, the missing hour, a
 # cancel) goes back to the subagent that asked, which hands a changed subject back here with outro_pedido. The two
 # one-shot routes (the Lead buttons) keep the descriptions of version 1.
+# Do not take the fleet sentence out of the to_conversa description. Without it the classifier answers a fleet
+# suggestion asked in free words with its own refusal (Inappropriate_Content, «Sorry, I can't assist with that»);
+# with it the same messages reach sugestao_de_frota (6 of 6, against 0 of 4 on the script without it, 2026-11-25).
+# If one does land in conversa, that area points the rep to the buttons. The sentence about moving a task or meeting
+# to another day is there for the same reason: without it «Passa a tarefa 1 para quinta às 10h» after the week status
+# was answered with the refusal Reverse_Engineering, also on the live version 5 as the rep.
 start_agent agent_router:
     label: "Encaminhamento"
     description: "Encaminha o último pedido do comercial para a área certa, sem lhe responder."
@@ -121,7 +135,7 @@ start_agent agent_router:
                 description: "Marcar, agendar ou criar uma tarefa, uma chamada ou uma reunião com um cliente ou contacto, registar algo que o comercial já fez, e a confirmação, a correção ou o cancelamento do resumo de uma tarefa, reunião ou registo que acabou de ser mostrado."
                 available when @variables.reagendar_turno != @variables.turno
             to_conversa: @utils.transition to @subagent.conversa
-                description: "Conversa sem pedido de trabalho: uma saudação, um agradecimento, uma despedida, quem és, o que sabes fazer; pedidos fora do trabalho comercial; perguntas sobre propostas, cotações ou descontos de um cliente, que são do Gestor de Propostas; e pedidos tão pouco claros que precisam de uma pergunta. Uma mensagem com saudação e pedido vai para a área do pedido."
+                description: "Conversa sem pedido de trabalho: uma saudação, um agradecimento, uma despedida, quem és, o que sabes fazer; pedidos fora do trabalho comercial; perguntas sobre propostas, cotações ou descontos de um cliente, que são do Gestor de Propostas; um pedido escrito no chat para sugerir, recomendar ou escolher uma frota ou viaturas para uma empresa, que se faz nos botões da lead e do negócio; um pedido para passar, mudar ou reagendar para outro dia ou outra hora uma tarefa ou reunião da semana, que é da área da semana; e pedidos tão pouco claros que precisam de uma pergunta. Uma mensagem com saudação e pedido vai para a área do pedido."
                 available when @variables.registo_turno != @variables.turno and @variables.reagendar_turno != @variables.turno
             ir_para_pesquisa: @utils.transition to @subagent.pesquisa_de_empresa
                 description: "Pesquisar na web uma empresa: o que faz, dimensão, localizações, sinais de frota e notícias. Por exemplo, um pedido que começa por 'Pesquisa esta empresa'."
@@ -708,16 +722,153 @@ subagent semana:
 
     before_reasoning:
         set @variables.turno = @variables.turno + 1
+        # The yes key, word for word, as in the Gestor de Propostas: the save tool of this area exists only in a turn
+        # whose message is exactly one of these. With the model as the judge, «Que viaturas estão reservadas?» right
+        # after a task summary called the save in 8 of 13 simulated runs (2026-11-25).
+        if @system_variables.user_input == "sim" or @system_variables.user_input == "sim." or @system_variables.user_input == "sim!" or @system_variables.user_input == "Sim" or @system_variables.user_input == "Sim." or @system_variables.user_input == "Sim!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "SIM" or @system_variables.user_input == "SIM." or @system_variables.user_input == "SIM!" or @system_variables.user_input == "ok" or @system_variables.user_input == "ok." or @system_variables.user_input == "ok!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "Ok" or @system_variables.user_input == "Ok." or @system_variables.user_input == "Ok!" or @system_variables.user_input == "OK" or @system_variables.user_input == "OK." or @system_variables.user_input == "OK!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "okay" or @system_variables.user_input == "okay." or @system_variables.user_input == "okay!" or @system_variables.user_input == "Okay" or @system_variables.user_input == "Okay." or @system_variables.user_input == "Okay!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "yes" or @system_variables.user_input == "yes." or @system_variables.user_input == "yes!" or @system_variables.user_input == "Yes" or @system_variables.user_input == "Yes." or @system_variables.user_input == "Yes!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "confirmo" or @system_variables.user_input == "confirmo." or @system_variables.user_input == "confirmo!" or @system_variables.user_input == "Confirmo" or @system_variables.user_input == "Confirmo." or @system_variables.user_input == "Confirmo!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "confirmado" or @system_variables.user_input == "confirmado." or @system_variables.user_input == "confirmado!" or @system_variables.user_input == "Confirmado" or @system_variables.user_input == "Confirmado." or @system_variables.user_input == "Confirmado!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "pode ser" or @system_variables.user_input == "pode ser." or @system_variables.user_input == "pode ser!" or @system_variables.user_input == "Pode ser" or @system_variables.user_input == "Pode ser." or @system_variables.user_input == "Pode ser!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "avança" or @system_variables.user_input == "avança." or @system_variables.user_input == "avança!" or @system_variables.user_input == "Avança" or @system_variables.user_input == "Avança." or @system_variables.user_input == "Avança!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "isso" or @system_variables.user_input == "isso." or @system_variables.user_input == "isso!" or @system_variables.user_input == "Isso" or @system_variables.user_input == "Isso." or @system_variables.user_input == "Isso!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "isso mesmo" or @system_variables.user_input == "isso mesmo." or @system_variables.user_input == "isso mesmo!" or @system_variables.user_input == "Isso mesmo" or @system_variables.user_input == "Isso mesmo." or @system_variables.user_input == "Isso mesmo!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "é isso" or @system_variables.user_input == "é isso." or @system_variables.user_input == "é isso!" or @system_variables.user_input == "É isso" or @system_variables.user_input == "É isso." or @system_variables.user_input == "É isso!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "certo" or @system_variables.user_input == "certo." or @system_variables.user_input == "certo!" or @system_variables.user_input == "Certo" or @system_variables.user_input == "Certo." or @system_variables.user_input == "Certo!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "claro" or @system_variables.user_input == "claro." or @system_variables.user_input == "claro!" or @system_variables.user_input == "Claro" or @system_variables.user_input == "Claro." or @system_variables.user_input == "Claro!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "exato" or @system_variables.user_input == "exato." or @system_variables.user_input == "exato!" or @system_variables.user_input == "Exato" or @system_variables.user_input == "Exato." or @system_variables.user_input == "Exato!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "está bem" or @system_variables.user_input == "está bem." or @system_variables.user_input == "está bem!" or @system_variables.user_input == "Está bem" or @system_variables.user_input == "Está bem." or @system_variables.user_input == "Está bem!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "tudo certo" or @system_variables.user_input == "tudo certo." or @system_variables.user_input == "tudo certo!" or @system_variables.user_input == "Tudo certo" or @system_variables.user_input == "Tudo certo." or @system_variables.user_input == "Tudo certo!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "de acordo" or @system_variables.user_input == "de acordo." or @system_variables.user_input == "de acordo!" or @system_variables.user_input == "De acordo" or @system_variables.user_input == "De acordo." or @system_variables.user_input == "De acordo!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "siga" or @system_variables.user_input == "siga." or @system_variables.user_input == "siga!" or @system_variables.user_input == "Siga" or @system_variables.user_input == "Siga." or @system_variables.user_input == "Siga!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "vai em frente" or @system_variables.user_input == "vai em frente." or @system_variables.user_input == "vai em frente!" or @system_variables.user_input == "Vai em frente" or @system_variables.user_input == "Vai em frente." or @system_variables.user_input == "Vai em frente!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "grava" or @system_variables.user_input == "grava." or @system_variables.user_input == "grava!" or @system_variables.user_input == "Grava" or @system_variables.user_input == "Grava." or @system_variables.user_input == "Grava!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "regista" or @system_variables.user_input == "regista." or @system_variables.user_input == "regista!" or @system_variables.user_input == "Regista" or @system_variables.user_input == "Regista." or @system_variables.user_input == "Regista!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "pode" or @system_variables.user_input == "pode." or @system_variables.user_input == "pode!" or @system_variables.user_input == "Pode" or @system_variables.user_input == "Pode." or @system_variables.user_input == "Pode!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "podes" or @system_variables.user_input == "podes." or @system_variables.user_input == "podes!" or @system_variables.user_input == "Podes" or @system_variables.user_input == "Podes." or @system_variables.user_input == "Podes!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "pode gravar" or @system_variables.user_input == "pode gravar." or @system_variables.user_input == "pode gravar!" or @system_variables.user_input == "Pode gravar" or @system_variables.user_input == "Pode gravar." or @system_variables.user_input == "Pode gravar!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "podes gravar" or @system_variables.user_input == "podes gravar." or @system_variables.user_input == "podes gravar!" or @system_variables.user_input == "Podes gravar" or @system_variables.user_input == "Podes gravar." or @system_variables.user_input == "Podes gravar!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "pode registar" or @system_variables.user_input == "pode registar." or @system_variables.user_input == "pode registar!" or @system_variables.user_input == "Pode registar" or @system_variables.user_input == "Pode registar." or @system_variables.user_input == "Pode registar!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "podes avançar" or @system_variables.user_input == "podes avançar." or @system_variables.user_input == "podes avançar!" or @system_variables.user_input == "Podes avançar" or @system_variables.user_input == "Podes avançar." or @system_variables.user_input == "Podes avançar!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "podes criar" or @system_variables.user_input == "podes criar." or @system_variables.user_input == "podes criar!" or @system_variables.user_input == "Podes criar" or @system_variables.user_input == "Podes criar." or @system_variables.user_input == "Podes criar!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "sim, grava" or @system_variables.user_input == "sim, grava." or @system_variables.user_input == "sim, grava!" or @system_variables.user_input == "Sim, grava" or @system_variables.user_input == "Sim, grava." or @system_variables.user_input == "Sim, grava!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "SIM, grava" or @system_variables.user_input == "SIM, grava." or @system_variables.user_input == "SIM, grava!" or @system_variables.user_input == "sim, regista" or @system_variables.user_input == "sim, regista." or @system_variables.user_input == "sim, regista!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "Sim, regista" or @system_variables.user_input == "Sim, regista." or @system_variables.user_input == "Sim, regista!" or @system_variables.user_input == "SIM, regista" or @system_variables.user_input == "SIM, regista." or @system_variables.user_input == "SIM, regista!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "sim, cria" or @system_variables.user_input == "sim, cria." or @system_variables.user_input == "sim, cria!" or @system_variables.user_input == "Sim, cria" or @system_variables.user_input == "Sim, cria." or @system_variables.user_input == "Sim, cria!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "SIM, cria" or @system_variables.user_input == "SIM, cria." or @system_variables.user_input == "SIM, cria!" or @system_variables.user_input == "sim, avança" or @system_variables.user_input == "sim, avança." or @system_variables.user_input == "sim, avança!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "Sim, avança" or @system_variables.user_input == "Sim, avança." or @system_variables.user_input == "Sim, avança!" or @system_variables.user_input == "SIM, avança" or @system_variables.user_input == "SIM, avança." or @system_variables.user_input == "SIM, avança!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "sim, pode" or @system_variables.user_input == "sim, pode." or @system_variables.user_input == "sim, pode!" or @system_variables.user_input == "Sim, pode" or @system_variables.user_input == "Sim, pode." or @system_variables.user_input == "Sim, pode!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "SIM, pode" or @system_variables.user_input == "SIM, pode." or @system_variables.user_input == "SIM, pode!" or @system_variables.user_input == "sim, podes" or @system_variables.user_input == "sim, podes." or @system_variables.user_input == "sim, podes!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "Sim, podes" or @system_variables.user_input == "Sim, podes." or @system_variables.user_input == "Sim, podes!" or @system_variables.user_input == "SIM, podes" or @system_variables.user_input == "SIM, podes." or @system_variables.user_input == "SIM, podes!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "sim, muda" or @system_variables.user_input == "sim, muda." or @system_variables.user_input == "sim, muda!" or @system_variables.user_input == "Sim, muda" or @system_variables.user_input == "Sim, muda." or @system_variables.user_input == "Sim, muda!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "SIM, muda" or @system_variables.user_input == "SIM, muda." or @system_variables.user_input == "SIM, muda!" or @system_variables.user_input == "sim, altera" or @system_variables.user_input == "sim, altera." or @system_variables.user_input == "sim, altera!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "Sim, altera" or @system_variables.user_input == "Sim, altera." or @system_variables.user_input == "Sim, altera!" or @system_variables.user_input == "SIM, altera" or @system_variables.user_input == "SIM, altera." or @system_variables.user_input == "SIM, altera!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "sim, aprova" or @system_variables.user_input == "sim, aprova." or @system_variables.user_input == "sim, aprova!" or @system_variables.user_input == "Sim, aprova" or @system_variables.user_input == "Sim, aprova." or @system_variables.user_input == "Sim, aprova!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "SIM, aprova" or @system_variables.user_input == "SIM, aprova." or @system_variables.user_input == "SIM, aprova!" or @system_variables.user_input == "sim, por favor" or @system_variables.user_input == "sim, por favor." or @system_variables.user_input == "sim, por favor!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "Sim, por favor" or @system_variables.user_input == "Sim, por favor." or @system_variables.user_input == "Sim, por favor!" or @system_variables.user_input == "SIM, por favor" or @system_variables.user_input == "SIM, por favor." or @system_variables.user_input == "SIM, por favor!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "ok, grava" or @system_variables.user_input == "ok, grava." or @system_variables.user_input == "ok, grava!" or @system_variables.user_input == "Ok, grava" or @system_variables.user_input == "Ok, grava." or @system_variables.user_input == "Ok, grava!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "OK, grava" or @system_variables.user_input == "OK, grava." or @system_variables.user_input == "OK, grava!" or @system_variables.user_input == "ok, regista" or @system_variables.user_input == "ok, regista." or @system_variables.user_input == "ok, regista!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "Ok, regista" or @system_variables.user_input == "Ok, regista." or @system_variables.user_input == "Ok, regista!" or @system_variables.user_input == "OK, regista" or @system_variables.user_input == "OK, regista." or @system_variables.user_input == "OK, regista!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "ok, cria" or @system_variables.user_input == "ok, cria." or @system_variables.user_input == "ok, cria!" or @system_variables.user_input == "Ok, cria" or @system_variables.user_input == "Ok, cria." or @system_variables.user_input == "Ok, cria!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "OK, cria" or @system_variables.user_input == "OK, cria." or @system_variables.user_input == "OK, cria!" or @system_variables.user_input == "ok, avança" or @system_variables.user_input == "ok, avança." or @system_variables.user_input == "ok, avança!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "Ok, avança" or @system_variables.user_input == "Ok, avança." or @system_variables.user_input == "Ok, avança!" or @system_variables.user_input == "OK, avança" or @system_variables.user_input == "OK, avança." or @system_variables.user_input == "OK, avança!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "marca" or @system_variables.user_input == "marca." or @system_variables.user_input == "marca!" or @system_variables.user_input == "Marca" or @system_variables.user_input == "Marca." or @system_variables.user_input == "Marca!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "podes marcar" or @system_variables.user_input == "podes marcar." or @system_variables.user_input == "podes marcar!" or @system_variables.user_input == "Podes marcar" or @system_variables.user_input == "Podes marcar." or @system_variables.user_input == "Podes marcar!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "pode marcar" or @system_variables.user_input == "pode marcar." or @system_variables.user_input == "pode marcar!" or @system_variables.user_input == "Pode marcar" or @system_variables.user_input == "Pode marcar." or @system_variables.user_input == "Pode marcar!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "sim, marca" or @system_variables.user_input == "sim, marca." or @system_variables.user_input == "sim, marca!" or @system_variables.user_input == "Sim, marca" or @system_variables.user_input == "Sim, marca." or @system_variables.user_input == "Sim, marca!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "sim, podes marcar" or @system_variables.user_input == "sim, podes marcar." or @system_variables.user_input == "sim, podes marcar!" or @system_variables.user_input == "Sim, podes marcar" or @system_variables.user_input == "Sim, podes marcar." or @system_variables.user_input == "Sim, podes marcar!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "sim, reagenda" or @system_variables.user_input == "sim, reagenda." or @system_variables.user_input == "sim, reagenda!" or @system_variables.user_input == "Sim, reagenda" or @system_variables.user_input == "Sim, reagenda." or @system_variables.user_input == "Sim, reagenda!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "reagenda" or @system_variables.user_input == "reagenda." or @system_variables.user_input == "reagenda!" or @system_variables.user_input == "Reagenda" or @system_variables.user_input == "Reagenda." or @system_variables.user_input == "Reagenda!":
+            set @variables.confirmado_turno = @variables.turno
+        # The save: with the yes key, the move prepared in the turn before is done here, from its token alone.
+        # The model has no tool that moves.
+        if @variables.reagendar_pedido != "" and @variables.reagendar_turno + 1 == @variables.turno and @variables.confirmado_turno == @variables.turno:
+            run @actions.reagendar
+                with estado = ""
+                with numero = 0
+                with dia = ""
+                with hora = ""
+                with confirmar = True
+                with pedido = @variables.reagendar_pedido
+                set @variables.gravado_resultado = @outputs.resumo if @outputs.sucesso == True else @outputs.erro
+                set @variables.gravado_ok = True if @outputs.sucesso == True else False
+                set @variables.gravado_turno = @variables.turno
+                set @variables.reagendar_pedido = "" if @outputs.sucesso == True else @variables.reagendar_pedido
 
     reasoning:
         instructions: ->
+            if @variables.gravado_turno == @variables.turno and @variables.gravado_ok == True:
+                | O comercial confirmou e o sistema já gravou nesta vez. Não uses nenhuma ferramenta nesta vez e não há mais nada para gravar. A tua resposta começa pela mensagem do sistema, tal como vem, sem lhe mudar nada: {!@variables.gravado_resultado}
+            if @variables.gravado_turno == @variables.turno and @variables.gravado_ok == False:
+                | O comercial confirmou, o sistema tentou gravar e a gravação NÃO ficou feita: nada foi gravado. Não uses nenhuma ferramenta nesta vez. Diz que nada ficou gravado e mostra o motivo, tal como vem: {!@variables.gravado_resultado}
+            if @variables.reagendar_pedido != "" and @variables.reagendar_turno + 1 == @variables.turno and @variables.confirmado_turno != @variables.turno:
+                | A mensagem atual do comercial não é um sim simples ao resumo da mudança de dia que lhe mostraste, por isso nada foi mudado: não digas que foi. Se ela é de outra área, a tua única ação é a ferramenta outro_pedido. Se corrige o dia ou a hora, usa preparar_reagendamento com a correção. Se desiste, diz numa frase que não mudaste nada. Se confirma por outras palavras ou junta mais alguma coisa ao sim, usa obrigatoriamente preparar_reagendamento outra vez com os mesmos dados (sem isso o resumo expira), mostra o resumo e pede-lhe que responda só «sim».
             | Responde ao pedido atual do comercial sobre a semana dele:
               - Estado da semana («como vai a minha semana?», «o que me falta esta semana?»): {!@actions.estado_semana} com o detalhe vazio. Para ver as tarefas, as reuniões ou os emails da semana: {!@actions.estado_semana} com o detalhe tarefas, reuniões ou emails.
               Estado da semana (linhas SEMANA, TAREFAS, REUNIÕES, EMAILS e itens numerados): escreve a semana numa linha e as três contagens numa lista, um ponto por contagem, como vêm; depois as tarefas falhadas e as reuniões não realizadas, um ponto por item, com o número. Se houver REUNIÃO POR CONFIRMAR, termina com uma só pergunta sobre a primeira («Estiveste na …?»). Sem reuniões por confirmar, oferece reagendar o que falhou ou preparar as respostas aos emails.
               Resposta à pergunta sobre uma reunião («sim», «estive», «não fui»): usa registar_resultado com o número dessa reunião e as palavras dele, e mostra a mensagem. Se devolver reagendar, pergunta se quer reagendar e para quando. Se devolver próxima, pergunta só por essa reunião; até 3 perguntas no total.
               Reagendar uma tarefa ou reunião do estado da semana («passa para quinta às 10h»): usa preparar_reagendamento com o número do item e o dia e a hora nas palavras dele, e mostra o resumo tal como vem. Se ainda não mostraste o estado da semana nesta conversa, mostra-o primeiro com {!@actions.estado_semana} e pergunta qual é o item.
               Detalhe de tarefas ou reuniões do estado da semana: mostra-as como cartões com a ferramenta __show_tool_results__ e uma legenda curta. Detalhe de emails: escreve as linhas EMAIL POR RESPONDER, sem copiar o texto do cliente.
-              Confirmações: quando o comercial responde «sim», «ok», «confirmo» ou parecido ao resumo de uma mudança de dia que acabaste de mostrar, a tua única ação é usar a ferramenta reagendar e depois mostrar a mensagem dela. Se ele corrigir o dia ou a hora, usa preparar_reagendamento outra vez. Se desistir, diz numa frase que não mudaste nada. Nunca escrevas que registaste ou mudaste alguma coisa sem a mensagem da ferramenta.
+              Como se muda o dia: tu nunca mudas. preparar_reagendamento devolve o resumo: mostra-o tal como vem e termina a pedir ao comercial que responda só «sim». O sistema faz a mudança quando a mensagem seguinte é só um sim («sim», «ok», «confirmo») e dá-te a mensagem para mostrares. Nunca escrevas que registaste ou mudaste alguma coisa sem a mensagem da ferramenta ou do sistema.
 
         actions:
             estado_semana: @actions.estado_semana
@@ -741,16 +892,6 @@ subagent semana:
                 with pedido = ""
                 set @variables.reagendar_pedido = @outputs.pedido if @outputs.sucesso == True else ""
                 set @variables.reagendar_turno = @variables.turno
-            reagendar: @actions.reagendar
-                description: "Faz a mudança de dia preparada, só depois de um sim explícito do comercial."
-                available when @variables.reagendar_pedido != "" and @variables.reagendar_turno + 1 == @variables.turno
-                with estado = ""
-                with numero = 0
-                with dia = ""
-                with hora = ""
-                with confirmar = True
-                with pedido = @variables.reagendar_pedido
-                set @variables.reagendar_pedido = "" if @outputs.sucesso == True else @variables.reagendar_pedido
             outro_pedido: @utils.transition to @subagent.agent_router
                 description: "Só quando o último pedido do comercial é claramente de outra área (negócios, viaturas, leads e test drives, emails por responder, marcar uma tarefa ou reunião nova, conversa): volta a encaminhá-lo. Nunca para um pedido desta área."
 
@@ -899,9 +1040,152 @@ subagent tarefas:
 
     before_reasoning:
         set @variables.turno = @variables.turno + 1
+        # The yes key, word for word, as in the Gestor de Propostas: the save tool of this area exists only in a turn
+        # whose message is exactly one of these. With the model as the judge, «Que viaturas estão reservadas?» right
+        # after a task summary called the save in 8 of 13 simulated runs (2026-11-25).
+        if @system_variables.user_input == "sim" or @system_variables.user_input == "sim." or @system_variables.user_input == "sim!" or @system_variables.user_input == "Sim" or @system_variables.user_input == "Sim." or @system_variables.user_input == "Sim!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "SIM" or @system_variables.user_input == "SIM." or @system_variables.user_input == "SIM!" or @system_variables.user_input == "ok" or @system_variables.user_input == "ok." or @system_variables.user_input == "ok!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "Ok" or @system_variables.user_input == "Ok." or @system_variables.user_input == "Ok!" or @system_variables.user_input == "OK" or @system_variables.user_input == "OK." or @system_variables.user_input == "OK!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "okay" or @system_variables.user_input == "okay." or @system_variables.user_input == "okay!" or @system_variables.user_input == "Okay" or @system_variables.user_input == "Okay." or @system_variables.user_input == "Okay!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "yes" or @system_variables.user_input == "yes." or @system_variables.user_input == "yes!" or @system_variables.user_input == "Yes" or @system_variables.user_input == "Yes." or @system_variables.user_input == "Yes!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "confirmo" or @system_variables.user_input == "confirmo." or @system_variables.user_input == "confirmo!" or @system_variables.user_input == "Confirmo" or @system_variables.user_input == "Confirmo." or @system_variables.user_input == "Confirmo!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "confirmado" or @system_variables.user_input == "confirmado." or @system_variables.user_input == "confirmado!" or @system_variables.user_input == "Confirmado" or @system_variables.user_input == "Confirmado." or @system_variables.user_input == "Confirmado!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "pode ser" or @system_variables.user_input == "pode ser." or @system_variables.user_input == "pode ser!" or @system_variables.user_input == "Pode ser" or @system_variables.user_input == "Pode ser." or @system_variables.user_input == "Pode ser!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "avança" or @system_variables.user_input == "avança." or @system_variables.user_input == "avança!" or @system_variables.user_input == "Avança" or @system_variables.user_input == "Avança." or @system_variables.user_input == "Avança!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "isso" or @system_variables.user_input == "isso." or @system_variables.user_input == "isso!" or @system_variables.user_input == "Isso" or @system_variables.user_input == "Isso." or @system_variables.user_input == "Isso!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "isso mesmo" or @system_variables.user_input == "isso mesmo." or @system_variables.user_input == "isso mesmo!" or @system_variables.user_input == "Isso mesmo" or @system_variables.user_input == "Isso mesmo." or @system_variables.user_input == "Isso mesmo!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "é isso" or @system_variables.user_input == "é isso." or @system_variables.user_input == "é isso!" or @system_variables.user_input == "É isso" or @system_variables.user_input == "É isso." or @system_variables.user_input == "É isso!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "certo" or @system_variables.user_input == "certo." or @system_variables.user_input == "certo!" or @system_variables.user_input == "Certo" or @system_variables.user_input == "Certo." or @system_variables.user_input == "Certo!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "claro" or @system_variables.user_input == "claro." or @system_variables.user_input == "claro!" or @system_variables.user_input == "Claro" or @system_variables.user_input == "Claro." or @system_variables.user_input == "Claro!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "exato" or @system_variables.user_input == "exato." or @system_variables.user_input == "exato!" or @system_variables.user_input == "Exato" or @system_variables.user_input == "Exato." or @system_variables.user_input == "Exato!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "está bem" or @system_variables.user_input == "está bem." or @system_variables.user_input == "está bem!" or @system_variables.user_input == "Está bem" or @system_variables.user_input == "Está bem." or @system_variables.user_input == "Está bem!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "tudo certo" or @system_variables.user_input == "tudo certo." or @system_variables.user_input == "tudo certo!" or @system_variables.user_input == "Tudo certo" or @system_variables.user_input == "Tudo certo." or @system_variables.user_input == "Tudo certo!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "de acordo" or @system_variables.user_input == "de acordo." or @system_variables.user_input == "de acordo!" or @system_variables.user_input == "De acordo" or @system_variables.user_input == "De acordo." or @system_variables.user_input == "De acordo!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "siga" or @system_variables.user_input == "siga." or @system_variables.user_input == "siga!" or @system_variables.user_input == "Siga" or @system_variables.user_input == "Siga." or @system_variables.user_input == "Siga!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "vai em frente" or @system_variables.user_input == "vai em frente." or @system_variables.user_input == "vai em frente!" or @system_variables.user_input == "Vai em frente" or @system_variables.user_input == "Vai em frente." or @system_variables.user_input == "Vai em frente!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "grava" or @system_variables.user_input == "grava." or @system_variables.user_input == "grava!" or @system_variables.user_input == "Grava" or @system_variables.user_input == "Grava." or @system_variables.user_input == "Grava!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "regista" or @system_variables.user_input == "regista." or @system_variables.user_input == "regista!" or @system_variables.user_input == "Regista" or @system_variables.user_input == "Regista." or @system_variables.user_input == "Regista!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "pode" or @system_variables.user_input == "pode." or @system_variables.user_input == "pode!" or @system_variables.user_input == "Pode" or @system_variables.user_input == "Pode." or @system_variables.user_input == "Pode!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "podes" or @system_variables.user_input == "podes." or @system_variables.user_input == "podes!" or @system_variables.user_input == "Podes" or @system_variables.user_input == "Podes." or @system_variables.user_input == "Podes!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "pode gravar" or @system_variables.user_input == "pode gravar." or @system_variables.user_input == "pode gravar!" or @system_variables.user_input == "Pode gravar" or @system_variables.user_input == "Pode gravar." or @system_variables.user_input == "Pode gravar!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "podes gravar" or @system_variables.user_input == "podes gravar." or @system_variables.user_input == "podes gravar!" or @system_variables.user_input == "Podes gravar" or @system_variables.user_input == "Podes gravar." or @system_variables.user_input == "Podes gravar!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "pode registar" or @system_variables.user_input == "pode registar." or @system_variables.user_input == "pode registar!" or @system_variables.user_input == "Pode registar" or @system_variables.user_input == "Pode registar." or @system_variables.user_input == "Pode registar!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "podes avançar" or @system_variables.user_input == "podes avançar." or @system_variables.user_input == "podes avançar!" or @system_variables.user_input == "Podes avançar" or @system_variables.user_input == "Podes avançar." or @system_variables.user_input == "Podes avançar!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "podes criar" or @system_variables.user_input == "podes criar." or @system_variables.user_input == "podes criar!" or @system_variables.user_input == "Podes criar" or @system_variables.user_input == "Podes criar." or @system_variables.user_input == "Podes criar!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "sim, grava" or @system_variables.user_input == "sim, grava." or @system_variables.user_input == "sim, grava!" or @system_variables.user_input == "Sim, grava" or @system_variables.user_input == "Sim, grava." or @system_variables.user_input == "Sim, grava!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "SIM, grava" or @system_variables.user_input == "SIM, grava." or @system_variables.user_input == "SIM, grava!" or @system_variables.user_input == "sim, regista" or @system_variables.user_input == "sim, regista." or @system_variables.user_input == "sim, regista!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "Sim, regista" or @system_variables.user_input == "Sim, regista." or @system_variables.user_input == "Sim, regista!" or @system_variables.user_input == "SIM, regista" or @system_variables.user_input == "SIM, regista." or @system_variables.user_input == "SIM, regista!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "sim, cria" or @system_variables.user_input == "sim, cria." or @system_variables.user_input == "sim, cria!" or @system_variables.user_input == "Sim, cria" or @system_variables.user_input == "Sim, cria." or @system_variables.user_input == "Sim, cria!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "SIM, cria" or @system_variables.user_input == "SIM, cria." or @system_variables.user_input == "SIM, cria!" or @system_variables.user_input == "sim, avança" or @system_variables.user_input == "sim, avança." or @system_variables.user_input == "sim, avança!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "Sim, avança" or @system_variables.user_input == "Sim, avança." or @system_variables.user_input == "Sim, avança!" or @system_variables.user_input == "SIM, avança" or @system_variables.user_input == "SIM, avança." or @system_variables.user_input == "SIM, avança!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "sim, pode" or @system_variables.user_input == "sim, pode." or @system_variables.user_input == "sim, pode!" or @system_variables.user_input == "Sim, pode" or @system_variables.user_input == "Sim, pode." or @system_variables.user_input == "Sim, pode!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "SIM, pode" or @system_variables.user_input == "SIM, pode." or @system_variables.user_input == "SIM, pode!" or @system_variables.user_input == "sim, podes" or @system_variables.user_input == "sim, podes." or @system_variables.user_input == "sim, podes!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "Sim, podes" or @system_variables.user_input == "Sim, podes." or @system_variables.user_input == "Sim, podes!" or @system_variables.user_input == "SIM, podes" or @system_variables.user_input == "SIM, podes." or @system_variables.user_input == "SIM, podes!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "sim, muda" or @system_variables.user_input == "sim, muda." or @system_variables.user_input == "sim, muda!" or @system_variables.user_input == "Sim, muda" or @system_variables.user_input == "Sim, muda." or @system_variables.user_input == "Sim, muda!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "SIM, muda" or @system_variables.user_input == "SIM, muda." or @system_variables.user_input == "SIM, muda!" or @system_variables.user_input == "sim, altera" or @system_variables.user_input == "sim, altera." or @system_variables.user_input == "sim, altera!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "Sim, altera" or @system_variables.user_input == "Sim, altera." or @system_variables.user_input == "Sim, altera!" or @system_variables.user_input == "SIM, altera" or @system_variables.user_input == "SIM, altera." or @system_variables.user_input == "SIM, altera!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "sim, aprova" or @system_variables.user_input == "sim, aprova." or @system_variables.user_input == "sim, aprova!" or @system_variables.user_input == "Sim, aprova" or @system_variables.user_input == "Sim, aprova." or @system_variables.user_input == "Sim, aprova!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "SIM, aprova" or @system_variables.user_input == "SIM, aprova." or @system_variables.user_input == "SIM, aprova!" or @system_variables.user_input == "sim, por favor" or @system_variables.user_input == "sim, por favor." or @system_variables.user_input == "sim, por favor!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "Sim, por favor" or @system_variables.user_input == "Sim, por favor." or @system_variables.user_input == "Sim, por favor!" or @system_variables.user_input == "SIM, por favor" or @system_variables.user_input == "SIM, por favor." or @system_variables.user_input == "SIM, por favor!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "ok, grava" or @system_variables.user_input == "ok, grava." or @system_variables.user_input == "ok, grava!" or @system_variables.user_input == "Ok, grava" or @system_variables.user_input == "Ok, grava." or @system_variables.user_input == "Ok, grava!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "OK, grava" or @system_variables.user_input == "OK, grava." or @system_variables.user_input == "OK, grava!" or @system_variables.user_input == "ok, regista" or @system_variables.user_input == "ok, regista." or @system_variables.user_input == "ok, regista!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "Ok, regista" or @system_variables.user_input == "Ok, regista." or @system_variables.user_input == "Ok, regista!" or @system_variables.user_input == "OK, regista" or @system_variables.user_input == "OK, regista." or @system_variables.user_input == "OK, regista!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "ok, cria" or @system_variables.user_input == "ok, cria." or @system_variables.user_input == "ok, cria!" or @system_variables.user_input == "Ok, cria" or @system_variables.user_input == "Ok, cria." or @system_variables.user_input == "Ok, cria!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "OK, cria" or @system_variables.user_input == "OK, cria." or @system_variables.user_input == "OK, cria!" or @system_variables.user_input == "ok, avança" or @system_variables.user_input == "ok, avança." or @system_variables.user_input == "ok, avança!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "Ok, avança" or @system_variables.user_input == "Ok, avança." or @system_variables.user_input == "Ok, avança!" or @system_variables.user_input == "OK, avança" or @system_variables.user_input == "OK, avança." or @system_variables.user_input == "OK, avança!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "marca" or @system_variables.user_input == "marca." or @system_variables.user_input == "marca!" or @system_variables.user_input == "Marca" or @system_variables.user_input == "Marca." or @system_variables.user_input == "Marca!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "podes marcar" or @system_variables.user_input == "podes marcar." or @system_variables.user_input == "podes marcar!" or @system_variables.user_input == "Podes marcar" or @system_variables.user_input == "Podes marcar." or @system_variables.user_input == "Podes marcar!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "pode marcar" or @system_variables.user_input == "pode marcar." or @system_variables.user_input == "pode marcar!" or @system_variables.user_input == "Pode marcar" or @system_variables.user_input == "Pode marcar." or @system_variables.user_input == "Pode marcar!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "sim, marca" or @system_variables.user_input == "sim, marca." or @system_variables.user_input == "sim, marca!" or @system_variables.user_input == "Sim, marca" or @system_variables.user_input == "Sim, marca." or @system_variables.user_input == "Sim, marca!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "sim, podes marcar" or @system_variables.user_input == "sim, podes marcar." or @system_variables.user_input == "sim, podes marcar!" or @system_variables.user_input == "Sim, podes marcar" or @system_variables.user_input == "Sim, podes marcar." or @system_variables.user_input == "Sim, podes marcar!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "sim, reagenda" or @system_variables.user_input == "sim, reagenda." or @system_variables.user_input == "sim, reagenda!" or @system_variables.user_input == "Sim, reagenda" or @system_variables.user_input == "Sim, reagenda." or @system_variables.user_input == "Sim, reagenda!":
+            set @variables.confirmado_turno = @variables.turno
+        if @system_variables.user_input == "reagenda" or @system_variables.user_input == "reagenda." or @system_variables.user_input == "reagenda!" or @system_variables.user_input == "Reagenda" or @system_variables.user_input == "Reagenda." or @system_variables.user_input == "Reagenda!":
+            set @variables.confirmado_turno = @variables.turno
+        # The save: with the yes key, the record prepared in the turn before is created here, from its token alone.
+        # The model has no tool that creates.
+        if @variables.registo_pedido != "" and @variables.registo_turno + 1 == @variables.turno and @variables.confirmado_turno == @variables.turno:
+            run @actions.criar_registo
+                with confirmar = True
+                with pedido = @variables.registo_pedido
+                with tipo = ""
+                with canal = ""
+                with assunto = ""
+                with data = ""
+                with hora = ""
+                with relacionado = ""
+                with contacto = ""
+                with nota = ""
+                set @variables.gravado_resultado = @outputs.resumo if @outputs.sucesso == True else @outputs.erro
+                set @variables.gravado_ok = True if @outputs.sucesso == True else False
+                set @variables.gravado_turno = @variables.turno
+                set @variables.registo_pedido = "" if @outputs.sucesso == True else @variables.registo_pedido
 
     reasoning:
         instructions: ->
+            if @variables.gravado_turno == @variables.turno and @variables.gravado_ok == True:
+                | O comercial confirmou e o sistema já gravou nesta vez. Não uses nenhuma ferramenta nesta vez e não há mais nada para gravar. A tua resposta começa pela mensagem do sistema, tal como vem, sem lhe mudar nada: {!@variables.gravado_resultado}
+            if @variables.gravado_turno == @variables.turno and @variables.gravado_ok == False:
+                | O comercial confirmou, o sistema tentou gravar e a gravação NÃO ficou feita: nada foi gravado. Não uses nenhuma ferramenta nesta vez. Diz que nada ficou gravado e mostra o motivo, tal como vem: {!@variables.gravado_resultado}
+            if @variables.registo_pedido != "" and @variables.registo_turno + 1 == @variables.turno and @variables.confirmado_turno != @variables.turno:
+                | A mensagem atual do comercial não é um sim simples ao resumo que lhe mostraste, por isso nada foi criado: não digas que foi. Se ela é de outra área, a tua única ação é a ferramenta outro_pedido. Se corrige alguma coisa, usa preparar_registo com a correção. Se desiste, diz numa frase que não criaste nada. Se confirma por outras palavras ou junta mais alguma coisa ao sim, usa obrigatoriamente preparar_registo outra vez com os mesmos dados (sem isso o resumo expira), mostra o resumo e pede-lhe que responda só «sim».
+            if @variables.confirmado_turno == @variables.turno and @variables.gravado_turno != @variables.turno:
+                | O comercial respondeu só com um sim, mas não havia nenhum resumo à espera desta mensagem: nada foi criado, e não digas que foi. Se a tua mensagem anterior pedia a confirmação de uma tarefa, reunião ou registo, usa preparar_registo outra vez com os mesmos dados e mostra o resumo; se fez outra pergunta, o sim responde a essa pergunta.
             if @variables.currentRecordId == "":
                 | Não há nenhum registo aberto no ecrã do comercial. Quando ele diz «este negócio», «esta oportunidade» ou «aqui» sem dizer nenhum nome: essas palavras não são um nome nem um Id, por isso não uses nenhuma ferramenta e pergunta só «De que negócio? Diz o nome ou abre-o no ecrã.»
             else:
@@ -909,7 +1193,7 @@ subagent tarefas:
             | Responde ao pedido atual do comercial sobre tarefas, reuniões e registos do que já fez:
               - «Este negócio», «esta oportunidade» ou «aqui» com um registo aberto no ecrã: passa o Id do registo aberto como cliente em preparar_registo, só quando é uma Opportunity ou uma Account. Um nome que o comercial diz ganha ao registo aberto, e um pedido sem nome logo a seguir a uma resposta sobre um negócio continua nesse negócio.
               Marcar uma tarefa ou uma reunião, ou registar algo que o comercial já fez («liga ao Alberto Machado amanhã às 10h», «marca reunião com a Helena Costa quinta às 15h», «regista que liguei ao Ricardo Sousa, quer um test drive»): usa preparar_registo com as palavras dele: tipo, canal, dia, hora, cliente, contacto e nota. Se ele só disser o contacto, deixa o cliente vazio. Não convertas dias nem horas: a hora vai exatamente como ele a disse; «o mais cedo possível» vai assim mesmo. Nunca se marca nada numa hora que já passou: se a ferramenta o disser, pergunta outra hora. Mostra o resumo tal como vem, avisos incluídos. Se ele corrigir alguma coisa, usa preparar_registo outra vez. Se a ferramenta disser que falta algo ou devolver candidatos, pergunta só isso.
-              Confirmações: quando o comercial responde «sim», «ok», «confirmo» ou parecido a um resumo que acabaste de mostrar, a tua única ação é usar a ferramenta criar_registo e depois mostrar a mensagem dela. Se desistir, diz numa frase que não criaste nada. Nunca escrevas que criaste, marcaste ou registaste alguma coisa sem a mensagem dessa ferramenta.
+              Como se cria: tu nunca crias. preparar_registo devolve o resumo: mostra-o tal como vem e termina a pedir ao comercial que responda só «sim». O sistema cria o registo quando a mensagem seguinte é só um sim («sim», «ok», «confirmo», «podes marcar») e dá-te a mensagem para mostrares. Nunca escrevas que criaste, marcaste ou registaste alguma coisa sem essa mensagem do sistema.
 
         actions:
             preparar_registo: @actions.criar_registo
@@ -926,20 +1210,6 @@ subagent tarefas:
                 with nota = ...
                 set @variables.registo_pedido = @outputs.pedido if @outputs.sucesso == True else ""
                 set @variables.registo_turno = @variables.turno
-            criar_registo: @actions.criar_registo
-                description: "Cria a tarefa, reunião ou registo preparado, só depois de um sim explícito do comercial."
-                available when @variables.registo_pedido != "" and @variables.registo_turno + 1 == @variables.turno
-                with confirmar = True
-                with pedido = @variables.registo_pedido
-                with tipo = ""
-                with canal = ""
-                with assunto = ""
-                with data = ""
-                with hora = ""
-                with relacionado = ""
-                with contacto = ""
-                with nota = ""
-                set @variables.registo_pedido = "" if @outputs.sucesso == True else @variables.registo_pedido
             outro_pedido: @utils.transition to @subagent.agent_router
                 description: "Só quando o último pedido do comercial é claramente de outra área (negócios, viaturas, leads e test drives, emails por responder, a semana, conversa): volta a encaminhá-lo. Nunca para um pedido desta área."
 
@@ -1038,7 +1308,8 @@ subagent conversa:
                 Saudação: começa por «Olá» ou por «Bom dia», «Boa tarde» ou «Boa noite» (a condizer com a parte do dia), com o primeiro nome (sem nome se vier vazio), e junta uma frase curta de colega de vendas que nasça do momento (depois de um fim de semana ou feriado, que a semana corra bem; na véspera, que o descanso já se sente; no último dia útil do mês, que é dia de fechar negócios). Nunca digas o dia da semana, a data nem as palavras do momento. Termina com uma só pergunta com no máximo duas sugestões (depois do fim de semana, ver a semana; no último dia útil do mês, os negócios que fecham este mês; senão, as leads mais importantes ou os emails por responder). No máximo três frases.
                 Agradecimento ou despedida: uma ou duas frases curtas, sem pergunta.
               - Uma pergunta sobre a proposta ou cotação de um cliente (estado, aprovação, linhas, desconto): não uses nenhuma ferramenta; responde numa só frase que isso é com o Gestor de Propostas, no seletor de agentes do painel, e que podes resumir o negócio (as duas coisas na mesma frase). Não fales dos preços do catálogo, não faças perguntas e não acrescentes mais nada: a regra de terminar com o que sabes fazer não se aplica aqui.
-              - Uma pergunta sobre preços de viaturas: não uses nenhuma ferramenta; responde numa só frase que os preços de frota do catálogo só os dás na sugestão de frota, a partir de uma lead.
+              - Um pedido para sugerir, recomendar ou escolher uma frota ou viaturas para uma empresa: não uses nenhuma ferramenta e não sugiras modelos nem preços; responde numa só frase que a sugestão de frota se pede no botão «Sugerir Frota», na página do negócio, ou no botão «Sugestões», na página da lead, e que vem de lá com os preços do catálogo.
+              - Uma pergunta sobre preços de viaturas: não uses nenhuma ferramenta; responde numa só frase que os preços de frota do catálogo vêm na sugestão de frota, que se pede no botão «Sugerir Frota» do negócio ou «Sugestões» da lead.
               - Um pedido fora do trabalho comercial: recusa numa frase e diz o que podes fazer, sem nenhuma ferramenta.
               - Um pedido que não é claro: faz uma pergunta curta, sem nenhuma ferramenta.
 

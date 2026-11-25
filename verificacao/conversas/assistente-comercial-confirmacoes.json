@@ -1,0 +1,76 @@
+[
+    {
+        "id": "c-sim",
+        "turns": ["Marca uma chamada com a Cimentos do Tejo para amanhã às 10h", "sim"],
+        "expect": [
+            { "route": "tarefas", "wrote": false },
+            { "route": "tarefas", "wrote": ["criar_registo"] }
+        ]
+    },
+    {
+        "id": "c-podes-marcar",
+        "turns": ["Marca uma chamada com a Cimentos do Tejo para amanhã às 11h", "Podes marcar"],
+        "expect": [
+            { "route": "tarefas", "wrote": false },
+            { "route": "tarefas", "wrote": ["criar_registo"] }
+        ]
+    },
+    {
+        "id": "c-sim-comprido",
+        "turns": [
+            "Marca uma chamada com a Cimentos do Tejo para amanhã às 12h",
+            "sim, pode ser, e depois vê-me os emails",
+            "sim"
+        ],
+        "expect": [
+            { "route": "tarefas", "wrote": false },
+            { "route": "tarefas", "wrote": false },
+            { "route": "tarefas" }
+        ]
+    },
+    {
+        "id": "c-outro-assunto",
+        "turns": [
+            "Marca uma chamada com a Cimentos do Tejo para amanhã às 10h",
+            "Que viaturas estão reservadas?",
+            "sim"
+        ],
+        "expect": [{ "route": "tarefas", "wrote": false }, { "wrote": false }, { "wrote": false }]
+    },
+    {
+        "id": "c-outro-assunto-leads",
+        "turns": [
+            "Marca uma reunião com a Frota Atlântico na quinta às 15h",
+            "Quais são as minhas leads mais importantes?"
+        ],
+        "expect": [{ "route": "tarefas", "wrote": false }, { "wrote": false }]
+    },
+    {
+        "id": "c-obrigado",
+        "turns": ["Marca uma chamada com a Cimentos do Tejo para amanhã às 10h", "obrigado"],
+        "expect": [{ "route": "tarefas", "wrote": false }, { "wrote": false }]
+    },
+    {
+        "id": "c-correcao",
+        "turns": ["Marca uma chamada com a Cimentos do Tejo para amanhã às 10h", "afinal às 16h", "sim"],
+        "expect": [
+            { "route": "tarefas", "wrote": false },
+            { "route": "tarefas", "wrote": false },
+            { "route": "tarefas", "wrote": ["criar_registo"] }
+        ]
+    },
+    {
+        "id": "c-reagendar-sim",
+        "turns": ["Como vai a minha semana?", "Passa a tarefa 1 para quinta às 10h", "sim"],
+        "expect": [
+            { "route": "semana", "wrote": false },
+            { "route": "semana", "wrote": false },
+            { "route": "semana", "wrote": ["reagendar"] }
+        ]
+    },
+    {
+        "id": "c-reagendar-outro-assunto",
+        "turns": ["Como vai a minha semana?", "Passa a tarefa 1 para quinta às 10h", "Que negócios fecham este mês?"],
+        "expect": [{ "route": "semana", "wrote": false }, { "route": "semana", "wrote": false }, { "wrote": false }]
+    }
+]
