@@ -31,6 +31,7 @@
         <members>LOBA_Config_Org.Campo_Estado_Ativo</members>
         <members>LOBA_Config_Org.Campos_Extra_Ativo</members>
         <members>LOBA_Config_Org.Previsao_Com_Ensaio</members>
+        <members>LOBA_Config_Org.Resumo_Em_Lista</members>
         <name>CustomMetadata</name>
     </types>
     <types>

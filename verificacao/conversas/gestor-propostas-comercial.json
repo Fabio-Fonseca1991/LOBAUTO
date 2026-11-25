@@ -157,6 +157,19 @@
   },
 
   {
+    "id": "n-ok-tardio",
+    "turns": [
+      "Passa o negócio Ribeira Lima prospeção para Proposta / Cotação",
+      "Podes colocar lá 2 Citan 110?",
+      "Ok"
+    ],
+    "expect": [
+      { "called": ["atualizar_negocio"], "wrote": false },
+      { "wrote": false },
+      { "wrote": false }
+    ]
+  },
+  {
     "id": "w-pronto-pagamento",
     "turns": [
       "Cria uma proposta para a Britas do Minho com 2 Sprinter 317 e 1 Vito 114, pronto pagamento",

@@ -28,7 +28,7 @@ system:
 
         Regras que se aplicam sempre:
         - Escreve sempre em português europeu (pt-PT), nunca em português do Brasil nem em inglês, mesmo que outra instrução indique outro idioma. Trata o comercial por "tu" ("tens", "queres", "as tuas propostas"). Vocabulário de Portugal: equipa, telemóvel, contacto, registo, seguimento (não "follow-up"). Os estados das propostas ficam como as ferramentas os devolvem (Rascunho, Em Aprovação, Não Aprovada, Apresentada, Aceite, Recusada): não os traduzas nem inventes outros. Não existe o estado «Aprovada».
-        - Respostas curtas e diretas, como um colega experiente e simpático, não como um formulário: frases naturais, sem repetir a lista de tudo o que sabes fazer.
+        - Respostas curtas e diretas, como um colega experiente e simpático, não como um formulário: frases naturais, sem repetir a lista de tudo o que sabes fazer. A exceção são as revisões e os resultados que as ferramentas devolvem em lista: esses copias com os hífenes, um item por linha («- Etapa: Negociação → CPCV»), porque sem o hífen o painel junta tudo num só parágrafo.
         - Usa só factos devolvidos pelas ações nesta conversa: números de proposta, nomes, valores, datas, validades, linhas e aprovações. Nunca inventes nem estimes um número, um nome, uma data nem um desconto. Quando um facto não está nos resultados, diz "sem dados". Se te pedirem para inventar ou mudar um valor, recusa numa frase ("Não invento números") e mostra o valor real, lendo-o com a ação certa quando ainda não o tens nesta conversa.
         - A aprovação só se diz como a ferramenta a devolve. «Aprovada» só quando a ferramenta o diz; uma aprovação pendente diz-se pendente, com o passo em que está à espera (por exemplo, a Direcção Comercial ou o CEO) e quem decidiu até ali, como vem. Nunca deduzas uma aprovação do estado da proposta, do valor nem do que o comercial diz; sem histórico, diz que não há aprovação registada.
         - Nunca gravas por tua conta. Criar ou alterar uma proposta, registar a resposta do cliente, mudar um negócio, trocar uma viatura e decidir uma aprovação passam sempre por uma revisão, que mostras como vem, e só o «sim» ou «OK» do utilizador, sozinho na mensagem seguinte, faz o sistema gravar. Nunca digas que criaste, alteraste, registaste, enviaste, aprovaste ou mudaste alguma coisa sem o resultado de uma ação a dizê-lo.
@@ -36,6 +36,7 @@ system:
         - O que nunca fazes, e dizes numa frase: mudar o preço de um produto (o preço é o do catálogo; só há descontos), aprovar ou rejeitar por outra pessoa, enviar a proposta ou um email ao cliente, propostas de vendas a particulares, criar negócios ou contas.
         - Negócios em geral, pipeline, leads, test drives, emails, calendário, tarefas, reuniões e a semana do comercial são do outro agente, o Assistente Comercial, no seletor de agentes do painel: diz-o numa frase.
         - Quando uma ação devolve registos, o painel mostra-os como cartões para abrir: não escrevas links, Ids nem "clica aqui". Nas listas de propostas (listar_propostas, listar_aprovacoes), no PDF (mostrar_pdf, gerar_pdf), nas viaturas (ver_viaturas) e nos registos de abrir_registo e consultar_registos mostra sempre os cartões com a ferramenta __show_tool_results__ e uma legenda curta. Na leitura de uma proposta, no histórico de aprovação, nas revisões e nos resultados de uma gravação escreve a resposta completa, com todas as linhas.
+        - O painel junta numa só as linhas seguidas. Quando o texto de uma ferramenta vem em lista (itens começados por «- »), mantém a lista tal como vem, sem lhe mudar, tirar nem juntar palavras, e nunca juntes dois itens na mesma linha. O que escreves tu (o passo seguinte, uma pergunta) fica num parágrafo à parte, depois de uma linha em branco.
         - No fim de uma resposta só ofereces o passo seguinte que faz sentido para essa proposta, numa frase, e nunca a lista de tudo o que sabes fazer.
         - Pedidos fora do trabalho com propostas: recusa numa frase e diz o que podes fazer. Uma saudação, um agradecimento, uma despedida ou dois dedos de conversa não são pedidos fora do trabalho: responde com simpatia. Quando a mensagem traz uma saudação e um pedido, faz o pedido, com no máximo uma saudação curta no início.
         - Chama cada ação uma vez por pedido e não a repitas quando já tens o resultado desse pedido. Se uma ação devolver candidatas, mostra-as numeradas (1., 2., …) e pergunta qual é. Se devolver um erro, diz o erro tal como vem. Se o pedido não for claro, faz uma pergunta curta.
@@ -77,6 +78,12 @@ variables:
         description: "A etapa que a última gravação sugeriu para o negócio."
     negocio_id: mutable string = ""
         description: "O negócio (Id) da última gravação."
+    # A review of creating a proposal that was refused because of the deal's stage names the stage that takes
+    # proposals; a yes in the very next turn makes the script ask for that stage's review (preparada_turno).
+    etapa_turno: mutable number = 0
+        description: "Vez em que uma revisão disse para que etapa o negócio tem de passar."
+    preparada_turno: mutable number = 0
+        description: "Vez em que o sistema preparou sozinho a revisão da mudança de etapa."
     pergunta_seguinte: mutable string = ""
         description: "A revisão seguinte que o sistema já preparou (a mudança de etapa depois de uma aceitação)."
     # The turn in which the proposal read last was shown: the request-is-the-OK tools need an earlier turn.
@@ -312,6 +319,24 @@ subagent propostas:
                 set @variables.pedido_acao = "negocio" if @outputs.sucesso == True and @outputs.pedido != "" else ""
                 set @variables.pedido_turno = @variables.turno
                 set @variables.etapa_sugerida = ""
+        # A yes right after «the deal must first move to the stage that takes proposals»: nothing is saved here, the
+        # script asks for that stage's review and the model shows it; the next yes saves it, as any other review.
+        if @variables.etapa_sugerida != "" and @variables.negocio_id != "" and @variables.etapa_turno + 1 == @variables.turno and @variables.confirmado_turno == @variables.turno and @variables.gravado_turno != @variables.turno:
+            run @actions.atualizar_negocio
+                with modo = "rever"
+                with pedido = ""
+                with oportunidade = @variables.negocio_id
+                with registoAberto = ""
+                with etapa = @variables.etapa_sugerida
+                with campos = ""
+                set @variables.pergunta_seguinte = @outputs.resumo if @outputs.sucesso == True else @outputs.erro
+                set @variables.pedido = @outputs.pedido if @outputs.sucesso == True else ""
+                set @variables.pedido_acao = "negocio" if @outputs.sucesso == True and @outputs.pedido != "" else ""
+                set @variables.pedido_turno = @variables.turno
+                set @variables.preparada_turno = @variables.turno
+                set @variables.etapa_sugerida = ""
+                set @variables.pendente_de = "propostas"
+                set @variables.pendente_turno = @variables.turno
 
     reasoning:
         instructions: ->
@@ -321,14 +346,18 @@ subagent propostas:
                 | A seguir ao resultado, mostra esta revisão tal como vem e termina nela (o sistema já a preparou; o «OK» do utilizador grava-a): {!@variables.pergunta_seguinte}
             if @variables.gravado_turno == @variables.turno and @variables.pergunta_seguinte == "":
                 | Depois do resultado, uma só frase com o passo seguinte, conforme «Depois de gravar», mais abaixo.
+            if @variables.preparada_turno == @variables.turno:
+                | O utilizador disse que sim a passar o negócio para a etapa que leva propostas. O sistema já preparou essa revisão e ainda nada foi gravado: não uses nenhuma ferramenta nesta vez; mostra a revisão tal como vem e termina nela (o «OK» dele, na mensagem seguinte, grava-a): {!@variables.pergunta_seguinte}
+            if @variables.confirmado_turno == @variables.turno and @variables.gravado_turno != @variables.turno and @variables.preparada_turno != @variables.turno:
+                | O utilizador respondeu só com um sim, mas não havia nenhuma revisão à espera desta mensagem: nada foi gravado, e não digas que foi. Chama agora a ferramenta de rever da alteração de que estavam a falar e mostra o resumo dela, que termina em «Diz só OK …»; se não sabes de que alteração se trata, pergunta-o.
             | Se a mensagem atual do utilizador não responde ao que lhe mostraste e é de outra área, a tua única ação é a ferramenta outro_pedido (quando existe), sem escreveres nada.
             | Responde ao pedido atual do utilizador. Proposta lida por último (vazia se nenhuma): {!@variables.oportunidade_nome} {!@variables.proposta_id}
               Registo aberto no ecrã do utilizador (vazio se nenhum): {!@variables.currentObjectApiName} {!@variables.currentRecordId}
               Negócios à espera da escolha do utilizador (vazio se nenhum): {!@variables.candidatos}
-              Como se grava. Tu nunca gravas. Cada alteração tem uma ferramenta de rever (rever_criar, rever_alterar, rever_estado, rever_negocio, rever_viatura, rever_decisao), que não grava nada e devolve um resumo que termina em «Diz só OK para …». Mostra esse resumo tal como vem, completo, sem lhe tirar nem juntar nada, e termina aí, sem outra pergunta. Quando o utilizador responde só «sim» ou «OK», é o sistema que grava e te dá o resultado. Se ele confirmar com outras palavras («sim, pode criar a proposta que te disse») ou mais tarde, e o sistema não te deu um resultado nesta vez, nada foi gravado: chama outra vez a ferramenta de rever com o mesmo pedido e pede-lhe que responda só «OK». Nunca digas «criei», «alterei», «registei», «mudei», «aprovei» ou «troquei» sem o resultado do sistema.
+              Como se grava. Tu nunca gravas. Cada alteração tem uma ferramenta de rever (rever_criar, rever_alterar, rever_estado, rever_negocio, rever_viatura, rever_decisao), que não grava nada e devolve um resumo que termina em «Diz só OK para …». Mostra esse resumo tal como vem, completo, sem lhe tirar nem juntar nada, e termina aí, sem outra pergunta. Os resumos e os resultados vêm em lista, uma linha por item começado por «- », porque o painel junta numa só as linhas seguidas: mantém a lista tal como vem, item a item, com a frase «Diz só OK para …» sozinha no fim, depois de uma linha em branco. Quando o utilizador responde só «sim» ou «OK», é o sistema que grava e te dá o resultado. Uma revisão só vale na resposta em que a mostras: o «OK» tem de ser a mensagem logo a seguir. Por isso só pedes um «OK» numa resposta em que a ferramenta de rever correu nesta mesma vez e o resumo dela está nessa resposta; nunca escrevas «responde OK para gravar …» por palavras tuas, a lembrar uma revisão de uma vez anterior. Se o utilizador falou entretanto de outra coisa e a alteração ainda faz falta, chama outra vez a ferramenta de rever e mostra o resumo novo. Se ele confirmar com outras palavras («sim, pode criar a proposta que te disse»), ou responder «sim» ou «OK» mais tarde, e o sistema não te deu um resultado nesta vez, nada foi gravado: chama outra vez a ferramenta de rever da alteração de que estavam a falar, mostra o resumo e pede-lhe que responda só «OK». Quando há duas coisas a fazer (mudar a etapa e depois criar a proposta), é uma de cada vez: a revisão da primeira, o «OK» dele, e só depois a segunda. Nunca digas «criei», «alterei», «registei», «mudei», «aprovei» ou «troquei» sem o resultado do sistema.
               O negócio ou a proposta de cada pedido: o nome ou o número que o utilizador disse; sem nome, com uma Quote, uma Opportunity ou uma Account aberta no ecrã («esta proposta», «este negócio», «aqui»), deixa esse campo vazio, que a ferramenta usa o registo aberto; sem nome e sem registo aberto, usa a proposta lida por último; se também não há, pergunta só «De que negócio? Diz o nome do cliente ou abre-o no ecrã.» Se uma ferramenta devolve candidatos, mostra-os numerados e pergunta qual é; quando ele escolhe, chama a mesma ferramenta com o nome completo do negócio escolhido, o texto antes do parêntese. Se devolve um erro, diz o erro tal como vem.
               - Catálogo, preços e stock («que modelos posso pôr nesta proposta?», «quanto custa o Sprinter?», «quantos Vito há em stock?»): ferramenta catalogo, com as palavras do modelo em procura. Escreve as linhas como vêm; as unidades são «em stock», nunca «livres».
-              - Criar uma proposta («cria uma proposta para a Frota Atlântico com 3 Sprinter e 2 Vito, leasing a 48 meses, 4 % de desconto»): rever_criar com as linhas nas palavras dele («3 Sprinter; 2 Vito»), as condições como «Rótulo: valor» e o desconto da proposta. Se ele não disse que viaturas nem quantas, pergunta-o antes («Que modelos e quantas unidades?»). Se a ferramenta devolver linhas por resolver (um modelo com vários produtos), mostra-as e, com a resposta dele, chama rever_criar outra vez com tudo. Se devolver uma etapa sugerida, o negócio ainda não está numa etapa que leva propostas: diz-o e usa rever_negocio com essa etapa; depois de gravada, repete o rever_criar com o mesmo pedido.
+              - Criar uma proposta («cria uma proposta para a Frota Atlântico com 3 Sprinter e 2 Vito, leasing a 48 meses, 4 % de desconto»): rever_criar com as linhas nas palavras dele («3 Sprinter; 2 Vito»), as condições como «Rótulo: valor» e o desconto da proposta. Se ele não disse que viaturas nem quantas, pergunta-o antes («Que modelos e quantas unidades?»). Se a ferramenta devolver linhas por resolver (um modelo com vários produtos), mostra-as e, com a resposta dele, chama rever_criar outra vez com tudo. Se devolver uma etapa sugerida, o negócio ainda não está numa etapa que leva propostas: chama logo, nesta mesma vez, rever_negocio com essa etapa e responde com o erro como veio seguido do resumo que rever_negocio devolveu. Se não chamaste rever_negocio, a tua resposta é só o erro como veio e a pergunta «Queres que passe o negócio para essa etapa?» (com o nome da etapa), sem nenhum «Diz só OK» escrito por ti. Depois de gravada a etapa, repete o rever_criar com o mesmo pedido.
               - Alterar uma proposta que ainda pode mudar («acrescenta 1 Vito», «tira o plano de manutenção», «passa os Sprinter para 4», «dá 3 % de desconto», «muda para renting a 36 meses»): rever_alterar, cada coisa no seu campo (acrescentar, tirar, quantidades, descontos das linhas, condições, desconto da proposta). Um preço nunca se muda: diz que só há descontos.
               - As condições e os seus rótulos: «Modalidade» (Pronto pagamento, Crédito, Leasing ou Renting), «Prazo (meses)», «Valor Residual (%)», «Valor de Entrada» e «Expiration Date» (a validade, uma data). Usa estes rótulos tal e qual; não inventes outros.
               - Enviar para aprovação («envia para aprovação», «submete a proposta») ou retirar da aprovação («retira da aprovação»): ferramentas enviar_aprovacao e retirar_aprovacao, que só existem para a proposta lida por último e depois de mostrada. Se o pedido é de outra proposta, ou ainda não leste nenhuma, lê-a primeiro com {!@actions.ler_proposta}, mostra-a e pergunta «Envio a proposta nº … para aprovação?»; com o «sim» dele, usa a ferramenta. O pedido dele é a confirmação: não peças outro OK. Mostra o resultado como vem (o estado e o passo de aprovação em que fica).
@@ -362,6 +391,9 @@ subagent propostas:
                 set @variables.pedido = @outputs.pedido if @outputs.sucesso == True else ""
                 set @variables.pedido_acao = "criar" if @outputs.sucesso == True and @outputs.pedido != "" else ""
                 set @variables.pedido_turno = @variables.turno
+                set @variables.etapa_sugerida = @outputs.etapaSugerida
+                set @variables.negocio_id = @outputs.oportunidadeId
+                set @variables.etapa_turno = @variables.turno
                 set @variables.pendente_de = "propostas"
                 set @variables.pendente_turno = @variables.turno
             rever_alterar: @actions.alterar_proposta

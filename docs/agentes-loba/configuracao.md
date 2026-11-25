@@ -2,7 +2,7 @@
 
 The LOBA product reads its per-client words from records of the custom metadata type `LOBA_Config_Org__mdt` (field `LOBA_Valor__c`, text 255; lists are separated by `;`, no spaces; a blank value counts as no record and the code default applies). The reader is `LOBA_AC_Config`. The type was already in Lobauto with no records; these files add them. Nothing in Lobauto's own metadata is changed.
 
-Deploy: `sf project deploy start --manifest manifest/agentes-loba.xml --target-org LobautoOrg` (32 components since the writing side: 30 settings and 2 permission sets; dry-run validated on 2026-11-25 with `NoTestRun`).
+Deploy: `sf project deploy start --manifest manifest/agentes-loba.xml --target-org LobautoOrg` (33 components since the writing side: 31 settings and 2 permission sets; dry-run validated on 2026-11-25 with `NoTestRun`).
 
 ## Keys
 
@@ -46,6 +46,7 @@ Read by the product's write actions (`LOBA_PR_*`). A blank key switches its capa
 | `Campo_Estado_Ativo` | `EstadoDeStock__c` | The vehicle's stock state, shown and used to find one in stock. |
 | `Campos_Extra_Ativo` | `Matricula__c;VIN__c;CorExterior__c;LocalizacaoStand__c` | Vehicle fields shown, and searched when the rep names a vehicle. |
 | `Previsao_Com_Ensaio` | `Sim` | A preview rehearses the save inside a savepoint and rolls it back, so Lobauto's rules answer before the rep says yes. |
+| `Resumo_Em_Lista` | `Sim` | The actions return their summaries as a list, one line per item: the Agentforce panel joins plain lines into one block. |
 
 `Campos_Extra_Oportunidade` also gained `EstadoDaProposta__c;ValorAceite__c` (the proposal's state and the accepted value, kept on the deal by Lobauto's automation).
 
