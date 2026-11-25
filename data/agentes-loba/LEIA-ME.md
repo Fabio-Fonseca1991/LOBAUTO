@@ -105,3 +105,15 @@ Vehicle lines go before the deal because the flow `Impedir Apagar Negócio com V
 - Everything else is found from the deals: lines, quotes, orders (`OpportunityId`), vehicles (`Encomenda__c`, the lines, the contracts), `Contract.Negocio__c`, service contracts by account and description, tasks/events/emails by `WhatId`/`RelatedToId`, files by their links.
 
 Demo org only: names are those of Lobauto. Run the cleanup after each round of checks, before the showcase demo.
+
+### Before the approver's stories: only test proposals may be waiting
+
+The approver's stories (`verificacao/conversas/gestor-propostas-aprovador.json`) answer «sim» to what the agent offers. When the proposal a story names is not waiting for approval, the agent offers the one that is, and the scripted «sim» approves it. That happened on 2026-11-25: the story asked for the Cávado test proposal, which had not reached approval, and the showcase proposal 00000017 (Beira Transportes Interior) was approved instead.
+
+So, before running them:
+
+1. Run the rep's stories first and read their replies: the test proposals the approver's stories name must really be in approval.
+2. Check that nothing else waits for the approver: `SELECT ProcessInstance.TargetObject.Name, Actor.Name FROM ProcessInstanceWorkitem` must list only proposals of «Teste agente · …» deals.
+3. Run the approver's stories one at a time (`--only`), reading each reply before the next.
+
+Lobauto's own rules the stories depend on: a proposal needs its Modalidade before it can be sent for approval, presented or accepted (leasing and renting also need the term and the residual value); the CPCV stage needs the delivery date, the deposit and the client's street; Ganho needs the CPCV date.

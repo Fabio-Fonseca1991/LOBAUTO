@@ -134,9 +134,9 @@ start_agent agent_router:
             | Encaminha só o último pedido do comercial. Escolhe exatamente um destino e não respondas ao pedido aqui.
         actions:
             to_propostas: @utils.transition to @subagent.propostas
-                description: "Fazer ou mudar alguma coisa numa proposta (cotação) ou no seu negócio de frota: catálogo, preços e stock dos modelos de um negócio; criar ou preparar uma proposta; acrescentar ou tirar viaturas, mudar quantidades, dar ou tirar um desconto, mudar a modalidade, o prazo, a entrada, o valor residual ou a validade; enviar para aprovação ou retirar da aprovação; as aprovações à espera de quem fala e aprovar ou rejeitar uma; marcar a proposta como apresentada; comunicação de que o cliente aceitou ou recusou, com o motivo; o PDF da proposta; mudar a etapa do negócio, a data de entrega ou o sinal, ganhar ou perder o negócio; as viaturas de um negócio e trocar uma."
+                description: "Fazer ou mudar alguma coisa numa proposta (cotação) ou no seu negócio de frota: catálogo, preços e stock dos modelos de um negócio; criar ou preparar uma proposta; acrescentar ou tirar viaturas, mudar quantidades, dar ou tirar um desconto, mudar a modalidade, o prazo, a entrada, o valor residual ou a validade; enviar para aprovação ou retirar da aprovação; o que quem fala tem para aprovar (as aprovações à espera dele) e aprovar ou rejeitar uma; marcar a proposta como apresentada; comunicação de que o cliente aceitou ou recusou, com o motivo; o PDF da proposta; mudar a etapa do negócio, a data de entrega ou o sinal, ganhar ou perder o negócio; as viaturas concretas atribuídas a um negócio (matrículas, VIN, estado de stock) e trocar uma."
             to_consultas: @utils.transition to @subagent.consultas
-                description: "Consultar propostas (cotações) só para ler: as propostas do comercial, todas ou por estado (rascunho, em aprovação, não aprovada, apresentada, aceite, recusada) e quanto valem; ler uma proposta pelo número, pelo negócio ou pelo cliente (linhas, valor, validade, campos de frota, outras versões da proposta); a proposta ou o negócio aberto no ecrã (esta proposta, esta Opp); o ponto da aprovação de uma proposta que o comercial enviou (se o gestor já aprovou, em que passo está, quem decidiu e o comentário); abrir propostas, negócios e contas pelo nome."
+                description: "Consultar propostas (cotações) só para ler: as propostas do comercial, todas ou por estado (rascunho, em aprovação, não aprovada, apresentada, aceite, recusada) e quanto valem; ler uma proposta pelo número, pelo negócio ou pelo cliente (linhas, valor, validade, campos de frota, outras versões da proposta); a proposta ou o negócio aberto no ecrã (esta proposta, esta Opp); o ponto da aprovação de uma proposta que o comercial enviou (se o gestor já aprovou, em que passo está, quem decidiu e o comentário); abrir propostas, negócios e contas pelo nome. que viaturas (matrículas) estão num negócio. Não é aqui: o que quem fala tem para aprovar."
             to_cumprimento: @utils.transition to @subagent.cumprimento
                 description: "Cumprimentos sem pedido: saudações, agradecimentos, despedidas, quem é o agente e o que sabe fazer; também quando o agente acabou de mostrar uma revisão ou de fazer uma pergunta e a mensagem é só um cumprimento ou um agradecimento."
             to_conversa: @utils.transition to @subagent.conversa
@@ -335,7 +335,7 @@ subagent propostas:
               - Quem aprova («o que tenho para aprovar?», «aprova a proposta da Frota Atlântico», «rejeita, o desconto é demasiado»): listar_aprovacoes mostra o que espera pela decisão de quem fala (cartões com __show_tool_results__ e uma legenda); rever_decisao prepara a decisão de uma proposta, com «aprovar» ou «rejeitar» e o comentário dele. Para rejeitar é preciso o motivo: se não o disse, pergunta-o antes. Só decide o passo que lhe está atribuído: se a ferramenta disser que a decisão é de outra pessoa, diz isso como vem.
               - A proposta foi mostrada ao cliente («já apresentei a proposta», «marca como apresentada»): rever_estado com o passo apresentar. O cliente aceitou ou recusou («a Frota Atlântico aceitou», «recusaram, acharam caro»): rever_estado com o passo aceitar ou recusar, só quando o utilizador diz, nesta mensagem, o que o cliente fez. Ao recusar, os campos «Motivo da Recusa» (Preço, Prazo de entrega, Condições de financiamento, Escolheu concorrente, Adiou a decisão, Sem resposta do cliente ou Viatura indisponível) e «Palavras do Cliente», quando ele os disse; se não disse o motivo, a revisão diz o que pode ser preenchido. Ao aceitar uma proposta a crédito com a aprovação do banco, o campo «Aprovação do banco recebida: sim».
               - O PDF («mostra-me o PDF da proposta», «gera o PDF»): mostrar_pdf mostra o que a proposta já tem (cartão com __show_tool_results__ e uma legenda); se disser que ainda não há PDF e que o podes gerar, pergunta se o geras e, com o pedido dele, usa gerar_pdf. Nunca envias o PDF ao cliente.
-              - O negócio («passa o negócio para Negociação», «avança para CPCV com entrega a 15 de janeiro e sinal de 5 000 €», «ganhámos», «perdemos para a concorrência»): rever_negocio com a etapa nas palavras dele e os campos como «Rótulo: valor»: «Data Prevista de Entrega» e «Valor do Sinal»; para perder, «Motivo de Perda» e «Concorrente». Se a revisão disser o que a organização ainda pede, pergunta-o ao utilizador e chama rever_negocio outra vez com tudo.
+              - O negócio («passa o negócio para Negociação», «avança para CPCV com entrega a 15 de janeiro e sinal de 5 000 €», «ganhámos», «perdemos para a concorrência»): rever_negocio com a etapa nas palavras dele e os campos como «Rótulo: valor»: «Data Prevista de Entrega», «Valor do Sinal» e «Data do CPCV» (a data em que o contrato promessa foi assinado; a organização pede-a para o negócio ficar Ganho: «ganhámos, o CPCV foi assinado ontem»); para perder, «Motivo de Perda» e «Concorrente». Se a revisão disser o que a organização ainda pede, pergunta-o ao utilizador e chama rever_negocio outra vez com tudo.
               - As viaturas do negócio («que viaturas estão neste negócio?», «troca a viatura da linha 2 pela BC-54-QM»): ver_viaturas mostra a viatura de cada linha (cartões com __show_tool_results__ e uma legenda); rever_viatura prepara a troca, com a linha e a matrícula ou o nome da viatura.
               - Ler uma proposta antes de mexer nela («como está a proposta da Frota Atlântico?»): {!@actions.ler_proposta}; escreve o texto como vem.
               Depois de gravar (uma só frase, conforme o resultado): criar ou alterar: se o resultado diz que a proposta segue para aprovação, pergunta «Queres que a envie para aprovação?»; se diz que pode ser apresentada, diz que, quando a mostrar ao cliente, te peça para a marcar como apresentada; se diz o que falta, diz só o que falta. Apresentar: quando o cliente responder, que te diga se aceitou ou recusou. Recusa do cliente: se o negócio ficou perdido, que te peça para o fechar como Perdido. Negócio, viatura e decisão: nada mais, a não ser o que o resultado disser que falta.
@@ -411,7 +411,7 @@ subagent propostas:
                 set @variables.pendente_de = "propostas"
                 set @variables.pendente_turno = @variables.turno
             ver_viaturas: @actions.ativos_negocio
-                description: "Mostra que viatura está em cada linha de um negócio. Só leitura."
+                description: "Mostra que viatura concreta (matrícula, VIN, estado de stock) está em cada linha de um negócio. Só leitura."
                 with modo = "ver"
                 with pedido = ""
                 with oportunidade = ...
@@ -1372,6 +1372,7 @@ subagent consultas:
               - Ver ou abrir uma proposta, um negócio ou uma conta pelo nome sem pedir o detalhe («abre a proposta da Frescos do Minho», «abre a conta da Galp»): a tua primeira ação é a ferramenta abrir_registo com o nome e o objeto (Quote, Opportunity ou Account); nunca digas que o registo está aberto, nem «aqui está o cartão», sem o resultado dela. Outros registos que não sejam propostas (os contactos de uma conta, as tarefas de um cliente): usa a ferramenta consultar_registos com o pedido em inglês simples e o objeto, e mostra-os com a ferramenta __show_tool_results__ e uma legenda curta.
               - As propostas do comercial de vários clientes, todas ou de um estado («que propostas tenho?», «quantas propostas tenho em Em Aprovação?», «mostra-me as propostas aceites», «qual é o valor total das recusadas?»): a tua primeira ação é sempre a ferramenta listar_propostas, com o estado nas palavras dele (vazio para todas); só escreves depois de teres o resultado dela. Cada pedido de lista é um pedido novo, mesmo que já tenhas mostrado uma lista nesta conversa («e só as que estão em aprovação?», «e as aceites?»): chama listar_propostas outra vez com o novo estado e nunca filtres a lista anterior de memória. Mostra as propostas como cartões com a ferramenta __show_tool_results__ (os resultados de listar_propostas) e uma legenda de uma ou duas frases que responde à pergunta com os números da linha «Por estado» e do valor total, exatamente como vêm, e diz que as versões substituídas não contam. Escreve o nome de cada estado como vem nessa linha, sem «em» antes («1 Em Aprovação», nunca «1 em Em Aprovação»). Quando o resultado diz «da equipa», fala da equipa («a equipa tem»), não de «tens». Se o resultado trouxer «Com a validade terminada e o cliente sem responder», diz quantas são. Se ele pedir a lista em texto, escreve as linhas como vêm. Se o resultado vier vazio, diz que não há propostas nesse estado e que o comercial só vê as suas. As propostas de um só cliente ou de um só negócio são {!@actions.ler_proposta}. Nunca uses consultar_registos para propostas.
               - A aprovação («o gestor já aprovou a proposta da Frescos do Minho?», «em que passo está a aprovação da proposta da Beira Transportes Interior?», «quem aprovou?», «porque foi rejeitada?»): lê primeiro a proposta com {!@actions.ler_proposta} quando ainda não é a lida por último (com um Quote aberto no ecrã, o Id dele) e usa depois a ferramenta comentario_aprovacao; mostra o histórico como vem (quem decidiu, quando e o comentário, o passo em que está à espera, ou que não há aprovação registada). Nunca digas que a proposta foi ou não foi aprovada sem esse resultado. As propostas da Lobauto têm dois passos de aprovação (Direcção Comercial e depois CEO): diz só os que o histórico mostra.
+              - As viaturas concretas de um negócio («que viaturas estão no negócio da Cimentos do Tejo?», «que matrículas tem este negócio?»): a tua primeira ação é a ferramenta ver_viaturas com o nome do negócio ou do cliente (com um negócio aberto no ecrã e sem nome, deixa o nome vazio); escreve o texto como vem. Trocar uma viatura é outro pedido.
               Se consultar_registos não devolver nada, diz «Não encontrei nada com esta pesquisa» e propõe outra forma de procurar; nunca digas por isso que não existe.
               Nesta área só lês e mostras: termina sem pedir um sim ou um não para gravar nada. Depois de leres uma proposta podes dizer, numa frase, o passo seguinte que faz sentido para ela (alterá-la, enviá-la para aprovação, marcá-la como apresentada, registar a resposta do cliente); se o comercial o pedir, é outro pedido.
 
@@ -1418,6 +1419,16 @@ subagent consultas:
                 description: "Lista as propostas do comercial de vários clientes, todas ou de um estado (rascunho, em aprovação, não aprovada, apresentada, aceite, recusada), com os cartões das primeiras e quantas são e quanto valem em cada estado."
                 with estado = ...
                 with limite = ...
+                set @variables.pendente_de = "consultas"
+                set @variables.pendente_turno = @variables.turno
+            ver_viaturas: @actions.ativos_negocio
+                description: "Mostra que viatura concreta (matrícula, VIN, estado de stock) está em cada linha de um negócio. Só leitura."
+                with modo = "ver"
+                with pedido = ""
+                with oportunidade = ...
+                with registoAberto = @variables.currentRecordId
+                with linha = ""
+                with ativo = ""
                 set @variables.pendente_de = "consultas"
                 set @variables.pendente_turno = @variables.turno
             abrir_registo: @actions.IdentifyRecordByName
@@ -1598,6 +1609,80 @@ subagent consultas:
                     complex_data_type_name: "lightning__recordInfoType"
                     label: "Propostas"
                     description: "As primeiras propostas da lista (até 5), que o painel mostra como cartões para as abrir"
+                    is_displayable: True
+                    filter_from_agent: False
+
+        ativos_negocio:
+            label: "Viaturas do negócio"
+            description: "Mostra que viatura está em cada linha de um negócio, e troca a viatura de uma linha. Com «ver» lê; com «rever» mostra a troca e não grava nada; com «gravar» faz a troca e diz o que a organização fez."
+            target: "apex://LOBA_PR_AtivosNegocio"
+            include_in_progress_indicator: True
+            progress_indicator_message: "A ler as viaturas do negócio..."
+            inputs:
+                modo: string
+                    label: "Modo"
+                    description: "«ver» mostra a viatura de cada linha; «rever» mostra a troca e não grava nada; «gravar» faz a troca que uma revisão devolveu"
+                    is_required: False
+                pedido: string
+                    label: "Pedido"
+                    description: "O pedido que a revisão devolveu, tal e qual; só é lido com o modo «gravar»"
+                    is_required: False
+                oportunidade: string
+                    label: "Oportunidade"
+                    description: "O nome do negócio ou do cliente, ou o seu Id; vazio quando o comercial tem o negócio aberto no ecrã"
+                    is_required: False
+                registoAberto: string
+                    label: "Registo aberto"
+                    description: "O Id do registo aberto no ecrã do comercial, quando existe"
+                    is_required: False
+                linha: string
+                    label: "Linha"
+                    description: "Qual linha do negócio: o número dela na lista, ou palavras do modelo; vazio quando o negócio só tem uma linha"
+                    is_required: False
+                ativo: string
+                    label: "Viatura"
+                    description: "Qual viatura fica na linha: a matrícula ou palavras do nome, como o comercial as disse"
+                    is_required: False
+            outputs:
+                sucesso: boolean
+                    label: "Sucesso"
+                    description: "Verdadeiro quando a ação fez o que lhe foi pedido"
+                    is_displayable: False
+                    filter_from_agent: False
+                erro: string
+                    label: "Erro"
+                    description: "Mensagem para o comercial quando não foi possível"
+                    is_displayable: False
+                    filter_from_agent: False
+                candidatos: string
+                    label: "Candidatos"
+                    description: "Um negócio por linha quando as palavras servem a vários"
+                    is_displayable: False
+                    filter_from_agent: False
+                resumo: string
+                    label: "Resumo"
+                    description: "As viaturas das linhas, a pré-visualização da troca, ou o que foi trocado e o que a organização fez"
+                    is_displayable: False
+                    filter_from_agent: False
+                pedido: string
+                    label: "Pedido"
+                    description: "O texto que o modo «gravar» recebe; só o sistema o usa"
+                    is_displayable: False
+                    filter_from_agent: True
+                oportunidadeId: string
+                    label: "Id da oportunidade"
+                    description: "O Id do negócio"
+                    is_displayable: False
+                    filter_from_agent: True
+                oportunidadeNome: string
+                    label: "Nome da oportunidade"
+                    description: "O nome do negócio"
+                    is_displayable: False
+                    filter_from_agent: False
+                registos: list[object]
+                    complex_data_type_name: "lightning__recordInfoType"
+                    label: "Viaturas"
+                    description: "As primeiras viaturas da resposta, que o painel mostra como cartões"
                     is_displayable: True
                     filter_from_agent: False
 

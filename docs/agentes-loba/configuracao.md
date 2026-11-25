@@ -39,7 +39,7 @@ Read by the product's write actions (`LOBA_PR_*`). A blank key switches its capa
 | `Campo_Stock_Produto` | `ViaturasEmStock__c` | Stock shown in the catalogue. |
 | `Aviso_Nova_Proposta` | «As outras propostas deste negócio passam a Recusada.» | Sentence added to the preview of a new proposal: what Lobauto's automation does to the others. |
 | `Pagina_Pdf_Proposta` | `Lobauto_Quote` | The Visualforce page the agent renders when asked for a PDF. |
-| `Campos_Negocio_Escrita` | `DataPrevistaDeEntrega__c;ValorDoSinal__c` | Deal fields the rep can set by words. |
+| `Campos_Negocio_Escrita` | `DataPrevistaDeEntrega__c;ValorDoSinal__c;DataCPCV__c` | Deal fields the rep can set by words. Lobauto asks for the CPCV date before a deal can be Ganho. |
 | `Campos_Perda` | `MotivoDePerda__c;MainCompetitors__c` | Asked for when a deal is closed as lost. |
 | `Etapa_Ganha`, `Etapa_Perdida` | `Ganho`, `Perdido` | The stages «fecha como ganho» and «perdemos» write. |
 | `Campo_Ativo_Linha` | `Viatura__c` | The lookup to the vehicle on a deal's line. |

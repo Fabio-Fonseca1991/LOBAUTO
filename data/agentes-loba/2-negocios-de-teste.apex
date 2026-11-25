@@ -15,6 +15,10 @@ String PRICEBOOK = 'Pricebook B2B Grandes Frotas';
 String PROPOSTA = 'Proposta / Cotação';
 String NEGOCIACAO = 'Negociação';
 Integer DIAS_ATE_FECHO = 45;
+// Lobauto asks for the client's address before the CPCV. The story that goes all the way to Ganho runs on this account,
+// so it gets a test street when it has none (3-limpar-negocios-de-teste.apex takes it away again).
+String CONTA_COM_MORADA = 'Britas e Inertes do Minho, S.A.';
+String MORADA_DE_TESTE = MARCADOR + 'Rua de exemplo, 1';
 
 // name suffix, account name, owner (rep or admin), stage
 List<List<String>> PLANO = new List<List<String>>{
@@ -114,6 +118,13 @@ try {
       insert negocio;
     }
     criados.add(negocio);
+  }
+
+  // ---- 3b. A test street on the account of the story that reaches Ganho, only when it has none -------
+  for (Account conta : [SELECT Id, Name FROM Account WHERE Name = :CONTA_COM_MORADA AND BillingStreet = NULL]) {
+    conta.BillingStreet = MORADA_DE_TESTE;
+    update conta;
+    resumo.add('Morada de teste posta na conta "' + conta.Name + '": ' + MORADA_DE_TESTE);
   }
 
   // ---- 4. Summary ---------------------------------------------------------------------------------

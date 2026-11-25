@@ -8,7 +8,8 @@
 //   - vehicles created by a test deal's factory order, that order and its lines, are deleted;
 //   - contracts made when a deal was won (Contract of leasing/renting, ServiceContract, its lines and entitlements) are deleted;
 //   - pending approvals are recalled, then PDFs, quotes, files, tasks, events, emails and the deals are deleted;
-//   - Product2.ViaturasEmStock__c (a stored number kept by a flow, not a roll-up) is recounted at the end.
+//   - Product2.ViaturasEmStock__c (a stored number kept by a flow, not a roll-up) is recounted at the end;
+//   - the test street that 2-negocios-de-teste.apex put on an account (it starts with the marker) is removed.
 Boolean SIMULAR = true;
 
 String MARCADOR = 'Teste agente · ';
@@ -345,6 +346,13 @@ try {
   resumo.add('Feito: linhas com viatura ' + linhas.size() + ', cotações ' + cotacoes.size() + ' (PDFs ' + pdfs.size() + '), contratos de locação ' + locacoes.size() + ', contratos de serviço ' + servicos.size());
   resumo.add('Feito: viaturas repostas ' + repor.size() + ' ' + estados + ', viaturas de encomenda apagadas ' + fabrica.size() + ', encomendas ' + encomendas.size());
   resumo.add('Feito: negócios apagados ' + negocios.size() + '; modelos recontados ' + modelos.size() + ' (desacertos: ' + desacertos + ')');
+  passo = 'moradas de teste';
+  List<Account> moradas = [SELECT Id FROM Account WHERE BillingStreet LIKE :padrao];
+  for (Account conta : moradas) {
+    conta.BillingStreet = null;
+  }
+  update moradas;
+  resumo.add('Feito: moradas de teste retiradas das contas ' + moradas.size());
   resumo.add('Negócios de teste que ainda existem: ' + [SELECT COUNT() FROM Opportunity WHERE Name LIKE :padrao]);
   resumo.add(SIMULAR ? 'SIMULAR = true: tudo anulado (rollback).' : 'SIMULAR = false: gravado.');
 } catch (Exception e) {

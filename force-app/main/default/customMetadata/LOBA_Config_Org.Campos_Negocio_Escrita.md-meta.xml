@@ -8,6 +8,6 @@
     <protected>false</protected>
     <values>
         <field>LOBA_Valor__c</field>
-        <value xsi:type="xsd:string">DataPrevistaDeEntrega__c;ValorDoSinal__c</value>
+        <value xsi:type="xsd:string">DataPrevistaDeEntrega__c;ValorDoSinal__c;DataCPCV__c</value>
     </values>
 </CustomMetadata>

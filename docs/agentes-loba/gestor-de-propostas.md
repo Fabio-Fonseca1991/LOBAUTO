@@ -4,7 +4,7 @@ Lobauto's proposals agent, version 3: it reads proposals, and now also creates a
 
 Source: `force-app/main/default/aiAuthoringBundles/Gestor_de_Propostas/Gestor_de_Propostas.agent` (`AgentforceEmployeeAgent`, answers in pt-PT, «tu» form). The actions are the LOBA product's (`LOBA_PR_*`, described in the product's `docs/produto/propostas-acoes.md`); what is Lobauto's is the script and the settings in `configuracao.md`.
 
-Status on 2026-11-25: the product's actions are deployed to Lobauto. The script validates (`sf agent validate authoring-bundle`, 0 errors; `lint_agent.py`, 0 findings). It is not published: the live agent is still the read-only version.
+Status on 2026-11-25: published as version 3 (the product's actions and Lobauto's settings are deployed; `sf agent validate authoring-bundle` 0 errors, `lint_agent.py` 0 findings, draft conversations run). It answers users once the owner activates it; until then version 2, read-only, is the live one.
 
 ## What a rep can ask
 
