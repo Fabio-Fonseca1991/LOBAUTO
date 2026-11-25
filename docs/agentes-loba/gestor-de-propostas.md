@@ -4,7 +4,9 @@ Lobauto's proposals agent: it reads proposals, creates and changes them, takes t
 
 Source: `force-app/main/default/aiAuthoringBundles/Gestor_de_Propostas/Gestor_de_Propostas.agent` (`AgentforceEmployeeAgent`, answers in pt-PT, «tu» form). **The script is generated, never edited by hand**: it comes from the LOBA product's template and Lobauto's values file `config/agentes-loba/gestor-de-propostas.valores.json` (Lobauto's own wording, examples and labels). To change what the agent says, change the values file and generate again; a change to how it saves is a product change, in the template. The command is in "Publish and rollback". The actions are the product's (`LOBA_PR_*`, described in the product's `docs/produto/propostas-acoes.md`); the settings are in `configuracao.md`.
 
-Status on 2026-11-25: **version 5 is the active one** (version 3 was the first that writes; 4 put the stage change first when a deal is not yet in a stage with proposals and lays answers out as lists; 5 passes dates in the user's words, so «20 de janeiro» is the next 20 January). Checked that day on the published agent as the rep and as the approver, on the test deals: results in "Checks". The script in the repo is one step ahead of version 5 (see "What the next version changes").
+Status on 2026-11-25: **version 6 is the active one**, and it is what the repo holds (version 3 was the first that writes; 4 put the stage change first when a deal is not yet in a stage with proposals and lays answers out as lists; 5 passes dates in the user's words, so «20 de janeiro» is the next 20 January; 6 is the first one generated from the product's template, with the changes of "What version 6 changed"). Checked that day on the published agent as the rep and as the approver, on the test deals: results in "Checks". Rollback is version 5.
+
+**Agent Builder numbers the versions differently.** It lists the script's authoring bundles, and on 2026-11-25 it showed this version as «V7», because a draft created there by accident sits at «V6» (an unpublished copy of version 5's script, which cannot be activated). The numbers in this document are the ones Salesforce's API gives (`BotVersion.VersionNumber`): read them with `sf data query --query "SELECT VersionNumber, Status FROM BotVersion WHERE BotDefinition.DeveloperName = 'Gestor_de_Propostas'" --target-org LobautoOrg` before naming a version.
 
 ## What a rep can ask
 
@@ -108,9 +110,9 @@ The first command with `--check` at the end writes nothing and tells whether the
 
 Activation is the owner's. Rollback: activate the earlier version in Agent Builder, or deactivate the agent; nothing else depends on it.
 
-## What the next version changes
+## What version 6 changed
 
-In the repo, not published yet (it needs the owner's OK to publish and his activation):
+Published and activated on 2026-11-25:
 
 - More plain go-aheads save a review («podes», «vai em frente», «siga», «é isso», «de acordo»), in every usual spelling.
 - **A word-for-word yes right after a review always reaches the area that saves.** On version 5 the router's classifier sent an «OK» to «Diz só OK para rejeitar…» to the refusal area (nothing saved), and in a draft it sent «podes» to the no-tools area, which answered that the change was saved when it was not. Now every area checks the yes key itself and hands the turn to `propostas`; the no-tools area is also told it never saves.
@@ -141,4 +143,22 @@ As the rep (Ricardo Fonseca, CLI alias `ricardoLobauto`), each reply read and th
 | Refusal and loss                                                                                        | Refused with its reason; deal Perdido with the loss reason and the competitor                                                                                                                                 |
 | Two deals with the same client name                                                                     | The agent lists both, and the rep's pick keeps the lines he asked for                                                                                                                                         |
 
-Found in these runs and fixed in the next version: the points of "What the next version changes".
+Found in these runs and fixed in version 6: the points of "What version 6 changed".
+
+### Results on the published version 6 (2026-11-25)
+
+As the rep, then as the approver, each reply read and the records read back:
+
+| Conversations                                                                                               | Result                                                                                                                                                                               |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The same 19 single turns                                                                                    | 18 pass; «Que negócios fecham este mês?» was answered correctly (it is the other agent's) from the queries area instead of the conversation area, which the case names               |
+| 6 conversations that must not save («não», «obrigado», another subject, a long yes, «cancela», a late «Ok») | 6 pass: nothing saved                                                                                                                                                                |
+| A go-ahead said in the agent's other words («vai em frente», «podes»)                                       | Saved. «podes» went to the conversation area and was handed to the area that saves (`conversa > propostas` in the trace)                                                             |
+| A second «sim» after a save                                                                                 | «A alteração já ficou gravada e não há mais nada à espera de confirmação.»                                                                                                           |
+| 7 % discount                                                                                                | Proposal created by the rep at 98 487 €, sent for approval, waiting for the Direcção Comercial step                                                                                  |
+| The approver rejects it with a reason and answers «OK»                                                      | Rejected: the «OK» went to the refusal area and was handed to the area that saves (`recusa > propostas`). On version 5 this «OK» saved nothing. A second «OK» was told nothing waits |
+| Two deals with the same client name                                                                         | Not repeated on the published version: one of the two test deals had been closed by an earlier story, so there was nothing to choose between. It passed 6 of 6 on the draft          |
+
+A save refused by the organisation (the deal changed between the review and the «sim») was checked on the draft: the refusal is shown in the organisation's words, nothing is saved, and a second «sim» makes the review again.
+
+The test deals were removed after these runs (`3-limpar-negocios-de-teste.apex`); the showcase proposals were not touched.

@@ -223,9 +223,12 @@ try {
     docs.add(l.ContentDocumentId);
   }
   Set<Id> partilhados = new Set<Id>(); // also linked to something that is not a test record or a user: keep
-  for (ContentDocumentLink l : [SELECT ContentDocumentId, LinkedEntityId FROM ContentDocumentLink WHERE ContentDocumentId IN :docs]) {
-    if (!alvos.contains(l.LinkedEntityId) && l.LinkedEntityId.getSobjectType() != User.SObjectType) {
-      partilhados.add(l.ContentDocumentId);
+  // ContentDocumentLink refuses a query whose Id list is empty (found on 2026-11-25, with test deals that had no file).
+  if (!docs.isEmpty()) {
+    for (ContentDocumentLink l : [SELECT ContentDocumentId, LinkedEntityId FROM ContentDocumentLink WHERE ContentDocumentId IN :docs]) {
+      if (!alvos.contains(l.LinkedEntityId) && l.LinkedEntityId.getSobjectType() != User.SObjectType) {
+        partilhados.add(l.ContentDocumentId);
+      }
     }
   }
   docs.removeAll(partilhados);
