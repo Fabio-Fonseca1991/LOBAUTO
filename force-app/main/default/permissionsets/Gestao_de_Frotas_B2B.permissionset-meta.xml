@@ -243,7 +243,7 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>false</editable>
+        <editable>true</editable>
         <field>Opportunity.SugestaoDeFrota__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -401,6 +401,10 @@
     <flowAccesses>
         <enabled>true</enabled>
         <flow>Sugerir_Frota</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>Sugerir_Frota_do_Negocio</flow>
     </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Gestao de Frotas B2B</label>

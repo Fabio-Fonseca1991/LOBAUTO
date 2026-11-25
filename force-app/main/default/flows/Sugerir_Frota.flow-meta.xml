@@ -1,41 +1,18 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <actionCalls>
-        <description
-        >Pede a sugestao ao agente Assistente Comercial (area Sugestao de Frota), com as necessidades da lead e a pesquisa da empresa.</description>
-        <name>Sugerir</name>
-        <label>Pedir a sugestão de frota</label>
-        <locationX>314</locationX>
-        <locationY>458</locationY>
-        <actionName>Assistente_Comercial</actionName>
-        <actionType>generateAiAgentResponse</actionType>
-        <connector>
-            <targetReference>Ler_Resposta</targetReference>
-        </connector>
-        <faultConnector>
-            <targetReference>Erro</targetReference>
-        </faultConnector>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>userMessage</name>
-            <value>
-                <elementReference>MensagemParaOAgente</elementReference>
-            </value>
-        </inputParameters>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </actionCalls>
     <actionCalls>
         <description>A resposta do agente vem embrulhada em JSON; o ecra de resultado so mostra o texto.</description>
         <name>Ler_Resposta</name>
         <label>Ler a resposta do agente</label>
-        <locationX>176</locationX>
-        <locationY>512</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <actionName>TextoDaRespostaDoAgente</actionName>
         <actionType>apex</actionType>
         <connector>
             <targetReference>Resultado</targetReference>
         </connector>
         <faultConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>Erro</targetReference>
         </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -45,17 +22,44 @@
                 <elementReference>Sugerir.agentResponse</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>TextoDaRespostaDoAgente</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <description>Pede a sugestao ao agente Assistente Comercial (area Sugestao de Frota), com as necessidades da lead e a pesquisa da empresa.</description>
+        <name>Sugerir</name>
+        <label>Pedir a sugestão de frota</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Assistente_Comercial</actionName>
+        <actionType>generateAiAgentResponse</actionType>
+        <connector>
+            <targetReference>Ler_Resposta</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Erro</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>userMessage</name>
+            <value>
+                <elementReference>MensagemParaOAgente</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Assistente_Comercial</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>67.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <decisions>
-        <description
-        >Sem o tipo de frota e o numero de viaturas nao ha sugestao que valha. Sao os campos chave do passo Contactado do Path, por isso o comercial ja sabe que tem de os preencher.</description>
+        <description>Sem o tipo de frota e o numero de viaturas nao ha sugestao que valha. Sao os campos chave do passo Contactado do Path, por isso o comercial ja sabe que tem de os preencher.</description>
         <name>Faltam_Dados</name>
         <label>Faltam dados?</label>
-        <locationX>182</locationX>
-        <locationY>242</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Confirmar</targetReference>
         </defaultConnector>
@@ -83,23 +87,35 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description
-    >Botao Sugestoes da lead de frota: o agente Assistente Comercial sugere a melhor frota do catalogo de frota, com precos e stock. O comercial le e corrige o texto, e so ao carregar em Guardar ele fica na Sugestao de Frota. Fechar a janela deita o texto fora.</description>
+    <description>Botao Sugestoes da lead de frota: o agente Assistente Comercial sugere a melhor frota do catalogo de frota, com precos e stock. O comercial le e corrige o texto, e so ao carregar em Guardar ele fica na Sugestao de Frota. Fechar a janela deita o texto fora.</description>
     <environments>Default</environments>
     <interviewLabel>Sugestões {!$Flow.CurrentDateTime}</interviewLabel>
     <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
     <label>Sugerir Frota</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
     <processType>Flow</processType>
     <recordLookups>
         <name>Obter_Lead</name>
         <label>Obter a lead</label>
-        <locationX>182</locationX>
-        <locationY>134</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Faltam_Dados</targetReference>
         </connector>
         <faultConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>Erro</targetReference>
         </faultConnector>
         <filterLogic>and</filterLogic>
@@ -128,8 +144,8 @@
     <recordUpdates>
         <name>Guardar</name>
         <label>Guardar a sugestão na lead</label>
-        <locationX>314</locationX>
-        <locationY>674</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <faultConnector>
             <targetReference>Erro</targetReference>
         </faultConnector>
@@ -152,8 +168,8 @@
     <screens>
         <name>Confirmar</name>
         <label>Sugestões</label>
-        <locationX>314</locationX>
-        <locationY>350</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -162,15 +178,29 @@
         </connector>
         <fields>
             <name>Texto_Das_Necessidades</name>
-            <fieldText
-            >&lt;p&gt;O agente vai sugerir a melhor frota do catálogo para estas necessidades:&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Tipo de frota:&lt;/strong&gt; {!Obter_Lead.TipoDeFrotaPretendido__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Número de viaturas:&lt;/strong&gt; {!Obter_Lead.DimensaoDaFrota__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Prazo (meses):&lt;/strong&gt; {!Obter_Lead.PrazoPretendidoMeses__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Gama:&lt;/strong&gt; {!Obter_Lead.InteresseComercial__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Orçamento estimado:&lt;/strong&gt; {!Obter_Lead.OrcamentoEstimado__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Centro logístico:&lt;/strong&gt; {!Obter_Lead.CentroLogistico__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Operador atual:&lt;/strong&gt; {!Obter_Lead.OperadorActual__c}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;A sugestão usa créditos do Agentforce e pode demorar até um minuto.&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;O agente vai sugerir a melhor frota do catálogo para estas necessidades:&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Tipo de frota:&lt;/strong&gt; {!Obter_Lead.TipoDeFrotaPretendido__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Número de viaturas:&lt;/strong&gt; {!Obter_Lead.DimensaoDaFrota__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Prazo (meses):&lt;/strong&gt; {!Obter_Lead.PrazoPretendidoMeses__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Gama:&lt;/strong&gt; {!Obter_Lead.InteresseComercial__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Orçamento estimado:&lt;/strong&gt; {!Obter_Lead.OrcamentoEstimado__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Centro logístico:&lt;/strong&gt; {!Obter_Lead.CentroLogistico__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Operador atual:&lt;/strong&gt; {!Obter_Lead.OperadorActual__c}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;A sugestão usa créditos do Agentforce e pode demorar até um minuto.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>Com_Pesquisa</name>
-            <fieldText
-            >&lt;p&gt;A pesquisa da empresa também vai, para a sugestão ter em conta o que a empresa faz.&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;A pesquisa da empresa também vai, para a sugestão ter em conta o que a empresa faz.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
@@ -184,9 +214,16 @@
         </fields>
         <fields>
             <name>Sem_Pesquisa</name>
-            <fieldText
-            >&lt;p&gt;Esta lead ainda não tem pesquisa da empresa: a sugestão usa só as necessidades acima.&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;Esta lead ainda não tem pesquisa da empresa: a sugestão usa só as necessidades acima.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
@@ -200,9 +237,16 @@
         </fields>
         <fields>
             <name>Aviso_De_Substituicao</name>
-            <fieldText
-            >&lt;p&gt;&lt;strong&gt;Esta lead já tem uma sugestão.&lt;/strong&gt; Se guardar a nova, a anterior é substituída.&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;strong&gt;Esta lead já tem uma sugestão.&lt;/strong&gt; Se guardar a nova, a anterior é substituída.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
@@ -221,16 +265,23 @@
     <screens>
         <name>Erro</name>
         <label>Erro</label>
-        <locationX>578</locationX>
-        <locationY>566</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
             <name>Texto_Do_Erro</name>
-            <fieldText
-            >&lt;p&gt;Não foi possível preparar a sugestão. Nada foi guardado.&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;Não foi possível preparar a sugestão. Nada foi guardado.&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -238,16 +289,23 @@
     <screens>
         <name>Preencher_Dados</name>
         <label>Faltam dados</label>
-        <locationX>50</locationX>
-        <locationY>350</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
             <name>Texto_Faltam_Dados</name>
-            <fieldText
-            >&lt;p&gt;Para sugerir uma frota, preencha primeiro na lead o &lt;strong&gt;Tipo de Frota Pretendido&lt;/strong&gt; e a &lt;strong&gt;Dimensão da Frota&lt;/strong&gt;.&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;Para sugerir uma frota, preencha primeiro na lead o &lt;strong&gt;Tipo de Frota Pretendido&lt;/strong&gt; e a &lt;strong&gt;Dimensão da Frota&lt;/strong&gt;.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -255,8 +313,8 @@
     <screens>
         <name>Resultado</name>
         <label>Sugestão de Frota</label>
-        <locationX>314</locationX>
-        <locationY>566</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -265,25 +323,41 @@
         </connector>
         <fields>
             <name>Texto_Do_Resultado</name>
-            <fieldText
-            >&lt;p&gt;Confirme os modelos, os preços e as contas antes de guardar: a sugestão é um rascunho. Só fica na lead se carregar em Guardar.&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;Confirme os modelos, os preços e as contas antes de guardar: a sugestão é um rascunho. Só fica na lead se carregar em Guardar.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TextoDaSugestao</name>
             <defaultValue>
-                <elementReference>Ler_Resposta.texto</elementReference>
+                <stringValue>{!Ler_Resposta.texto}</stringValue>
             </defaultValue>
             <fieldText>Sugestão de Frota</fieldText>
             <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Guardar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>56</locationX>
+        <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_Lead</targetReference>
@@ -291,12 +365,10 @@
     </start>
     <status>Active</status>
     <textTemplates>
-        <description
-        >A mensagem para o agente: as necessidades da lead e a pesquisa da empresa, se existir.</description>
+        <description>A mensagem para o agente: as necessidades da lead e a pesquisa da empresa, se existir.</description>
         <name>MensagemParaOAgente</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text
-        >Sugere a melhor frota para esta empresa. Empresa: {!Obter_Lead.Company}. Tipo de frota: {!Obter_Lead.TipoDeFrotaPretendido__c}. Numero de viaturas: {!Obter_Lead.DimensaoDaFrota__c}. Prazo (meses): {!Obter_Lead.PrazoPretendidoMeses__c}. Gama de interesse: {!Obter_Lead.InteresseComercial__c}. Orcamento estimado: {!Obter_Lead.OrcamentoEstimado__c} EUR. Centro logistico: {!Obter_Lead.CentroLogistico__c}. Operador atual: {!Obter_Lead.OperadorActual__c}. Pesquisa da empresa: {!Obter_Lead.PesquisaDaEmpresa__c}</text>
+        <text>Sugere a melhor frota para esta empresa. Empresa: {!Obter_Lead.Company}. Tipo de frota: {!Obter_Lead.TipoDeFrotaPretendido__c}. Numero de viaturas: {!Obter_Lead.DimensaoDaFrota__c}. Prazo (meses): {!Obter_Lead.PrazoPretendidoMeses__c}. Gama de interesse: {!Obter_Lead.InteresseComercial__c}. Orcamento estimado: {!Obter_Lead.OrcamentoEstimado__c} EUR. Centro logistico: {!Obter_Lead.CentroLogistico__c}. Operador atual: {!Obter_Lead.OperadorActual__c}. Pesquisa da empresa: {!Obter_Lead.PesquisaDaEmpresa__c}</text>
     </textTemplates>
     <variables>
         <description>O Id da lead. A accao rapida preenche-o sozinha.</description>

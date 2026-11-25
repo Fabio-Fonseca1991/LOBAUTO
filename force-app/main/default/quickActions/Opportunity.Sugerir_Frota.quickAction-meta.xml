@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+    >Pede ao agente a melhor frota do catálogo para as necessidades do negócio. O comercial revê o texto e, ao guardar, ele fica na Sugestão de Frota do negócio.</description>
+    <flowDefinition>Sugerir_Frota_do_Negocio</flowDefinition>
+    <label>Sugerir Frota</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>
