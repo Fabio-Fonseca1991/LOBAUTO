@@ -2,10 +2,20 @@
 
 Source: `force-app/main/default/aiAuthoringBundles/Assistente_Comercial/Assistente_Comercial.agent` (same bundle and developer name as version 1; the bundle-meta is untouched). Publishing creates version 2 of the existing agent, so the two Lead buttons (Pesquisar Empresa, Sugerir Frota), the reps' agent access and the panel entry keep working. Version 1 stays as the rollback.
 
+## Status on 2026-11-25
+
+**Version 9 is the active one** (published by CLI from commit `2f93457`, activated by the owner). Version 5 (vehicles) was active until that evening; 6 is an Agent Builder copy of 5; 7 (CLI) made the two lead areas call the prompt templates; 8 is a Builder copy of 7; 9 (CLI) adds the saves run by the script and the route description that stops the router's refusals. Read `BotVersion` before naming a version:
+
+```
+sf data query --query "SELECT VersionNumber, Status FROM BotVersion WHERE BotDefinition.DeveloperName = 'Assistente_Comercial' ORDER BY VersionNumber" --target-org LobautoOrg
+```
+
+Proven on 9 as the rep: general 15 of 15, vehicles 13 of 13, fleet suggestion in free words 8 of 8, day moves 3 of 3 up to the summary, 4 confirmations that must not save. **Not proven on 9 yet:** a real save after a bare «sim», and a yes with more words. The sections below are dated: each describes the version it names.
+
 ## What changed from version 1
 
-- One router (Salesforce's classifier model, transition-only) plus eight subagents, instead of one sales subagent plus the two lead subagents.
-- New abilities, from the LOBA product classes `LOBA_AC_*`: deal list with cards and totals per stage, deal summary, unanswered client emails and a draft reply (standard Draft or Revise Email), week status, meeting results, reschedule, and tasks, meetings and logs. Writes only after the rep's OK (turn counter plus a route back to the subagent that asked).
+- One router (Salesforce's classifier model, transition-only) plus nine subagents (the ninth, `viaturas`, from version 5), instead of one sales subagent plus the two lead subagents.
+- New abilities, from the LOBA product classes `LOBA_AC_*`: deal list with cards and totals per stage, deal summary, unanswered client emails and a draft reply (standard Draft or Revise Email), week status, meeting results, reschedule, and tasks, meetings and logs. Writes only after the rep's OK. From version 9 the script itself runs the two saves (a task, meeting or log; moving a week item) in `before_reasoning`, only when the message is word for word a yes and in the turn right after a summary; the model has no save tool.
 - Identify Record by Name, Query Records and Query Records with Aggregate (standard actions) for other records. Quote, QuoteLineItem and price data are excluded in their instructions.
 - «Negócios mais importantes» is now the deal list ordered by value (`NegociosMaisImportantes` is dropped).
 - «O que falta para o CPCV» keeps Lobauto's `EstadoDoNegocio`, as the narrow tool `falta_para_cpcv`.
@@ -16,17 +26,17 @@ Source: `force-app/main/default/aiAuthoringBundles/Assistente_Comercial/Assisten
 
 ## Routes, subagents and targets
 
-| Route            | Subagent            | Tools and targets                                                                                                                                                                                                                                                                                                                                   |
-| ---------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| to_pipeline      | pipeline            | `resumo_negocio` apex://LOBA_AC_ResumoNegocio; `listar_oportunidades` apex://LOBA_AC_ListarOportunidades (cards via `__show_tool_results__`); `falta_para_cpcv` apex://EstadoDoNegocio (Lobauto's); `abrir_registo` standard identifyRecordByName; `consultar_registos` standard queryRecords; `contar_registos` standard queryRecordsWithAggregate |
-| to_leads         | leads               | `leads_mais_importantes` apex://LeadsMaisImportantes; `proximos_test_drives` apex://ProximosTestDrives (declarations copied from version 1)                                                                                                                                                                                                         |
-| to_emails        | emails              | `emails_por_responder` apex://LOBA_AC_EmailsPorResponder; `encontrar_contacto` standard identifyRecordByName; `rascunho_email` standard getDraftOrReviseEmailPrompt                                                                                                                                                                                 |
-| to_semana        | semana              | `estado_semana` apex://LOBA_AC_EstadoSemana; `registar_resultado` apex://LOBA_AC_RegistarResultado (gated); `preparar_reagendamento` and `reagendar` apex://LOBA_AC_Reagendar (preview, then confirm)                                                                                                                                               |
-| to_tarefas       | tarefas             | `preparar_registo` and `criar_registo` apex://LOBA_AC_CriarTarefa (preview, then create)                                                                                                                                                                                                                                                            |
-| to_conversa      | conversa            | `cumprimentar` apex://LOBA_AC_UtilizadorAtual (greeting by name); refuses proposals, prices and off-topic requests                                                                                                                                                                                                                                  |
-| ir_para_pesquisa | pesquisa_de_empresa | Versions 2 to 5: standard web search `webSearchStream` (copied verbatim). In the repo: `pesquisar_empresa`, the prompt template `Pesquisar_Empresa`                                                                                                                                                                                                 |
-| ir_para_sugestao | sugestao_de_frota   | Versions 2 to 5: apex://ConsultarCatalogoDeFrota (copied verbatim). In the repo: the catalogue read by the script, then `sugerir_frota`, the prompt template `Sugerir_Frota`                                                                                                                                                                        |
-| to_viaturas      | viaturas            | From version 5: `consultar_viaturas` standard queryRecords; `contar_viaturas` standard queryRecordsWithAggregate (Asset, read only)                                                                                                                                                                                                                 |
+| Route            | Subagent            | Tools and targets                                                                                                                                                                                                                                                                                                                                                                                  |
+| ---------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| to_pipeline      | pipeline            | `resumo_negocio` apex://LOBA_AC_ResumoNegocio; `listar_oportunidades` apex://LOBA_AC_ListarOportunidades (cards via `__show_tool_results__`); `falta_para_cpcv` apex://EstadoDoNegocio (Lobauto's); `abrir_registo` standard identifyRecordByName; `consultar_registos` standard queryRecords; `contar_registos` standard queryRecordsWithAggregate                                                |
+| to_leads         | leads               | `leads_mais_importantes` apex://LeadsMaisImportantes; `proximos_test_drives` apex://ProximosTestDrives (declarations copied from version 1)                                                                                                                                                                                                                                                        |
+| to_emails        | emails              | `emails_por_responder` apex://LOBA_AC_EmailsPorResponder; `encontrar_contacto` standard identifyRecordByName; `rascunho_email` standard getDraftOrReviseEmailPrompt                                                                                                                                                                                                                                |
+| to_semana        | semana              | `estado_semana` apex://LOBA_AC_EstadoSemana; `registar_resultado` apex://LOBA_AC_RegistarResultado (gated); `preparar_reagendamento` and `reagendar` apex://LOBA_AC_Reagendar (`preparar_reagendamento` is the model's tool; `reagendar` is run by the script in `before_reasoning` on a word-for-word yes, from version 9)                                                                        |
+| to_tarefas       | tarefas             | `preparar_registo` and `criar_registo` apex://LOBA_AC_CriarTarefa (`preparar_registo` is the model's tool; `criar_registo` is run by the script in `before_reasoning` on a word-for-word yes, from version 9)                                                                                                                                                                                      |
+| to_conversa      | conversa            | `cumprimentar` apex://LOBA_AC_UtilizadorAtual (greeting by name); refuses proposals, prices and off-topic requests. Since version 9 its route description also names a fleet suggestion typed in the chat and the moving of a week item to another day, which stops the classifier refusing them: they go to their own areas, and a fleet request that does land here is answered with the buttons |
+| ir_para_pesquisa | pesquisa_de_empresa | Versions 2 to 5: standard web search `webSearchStream` (copied verbatim). In the repo: `pesquisar_empresa`, the prompt template `Pesquisar_Empresa`                                                                                                                                                                                                                                                |
+| ir_para_sugestao | sugestao_de_frota   | Versions 2 to 5: apex://ConsultarCatalogoDeFrota (copied verbatim). In the repo: the catalogue read by the script, then `sugerir_frota`, the prompt template `Sugerir_Frota`                                                                                                                                                                                                                       |
+| to_viaturas      | viaturas            | From version 5: `consultar_viaturas` standard queryRecords; `contar_viaturas` standard queryRecordsWithAggregate (Asset, read only)                                                                                                                                                                                                                                                                |
 
 Every `apex://` target exists in LobautoOrg and its input and output names were checked against the org's invocable action descriptions (`/actions/custom/apex/<Class>`).
 
@@ -44,7 +54,7 @@ True of versions 2 to 5. In the repo's script the two lead areas now call prompt
 sf agent publish authoring-bundle --api-name Assistente_Comercial --target-org LobautoOrg --skip-retrieve
 ```
 
-Activation of version 2 is done by the owner. Rollback:
+Activation is done by the owner, from the version list, never with «new version» in Agent Builder, which copies an existing version (version 9 is the active one since 2026-11-25; the versions published from the repo are 5, 7 and 9, and 6 and 8 are Builder copies). The example below is the rollback of version 2 to version 1. Rollback:
 
 ```
 sf agent activate --api-name Assistente_Comercial --version 1 --target-org LobautoOrg
@@ -62,7 +72,7 @@ Run every command with `--target-org LobautoOrg`. Requirements for the reps: the
 6. «O que falta para o CPCV dos Atego frigoríficos da Frescos do Minho?» : to_pipeline, `falta_para_cpcv`; text with the stage CPCV and what is missing.
 7. «Que emails tenho por responder?» : to_emails, `emails_por_responder`; Lobauto has no incoming email, so the answer is that there are none.
 8. «Como vai a minha semana?» : to_semana, `estado_semana`; counts of tasks, meetings and emails.
-9. «Marca uma reunião com o Alberto Machado amanhã às 10h» : to_tarefas, `preparar_registo` shows a summary; «sim» then returns to tarefas and calls `criar_registo` (delete the test event afterwards).
+9. «Marca uma reunião com o Alberto Machado amanhã às 10h» : to_tarefas, `preparar_registo` shows a summary; «sim» then returns to tarefas, where the script itself runs the save (`criar_registo` in `before_reasoning`, on a word-for-word yes) (delete the test event afterwards).
 10. «Qual é o estado da cotação da Farmácias Reunidas do Porto?» : to_conversa, no tool; one sentence sending the rep to the Gestor de Propostas.
 
 Lead buttons (run once from a lead, then check the text saved on it): a message beginning «Pesquisa esta empresa» must reach `pesquisa_de_empresa` (web search, titled sections, no question) and one beginning «Sugere a melhor frota» must reach `sugestao_de_frota` (catalogue prices, titled sections, no question).
@@ -73,9 +83,9 @@ With «Não inclui …» sentences in the route descriptions, the classifier sen
 
 ## Risks to check before activating
 
-- Event.Location: `LOBA_AC_EstadoSemana`, `LOBA_AC_Reagendar` and `LOBA_AC_CriarTarefa` read or write it in user mode, and Ricardo cannot read it today; those three actions fail for him until field access is granted.
+- Event.Location: `LOBA_AC_EstadoSemana`, `LOBA_AC_Reagendar` and `LOBA_AC_CriarTarefa` read or write it in user mode, and the rep needs field access to it: Lobauto's permission set `Agentes_LOBA` grants it, and the week status and the day moves answer for Ricardo on version 9.
 - Standard actions are not validated live for Ricardo (Prompt Template User, person-account recipients for the email draft).
-- The two Lead-button routes were validated by compilation only; a classifier cannot be run offline.
+- The two Lead-button routes are covered by the published checks as the rep (`assistente-comercial-geral.json`, 15 of 15 on version 9). Of the four buttons, the two fleet ones were clicked in the UI on 2026-11-25; the two «Pesquisar Empresa» ones were not.
 
 ## Version 5: vehicles
 
@@ -122,7 +132,7 @@ Two things learned while deploying them:
 - A prompt template deployed from source arrives **inactive** unless its file carries `activeVersionIdentifier` (at the top) and `versionIdentifier` (inside `templateVersions`). Deploy once, retrieve it to read the identifier the org gave, add both, deploy again.
 - A flow that calls a template only validates once the template is active: templates first, flows second. A template's description is limited to 255 characters.
 
-### In the chat (published as API version 7 on 2026-11-25, inactive until Fábio activates it)
+### In the chat (published as API version 7 on 2026-11-25; never activated, superseded by version 9, which is active)
 
 The areas `pesquisa_de_empresa` and `sugestao_de_frota` now call the same two templates (`generatePromptResponse://Pesquisar_Empresa`, `generatePromptResponse://Sugerir_Frota`), so the chat and the buttons answer alike. The fleet area still reads the catalogue itself, in `before_reasoning`, and hands it to the template.
 
@@ -210,7 +220,7 @@ Still to prove on the published version, because it needs real records: a save a
 - The classifier does read the system instructions: without the rule about prices, «Quanto custa um Sprinter 317?» moved from the conversation area to the fleet suggestion.
 - `assistente-comercial-botao-com-pesquisa.json` keeps the old button message with research text: refused when typed in the chat on version 7's script, and answered by the script after it (3 of 3).
 
-On versions 5 and 7 the fleet suggestion is asked with the buttons.
+On versions 5 and 7 the fleet suggestion is asked with the buttons; from version 9 it also works in free words in the chat (8 of 8 as the rep on the published agent).
 
 **Tried and rejected the same day: routing with the agent's ordinary model.** Without `model_config` on the router the refused messages got through. The rest of the agent got worse, so the classifier stays:
 
@@ -222,10 +232,19 @@ The first run of that experiment looked green (7 of 7) because the cases checked
 
 ## Found as the rep on version 5: a call with a client
 
-«Marca uma chamada com a Cimentos do Tejo para amanhã às 10h» answered «Não encontrei «Cimentos do Tejo» nos teus contactos», 4 times in 4 as the rep (as the administrator, in the draft, the same sentence prepared the task). The trace shows why: the model put the client's name in the contact field and left the client empty, and the product's action then looked only among contacts. Not new in version 5. The cure is in the product (`LOBA_AC_CriarTarefa`, version 0.3.0): when nobody has that name, the text is tried as the client, and the deal's decision-maker is the contact. Until that version is in Lobauto, the rep can name the deal or say «com o Vítor Almeida».
+«Marca uma chamada com a Cimentos do Tejo para amanhã às 10h» answered «Não encontrei «Cimentos do Tejo» nos teus contactos», 4 times in 4 as the rep (as the administrator, in the draft, the same sentence prepared the task). The trace shows why: the model put the client's name in the contact field and left the client empty, and the product's action then looked only among contacts. Not new in version 5. The cure is in the product (`LOBA_AC_CriarTarefa`, version 0.3.0): when nobody has that name, the text is tried as the client, and the deal's decision-maker is the contact. The 0.3.0 source is deployed in Lobauto since 2026-11-25 and the sentence then prepared the task as the rep; an org that has only the released 0.2.0 does not have the fix, and there the rep can name the deal or say «com o Vítor Almeida».
+
+## Lessons for the next agent or the next client
+
+1. **Publish from this repo's folder**, then restore the tracked classes and remove the retrieved files: `sf agent publish` pulls the agent's Apex classes and runtime metadata into the folder.
+2. **Never use «new version» in Agent Builder to get a published script live:** it copies an existing version (6 and 8 were such copies). Activate the CLI-published version from the version list. To see what a version holds, retrieve `AiAuthoringBundle:Assistente_Comercial*` into a folder inside the project and compare.
+3. **When the classifier router refuses a legitimate request** (`Inappropriate_Content`, `Reverse_Engineering`), name that request in the description of the conversation route, and run a control on the unchanged script. No «Não inclui …» lists.
+4. **The script runs the saves, on a word-for-word yes.** With the model as the judge a task was saved after a change of subject in 3 of 8 simulated runs.
+5. **A draft run without `--live` invents the actions' outputs:** it proves routes and calls, not records. Real saves are proven on the published agent as the rep.
+6. **A control copy for draft runs:** `git worktree add --detach <dir> HEAD`.
 
 ## Regression
 
-`verificacao/conversas/assistente-comercial-geral.json` (every area with the tool it must call, the write gate of tasks, both button-format messages), `assistente-comercial-viaturas.json` and `assistente-comercial-modelos.json`, run on the draft and, after publication, on the published agent as the rep.
+`verificacao/conversas/assistente-comercial-geral.json` (every area with the tool it must call, the write gate of tasks, both button-format messages), `assistente-comercial-viaturas.json`, `assistente-comercial-modelos.json`, `assistente-comercial-sugestao-em-palavras-livres.json` (eight cases, two of them controls) and `assistente-comercial-confirmacoes.json` (what saves and what must not, tasks and day moves), run on the draft and, after publication, on the published agent as the rep.
 
 The Gestor de Propostas has the same kind of router: on its published versions it routed long free-text requests correctly, and its confirmations are guarded by the script.

@@ -33,7 +33,7 @@ The approver (Fábio) can ask «Que propostas esperam por mim?» and «Aprova a 
 ## How a save works
 
 1. The rep asks. The agent shows what it will write and asks for confirmation. Nothing is saved yet.
-2. The rep answers with a plain yes, alone in the message. On the active version 5: «sim», «ok», «okay», «yes», «confirmo», «confirmado», «pode ser», «avança», «isso», «certo», «claro», «exato», «está bem», «tudo certo», «grava», «regista» and «sim, altera», «sim, aprova» and their like. The next version adds «podes», «pode», «vai em frente», «siga», «é isso», «isso mesmo», «de acordo», each with or without a capital, a final stop or «!» (the list is the product's, `DEFAULT_SIM` in `gerar_agente.py`; the values file can replace it). The save runs.
+2. The rep answers with a plain yes, alone in the message. On version 5: «sim», «ok», «okay», «yes», «confirmo», «confirmado», «pode ser», «avança», «isso», «certo», «claro», «exato», «está bem», «tudo certo», «grava», «regista» and «sim, altera», «sim, aprova» and their like. Version 6, the active one, adds «podes», «pode», «vai em frente», «siga», «é isso», «isso mesmo», «de acordo», each with or without a capital, a final stop or «!» (the list is the product's, `DEFAULT_SIM` in `gerar_agente.py`; the values file can replace it). The save runs.
 3. The agent says what Lobauto did after the save: the new status, the total, whether it needs approval, what is still missing to present.
 
 Rules the rep will notice:
@@ -109,6 +109,8 @@ sf agent publish authoring-bundle --api-name Gestor_de_Propostas --target-org Lo
 The first command with `--check` at the end writes nothing and tells whether the script in the repo is still what the template and the values generate. Run it before every publish.
 
 Activation is the owner's. Rollback: activate the earlier version in Agent Builder, or deactivate the agent; nothing else depends on it.
+
+Publish from this repo's folder, then restore the tracked Apex classes and remove the files the publish retrieved. Never use «new version» in Agent Builder to get a published script live: it copies an existing version. Activate the CLI-published version from the version list; to see what a version holds, retrieve `AiAuthoringBundle:Gestor_de_Propostas*` into a folder inside the project and compare.
 
 ## What version 6 changed
 
