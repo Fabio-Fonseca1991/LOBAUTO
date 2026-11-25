@@ -28,6 +28,7 @@
         <members>LOBA_Config_Org.Etapa_Ganha</members>
         <members>LOBA_Config_Org.Etapa_Perdida</members>
         <members>LOBA_Config_Org.Campo_Ativo_Linha</members>
+        <members>LOBA_Modelo_Prompt.Pesquisar_Empresa</members>
         <members>LOBA_Config_Org.Campo_Estado_Ativo</members>
         <members>LOBA_Config_Org.Campos_Extra_Ativo</members>
         <members>LOBA_Config_Org.Previsao_Com_Ensaio</members>

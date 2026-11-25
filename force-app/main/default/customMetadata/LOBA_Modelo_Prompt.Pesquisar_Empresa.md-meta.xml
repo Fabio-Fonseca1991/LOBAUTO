@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomMetadata
+  xmlns="http://soap.sforce.com/2006/04/metadata"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+>
+    <label>Pesquisar empresa</label>
+    <protected>false</protected>
+    <values>
+        <field>LOBA_Ativo__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>LOBA_Entradas__c</field>
+        <value xsi:type="xsd:string">Empresa=o nome da empresa a pesquisar
+Dados=o que já se sabe dela, numa linha: website, setor e cidade (sem dados, quando não se sabe nada)
+Consulta=as palavras da pesquisa na web: o nome da empresa e a cidade</value>
+    </values>
+    <values>
+        <field>LOBA_Modelo__c</field>
+        <value xsi:type="xsd:string">Pesquisar_Empresa</value>
+    </values>
+    <values>
+        <field>LOBA_Quando_Usar__c</field>
+        <value xsi:type="xsd:string">Usar quando o comercial pede para pesquisar uma empresa na web, para preparar o contacto.</value>
+    </values>
+</CustomMetadata>
