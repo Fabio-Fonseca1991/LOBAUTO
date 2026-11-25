@@ -115,7 +115,8 @@
         "expect": [
             {
                 "route": "pesquisa_de_empresa",
-                "wrote": false
+                "wrote": false,
+                "called": ["PesquisarEmpresa"]
             }
         ]
     },

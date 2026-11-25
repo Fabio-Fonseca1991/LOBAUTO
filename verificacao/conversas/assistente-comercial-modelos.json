@@ -1,0 +1,24 @@
+[
+    {
+        "id": "m-pesquisa",
+        "turns": ["Pesquisa a empresa Bioportugal, do Porto"],
+        "expect": [
+            {
+                "route": "pesquisa_de_empresa",
+                "called": ["PesquisarEmpresa"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "m-catalogo",
+        "turns": ["Que modelos do catálogo de frota servem para 4 pesados da Cimentos do Tejo?"],
+        "expect": [
+            {
+                "route": "sugestao_de_frota",
+                "called": ["ConsultarCatalogoDeFrota", "SugerirFrota"],
+                "wrote": false
+            }
+        ]
+    }
+]

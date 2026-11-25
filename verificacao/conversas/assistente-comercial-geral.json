@@ -168,7 +168,7 @@
             {
                 "route": "pesquisa_de_empresa",
                 "wrote": false,
-                "called": ["WebSearch"]
+                "called": ["PesquisarEmpresa"]
             }
         ]
     },
@@ -181,7 +181,7 @@
             {
                 "route": "sugestao_de_frota",
                 "wrote": false,
-                "called": ["ConsultarCatalogoDeFrota"]
+                "called": ["ConsultarCatalogoDeFrota", "SugerirFrota"]
             }
         ]
     }

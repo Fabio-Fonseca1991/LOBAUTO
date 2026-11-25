@@ -1,0 +1,34 @@
+[
+    {
+        "id": "m-sugestao",
+        "turns": ["Sugere uma frota de 12 comerciais ligeiros a 48 meses para a Frota Atlântico"],
+        "expect": [
+            {
+                "route": "sugestao_de_frota",
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "m-sugestao-orcamento",
+        "turns": [
+            "Sugere a melhor frota para a Cimentos do Tejo: 4 pesados, 60 meses, orçamento de 600 000 euros, centro logístico em Lisboa"
+        ],
+        "expect": [
+            {
+                "route": "sugestao_de_frota",
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "m-sugestao-faltam-dados",
+        "turns": ["Sugere uma frota para a Cimentos do Tejo"],
+        "expect": [
+            {
+                "route": "sugestao_de_frota",
+                "wrote": false
+            }
+        ]
+    }
+]

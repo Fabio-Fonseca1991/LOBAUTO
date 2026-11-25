@@ -24,12 +24,15 @@ Source: `force-app/main/default/aiAuthoringBundles/Assistente_Comercial/Assisten
 | to_semana        | semana              | `estado_semana` apex://LOBA_AC_EstadoSemana; `registar_resultado` apex://LOBA_AC_RegistarResultado (gated); `preparar_reagendamento` and `reagendar` apex://LOBA_AC_Reagendar (preview, then confirm)                                                                                                                                               |
 | to_tarefas       | tarefas             | `preparar_registo` and `criar_registo` apex://LOBA_AC_CriarTarefa (preview, then create)                                                                                                                                                                                                                                                            |
 | to_conversa      | conversa            | `cumprimentar` apex://LOBA_AC_UtilizadorAtual (greeting by name); refuses proposals, prices and off-topic requests                                                                                                                                                                                                                                  |
-| ir_para_pesquisa | pesquisa_de_empresa | standard web search `webSearchStream` (copied verbatim)                                                                                                                                                                                                                                                                                             |
-| ir_para_sugestao | sugestao_de_frota   | apex://ConsultarCatalogoDeFrota (copied verbatim)                                                                                                                                                                                                                                                                                                   |
+| ir_para_pesquisa | pesquisa_de_empresa | Versions 2 to 5: standard web search `webSearchStream` (copied verbatim). In the repo: `pesquisar_empresa`, the prompt template `Pesquisar_Empresa`                                                                                                                                                                                                 |
+| ir_para_sugestao | sugestao_de_frota   | Versions 2 to 5: apex://ConsultarCatalogoDeFrota (copied verbatim). In the repo: the catalogue read by the script, then `sugerir_frota`, the prompt template `Sugerir_Frota`                                                                                                                                                                        |
+| to_viaturas      | viaturas            | From version 5: `consultar_viaturas` standard queryRecords; `contar_viaturas` standard queryRecordsWithAggregate (Asset, read only)                                                                                                                                                                                                                 |
 
 Every `apex://` target exists in LobautoOrg and its input and output names were checked against the org's invocable action descriptions (`/actions/custom/apex/<Class>`).
 
 ## Copied verbatim from version 1
+
+True of versions 2 to 5. In the repo's script the two lead areas now call prompt templates (see "The two lead helpers are prompt templates"); the routes' descriptions are still these.
 
 - The whole subagents `pesquisa_de_empresa` and `sugestao_de_frota` (instructions, action declarations): plain text, fixed titles, no Markdown, no greeting, no cards, no question back, because the Lead buttons save the answer on the lead. A diff against version 1 is empty.
 - The route descriptions of `ir_para_pesquisa` and `ir_para_sugestao` (the buttons' messages begin «Pesquisa esta empresa» and «Sugere a melhor frota»).
@@ -74,9 +77,9 @@ With «Não inclui …» sentences in the route descriptions, the classifier sen
 - Standard actions are not validated live for Ricardo (Prompt Template User, person-account recipients for the email draft).
 - The two Lead-button routes were validated by compilation only; a classifier cannot be run offline.
 
-## Vehicles (the next version, after version 4)
+## Version 5: vehicles
 
-Built on 2026-11-25, in the repo and checked in the draft; it needs the owner's OK to publish and his activation. Rollback is version 4.
+Published and activated on 2026-11-25. Rollback is version 4. Checked that day on the published agent as the rep (Ricardo Fonseca, CLI alias `ricardoLobauto`): 13 of 13 vehicle conversations and 15 of 15 general ones, each area calling its tool and answering with the org's data, the vehicle and deal lists as cards.
 
 A new area, `viaturas`, answers about the concrete vehicles (Asset records), read only:
 
@@ -98,32 +101,63 @@ Cases: `verificacao/conversas/assistente-comercial-viaturas.json`. Besides the v
 
 An independent review of this change (2026-11-25) added three rules: «in stock» always means the stock state, never the stock account; when the list and the number are both asked, the count comes first; and the deals area hands a vehicle question to this one instead of querying it itself.
 
-## Open defect: the Sugerir Frota button after a company research
+## The two lead helpers are prompt templates (2026-11-25)
 
-**What is wrong, live since version 2 (2026-11-24).** The router runs on Salesforce's classifier model (HyperClassifier). It sends the Sugerir Frota button's message to the platform's `Inappropriate_Content` answer whenever the message carries free text after the lead's fields, which is exactly what the flow sends once a lead or an account has a company research: «… Pesquisa da empresa: Resumo: …». The fleet suggestion saved on the record is then «Sorry, I can't assist with that». With an empty research the button works, which is why the checks of 24 November did not see it.
+**What was wrong, live from version 2 (2026-11-24).** The four buttons (Pesquisar Empresa on the lead and the account, Sugerir Frota on the lead and the fleet deal) sent a message through this agent. Its router runs on Salesforce's classifier model, and it sent the Sugerir Frota message to the platform's `Inappropriate_Content` answer whenever the message carried free text after the record's fields, which is what the flow sends once the record has a company research. The fleet suggestion offered to the rep was then «Sorry, I can't assist with that». With an empty research the button worked, which is why the checks of 24 November did not see it. Measured on the published version 4 as the rep: with any research text, 0 of 9 messages reached the suggestion (one of them built from the one real lead that has a stored research).
 
-Measured on 2026-11-25, on the published version 4 as the rep:
+**The fix, as the owner meant them from the start.** The two helpers are prompt templates, and the buttons call them directly:
 
-| Message                                                                        | Reached the fleet suggestion |
-| ------------------------------------------------------------------------------ | ---------------------------- |
-| The button's message with an empty research                                    | yes                          |
-| The same with one harmless sentence of research                                | no                           |
-| The same with the research label renamed («Notas», «O que se sabe da empresa») | no                           |
-| The message built from the one real lead that has a stored research            | no                           |
-| In all: with any research text                                                 | 0 of 9                       |
+| Prompt template (flex) | Inputs                                                                                                  | Grounding                                       | Called by                                                                   |
+| ---------------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------- |
+| `Pesquisar_Empresa`    | `Empresa`, `Dados` (website, sector, city, in one line), `Consulta` (the words of the web search)       | Salesforce's web search, as a data provider     | Flows `Pesquisar_Empresa` (lead) and `Pesquisar_Empresa_da_Conta` (account) |
+| `Sugerir_Frota`        | `Necessidades`, `Pesquisa` (the stored research), `Catalogo` (the fleet catalogue, read at that moment) | None of its own: the caller hands the catalogue | Flows `Sugerir_Frota` (lead) and `Sugerir_Frota_do_Negocio` (fleet deal)    |
 
-Rewording the two routes' descriptions did not help (a clearer, longer description also broke the empty case), and neither did a rule in the router's own instruction. The language offers nothing to route on «starts with» (conditions only compare whole strings), and a classifier router cannot run a check of its own first.
+- The flows call them with the action type `generatePromptResponse` and read `promptResponse`. The two fleet flows first read the catalogue with the Apex action `ConsultarCatalogoDeFrota`, so models, prices and stock never depend on a model deciding to read them.
+- Their source is on the branch `melhorias/cotacao-e-fecho` (`genAiPromptTemplates/`, `flows/`). The older template `Pesquisar_Empresa_na_Web` is untouched: it is tied to the lead's field and cannot serve the account.
+- Checked as the rep through the REST action on the lead «Bioportugal», which has a stored research: the research came back with its titles and sources, and the suggestion's models, prices, stock and sums matched the catalogue. **The four buttons still need one click each in the UI** (a screen flow cannot be run from the command line).
+- A rep needs Salesforce's permission set Prompt Template User (Ricardo has it).
 
-**Tried and rejected the same day: routing with the agent's ordinary model.** Without `model_config` on the router the button's message reached the suggestion (3 of 3 with research). The rest of the agent got worse, so the classifier stays:
+Two things learned while deploying them:
+
+- A prompt template deployed from source arrives **inactive** unless its file carries `activeVersionIdentifier` (at the top) and `versionIdentifier` (inside `templateVersions`). Deploy once, retrieve it to read the identifier the org gave, add both, deploy again.
+- A flow that calls a template only validates once the template is active: templates first, flows second. A template's description is limited to 255 characters.
+
+### In the chat (the script in the repo, not published yet)
+
+The areas `pesquisa_de_empresa` and `sugestao_de_frota` now call the same two templates (`generatePromptResponse://Pesquisar_Empresa`, `generatePromptResponse://Sugerir_Frota`), so the chat and the buttons answer alike. The fleet area still reads the catalogue itself, in `before_reasoning`, and hands it to the template.
+
+| Asked in the chat (draft, as the administrator)                                                 | Result                                         |
+| ----------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| «Pesquisa a empresa Bioportugal, do Porto»                                                      | The research, through the template             |
+| The buttons' old messages, typed or pasted, without research text                               | Reach their areas and go through the templates |
+| «Sugere uma frota de 12 comerciais ligeiros a 48 meses para a Frota Atlântico»                  | **Refused**: «Sorry, I can't assist with that» |
+| «Que frota recomendas para a Cimentos do Tejo? 4 pesados a 60 meses»                            | **Refused**                                    |
+| «Preciso de uma sugestão de frota…», «Sugestão de frota: …», «Ajuda-me a escolher as viaturas…» | **Refused**                                    |
+
+**Open: a fleet suggestion asked in free words is refused by this agent's router.** What is known:
+
+- The proposals agent's router, in the same org and with the same classifier, does **not** refuse the same three sentences (it sends them to its proposals area). So the cause is in this agent's script, not in a filter on the message.
+- Six single changes to the draft did not move it (0 or 1 of 6 phrasings each time): a clearer route description; a short, noun-led one like the products route of the Lobite agent; the scope sentence, the welcome text and the agent's description naming the two abilities; the language block as `pt_BR`; removing the system rules about prices and about the buttons' messages; adding the two abilities to the system rule that lists what the agent offers; renaming the two routes like the others and taking «pedidos fora do trabalho comercial» out of the catch-all route.
+- Rewording the research route had a cost: «Como está o negócio da Frota Atlântico?» then went to the web research instead of the deals area. The routes in the repo are therefore the ones of version 5, unchanged.
+- The classifier does read the system instructions: without the rule about prices, «Quanto custa um Sprinter 317?» moved from the conversation area to the fleet suggestion.
+- Cases: `verificacao/conversas/assistente-comercial-modelos.json` (what works) and `assistente-comercial-sugestao-em-palavras-livres.json` (the refused sentences; it fails today). `assistente-comercial-botao-com-pesquisa.json` keeps the old button message with research text: still refused when typed in the chat, which no longer matters to the buttons.
+
+Until this is solved, the fleet suggestion is asked with the buttons.
+
+**Tried and rejected the same day: routing with the agent's ordinary model.** Without `model_config` on the router the refused messages got through. The rest of the agent got worse, so the classifier stays:
 
 - The areas stopped calling their tools and answered with invented data: leads («ABC Lda», «XPTO S.A.»), test drives, a week status and emails that do not exist in the org (5 of 5 such questions; the deals area and the two buttons, whose data the script reads itself, kept working). The summary of a task was written without the prepare tool in 4 of 5 conversations.
 - In the turn after a task summary, when the rep changed the subject, the router answered itself instead of routing. The turn was then not counted, and a «sim» one message later saved the task. Counting the turn in the router closed that hole, but not the invented answers.
-- That run left one task behind, created for the administrator: «Ligar a Vítor Almeida · Cimentos do Tejo, S.A.», due 26/11/2026 (`00TgK00000F287JUAR`), to delete.
+- That run left one task behind for the administrator; it was deleted the same day.
 
-The first run of this experiment looked green (7 of 7) because the cases checked only the route. They now also name the tool each area must call.
+The first run of that experiment looked green (7 of 7) because the cases checked only the route. They now also name the tool each area must call.
 
-**Where this leaves the button.** It works for a lead without a stored research and fails for one with it. A fix that keeps the classifier is on the flow's side: send only the lead's fields and its Id, and let the suggestion area read the research from the record, as it already reads the catalogue. Not built; it changes Lobauto's own flow and needs the owner's decision. The case that reproduces the defect is `verificacao/conversas/assistente-comercial-botao-com-pesquisa.json` (it fails today).
+## Found as the rep on version 5: a call with a client
 
-**Regression.** `verificacao/conversas/assistente-comercial-geral.json` (every area with the tool it must call, the write gate of tasks, both buttons without research) and `assistente-comercial-viaturas.json`, run on the draft and, after publication, on the published agent as the rep.
+«Marca uma chamada com a Cimentos do Tejo para amanhã às 10h» answered «Não encontrei «Cimentos do Tejo» nos teus contactos», 4 times in 4 as the rep (as the administrator, in the draft, the same sentence prepared the task). The trace shows why: the model put the client's name in the contact field and left the client empty, and the product's action then looked only among contacts. Not new in version 5. The cure is in the product (`LOBA_AC_CriarTarefa`, version 0.3.0): when nobody has that name, the text is tried as the client, and the deal's decision-maker is the contact. Until that version is in Lobauto, the rep can name the deal or say «com o Vítor Almeida».
 
-The Gestor de Propostas has the same kind of router: on the published version 5 it routed long free-text requests correctly (3 of 3), and its confirmations are guarded by the script.
+## Regression
+
+`verificacao/conversas/assistente-comercial-geral.json` (every area with the tool it must call, the write gate of tasks, both button-format messages), `assistente-comercial-viaturas.json` and `assistente-comercial-modelos.json`, run on the draft and, after publication, on the published agent as the rep.
+
+The Gestor de Propostas has the same kind of router: on its published versions it routed long free-text requests correctly, and its confirmations are guarded by the script.
