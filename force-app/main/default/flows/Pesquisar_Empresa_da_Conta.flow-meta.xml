@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <description>A resposta do agente vem embrulhada em JSON; o ecra de resultado so mostra o texto.</description>
-        <name>Ler_Resposta</name>
-        <label>Ler a resposta do agente</label>
+        <description>Pede a pesquisa ao modelo de prompt Pesquisar Empresa, que pesquisa na web. So vao dados da empresa: o nome, o telefone e o e-mail da pessoa de contacto nunca saem daqui. Nao passa pelo agente.</description>
+        <name>Pesquisar</name>
+        <label>Pedir a pesquisa da empresa</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
-        <actionName>TextoDaRespostaDoAgente</actionName>
-        <actionType>apex</actionType>
+        <actionName>Pesquisar_Empresa</actionName>
+        <actionType>generatePromptResponse</actionType>
         <connector>
             <targetReference>Resultado</targetReference>
         </connector>
@@ -17,44 +17,30 @@
         </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
-            <name>resposta</name>
+            <name>Input:Empresa</name>
             <value>
-                <elementReference>Pesquisar.agentResponse</elementReference>
+                <elementReference>Obter_Conta.Name</elementReference>
             </value>
         </inputParameters>
-        <nameSegment>TextoDaRespostaDoAgente</nameSegment>
-        <offset>0</offset>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </actionCalls>
-    <actionCalls>
-        <description>Pede a pesquisa ao agente Assistente Comercial (area Pesquisa de Empresa). So vao dados da empresa: o nome, o telefone e o e-mail da pessoa de contacto nunca saem daqui.</description>
-        <name>Pesquisar</name>
-        <label>Pesquisar a empresa na web</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <actionName>Assistente_Comercial</actionName>
-        <actionType>generateAiAgentResponse</actionType>
-        <connector>
-            <targetReference>Ler_Resposta</targetReference>
-        </connector>
-        <faultConnector>
-            <isGoTo>true</isGoTo>
-            <targetReference>Erro</targetReference>
-        </faultConnector>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
-            <name>userMessage</name>
+            <name>Input:Dados</name>
             <value>
-                <elementReference>MensagemParaOAgente</elementReference>
+                <elementReference>DadosDaEmpresa</elementReference>
             </value>
         </inputParameters>
-        <nameSegment>Assistente_Comercial</nameSegment>
+        <inputParameters>
+            <name>Input:Consulta</name>
+            <value>
+                <elementReference>PalavrasDaPesquisa</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Pesquisar_Empresa</nameSegment>
         <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>67.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
-    <description>Botao Pesquisar Empresa da conta: o agente Assistente Comercial pesquisa a empresa na web, o comercial le e corrige o texto, e so ao carregar em Guardar ele fica na Pesquisa da Empresa. Fechar a janela deita o texto fora.</description>
+    <description>Botao Pesquisar Empresa da conta: o modelo de prompt Pesquisar Empresa pesquisa a empresa na web, o comercial le e corrige o texto, e so ao carregar em Guardar ele fica na Pesquisa da Empresa. Fechar a janela deita o texto fora.</description>
     <environments>Default</environments>
     <interviewLabel>Pesquisar Empresa da Conta {!$Flow.CurrentDateTime}</interviewLabel>
     <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
@@ -229,7 +215,7 @@
         <fields>
             <name>TextoDaPesquisa</name>
             <defaultValue>
-                <stringValue>{!Ler_Resposta.texto}</stringValue>
+                <stringValue>{!Pesquisar.promptResponse}</stringValue>
             </defaultValue>
             <fieldText>Pesquisa da Empresa</fieldText>
             <fieldType>LargeTextArea</fieldType>
@@ -257,10 +243,16 @@
     </start>
     <status>Active</status>
     <textTemplates>
-        <description>A mensagem para o agente: so os dados da empresa.</description>
-        <name>MensagemParaOAgente</name>
+        <description>O que ja se sabe da empresa, para o modelo escolher a certa entre homonimas.</description>
+        <name>DadosDaEmpresa</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>Pesquisa esta empresa para uma lead de frota. Empresa: {!Obter_Conta.Name}. Website: {!Obter_Conta.Website}. Setor: {!Obter_Conta.Industry}. Cidade: {!Obter_Conta.BillingCity}.</text>
+        <text>Website: {!Obter_Conta.Website}. Setor: {!Obter_Conta.Industry}. Cidade: {!Obter_Conta.BillingCity}.</text>
+    </textTemplates>
+    <textTemplates>
+        <description>As palavras da pesquisa na web: o nome da empresa e a cidade.</description>
+        <name>PalavrasDaPesquisa</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>{!Obter_Conta.Name} {!Obter_Conta.BillingCity}</text>
     </textTemplates>
     <variables>
         <description>O Id da conta. A accao rapida preenche-o sozinha.</description>

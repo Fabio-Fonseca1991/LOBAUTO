@@ -1,13 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <description>A resposta do agente vem embrulhada em JSON; o ecra de resultado so mostra o texto.</description>
-        <name>Ler_Resposta</name>
-        <label>Ler a resposta do agente</label>
+        <description>Le o catalogo de frota na hora (modelos, precos de frota, stock, planos de manutencao), para a sugestao so usar o que la esta.</description>
+        <name>Ler_Catalogo</name>
+        <label>Ler o catálogo de frota</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
-        <actionName>TextoDaRespostaDoAgente</actionName>
+        <actionName>ConsultarCatalogoDeFrota</actionName>
         <actionType>apex</actionType>
+        <connector>
+            <targetReference>Sugerir</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Erro</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>ConsultarCatalogoDeFrota</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <description>Pede a sugestao ao modelo de prompt Sugerir Frota, com as necessidades do negocio, a pesquisa da empresa e o catalogo lido agora. Nao passa pelo agente nem pelo seu encaminhador.</description>
+        <name>Sugerir</name>
+        <label>Pedir a sugestão de frota</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Sugerir_Frota</actionName>
+        <actionType>generatePromptResponse</actionType>
         <connector>
             <targetReference>Resultado</targetReference>
         </connector>
@@ -17,38 +37,24 @@
         </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
-            <name>resposta</name>
+            <name>Input:Necessidades</name>
             <value>
-                <elementReference>Sugerir.agentResponse</elementReference>
+                <elementReference>Necessidades</elementReference>
             </value>
         </inputParameters>
-        <nameSegment>TextoDaRespostaDoAgente</nameSegment>
-        <offset>0</offset>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </actionCalls>
-    <actionCalls>
-        <description>Pede a sugestao ao agente Assistente Comercial (area Sugestao de Frota), com as necessidades do negocio e a pesquisa da empresa.</description>
-        <name>Sugerir</name>
-        <label>Pedir a sugestão de frota</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <actionName>Assistente_Comercial</actionName>
-        <actionType>generateAiAgentResponse</actionType>
-        <connector>
-            <targetReference>Ler_Resposta</targetReference>
-        </connector>
-        <faultConnector>
-            <isGoTo>true</isGoTo>
-            <targetReference>Erro</targetReference>
-        </faultConnector>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
-            <name>userMessage</name>
+            <name>Input:Pesquisa</name>
             <value>
-                <elementReference>MensagemParaOAgente</elementReference>
+                <elementReference>PesquisaDaEmpresa</elementReference>
             </value>
         </inputParameters>
-        <nameSegment>Assistente_Comercial</nameSegment>
+        <inputParameters>
+            <name>Input:Catalogo</name>
+            <value>
+                <elementReference>CatalogoDeFrota</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Sugerir_Frota</nameSegment>
         <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
@@ -87,7 +93,7 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>Botao Sugerir Frota do negocio de frota: o agente Assistente Comercial sugere a melhor frota do catalogo de frota, com precos e stock. O comercial le e corrige o texto, e so ao carregar em Guardar ele fica na Sugestao de Frota. Fechar a janela deita o texto fora.</description>
+    <description>Botao Sugerir Frota do negocio de frota: o modelo de prompt Sugerir Frota sugere a melhor frota do catalogo de frota, com precos e stock. O comercial le e corrige o texto, e so ao carregar em Guardar ele fica na Sugestao de Frota. Fechar a janela deita o texto fora.</description>
     <environments>Default</environments>
     <interviewLabel>Sugerir Frota do Negócio {!$Flow.CurrentDateTime}</interviewLabel>
     <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
@@ -197,7 +203,7 @@
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Sugerir</targetReference>
+            <targetReference>Ler_Catalogo</targetReference>
         </connector>
         <fields>
             <name>Texto_Das_Necessidades</name>
@@ -360,7 +366,7 @@
         <fields>
             <name>TextoDaSugestao</name>
             <defaultValue>
-                <stringValue>{!Ler_Resposta.texto}</stringValue>
+                <stringValue>{!Sugerir.promptResponse}</stringValue>
             </defaultValue>
             <fieldText>Sugestão de Frota</fieldText>
             <fieldType>LargeTextArea</fieldType>
@@ -388,10 +394,24 @@
     </start>
     <status>Active</status>
     <textTemplates>
-        <description>A mensagem para o agente: as necessidades do negocio e a pesquisa da empresa da conta, se existir.</description>
-        <name>MensagemParaOAgente</name>
+        <description>O catalogo lido pela accao, com um titulo para nunca ir vazio.</description>
+        <name>CatalogoDeFrota</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>Sugere a melhor frota para esta empresa. Empresa: {!Obter_Conta.Name}. Tipo de frota: {!Obter_Negocio.TipoDeFrotaPretendido__c}. Numero de viaturas: {!Obter_Negocio.DimensaoDaFrota__c}. Prazo (meses): {!Obter_Negocio.PrazoContratoMeses__c}. Pesquisa da empresa: {!Obter_Conta.PesquisaDaEmpresa__c}</text>
+        <text>Linhas do catálogo:
+{!Ler_Catalogo.catalogo}</text>
+    </textTemplates>
+    <textTemplates>
+        <description>As necessidades do negocio, para o modelo de prompt.</description>
+        <name>Necessidades</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Empresa: {!Obter_Conta.Name}. Tipo de frota: {!Obter_Negocio.TipoDeFrotaPretendido__c}. Numero de viaturas: {!Obter_Negocio.DimensaoDaFrota__c}. Prazo (meses): {!Obter_Negocio.PrazoContratoMeses__c}.</text>
+    </textTemplates>
+    <textTemplates>
+        <description>A pesquisa guardada na conta, com um titulo para nunca ir vazia.</description>
+        <name>PesquisaDaEmpresa</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Pesquisa guardada na conta:
+{!Obter_Conta.PesquisaDaEmpresa__c}</text>
     </textTemplates>
     <variables>
         <description>O Id do negocio. A accao rapida preenche-o sozinha.</description>
