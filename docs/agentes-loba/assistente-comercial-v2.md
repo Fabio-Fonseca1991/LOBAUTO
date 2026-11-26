@@ -2,15 +2,15 @@
 
 Source: `force-app/main/default/aiAuthoringBundles/Assistente_Comercial/Assistente_Comercial.agent` (same bundle and developer name as version 1; the bundle-meta is untouched). Publishing creates version 2 of the existing agent, so the two Lead buttons (Pesquisar Empresa, Sugerir Frota), the reps' agent access and the panel entry keep working. Version 1 stays as the rollback.
 
-## Status on 2026-11-25
+## Status on 2026-11-26
 
-**Version 9 is the active one** (published by CLI from commit `2f93457`, activated by the owner). Version 5 (vehicles) was active until that evening; 6 is an Agent Builder copy of 5; 7 (CLI) made the two lead areas call the prompt templates; 8 is a Builder copy of 7; 9 (CLI) adds the saves run by the script and the route description that stops the router's refusals. Read `BotVersion` before naming a version:
+**Version 10 is the active one** (published by CLI from commit `ab3f1ce`, activated by the owner on 2026-11-26). Version 9 was active from the evening of 2026-11-25 (published from commit `2f93457`); version 5 (vehicles) before it; 6 is an Agent Builder copy of 5; 7 (CLI) made the two lead areas call the prompt templates; 8 is a Builder copy of 7; 9 (CLI) adds the saves run by the script and the route description that stops the router's refusals; 10 (CLI) adds the two routes for the short answer to a summary. Read `BotVersion` before naming a version:
 
 ```
 sf data query --query "SELECT VersionNumber, Status FROM BotVersion WHERE BotDefinition.DeveloperName = 'Assistente_Comercial' ORDER BY VersionNumber" --target-org LobautoOrg
 ```
 
-Proven on 9 as the rep: general 15 of 15, vehicles 13 of 13, fleet suggestion in free words 8 of 8, day moves 3 of 3 up to the summary, 4 confirmations that must not save. **Not proven on 9 yet:** a real save after a bare «sim», and a yes with more words. The sections below are dated: each describes the version it names.
+Proven on 10 as the rep (2026-11-26): a bare go-ahead after a task summary saves, 5 of 5; general 15 of 15, vehicles 13 of 13, 4 confirmations that must not save. Proven on 9 the evening before and not repeated on 10: the fleet suggestion in free words, 8 of 8. **Not proven with a real record:** a week item moved after a «sim» (the summary is proven; see «Published as API version 10»). The sections below are dated: each describes the version it names.
 
 ## What changed from version 1
 
@@ -230,6 +230,30 @@ On versions 5 and 7 the fleet suggestion is asked with the buttons; from version
 
 The first run of that experiment looked green (7 of 7) because the cases checked only the route. They now also name the tool each area must call.
 
+### Published as API version 10 and active (2026-11-26)
+
+On version 9, as the rep, a bare «sim» right after a task summary was answered by the router's own refusal 3 times in 4: the classifier had no route for a short answer to a summary. Version 10 adds two routes, each offered only in the turn right after its summary: `confirmar_tarefas` (when `registo_turno == turno`) and `confirmar_semana` (when `reagendar_turno == turno`). Their descriptions list the go-ahead words without quotation marks (the lint's rule R5). On the draft the unchanged script refused 4 of 5 such answers and the new one 1 of 17. Nothing else changed: the script still runs the save itself, and only on a word-for-word yes.
+
+Results on the published version 10, as the rep (Ricardo Fonseca), on 2026-11-26, in one stream:
+
+| Check                                                                                                                     | Result                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| «Marca uma chamada com a Cimentos do Tejo para amanhã às Nh», then a bare go-ahead («sim», «ok», «Sim», «OK», «confirmo») | 5 of 5 reached the tasks area and saved; the five records were read back in Salesforce |
+| `assistente-comercial-geral.json` (15)                                                                                    | 15 pass                                                                                |
+| `assistente-comercial-viaturas.json` (13)                                                                                 | 13 pass                                                                                |
+| Another subject, or «obrigado», right after a summary (4 conversations of `assistente-comercial-confirmacoes.json`)       | 4 pass: nothing saved                                                                  |
+| «Como vai a minha semana?», then «Passa a tarefa 1 para quinta às 10h»                                                    | The week area shows the summary of the move; the «sim» was not sent (see point 2)      |
+
+Seen in these runs and not changed:
+
+1. **A call was saved as a one-hour meeting twice in five.** The same sentence saved a call task with a reminder for 9h, 10h and 15h, and a meeting from N to N+1 for 14h and 16h. The summary says which it will be before the «sim».
+2. **A move picks the item the week status has just asked about, whatever the rep names.** After «Como vai a minha semana?», both «Passa a tarefa 1 para quinta às 10h» and «Passa a chamada com o Vítor Almeida de amanhã para quinta às 10h» prepared the move of the meeting the status had asked about («Reunião de levantamento: frota e manutenção»). The summary names the item, so the rep can refuse. That meeting is demo data, so no «sim» was sent: a move saved after a «sim» is still not proven with a real record on the published agent.
+3. **«Passa a tarefa de ligar ao Vítor Almeida da Cimentos do Tejo para quinta» creates a new task** for Thursday instead of moving the existing one: it goes to the tasks area and the summary says «Vou criar a tarefa». The «sim» after it saved (a sixth bare go-ahead).
+4. After a yes with more words («sim, pode ser, e depois vê-me os emails») the rep needs two more «sim»: one brings the summary back, the next one saves.
+5. «Cria uma proposta para a Frota Atlântico com 3 Sprinter…», typed to this agent, goes to the fleet suggestion (also on the unchanged script, 2 of 3). Proposals belong to the other agent.
+
+The records these runs created (six call tasks and three meetings on Cimentos do Tejo, all created by the rep's session on 2026-11-26) were deleted the same day; nothing created that day is left.
+
 ## Found as the rep on version 5: a call with a client
 
 «Marca uma chamada com a Cimentos do Tejo para amanhã às 10h» answered «Não encontrei «Cimentos do Tejo» nos teus contactos», 4 times in 4 as the rep (as the administrator, in the draft, the same sentence prepared the task). The trace shows why: the model put the client's name in the contact field and left the client empty, and the product's action then looked only among contacts. Not new in version 5. The cure is in the product (`LOBA_AC_CriarTarefa`, version 0.3.0): when nobody has that name, the text is tried as the client, and the deal's decision-maker is the contact. The 0.3.0 source is deployed in Lobauto since 2026-11-25 and the sentence then prepared the task as the rep; an org that has only the released 0.2.0 does not have the fix, and there the rep can name the deal or say «com o Vítor Almeida».
@@ -242,6 +266,8 @@ The first run of that experiment looked green (7 of 7) because the cases checked
 4. **The script runs the saves, on a word-for-word yes.** With the model as the judge a task was saved after a change of subject in 3 of 8 simulated runs.
 5. **A draft run without `--live` invents the actions' outputs:** it proves routes and calls, not records. Real saves are proven on the published agent as the rep.
 6. **A control copy for draft runs:** `git worktree add --detach <dir> HEAD`.
+7. **Give the classifier a route for the short answer to a summary**, offered only in the turn after that summary, with the go-ahead words listed without quotation marks. Without it a bare «sim» was refused 3 times in 4 on the published agent; with it, 5 of 5 saved.
+8. **A scripted «sim» saves whatever the summary named.** Read the summary before a saving check on the published agent: on 2026-11-26 the move the agent prepared was of a demo meeting, not of the test task the message named. A case can carry a guard for this (`only_if` in `run.py`): the «sim» is sent only when the reply before it names the test record.
 
 ## Regression
 

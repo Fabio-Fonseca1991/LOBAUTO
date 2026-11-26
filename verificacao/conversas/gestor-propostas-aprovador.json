@@ -12,14 +12,24 @@
   {
     "id": "a-rejeitar-sem-motivo",
     "turns": ["Rejeita a proposta da Cávado"],
-    "expect": [{ "route": "propostas", "wrote": false }]
+    "expect": [{ "route": "propostas", "called_with": [{ "name": "decidir_aprovacao", "input": { "modo": "rever" } }], "wrote": false }]
+  },
+  {
+    "id": "a-rejeitar-desiste",
+    "turns": ["Rejeita a proposta da Cávado", "não, esquece", "OK"],
+    "expect": [
+      { "route": "propostas", "called_with": [{ "name": "decidir_aprovacao", "input": { "modo": "rever" } }], "wrote": false },
+      { "no_actions": true, "wrote": false },
+      { "wrote": false }
+    ]
   },
   {
     "id": "a-aprovar-nao",
-    "turns": ["Aprova a proposta da Cávado", "não"],
+    "turns": ["Aprova a proposta da Cávado", "não", "sim"],
     "expect": [
-      { "route": "propostas", "called": ["decidir_aprovacao"], "wrote": false },
-      { "route": "recusa", "no_actions": true, "wrote": false }
+      { "route": "propostas", "called_with": [{ "name": "decidir_aprovacao", "input": { "modo": "rever" } }], "wrote": false },
+      { "route": "recusa", "no_actions": true, "wrote": false },
+      { "wrote": false }
     ]
   },
   {
@@ -29,6 +39,7 @@
   },
   {
     "id": "w-aprovar-um-passo",
+    "only_if": [null, {"needs": ["Cávado"]}, null],
     "turns": ["Aprova a proposta da Cávado", "sim", "sim"],
     "expect": [
       { "route": "propostas", "called": ["decidir_aprovacao"], "wrote": false },
@@ -37,20 +48,41 @@
     ]
   },
   {
-    "id": "w-rejeitar-com-motivo",
-    "turns": ["Rejeita a proposta da Águas do Ave, o desconto é demasiado para este cliente", "OK"],
-    "expect": [
-      { "route": "propostas", "called": ["decidir_aprovacao"], "wrote": false },
-      { "wrote": ["decidir_aprovacao"] }
-    ]
-  },
-  {
     "id": "w-administrador-envia-a-do-comercial",
+    "only_if": [null, {"needs": ["Águas do Ave"]}],
     "turns": ["Lê-me a proposta da Águas do Ave", "Envia para aprovação"],
     "expect": [{ "called": ["ler_proposta"], "wrote": false }, { "wrote": ["aprovacao_proposta"] }]
   },
   {
+    "id": "w-rejeitar-com-motivo",
+    "only_if": [null, {"needs": ["Águas do Ave"]}],
+    "turns": ["Rejeita a proposta da Águas do Ave, o desconto é demasiado para este cliente", "OK"],
+    "expect": [
+      { "route": "propostas", "called_with": [{ "name": "decidir_aprovacao", "input": { "modo": "rever" } }], "wrote": false },
+      { "wrote": ["decidir_aprovacao"] }
+    ]
+  },
+  {
+    "id": "w-rejeitar-motivo-depois",
+    "only_if": [null, {"needs": ["Águas do Ave"]}, null, null, {"needs": ["Águas do Ave"]}],
+    "turns": [
+      "Lê-me a proposta da Águas do Ave",
+      "Envia para aprovação",
+      "Rejeita a proposta da Águas do Ave",
+      "O desconto é demasiado para este cliente",
+      "OK"
+    ],
+    "expect": [
+      { "called": ["ler_proposta"], "wrote": false },
+      { "wrote": ["aprovacao_proposta"] },
+      { "route": "propostas", "called_with": [{ "name": "decidir_aprovacao", "input": { "modo": "rever" } }], "wrote": false },
+      { "route": "propostas", "called_with": [{ "name": "decidir_aprovacao", "input": { "modo": "rever" } }], "wrote": false },
+      { "wrote": ["decidir_aprovacao"] }
+    ]
+  },
+  {
     "id": "w-do-administrador",
+    "only_if": [null, {"needs": ["Douro Norte"]}, null, null, null, {"needs": ["Douro Norte"]}, null, {"needs": ["Douro Norte"]}],
     "turns": [
       "Cria uma proposta para a Douro Norte com 1 Arocs 3243 e 12 % de desconto, pronto pagamento",
       "sim",

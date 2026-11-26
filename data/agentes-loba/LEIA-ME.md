@@ -123,4 +123,15 @@ So, before running them:
 2. Check that nothing else waits for the approver: `SELECT ProcessInstance.TargetObject.Name, Actor.Name FROM ProcessInstanceWorkitem` must list only proposals of «Teste agente · …» deals.
 3. Run the approver's stories one at a time (`--only`), reading each reply before the next.
 
+The order in the file is the order to run them in, because each story leaves the proposals where the next one needs them:
+
+| Story                                                                               | Needs                                                                                              | Leaves                                                         |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `a-lista`, `a-equipa`, `a-rejeitar-sem-motivo`, `a-rejeitar-desiste`, `a-aprovar-*` | The Cávado proposal waiting for approval (the rep's `w-desconto-7` leaves it there)                | Nothing changed                                                |
+| `w-aprovar-um-passo`                                                                | The same                                                                                           | The Cávado proposal approved                                   |
+| `w-administrador-envia-a-do-comercial`                                              | The Águas do Ave proposal out of approval (the rep's `w-leasing-alterar` takes it back at the end) | It waits for approval                                          |
+| `w-rejeitar-com-motivo`                                                             | The Águas do Ave proposal waiting for approval                                                     | It is rejected                                                 |
+| `w-rejeitar-motivo-depois`                                                          | The Águas do Ave proposal rejected or in draft: the story sends it for approval again itself       | It is rejected again, with the reason given in its own message |
+| `w-do-administrador`                                                                | The Douro Norte deal without a proposal                                                            | Its proposal approved in two steps                             |
+
 Lobauto's own rules the stories depend on: a proposal needs its Modalidade before it can be sent for approval, presented or accepted (leasing and renting also need the term and the residual value); the CPCV stage needs the delivery date, the deposit and the client's street; Ganho needs the CPCV date.
