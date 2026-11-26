@@ -105,6 +105,10 @@ language:
 # If one does land in conversa, that area points the rep to the buttons. The sentence about moving a task or meeting
 # to another day is there for the same reason: without it «Passa a tarefa 1 para quinta às 10h» after the week status
 # was answered with the refusal Reverse_Engineering, also on the live version 5 as the rep.
+# confirmar_tarefas and confirmar_semana exist only in the turn right after a summary and describe nothing but a short
+# answer to it. Without them the classifier answered a bare «sim» or «ok» with its refusal Inappropriate_Content: on the
+# live version 9 as the rep 3 of 4 times, on the draft without them 4 of 5, with them 1 of 17 (2026-11-26). The words
+# in their descriptions go without quotation marks (lint R5); «ok» was still refused before the words were listed.
 start_agent agent_router:
     label: "Encaminhamento"
     description: "Encaminha o último pedido do comercial para a área certa, sem lhe responder."
@@ -134,6 +138,12 @@ start_agent agent_router:
             to_tarefas: @utils.transition to @subagent.tarefas
                 description: "Marcar, agendar ou criar uma tarefa, uma chamada ou uma reunião com um cliente ou contacto, registar algo que o comercial já fez, e a confirmação, a correção ou o cancelamento do resumo de uma tarefa, reunião ou registo que acabou de ser mostrado."
                 available when @variables.reagendar_turno != @variables.turno
+            confirmar_tarefas: @utils.transition to @subagent.tarefas
+                description: "Apenas uma resposta curta ao resumo que o agente acabou de mostrar ou à pergunta que acabou de fazer: uma confirmação (sim, ok, pode ser, confirmo, podes marcar), uma correção (outra hora, outro dia, outro contacto), a hora ou o dia que faltava, ou um cancelamento; sem outro assunto."
+                available when @variables.registo_turno == @variables.turno
+            confirmar_semana: @utils.transition to @subagent.semana
+                description: "Apenas uma resposta curta à mudança de dia que o agente acabou de mostrar ou à pergunta que acabou de fazer: uma confirmação (sim, ok, pode ser, confirmo, podes mudar), uma correção (outro dia, outra hora) ou um cancelamento; sem outro assunto."
+                available when @variables.reagendar_turno == @variables.turno
             to_conversa: @utils.transition to @subagent.conversa
                 description: "Conversa sem pedido de trabalho: uma saudação, um agradecimento, uma despedida, quem és, o que sabes fazer; pedidos fora do trabalho comercial; perguntas sobre propostas, cotações ou descontos de um cliente, que são do Gestor de Propostas; um pedido escrito no chat para sugerir, recomendar ou escolher uma frota ou viaturas para uma empresa, que se faz nos botões da lead e do negócio; um pedido para passar, mudar ou reagendar para outro dia ou outra hora uma tarefa ou reunião da semana, que é da área da semana; e pedidos tão pouco claros que precisam de uma pergunta. Uma mensagem com saudação e pedido vai para a área do pedido."
                 available when @variables.registo_turno != @variables.turno and @variables.reagendar_turno != @variables.turno
