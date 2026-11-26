@@ -42,27 +42,35 @@ public with sharing class CpcvAutomatico {
             String documento = nomeDoDocumento(dados.RecordType.DeveloperName, dados.ModalidadeDeFinanciamento__c);
             String titulo = documento + ' — ' + dados.Name + ' — ' + String.valueOf(dataDoContrato);
 
-            // Voltar a entrar no CPCV no mesmo dia nao deixa dois ficheiros iguais.
-            if (jaExiste(titulo)) {
-                return;
-            }
-
-            insert new ContentVersion(
+            ContentVersion pdf = new ContentVersion(
                 Title = titulo,
                 PathOnClient = titulo + '.pdf',
                 VersionData = renderizar(
                     paginaDoDocumento(dados.RecordType.DeveloperName, dados.ModalidadeDeFinanciamento__c)
-                ),
-                FirstPublishLocationId = negocio
+                )
             );
+            // Voltar a entrar no CPCV no mesmo dia nao deixa dois ficheiros iguais nem o contrato antigo: o
+            // PDF novo fica como versao nova do mesmo ficheiro, e a anterior fica no historico de versoes.
+            Id ficheiro = ficheiroComOTitulo(titulo);
+            if (ficheiro == null) {
+                pdf.FirstPublishLocationId = negocio;
+            } else {
+                pdf.ContentDocumentId = ficheiro;
+                pdf.ReasonForChange = 'O negócio voltou a entrar no CPCV';
+            }
+            insert pdf;
         }
 
-        private Boolean jaExiste(String titulo) {
-            return [
-                    SELECT COUNT()
-                    FROM ContentDocumentLink
-                    WHERE LinkedEntityId = :negocio AND ContentDocument.Title = :titulo
-                ] > 0;
+        /** O ficheiro do negocio que ja tem este titulo, ou null. */
+        private Id ficheiroComOTitulo(String titulo) {
+            List<ContentDocumentLink> ligacoes = [
+                SELECT ContentDocumentId
+                FROM ContentDocumentLink
+                WHERE LinkedEntityId = :negocio AND ContentDocument.Title = :titulo
+                ORDER BY ContentDocument.CreatedDate DESC
+                LIMIT 1
+            ];
+            return ligacoes.isEmpty() ? null : ligacoes[0].ContentDocumentId;
         }
 
         private Blob renderizar(PageReference pagina) {

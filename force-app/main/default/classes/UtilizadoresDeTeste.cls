@@ -71,7 +71,8 @@ public class UtilizadoresDeTeste {
             TimeZoneSidKey = 'Europe/Lisbon',
             LocaleSidKey = 'pt_PT',
             EmailEncodingKey = 'UTF-8',
-            LanguageLocaleKey = 'pt_PT'
+            // A lingua dos utilizadores reais da org; pt_PT so existe aqui como formato regional (LocaleSidKey).
+            LanguageLocaleKey = 'en_US'
         );
         // Utilizadores e permissoes sao objectos de configuracao: gravam-se noutro contexto, para o teste poder
         // gravar a seguir contas e negocios (a Salesforce nao deixa misturar os dois na mesma transaccao).
