@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <types>
         <members>LOBA_Config_Org.Campo_Valor</members>
@@ -23,6 +23,7 @@
         <members>LOBA_Config_Org.Campo_Precisa_Aprovacao</members>
         <members>LOBA_Config_Org.Campo_Falta_Proposta</members>
         <members>LOBA_Config_Org.Campo_Stock_Produto</members>
+        <members>LOBA_Config_Org.Apagar_Assuntos_Protegidos</members>
         <members>LOBA_Config_Org.Aviso_Nova_Proposta</members>
         <members>LOBA_Config_Org.Pagina_Pdf_Proposta</members>
         <members>LOBA_Config_Org.Etapa_Ganha</members>

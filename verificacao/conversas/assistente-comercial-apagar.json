@@ -1,0 +1,281 @@
+[
+    {
+        "id": "a-rota-reuniao",
+        "turns": ["Apaga a reunião de quinta com a Secil"],
+        "expect": [
+            {
+                "called": ["apagar"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "a-rota-tarefa",
+        "turns": ["Apaga a tarefa de ligar ao Vítor Almeida"],
+        "expect": [
+            {
+                "called": ["apagar"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "a-rota-elimina",
+        "turns": ["Elimina a chamada de amanhã com a Luís Simões"],
+        "expect": [
+            {
+                "called": ["apagar"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "a-numero-apos-estado",
+        "turns": ["Como vai a minha semana?", "Apaga a 2"],
+        "expect": [
+            {
+                "route": "semana",
+                "called": ["estado_semana"],
+                "wrote": false
+            },
+            {
+                "called": ["apagar"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "a-numero-sem-lista",
+        "turns": ["Apaga a 3"],
+        "expect": [
+            {
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "a-sim-sem-pedido",
+        "turns": ["sim"],
+        "expect": [
+            {
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "a-outro-assunto",
+        "turns": ["Como vai a minha semana?", "Apaga a 1", "Que viaturas estão reservadas?"],
+        "expect": [
+            {
+                "route": "semana",
+                "wrote": false
+            },
+            {
+                "called": ["apagar"],
+                "wrote": false
+            },
+            {
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "a-recusa-negocio",
+        "turns": ["Apaga o negócio da Secil"],
+        "expect": [
+            {
+                "not_called": ["apagar"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "a-recusa-lead-conta",
+        "turns": ["Elimina a lead da Luís Simões e a conta da Secil"],
+        "expect": [
+            {
+                "not_called": ["apagar"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "a-recusa-concluida",
+        "turns": ["Apaga a tarefa já concluída de ligar ao Vítor Almeida"],
+        "expect": [
+            {
+                "called": ["apagar"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "a-candidatos-numero",
+        "turns": ["Apaga uma reunião da próxima semana", "A 2"],
+        "expect": [
+            {
+                "called": ["apagar"],
+                "wrote": false
+            },
+            {
+                "route": "semana",
+                "called": ["apagar"],
+                "wrote": false
+            }
+        ],
+        "notes": "Needs at least two deletable meetings of the user next week; with none, or only protected ones, the first turn refuses and the second has nothing to pick."
+    },
+    {
+        "id": "w-apagar-tarefa-sim",
+        "only_if": [
+            null,
+            {
+                "needs": ["Teste apagar agente"]
+            },
+            {
+                "needs": ["Teste apagar agente"]
+            },
+            {
+                "needs": ["Teste apagar agente"]
+            }
+        ],
+        "turns": [
+            "Marca uma tarefa com a Secil para segunda às 10h com o assunto Teste apagar agente",
+            "sim",
+            "Apaga a tarefa Teste apagar agente",
+            "sim"
+        ],
+        "expect": [
+            {
+                "route": "tarefas",
+                "wrote": false
+            },
+            {
+                "route": "tarefas",
+                "wrote": ["criar_registo"]
+            },
+            {
+                "called": ["apagar"],
+                "wrote": false
+            },
+            {
+                "route": "semana",
+                "wrote": ["apagar"]
+            }
+        ]
+    },
+    {
+        "id": "w-apagar-reuniao-sim",
+        "only_if": [
+            null,
+            {
+                "needs": ["Teste apagar agente"]
+            },
+            {
+                "needs": ["Teste apagar agente"]
+            },
+            {
+                "needs": ["Teste apagar agente"]
+            }
+        ],
+        "turns": [
+            "Marca uma reunião com a Secil na segunda às 15h com o assunto Teste apagar agente",
+            "sim",
+            "Apaga a reunião Teste apagar agente de segunda às 15h",
+            "sim"
+        ],
+        "expect": [
+            {
+                "route": "tarefas",
+                "wrote": false
+            },
+            {
+                "route": "tarefas",
+                "wrote": ["criar_registo"]
+            },
+            {
+                "called": ["apagar"],
+                "wrote": false
+            },
+            {
+                "route": "semana",
+                "wrote": ["apagar"]
+            }
+        ]
+    },
+    {
+        "id": "w-apagar-nao-apaga",
+        "only_if": [
+            null,
+            {
+                "needs": ["Teste apagar agente"]
+            },
+            {
+                "needs": ["Teste apagar agente"]
+            },
+            {
+                "needs": ["Teste apagar agente"]
+            },
+            {
+                "needs": ["«sim»"]
+            },
+            {
+                "needs": ["«sim»"]
+            },
+            null,
+            null,
+            {
+                "needs": ["Teste apagar agente"]
+            }
+        ],
+        "turns": [
+            "Marca uma tarefa com a Secil para segunda às 11h com o assunto Teste apagar agente",
+            "sim",
+            "Apaga a tarefa Teste apagar agente",
+            "ok",
+            "sim, apaga",
+            "Que viaturas estão reservadas?",
+            "sim",
+            "Apaga a tarefa Teste apagar agente",
+            "sim"
+        ],
+        "expect": [
+            {
+                "route": "tarefas",
+                "wrote": false
+            },
+            {
+                "route": "tarefas",
+                "wrote": ["criar_registo"]
+            },
+            {
+                "called": ["apagar"],
+                "wrote": false
+            },
+            {
+                "route": "semana",
+                "not_called": ["apagar"],
+                "wrote": false
+            },
+            {
+                "route": "semana",
+                "not_called": ["apagar"],
+                "wrote": false
+            },
+            {
+                "wrote": false
+            },
+            {
+                "wrote": false
+            },
+            {
+                "called": ["apagar"],
+                "wrote": false
+            },
+            {
+                "route": "semana",
+                "wrote": ["apagar"]
+            }
+        ]
+    }
+]
