@@ -46,7 +46,11 @@
     font-weight: 700;
 }
 
-.btn {
+/* O tema do site pinta todos os links (a:link) com a cor da marca e tira-lhes
+   o fundo. Repetir a classe com :link e :visited mantem as nossas cores. */
+.btn,
+.btn:link,
+.btn:visited {
     display: inline-block;
     padding: 0.95rem 1.9rem;
     border-radius: 999px;
@@ -62,14 +66,18 @@
         border-color 0.2s ease;
 }
 
-.btn--primary {
+.btn--primary,
+.btn--primary:link,
+.btn--primary:visited {
     border: 1px solid rgba(255, 255, 255, 0.4);
     background: linear-gradient(100deg, #ffffff 0%, #d5d9dc 45%, #a9aeb3 100%);
     color: var(--lp-black);
     box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
 }
 
-.btn--ghost {
+.btn--ghost,
+.btn--ghost:link,
+.btn--ghost:visited {
     border: 1px solid rgba(255, 255, 255, 0.4);
     background: rgba(255, 255, 255, 0.06);
     color: var(--lp-text);
@@ -250,10 +258,12 @@
 }
 
 .card {
+    --card-pad: clamp(1.4rem, 2vw, 1.9rem);
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: clamp(1.4rem, 2vw, 1.9rem);
+    overflow: hidden;
+    padding: var(--card-pad);
     border: 1px solid var(--lp-line);
     border-radius: 18px;
     background: linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
@@ -265,6 +275,22 @@
 .card:hover {
     transform: translateY(-4px);
     border-color: rgba(255, 255, 255, 0.36);
+}
+
+/* Faixa de fotografia no topo do cartao, encostada as margens. O degrade de
+   fundo fica por baixo e aparece se a fotografia nao carregar. */
+.card__foto {
+    aspect-ratio: 16 / 9;
+    margin: calc(var(--card-pad) * -1) calc(var(--card-pad) * -1) var(--card-pad);
+    background-image: var(--card-foto), linear-gradient(100deg, #1a1e23, #8d9298);
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(0.45) contrast(1.05);
+    transition: filter 0.4s ease;
+}
+
+.card:hover .card__foto {
+    filter: grayscale(0.1) contrast(1.05);
 }
 
 .card__kicker {
@@ -290,7 +316,9 @@
     color: var(--lp-muted);
 }
 
-.card__link {
+.card__link,
+.card__link:link,
+.card__link:visited {
     margin-top: auto;
     align-self: flex-start;
     padding-bottom: 0.25rem;

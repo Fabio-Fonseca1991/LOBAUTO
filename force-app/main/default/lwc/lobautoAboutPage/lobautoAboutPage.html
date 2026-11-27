@@ -1,0 +1,68 @@
+<template>
+    <div class="ab">
+        <!-- ===== Abertura ===== -->
+        <header class="ab__abertura" style={estiloDaAbertura}>
+            <div class="ab__abertura-foto" aria-hidden="true"></div>
+            <div class="ab__abertura-dentro">
+                <p class="ab__eyebrow">Sobre a Lobauto</p>
+                <h1 class="ab__titulo">A casa do seu Mercedes-Benz.</h1>
+                <p class="ab__lede">
+                    Stand, oficina e gestão de frotas na mesma morada, com a mesma equipa do primeiro contacto à
+                    entrega.
+                </p>
+            </div>
+        </header>
+
+        <div class="ab__corpo">
+            <!-- ===== Quem somos ===== -->
+            <section class="ab__quem">
+                <h2 class="ab__seccao">Quem somos</h2>
+                <p>
+                    A Lobauto é concessionário e oficina Mercedes-Benz. Vendemos viaturas novas e usadas a particulares,
+                    cuidamos delas na nossa oficina e gerimos as frotas de empresas, da proposta à última revisão.
+                </p>
+                <p>
+                    Acreditamos que comprar um carro deve ser simples: uma proposta clara, uma viatura reservada em seu
+                    nome e alguém que conhece o seu Mercedes de cada vez que volta.
+                </p>
+            </section>
+
+            <!-- ===== O que fazemos ===== -->
+            <section class="ab__servicos" aria-label="O que fazemos">
+                <template for:each={servicos} for:item="servico">
+                    <article key={servico.chave} class="ab__servico">
+                        <div class="ab__servico-foto" style={servico.estiloDaFoto} aria-hidden="true"></div>
+                        <h3 class="ab__servico-titulo">{servico.titulo}</h3>
+                        <p class="ab__servico-texto">{servico.texto}</p>
+                        <a class="ab__servico-link" href={servico.link}>{servico.acao} →</a>
+                    </article>
+                </template>
+            </section>
+
+            <!-- ===== Onde estamos ===== -->
+            <section class="ab__onde">
+                <div class="ab__contactos">
+                    <h2 class="ab__seccao">Onde estamos</h2>
+                    <address class="ab__morada">
+                        <template for:each={linhasDaMorada} for:item="linha">
+                            <span key={linha.chave} class="ab__morada-linha">{linha.texto}</span>
+                        </template>
+                    </address>
+                    <p class="ab__contacto"><a href={telefoneUrl}>{telefone}</a></p>
+                    <p class="ab__contacto"><a href={emailUrl}>{email}</a></p>
+                    <p class="ab__horario">{horario}</p>
+                    <a class="ab__abrir-mapa" href={abrirMapaUrl} target="_blank" rel="noopener"
+                        >Abrir no Google Maps</a
+                    >
+                </div>
+                <iframe
+                    class="ab__mapa"
+                    src={mapaUrl}
+                    title="Mapa do stand Lobauto"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+            </section>
+        </div>
+    </div>
+</template>

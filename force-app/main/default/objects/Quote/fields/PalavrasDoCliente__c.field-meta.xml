@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PalavrasDoCliente__c</fullName>
+    <description
+    >O que o cliente disse ao recusar a proposta, pelas palavras dele. O Motivo da Recusa classifica; este campo guarda a frase, que é o que ajuda a preparar a proposta seguinte. Pode ser preenchido depois de a cotação estar Recusada.</description>
+    <inlineHelpText>O que o cliente disse ao recusar, pelas palavras dele.</inlineHelpText>
+    <label>Palavras do Cliente</label>
+    <length>1000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

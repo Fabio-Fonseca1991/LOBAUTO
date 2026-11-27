@@ -132,7 +132,11 @@
     gap: 9px;
 }
 
-.footer__link {
+/* O tema do site pinta todos os links (a:link) com a cor da marca e tira-lhes
+   o fundo. Repetir a classe com :link e :visited mantem as nossas cores. */
+.footer__link,
+.footer__link:link,
+.footer__link:visited {
     color: #99a2aa;
     text-decoration: none;
     transition:
@@ -147,7 +151,9 @@
     transform: translateX(2px);
 }
 
-.footer__link--strong {
+.footer__link--strong,
+.footer__link--strong:link,
+.footer__link--strong:visited {
     color: #dfe4e8;
     font-size: 16px;
     font-weight: 600;
@@ -208,7 +214,9 @@
     font-size: 13px;
 }
 
-.footer__social-link {
+.footer__social-link,
+.footer__social-link:link,
+.footer__social-link:visited {
     color: #99a2aa;
     text-decoration: none;
     letter-spacing: 0.04em;

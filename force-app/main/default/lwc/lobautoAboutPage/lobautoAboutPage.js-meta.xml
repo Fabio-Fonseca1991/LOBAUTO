@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Lobauto Sobre Nós</masterLabel>
+    <description>Página Sobre nós: quem é a Lobauto, o stand, a oficina, as frotas e o mapa do stand.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property
+                name="morada"
+                type="String"
+                label="Morada (uma linha por linha)"
+                default="Lobauto, S.A.
+Estrada Nacional 10, km 32
+2695-066 Bobadela"
+                description="A primeira linha é o nome da empresa; as outras vão para o mapa."
+            />
+            <property name="telefone" type="String" label="Telefone" default="+351 210 000 000" />
+            <property name="email" type="String" label="Email" default="geral@lobauto.pt" />
+            <property name="horario" type="String" label="Horário" default="Seg-Sex 9h-19h · Sáb 9h-13h" />
+            <property name="standUrl" type="String" label="Página do stand" default="/veiculos" />
+            <property name="contactosUrl" type="String" label="Página de contactos" default="/contactos" />
+            <property name="frotasUrl" type="String" label="Página de frotas" default="/frota" />
+            <property
+                name="heroImageUrl"
+                type="String"
+                label="Fotografia do banner (URL)"
+                default="https://images.unsplash.com/photo-1771340042944-0136047b3c3e?w=1600&amp;q=70&amp;fm=jpg&amp;fit=crop"
+            />
+            <property
+                name="standImageUrl"
+                type="String"
+                label="Fotografia do cartão Stand (URL)"
+                default="https://images.unsplash.com/photo-1617814065893-00757125efab?w=800&amp;q=70&amp;fm=jpg&amp;fit=crop"
+            />
+            <property
+                name="oficinaImageUrl"
+                type="String"
+                label="Fotografia do cartão Oficina (URL)"
+                default="https://images.unsplash.com/photo-1771340012319-0b4fca008b54?w=800&amp;q=70&amp;fm=jpg&amp;fit=crop"
+            />
+            <property
+                name="frotasImageUrl"
+                type="String"
+                label="Fotografia do cartão Frotas (URL)"
+                default="https://images.unsplash.com/photo-1688619103602-35c5b27a6619?w=800&amp;q=70&amp;fm=jpg&amp;fit=crop"
+            />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FaltaParaApresentar__c</fullName>
+    <description
+    >Lista, ao vivo, o que ainda impede a proposta de sair do Rascunho: exactamente as condições do flow Proposta Completa (modalidade; num leasing ou renting, prazo e residual; num renting, um plano de manutenção por viatura com a duração do prazo; entrada menor do que o valor das viaturas), escritas uma a uma para o comercial ver o que falta antes de tentar. Quando não falta nada, diz se a proposta pode ser apresentada ou se segue para aprovação (campo Precisa de aprovação). Um flow só sabe recusar com uma frase de cada vez; este campo diz tudo o que falta nesta proposta. Fora do Rascunho e de Não Aprovada mostra um traço.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+  NOT(OR(ISPICKVAL(Status, &quot;Draft&quot;), ISPICKVAL(Status, &quot;Rejected&quot;))),
+  &quot;—&quot;,
+  IF(
+    AND(
+      NOT(ISPICKVAL(Modalidade__c, &quot;&quot;)),
+      NOT(AND(
+        OR(ISPICKVAL(Modalidade__c, &quot;Leasing&quot;), ISPICKVAL(Modalidade__c, &quot;Renting&quot;)),
+        OR(ISBLANK(PrazoMeses__c), ISBLANK(PercentagemResidual__c))
+      )),
+      NOT(AND(
+        ISPICKVAL(Modalidade__c, &quot;Renting&quot;),
+        OR(
+          BLANKVALUE(ViaturasNaProposta__c, 0) = 0,
+          BLANKVALUE(PlanosNaProposta__c, 0) &lt;&gt; BLANKVALUE(ViaturasNaProposta__c, 0),
+          BLANKVALUE(MesesDoPlanoMinimo__c, 0) &lt;&gt; BLANKVALUE(PrazoMeses__c, 0),
+          BLANKVALUE(MesesDoPlanoMaximo__c, 0) &lt;&gt; BLANKVALUE(PrazoMeses__c, 0)
+        )
+      )),
+      NOT(AND(
+        OR(ISPICKVAL(Modalidade__c, &quot;Leasing&quot;), ISPICKVAL(Modalidade__c, &quot;Renting&quot;)),
+        BLANKVALUE(ValorDeEntrada__c, 0) &gt; 0,
+        BLANKVALUE(ValorDeEntrada__c, 0) &gt;= BLANKVALUE(TotalPrice, 0) - BLANKVALUE(TotalDosPlanos__c, 0)
+      ))
+    ),
+    IF(PrecisaDeAprovacao__c, &quot;Nada. Segue para aprovação.&quot;, &quot;Nada. Pode apresentar.&quot;),
+    IF(ISPICKVAL(Modalidade__c, &quot;&quot;), &quot;Modalidade da proposta. &quot;, &quot;&quot;)
+    &amp; IF(
+      AND(
+        OR(ISPICKVAL(Modalidade__c, &quot;Leasing&quot;), ISPICKVAL(Modalidade__c, &quot;Renting&quot;)),
+        OR(ISBLANK(PrazoMeses__c), ISBLANK(PercentagemResidual__c))
+      ),
+      &quot;Prazo (meses) e Valor Residual (%). &quot;,
+      &quot;&quot;
+    )
+    &amp; IF(
+      AND(
+        ISPICKVAL(Modalidade__c, &quot;Renting&quot;),
+        OR(
+          BLANKVALUE(ViaturasNaProposta__c, 0) = 0,
+          BLANKVALUE(PlanosNaProposta__c, 0) &lt;&gt; BLANKVALUE(ViaturasNaProposta__c, 0),
+          BLANKVALUE(MesesDoPlanoMinimo__c, 0) &lt;&gt; BLANKVALUE(PrazoMeses__c, 0),
+          BLANKVALUE(MesesDoPlanoMaximo__c, 0) &lt;&gt; BLANKVALUE(PrazoMeses__c, 0)
+        )
+      ),
+      &quot;Um plano de manutenção para cada viatura, com a duração do prazo. &quot;,
+      &quot;&quot;
+    )
+    &amp; IF(
+      AND(
+        OR(ISPICKVAL(Modalidade__c, &quot;Leasing&quot;), ISPICKVAL(Modalidade__c, &quot;Renting&quot;)),
+        BLANKVALUE(ValorDeEntrada__c, 0) &gt; 0,
+        BLANKVALUE(ValorDeEntrada__c, 0) &gt;= BLANKVALUE(TotalPrice, 0) - BLANKVALUE(TotalDosPlanos__c, 0)
+      ),
+      &quot;Valor de Entrada menor do que o valor das viaturas. &quot;,
+      &quot;&quot;
+    )
+  )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <inlineHelpText
+    >Actualiza-se sozinho. Enquanto aqui houver algo, a proposta não é enviada para aprovação nem apresentada.</inlineHelpText>
+    <label>Falta para apresentar</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

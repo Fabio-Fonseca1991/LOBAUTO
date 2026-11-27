@@ -34,7 +34,8 @@ private class LobautoVehicleCatalogControllerTest {
                 NumeroDePortas__c = '4',
                 EmissoesCO2GKm__c = 128,
                 ConsumoCombinadoL100km__c = 4.9,
-                GarantiaMeses__c = 24
+                GarantiaMeses__c = 24,
+                ViaturasEmStock__c = 3
             )
         );
 
@@ -160,6 +161,7 @@ private class LobautoVehicleCatalogControllerTest {
         System.assertEquals(5, car.lugares);
         System.assertEquals('4', car.portas);
         System.assertEquals(24, car.garantiaMeses);
+        System.assertEquals(3, car.emStock, 'O site mostra quantas viaturas do modelo estao em stock');
         System.assertEquals(null, car.imageUrl, 'No image fields set -> null');
 
         LobautoVehicleCatalogController.VehicleDTO truck = byName.get('Mercedes-Benz Actros 1845');

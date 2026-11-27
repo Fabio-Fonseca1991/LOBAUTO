@@ -31,4 +31,18 @@ describe('c-lobauto-landing-page', () => {
 
         expect(element.shadowRoot.querySelector('.btn--ghost')).toBeNull();
     });
+
+    it('cada cartão tem a sua fotografia, e uma em branco deixa só o degradé', () => {
+        const element = createElement('c-lobauto-landing-page', {
+            is: LobautoLandingPage
+        });
+        element.oficinaImageUrl = '';
+
+        document.body.appendChild(element);
+
+        const fotos = element.shadowRoot.querySelectorAll('.card__foto');
+        expect(fotos.length).toBe(3);
+        expect(fotos[0].getAttribute('style')).toContain('images.unsplash.com');
+        expect(fotos[2].getAttribute('style')).toContain('--card-foto:none');
+    });
 });

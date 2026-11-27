@@ -1,6 +1,9 @@
 import { LightningElement, api } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 
+// Precos sempre a portuguesa (52 000 €), seja qual for a lingua do visitante.
+const EUROS = new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+
 /**
  * A single vehicle tile for the Lobauto catalogue grid.
  *
@@ -75,6 +78,10 @@ export default class LobautoVehicleCard extends NavigationMixin(LightningElement
         return this._vehicle.precoPvp != null;
     }
 
+    get precoTexto() {
+        return EUROS.format(this._vehicle.precoPvp);
+    }
+
     get specs() {
         const v = this._vehicle;
         const items = [];
@@ -100,11 +107,17 @@ export default class LobautoVehicleCard extends NavigationMixin(LightningElement
         }
         return this.ctaUrl
             .replace('{id}', encodeURIComponent(this._vehicle.id || ''))
-            .replace('{code}', encodeURIComponent(this._vehicle.productCode || ''));
+            .replace('{code}', encodeURIComponent(this._vehicle.productCode || ''))
+            .replace('{name}', encodeURIComponent(this._vehicle.name || ''));
     }
 
     get hasCta() {
         return !!this.ctaLabel && !!this.resolvedCtaUrl;
+    }
+
+    /** A pagina do modelo no site (componente lobautoModelDetail). */
+    get detailUrl() {
+        return `/modelo?id=${encodeURIComponent(this._vehicle.id || '')}`;
     }
 
     handleDetails(evt) {
@@ -113,12 +126,8 @@ export default class LobautoVehicleCard extends NavigationMixin(LightningElement
             return;
         }
         this[NavigationMixin.Navigate]({
-            type: 'standard__recordPage',
-            attributes: {
-                recordId: this._vehicle.id,
-                objectApiName: 'Product2',
-                actionName: 'view'
-            }
+            type: 'standard__webPage',
+            attributes: { url: this.detailUrl }
         });
     }
 

@@ -1,3 +1,25 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata"/>
-
+<?xml version="1.0" encoding="UTF-8" ?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingGuestRules>
+        <fullName>Viaturas_do_Stand_para_Visitantes</fullName>
+        <accessLevel>Read</accessLevel>
+        <description
+        >Os visitantes do site so veem registos partilhados com eles. Esta regra mostra-lhes as viaturas activas (com serie Mercedes), para o stand e a pagina de cada modelo. Os materiais da oficina ficam de fora.</description>
+        <label>Viaturas do Stand para Visitantes</label>
+        <sharedTo>
+            <guestUser>Lobauto</guestUser>
+        </sharedTo>
+        <booleanFilter>1 AND 2</booleanFilter>
+        <criteriaItems>
+            <field>IsActive</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>SerieModeloMercedes__c</field>
+            <operation>notEqual</operation>
+            <value />
+        </criteriaItems>
+        <includeHVUOwnedRecords>false</includeHVUOwnedRecords>
+    </sharingGuestRules>
+</SharingRules>

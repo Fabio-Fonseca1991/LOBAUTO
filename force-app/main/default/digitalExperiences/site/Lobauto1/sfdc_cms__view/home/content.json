@@ -26,19 +26,21 @@
                                     "children": [
                                         {
                                             "attributes": {
-                                                "accentColor": "#DFE7EE",
+                                                "backgroundImageUrl": "",
                                                 "dxpStyle": {},
-                                                "heroEyebrow": "Mercedes-Benz · Lobauto",
-                                                "heroHeadline": "A sua frota. A nossa pista.",
-                                                "heroImageUrl": "",
-                                                "heroPrimaryLabel": "Ver modelos",
+                                                "empresasUrl": "/frota",
+                                                "heroEyebrow": "Concessionário e oficina Mercedes-Benz",
+                                                "heroHeadline": "A casa do seu                  Mercedes-Benz",
+                                                "heroLede": "Stand, oficina e gestão de frotas na mesma morada — e a mesma equipa do primeiro contacto à entrega.",
+                                                "heroPrimaryLabel": "Ver viaturas",
                                                 "heroPrimaryUrl": "/veiculos",
                                                 "heroSecondaryLabel": "Falar connosco",
-                                                "heroSecondaryUrl": "/contacto",
-                                                "heroSubheadline": "Concessionário e parceiro de gestão de frotas Mercedes-Benz. Da compra ao último quilómetro."
+                                                "heroSecondaryUrl": "/contactos",
+                                                "oficinaUrl": "/contactos",
+                                                "standUrl": "/veiculos"
                                             },
-                                            "definition": "c:lobautoLanding",
-                                            "id": "fe92b9cb-e245-4c1b-be9a-e129ab7f852d",
+                                            "definition": "c:lobautoLandingPage",
+                                            "id": "8118e193-c6ac-4dfd-804f-441455f0fc57",
                                             "type": "component"
                                         }
                                     ],

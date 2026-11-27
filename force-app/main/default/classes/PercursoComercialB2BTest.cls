@@ -27,12 +27,15 @@ private with sharing class PercursoComercialB2BTest {
         return [SELECT Id FROM RecordType WHERE SobjectType = 'Lead' AND DeveloperName = 'Empresa_B2B' LIMIT 1].Id;
     }
 
-    /** Uma empresa cliente com NIF e morada de facturacao, que o CPCV exige. A conta de stock nao serve. */
+    /**
+     * Uma empresa cliente com NIF e morada de facturacao, que o CPCV exige. A conta de stock nao serve, nem a do
+     * fornecedor (Type = Other): nao sao clientes.
+     */
     private static Account contaDeEmpresa() {
         Account conta = [
             SELECT Id, Name, NIF__c, BillingStreet, BillingCity
             FROM Account
-            WHERE RecordType.DeveloperName = 'Business_Account' AND Name != 'Lobauto — Stock'
+            WHERE RecordType.DeveloperName = 'Business_Account' AND Name != 'Lobauto — Stock' AND Type != 'Other'
             LIMIT 1
         ];
         if (String.isBlank(conta.NIF__c)) {
@@ -1310,6 +1313,28 @@ private with sharing class PercursoComercialB2BTest {
     }
 
     @IsTest
+    static void umaFrotaProntaDizQueJaPodePassarAoCpcv() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - frota pronta para o CPCV');
+            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            propostaAceite(negocioId, modelo, 1);
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            escolherViaturas(negocioId, modelo.Product2Id, 1);
+            update new Opportunity(
+                Id = negocioId,
+                DataPrevistaDeEntrega__c = Date.today().addDays(45),
+                ValorDoSinal__c = 20000
+            );
+
+            System.assertEquals(
+                'Nada. Pode passar ao CPCV.',
+                [SELECT FaltaParaCPCV__c FROM Opportunity WHERE Id = :negocioId].FaltaParaCPCV__c,
+                'Uma frota nao tem test drive: sem ele, o campo tem de dizer que ja nada falta'
+            );
+        }
+    }
+
+    @IsTest
     static void umaCompraContinuaAPedirOSinal() {
         System.runAs(comercialB2B()) {
             Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - compra sem sinal');
@@ -1734,6 +1759,203 @@ private with sharing class PercursoComercialB2BTest {
         );
     }
 
+    @IsTest
+    static void aCotacaoDizSePrecisaDeAprovacaoEOQueFalta() {
+        recalcularOsAcessosDoComercial();
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - precisa de aprovacao');
+            Quote cotacao = novaCotacao(negocioId);
+            linhaNaCotacao(cotacao.Id, modeloComStock(catalogoDoNegocio(negocioId)), 1);
+
+            Quote dentro = oQueACotacaoDiz(cotacao.Id);
+            System.assertEquals(false, dentro.PrecisaDeAprovacao__c, 'Dentro dos limites nao ha nada para aprovar');
+            System.assertEquals(
+                'Nada. Pode apresentar.',
+                dentro.FaltaParaApresentar__c,
+                'Completa e dentro dos limites, a proposta pode ser apresentada'
+            );
+
+            update new Quote(Id = cotacao.Id, DescontoDeVolume__c = 7);
+            Quote acima = oQueACotacaoDiz(cotacao.Id);
+            System.assertEquals(true, acima.PrecisaDeAprovacao__c, 'Acima de 5% de desconto a proposta vai a direccao');
+            System.assertEquals(
+                'Nada. Segue para aprovação.',
+                acima.FaltaParaApresentar__c,
+                'Completa mas acima dos limites, o campo manda-a para aprovacao'
+            );
+
+            update new Quote(Id = cotacao.Id, DescontoDeVolume__c = 0, Modalidade__c = 'Leasing');
+            Quote leasing = oQueACotacaoDiz(cotacao.Id);
+            System.assertEquals(true, leasing.PrecisaDeAprovacao__c, 'Um leasing vai sempre a direccao');
+            System.assert(
+                leasing.FaltaParaApresentar__c.contains('Prazo (meses)'),
+                'Num leasing sem prazo nem residual o campo diz que faltam: ' + leasing.FaltaParaApresentar__c
+            );
+
+            update new Quote(Id = cotacao.Id, Modalidade__c = null);
+            Quote semModalidade = oQueACotacaoDiz(cotacao.Id);
+            System.assert(
+                semModalidade.FaltaParaApresentar__c.contains('Modalidade'),
+                'Sem modalidade o campo diz que falta: ' + semModalidade.FaltaParaApresentar__c
+            );
+        }
+    }
+
+    @IsTest
+    static void oQueFaltaParaApresentarSoContaNoRascunho() {
+        recalcularOsAcessosDoComercial();
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - falta para apresentar');
+            Quote cotacao = novaCotacao(negocioId);
+            linhaNaCotacao(cotacao.Id, modeloComStock(catalogoDoNegocio(negocioId)), 1);
+            update new Quote(Id = cotacao.Id, Status = 'Presented');
+
+            System.assertEquals(
+                '—',
+                oQueACotacaoDiz(cotacao.Id).FaltaParaApresentar__c,
+                'Depois de apresentada ja nao falta nada para apresentar: o campo mostra um traco'
+            );
+        }
+    }
+
+    @IsTest
+    static void aRecusaGuardaOMotivoEAsPalavrasDoCliente() {
+        recalcularOsAcessosDoComercial();
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - motivo da recusa');
+            Quote cotacao = novaCotacao(negocioId);
+            linhaNaCotacao(cotacao.Id, modeloComStock(catalogoDoNegocio(negocioId)), 1);
+            update new Quote(Id = cotacao.Id, Status = 'Presented');
+
+            // "as user": prova que o comercial pode mesmo escrever os dois campos, e nao so o administrador.
+            update as user new Quote(Id = cotacao.Id, Status = 'Denied', MotivoDaRecusa__c = 'Preco');
+            // As palavras do cliente chegam muitas vezes depois: a cotacao recusada ainda as aceita.
+            update as user new Quote(Id = cotacao.Id, PalavrasDoCliente__c = 'Ficou acima do que tínhamos previsto.');
+
+            Quote recusada = [
+                SELECT Status, MotivoDaRecusa__c, PalavrasDoCliente__c
+                FROM Quote
+                WHERE Id = :cotacao.Id
+                WITH USER_MODE
+            ];
+            System.assertEquals('Denied', recusada.Status, 'O cliente recusou a proposta apresentada');
+            System.assertEquals('Preco', recusada.MotivoDaRecusa__c, 'A recusa guarda o motivo');
+            System.assertEquals(
+                'Ficou acima do que tínhamos previsto.',
+                recusada.PalavrasDoCliente__c,
+                'E as palavras do cliente, mesmo escritas depois'
+            );
+        }
+    }
+
+    @IsTest
+    static void umaFrotaSoEGanhaDepoisDoCpcv() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - ganho so depois do CPCV');
+            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            propostaAceite(negocioId, modelo, 1);
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            escolherViaturas(negocioId, modelo.Product2Id, 1);
+
+            Database.SaveResult saltou = Database.update(new Opportunity(Id = negocioId, StageName = 'Ganho'), false);
+            System.assert(!saltou.isSuccess(), 'Uma frota nao passa da Negociacao a Ganho sem o CPCV');
+            System.assert(
+                algumErroDiz(saltou.getErrors(), 'depois do CPCV'),
+                'A mensagem tem de mandar passar primeiro pelo CPCV: ' + saltou.getErrors()
+            );
+
+            Date dataDoCpcv = Date.today();
+            update prontoParaCpcv(negocioId, dataDoCpcv, dataDoCpcv.addDays(45));
+            update new Opportunity(Id = negocioId, StageName = 'Ganho');
+            System.assertEquals(
+                'Ganho',
+                [SELECT StageName FROM Opportunity WHERE Id = :negocioId].StageName,
+                'Vindo do CPCV, o negocio e ganho'
+            );
+        }
+    }
+
+    @IsTest
+    static void umaFrotaGanhaExigeViaturaEmTodasAsLinhas() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - ganho com todas as viaturas');
+            PricebookEntry modelo = modeloComStock(catalogoDoNegocio(negocioId));
+            propostaAceite(negocioId, modelo, 2);
+            update new Opportunity(Id = negocioId, StageName = 'Negociação');
+            escolherViaturas(negocioId, modelo.Product2Id, 2);
+            Date dataDoCpcv = Date.today();
+            update prontoParaCpcv(negocioId, dataDoCpcv, dataDoCpcv.addDays(45));
+
+            // Entre o CPCV e o Ganho o comercial desmarca uma viatura para escolher outra, e esquece-se.
+            tirarAViaturaDeUmaLinha(negocioId);
+
+            Database.SaveResult semTodas = Database.update(new Opportunity(Id = negocioId, StageName = 'Ganho'), false);
+            System.assert(!semTodas.isSuccess(), 'Com uma linha sem viatura a frota nao pode ser ganha');
+            System.assert(
+                algumErroDiz(semTodas.getErrors(), 'cada linha de viatura'),
+                'A mensagem tem de pedir a viatura em cada linha: ' + semTodas.getErrors()
+            );
+
+            escolherViaturas(negocioId, modelo.Product2Id, 2);
+            update new Opportunity(Id = negocioId, StageName = 'Ganho');
+            System.assertEquals(
+                'Ganho',
+                [SELECT StageName FROM Opportunity WHERE Id = :negocioId].StageName,
+                'Com a viatura em todas as linhas, o negocio e ganho'
+            );
+        }
+    }
+
+    @IsTest
+    static void naoAceitaUmaPropostaDeUmNegocioFechado() {
+        System.runAs(comercialB2B()) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - proposta de negocio perdido');
+            Quote cotacao = novaCotacao(negocioId);
+            linhaNaCotacao(cotacao.Id, modeloComStock(catalogoDoNegocio(negocioId)), 1);
+            update new Quote(Id = cotacao.Id, Status = 'Presented');
+            update new Opportunity(Id = negocioId, StageName = 'Perdido', MotivoDePerda__c = 'Preco');
+
+            Database.SaveResult aceitar = Database.update(new Quote(Id = cotacao.Id, Status = 'Accepted'), false);
+
+            System.assert(!aceitar.isSuccess(), 'Uma proposta de um negocio perdido ja nao pode ser aceite');
+            System.assert(
+                algumErroDiz(aceitar.getErrors(), 'já está fechado'),
+                'A mensagem tem de dizer que o negocio esta fechado: ' + aceitar.getErrors()
+            );
+            System.assertEquals(
+                0,
+                [SELECT COUNT() FROM OpportunityLineItem WHERE OpportunityId = :negocioId AND Viatura__c != NULL],
+                'E nenhuma viatura fica reservada para um negocio perdido'
+            );
+        }
+    }
+
+    @IsTest
+    static void aContaDoFornecedorNaoEUmClienteDoComercial() {
+        Id catalogo = [SELECT Id FROM Pricebook2 WHERE Name = 'Pricebook B2B Grandes Frotas' LIMIT 1].Id;
+        PricebookEntry modelo = modeloComStock(catalogo);
+        Integer livres = viaturasLivres(modelo.Product2Id);
+        User comercial = comercialB2B();
+        System.runAs(comercial) {
+            Id negocioId = converterUmaLead(contaDeEmpresa(), 'Teste - conta do fornecedor');
+            // Mais uma viatura do que as livres: a que falta encomenda-se a Mercedes-Benz.
+            propostaAceite(negocioId, modelo, livres + 1);
+        }
+
+        Account fornecedor = [SELECT Id, Type FROM Account WHERE Name = 'Mercedes-Benz Portugal' LIMIT 1];
+        System.assertEquals(
+            'Other',
+            fornecedor.Type,
+            'A conta do fornecedor nao e um cliente: fica fora da regra de partilha das contas de empresa'
+        );
+        UserRecordAccess acesso = [
+            SELECT RecordId, HasEditAccess
+            FROM UserRecordAccess
+            WHERE UserId = :comercial.Id AND RecordId = :fornecedor.Id
+        ];
+        System.assert(!acesso.HasEditAccess, 'O comercial nao edita a conta do fornecedor');
+    }
+
     /**
      * Uma frota em leasing ou renting levada ate Ganho pelo comercial: proposta,
      * aprovacao da direccao, aceitacao sem banco, viaturas escolhidas, contrato
@@ -1901,6 +2123,37 @@ private with sharing class PercursoComercialB2BTest {
         update new Quote(Id = cotacao.Id, Status = 'Presented');
         update new Quote(Id = cotacao.Id, Status = 'Accepted');
         return cotacao;
+    }
+
+    /**
+     * O comercial recebe os acessos pelo grupo Comercial B2B, que a Salesforce recalcula em segundo plano quando um
+     * dos seus permission sets muda. Num teste nao ha segundo plano: sem isto, o acesso a um campo acabado de chegar
+     * ao permission set ainda nao tinha chegado ao comercial, e o teste falhava no proprio deploy que traz o campo.
+     */
+    private static void recalcularOsAcessosDoComercial() {
+        for (PermissionSetGroup grupo : [SELECT Id FROM PermissionSetGroup WHERE DeveloperName = 'Comercial_B2B']) {
+            Test.calculatePermissionSetGroup(grupo.Id);
+        }
+    }
+
+    /** O que a cotacao diz ao comercial sobre a aprovacao, lido como ele (WITH USER_MODE prova o acesso aos campos). */
+    private static Quote oQueACotacaoDiz(Id cotacaoId) {
+        return [
+            SELECT PrecisaDeAprovacao__c, FaltaParaApresentar__c
+            FROM Quote
+            WHERE Id = :cotacaoId
+            WITH USER_MODE
+        ];
+    }
+
+    /** Uma gravacao pode ser recusada por mais de uma regra: procura a frase em todas as mensagens. */
+    private static Boolean algumErroDiz(List<Database.Error> erros, String frase) {
+        for (Database.Error erro : erros) {
+            if (erro.getMessage().contains(frase)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static String estadoDaProposta(Id negocioId) {

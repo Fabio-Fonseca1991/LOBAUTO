@@ -207,6 +207,9 @@ public without sharing class EncomendaAFabrica {
         }
         Account fornecedor = new Account(
             Name = FORNECEDOR,
+            // Nao e um cliente: Type = Other fica fora da regra de partilha das contas de empresa, por isso o
+            // comercial ve a conta (e a encomenda) mas nao a edita, como a conta do stock.
+            Type = 'Other',
             OwnerId = dono,
             RecordTypeId = Account.SObjectType.getDescribe()
                 .getRecordTypeInfosByDeveloperName()

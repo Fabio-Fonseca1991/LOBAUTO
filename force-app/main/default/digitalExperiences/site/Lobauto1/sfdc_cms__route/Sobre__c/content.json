@@ -1,0 +1,12 @@
+{
+    "type": "sfdc_cms__route",
+    "title": "Sobre nós",
+    "contentBody": {
+        "activeViewId": "Sobre",
+        "configurationTags": [],
+        "pageAccess": "UseParent",
+        "routeType": "custom-sobre",
+        "urlPrefix": "sobre"
+    },
+    "urlName": "sobre"
+}

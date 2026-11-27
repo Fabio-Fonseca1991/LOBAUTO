@@ -1,5 +1,6 @@
 import { LightningElement, api } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
+import { FOTOS, fundoCss } from 'c/lobautoFotos';
 
 /**
  * Fotografia do stand, guardada no org como recurso estatico "LobautoStand".
@@ -25,7 +26,7 @@ export default class LobautoLandingPage extends NavigationMixin(LightningElement
 
     // ---- Faixa de entrada ----
     @api heroEyebrow = 'Concessionário e oficina Mercedes-Benz';
-    @api heroHeadline = 'A casa do seu Mercede-Benz.';
+    @api heroHeadline = 'A casa do seu Mercedes-Benz.';
     @api heroLede =
         'Stand, oficina e gestão de frotas na mesma morada — e a mesma equipa do primeiro contacto à entrega.';
     @api heroPrimaryLabel = 'Ver viaturas';
@@ -34,9 +35,26 @@ export default class LobautoLandingPage extends NavigationMixin(LightningElement
     @api heroSecondaryUrl = '/contactos';
 
     // ---- Destinos dos tres cartoes "o que fazemos" ----
-    @api standUrl = '/stand';
-    @api empresasUrl = '/empresas';
+    @api standUrl = '/veiculos';
+    @api empresasUrl = '/frota';
     @api oficinaUrl = '/contactos';
+
+    // ---- Fotografias dos tres cartoes (em branco = so o degrade) ----
+    @api standImageUrl = FOTOS.stand;
+    @api empresasImageUrl = FOTOS.frotas;
+    @api oficinaImageUrl = FOTOS.oficina;
+
+    get fotoStand() {
+        return `--card-foto:${fundoCss(this.standImageUrl) || 'none'}`;
+    }
+
+    get fotoEmpresas() {
+        return `--card-foto:${fundoCss(this.empresasImageUrl) || 'none'}`;
+    }
+
+    get fotoOficina() {
+        return `--card-foto:${fundoCss(this.oficinaImageUrl) || 'none'}`;
+    }
 
     /**
      * As aspas e a barra invertida sao removidas do URL para nao poderem fechar

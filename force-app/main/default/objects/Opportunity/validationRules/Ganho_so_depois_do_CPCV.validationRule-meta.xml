@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ganho_so_depois_do_CPCV</fullName>
+    <active>true</active>
+    <description
+    >Uma frota so passa a Ganho vinda do CPCV, onde a Lobauto confere tudo e gera e data o contrato-promessa. Saltar o CPCV dava um negocio ganho sem contrato nem data de fecho. So olha para a mudanca de etapa: nao impede carregar negocios ja ganhos.</description>
+    <errorConditionFormula>AND(
+  RecordType.DeveloperName = &quot;Frota_B2B&quot;,
+  ISCHANGED(StageName),
+  ISPICKVAL(StageName, &quot;Ganho&quot;),
+  NOT(ISPICKVAL(PRIORVALUE(StageName), &quot;CPCV&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>StageName</errorDisplayField>
+    <errorMessage
+    >Um negócio de frota só é ganho depois do CPCV. Passe primeiro a etapa a CPCV: é aí que o contrato-promessa é gerado e datado. O campo &quot;Falta para o CPCV&quot; diz o que ainda falta.</errorMessage>
+</ValidationRule>

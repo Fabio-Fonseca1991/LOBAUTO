@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Lobauto Página do Modelo</masterLabel>
+    <description
+    >Página de um modelo do stand (/modelo?id=...): fotografia, ficha técnica, preço, stock, botões de contacto e simulador de financiamento.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property
+                name="taxaAnual"
+                type="String"
+                label="Taxa anual do simulador (%)"
+                default="6.9"
+                description="Taxa anual nominal usada na simulação indicativa do financiamento."
+            />
+            <property name="contactosUrl" type="String" label="Página de contactos" default="/contactos" />
+            <property name="standUrl" type="String" label="Página do stand" default="/veiculos" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,71 +1,74 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <description
-        >Pede a pesquisa ao agente Pesquisador de Empresas. So vao dados da empresa: o nome, o telefone e o e-mail da pessoa de contacto nunca saem daqui.</description>
+        <description>Pede a pesquisa ao modelo de prompt Pesquisar Empresa, que pesquisa na web. So vao dados da empresa: o nome, o telefone e o e-mail da pessoa de contacto nunca saem daqui. Nao passa pelo agente.</description>
         <name>Pesquisar</name>
-        <label>Pesquisar a empresa na web</label>
-        <locationX>176</locationX>
-        <locationY>350</locationY>
-        <actionName>Pesquisador_de_Empresas</actionName>
-        <actionType>generateAiAgentResponse</actionType>
-        <connector>
-            <targetReference>Ler_Resposta</targetReference>
-        </connector>
-        <faultConnector>
-            <targetReference>Erro</targetReference>
-        </faultConnector>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>userMessage</name>
-            <value>
-                <elementReference>MensagemParaOAgente</elementReference>
-            </value>
-        </inputParameters>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </actionCalls>
-    <actionCalls>
-        <description>A resposta do agente vem embrulhada em JSON; o ecra de resultado so mostra o texto.</description>
-        <name>Ler_Resposta</name>
-        <label>Ler a resposta do agente</label>
-        <locationX>176</locationX>
-        <locationY>404</locationY>
-        <actionName>TextoDaRespostaDoAgente</actionName>
-        <actionType>apex</actionType>
+        <label>Pedir a pesquisa da empresa</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Pesquisar_Empresa</actionName>
+        <actionType>generatePromptResponse</actionType>
         <connector>
             <targetReference>Resultado</targetReference>
         </connector>
         <faultConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>Erro</targetReference>
         </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
-            <name>resposta</name>
+            <name>Input:Empresa</name>
             <value>
-                <elementReference>Pesquisar.agentResponse</elementReference>
+                <elementReference>Obter_Lead.Company</elementReference>
             </value>
         </inputParameters>
+        <inputParameters>
+            <name>Input:Dados</name>
+            <value>
+                <elementReference>DadosDaEmpresa</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Input:Consulta</name>
+            <value>
+                <elementReference>PalavrasDaPesquisa</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Pesquisar_Empresa</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>67.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
-    <description
-    >Botao Pesquisar Empresa da lead de frota: o agente Pesquisador de Empresas pesquisa a empresa na web, o comercial le e corrige o texto, e so ao carregar em Guardar ele fica na Pesquisa da Empresa. Fechar a janela deita o texto fora.</description>
+    <description>Botao Pesquisar Empresa da lead de frota: o modelo de prompt Pesquisar Empresa pesquisa a empresa na web, o comercial le e corrige o texto, e so ao carregar em Guardar ele fica na Pesquisa da Empresa. Fechar a janela deita o texto fora.</description>
     <environments>Default</environments>
     <interviewLabel>Pesquisar Empresa {!$Flow.CurrentDateTime}</interviewLabel>
     <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
     <label>Pesquisar Empresa</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
     <processType>Flow</processType>
     <recordLookups>
         <name>Obter_Lead</name>
         <label>Obter a lead</label>
-        <locationX>176</locationX>
-        <locationY>134</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Confirmar</targetReference>
         </connector>
         <faultConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>Erro</targetReference>
         </faultConnector>
         <filterLogic>and</filterLogic>
@@ -89,8 +92,8 @@
     <recordUpdates>
         <name>Guardar</name>
         <label>Guardar a pesquisa na lead</label>
-        <locationX>176</locationX>
-        <locationY>566</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <faultConnector>
             <targetReference>Erro</targetReference>
         </faultConnector>
@@ -113,8 +116,8 @@
     <screens>
         <name>Confirmar</name>
         <label>Pesquisar Empresa</label>
-        <locationX>176</locationX>
-        <locationY>242</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -123,15 +126,29 @@
         </connector>
         <fields>
             <name>Texto_Do_Pedido</name>
-            <fieldText
-            >&lt;p&gt;O agente vai pesquisar na web:&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Empresa:&lt;/strong&gt; {!Obter_Lead.Company}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Website:&lt;/strong&gt; {!Obter_Lead.Website}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Cidade:&lt;/strong&gt; {!Obter_Lead.City}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;A pesquisa usa créditos do Agentforce e pode demorar até um minuto. Só vão dados da empresa, nunca os da pessoa de contacto.&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;O agente vai pesquisar na web:&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Empresa:&lt;/strong&gt; {!Obter_Lead.Company}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Website:&lt;/strong&gt; {!Obter_Lead.Website}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Cidade:&lt;/strong&gt; {!Obter_Lead.City}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;A pesquisa usa créditos do Agentforce e pode demorar até um minuto. Só vão dados da empresa, nunca os da pessoa de contacto.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>Aviso_De_Substituicao</name>
-            <fieldText
-            >&lt;p&gt;&lt;strong&gt;Esta lead já tem uma pesquisa.&lt;/strong&gt; Se guardar a nova, a anterior é substituída.&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;strong&gt;Esta lead já tem uma pesquisa.&lt;/strong&gt; Se guardar a nova, a anterior é substituída.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
@@ -150,16 +167,23 @@
     <screens>
         <name>Erro</name>
         <label>Erro</label>
-        <locationX>440</locationX>
-        <locationY>458</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
             <name>Texto_Do_Erro</name>
-            <fieldText
-            >&lt;p&gt;Não foi possível fazer a pesquisa. Nada foi guardado.&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;Não foi possível fazer a pesquisa. Nada foi guardado.&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -167,8 +191,8 @@
     <screens>
         <name>Resultado</name>
         <label>Pesquisa da Empresa</label>
-        <locationX>176</locationX>
-        <locationY>458</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -177,25 +201,41 @@
         </connector>
         <fields>
             <name>Texto_Do_Resultado</name>
-            <fieldText
-            >&lt;p&gt;Leia e corrija o que for preciso. Só fica na lead se carregar em Guardar.&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;Leia e corrija o que for preciso. Só fica na lead se carregar em Guardar.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TextoDaPesquisa</name>
             <defaultValue>
-                <elementReference>Ler_Resposta.texto</elementReference>
+                <stringValue>{!Pesquisar.promptResponse}</stringValue>
             </defaultValue>
             <fieldText>Pesquisa da Empresa</fieldText>
             <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Guardar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>50</locationX>
+        <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_Lead</targetReference>
@@ -203,11 +243,16 @@
     </start>
     <status>Active</status>
     <textTemplates>
-        <description>A mensagem para o agente: so os dados da empresa.</description>
-        <name>MensagemParaOAgente</name>
+        <description>O que ja se sabe da empresa, para o modelo escolher a certa entre homonimas.</description>
+        <name>DadosDaEmpresa</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text
-        >Pesquisa esta empresa para uma lead de frota. Empresa: {!Obter_Lead.Company}. Website: {!Obter_Lead.Website}. Setor: {!Obter_Lead.Industry}. Cidade: {!Obter_Lead.City}.</text>
+        <text>Website: {!Obter_Lead.Website}. Setor: {!Obter_Lead.Industry}. Cidade: {!Obter_Lead.City}.</text>
+    </textTemplates>
+    <textTemplates>
+        <description>As palavras da pesquisa na web: o nome da empresa e a cidade.</description>
+        <name>PalavrasDaPesquisa</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>{!Obter_Lead.Company} {!Obter_Lead.City}</text>
     </textTemplates>
     <variables>
         <description>O Id da lead. A accao rapida preenche-o sozinha.</description>

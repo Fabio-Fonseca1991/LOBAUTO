@@ -1,0 +1,156 @@
+:host {
+    display: block;
+    font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+}
+
+.sim {
+    padding: 24px;
+    border-radius: 16px;
+    color: #f4f6f7;
+    background:
+        linear-gradient(115deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 40%),
+        linear-gradient(135deg, #0a0b0d 0%, #1a1e23 60%, #2b3137 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.sim__eyebrow {
+    margin: 0 0 4px;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a9b0b7;
+}
+
+.sim__titulo {
+    margin: 0 0 20px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.sim__campo {
+    margin-bottom: 18px;
+}
+
+.sim__rotulo {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 8px;
+    font-size: 0.85rem;
+    color: #c4c8cc;
+}
+
+.sim__entrada {
+    color: #f4f6f7;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.sim__cursor {
+    width: 100%;
+    accent-color: #c4c8cc;
+    cursor: pointer;
+}
+
+.sim__prazos {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.sim__prazo {
+    padding: 8px 0;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: transparent;
+    color: #f4f6f7;
+    font: inherit;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.sim__prazo:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+.sim__prazo--escolhido {
+    background: linear-gradient(100deg, #dfe3e7, #a9b0b7);
+    color: #0a0b0d;
+    border-color: transparent;
+    font-weight: 700;
+}
+
+.sim__prazo:focus-visible,
+.sim__pedido:focus-visible,
+.sim__cursor:focus-visible {
+    outline: 2px solid #f4f6f7;
+    outline-offset: 2px;
+}
+
+.sim__resultado {
+    margin: 22px 0 18px;
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.sim__resultado-rotulo {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #a9b0b7;
+}
+
+.sim__prestacao {
+    margin: 4px 0;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.sim__mes {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #c4c8cc;
+}
+
+.sim__detalhe {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #a9b0b7;
+}
+
+.sim__pedido {
+    width: 100%;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #f4f6f7, #b9bfc5);
+    color: #0a0b0d;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sim__pedido:hover {
+    filter: brightness(1.05);
+}
+
+.sim__aviso {
+    margin: 12px 0 0;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    color: #8c949b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sim__prazo {
+        transition: none;
+    }
+}

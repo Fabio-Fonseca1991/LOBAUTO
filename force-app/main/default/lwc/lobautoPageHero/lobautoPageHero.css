@@ -23,6 +23,32 @@
     background: linear-gradient(100deg, var(--ph-from) 0%, #1a1e22 46%, var(--ph-to) 130%);
 }
 
+/* Fotografia do lado direito. O degrade por cima vai de preto (onde esta o
+   texto) a transparente, e o filtro tira-lhe parte da cor para ficar na
+   paleta preto/cinza/prata. Se a imagem nao carregar ve-se o degrade do .hero. */
+.hero__foto {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: var(--ph-foto);
+    background-size: cover;
+    background-position: right center;
+    filter: grayscale(0.45) contrast(1.05);
+}
+
+.hero__foto::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        100deg,
+        var(--ph-from) 0%,
+        color-mix(in srgb, var(--ph-from) 88%, transparent) 34%,
+        color-mix(in srgb, var(--ph-from) 35%, transparent) 70%,
+        color-mix(in srgb, var(--ph-from) 10%, transparent) 100%
+    );
+}
+
 .hero__fx {
     position: absolute;
     inset: 0;
@@ -111,7 +137,8 @@
     font-weight: 800;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: #fff;
+    /* Texto escuro: o fundo e a cor de destaque, que no site e prata clara. */
+    color: #111111;
     background: var(--ph-accent);
     border-radius: 4px;
 }
@@ -154,7 +181,11 @@
     gap: 12px;
 }
 
-.hero__btn {
+/* O tema do site pinta todos os links (a:link) com a cor da marca e tira-lhes
+   o fundo. Repetir a classe com :link e :visited mantem as nossas cores. */
+.hero__btn,
+.hero__btn:link,
+.hero__btn:visited {
     display: inline-flex;
     align-items: center;
     padding: 12px 24px;
@@ -172,7 +203,9 @@
         background 0.2s ease;
 }
 
-.hero__btn--primary {
+.hero__btn--primary,
+.hero__btn--primary:link,
+.hero__btn--primary:visited {
     background: rgba(255, 255, 255, 0.96);
     color: #111111;
 }
@@ -184,7 +217,9 @@
     box-shadow: 0 10px 26px color-mix(in srgb, var(--ph-accent-hover) 60%, transparent);
 }
 
-.hero__btn--ghost {
+.hero__btn--ghost,
+.hero__btn--ghost:link,
+.hero__btn--ghost:visited {
     background: rgba(255, 255, 255, 0.06);
     border-color: rgba(255, 255, 255, 0.45);
     color: #dfe7ee;
@@ -200,6 +235,17 @@
 .hero__btn:focus-visible {
     outline: 2px solid #fff;
     outline-offset: 3px;
+}
+
+/* No telemovel o texto ocupa a largura toda: escurece-se mais a fotografia. */
+@media (max-width: 640px) {
+    .hero__foto::after {
+        background: linear-gradient(
+            100deg,
+            color-mix(in srgb, var(--ph-from) 92%, transparent) 0%,
+            color-mix(in srgb, var(--ph-from) 70%, transparent) 100%
+        );
+    }
 }
 
 @keyframes phSweep {

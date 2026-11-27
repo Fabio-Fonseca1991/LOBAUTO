@@ -39,14 +39,26 @@
                 label="Banner — Primary button label"
                 default="Marcar test drive"
             />
-            <property name="heroPrimaryUrl" type="String" label="Banner — Primary button URL" default="/contacto" />
+            <property name="heroPrimaryUrl" type="String" label="Banner — Primary button URL" default="/contactos" />
             <property
                 name="heroSecondaryLabel"
                 type="String"
                 label="Banner — Secondary button label"
                 default="Simular financiamento"
             />
-            <property name="heroSecondaryUrl" type="String" label="Banner — Secondary button URL" default="/contacto" />
+            <property
+                name="heroSecondaryUrl"
+                type="String"
+                label="Banner — Secondary button URL"
+                default="/contactos"
+            />
+            <property
+                name="heroImageUrl"
+                type="String"
+                label="Banner — Fotografia (URL)"
+                default="https://images.unsplash.com/photo-1624749934381-9cf27499be12?w=1600&amp;q=70&amp;fm=jpg&amp;fit=crop"
+                description="Fotografia do lado direito do banner. Em branco, o banner fica só com o degradé."
+            />
 
             <property name="catalogHeading" type="String" label="Grid — Heading" default="Modelos disponíveis" />
             <property
@@ -61,7 +73,12 @@
             <property name="showFilters" type="Boolean" label="Grid — Show sidebar filters" default="true" />
             <property name="detailNavigation" type="Boolean" label="Grid — Enable 'Ver detalhes' link" default="true" />
             <property name="ctaLabel" type="String" label="Grid — Card CTA label" default="Tenho interesse" />
-            <property name="ctaUrlPattern" type="String" label="Grid — Card CTA URL" default="/contacto?modelo={id}" />
+            <property
+                name="ctaUrlPattern"
+                type="String"
+                label="Grid — Card CTA URL"
+                default="/contactos?mensagem=Tenho%20interesse%20no%20{name}."
+            />
 
             <property name="gradientFrom" type="Color" label="Brand — Gradient start" default="#0A0A0A" />
             <property name="gradientTo" type="Color" label="Brand — Gradient end" default="#C4C8CC" />

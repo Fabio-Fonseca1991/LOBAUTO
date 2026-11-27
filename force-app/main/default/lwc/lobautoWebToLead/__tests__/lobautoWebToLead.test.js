@@ -1,5 +1,6 @@
 import { createElement } from 'lwc';
 import LobautoWebToLead from 'c/lobautoWebToLead';
+import { CurrentPageReference } from 'lightning/navigation';
 
 // Cria o componente e poe-no na pagina, que e o que faz o LWC desenha-lo.
 function criarFormulario() {
@@ -80,6 +81,21 @@ describe('c-lobauto-web-to-lead', () => {
 
         return Promise.resolve().then(() => {
             expect(valorDoCampoEscondido(elemento, '00NgK00004oQQ09')).toBe('45000');
+        });
+    });
+
+    // A pagina de um modelo e o simulador abrem os contactos com a mensagem ja
+    // escrita no endereco (?mensagem=...). O visitante so tem de a confirmar.
+    it('preenche a mensagem que vem no endereco da pagina', () => {
+        const elemento = criarFormulario();
+        CurrentPageReference.emit({
+            type: 'comm__namedPage',
+            state: { mensagem: 'Tenho interesse no Mercedes-Benz C 220 d.' }
+        });
+
+        return Promise.resolve().then(() => {
+            const mensagem = elemento.shadowRoot.querySelector('textarea[name="description"]');
+            expect(mensagem.value).toBe('Tenho interesse no Mercedes-Benz C 220 d.');
         });
     });
 });

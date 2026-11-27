@@ -1,5 +1,8 @@
 <template>
     <section class={rootClass} style={hostStyle}>
+        <template lwc:if={temFoto}>
+            <div class="hero__foto" aria-hidden="true"></div>
+        </template>
         <div class="hero__fx" aria-hidden="true">
             <span class="hero__grid"></span>
             <span class="hero__speedlines"></span>

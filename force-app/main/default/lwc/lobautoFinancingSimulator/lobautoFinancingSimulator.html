@@ -1,0 +1,51 @@
+<template>
+    <section class="sim" aria-labelledby="sim-titulo">
+        <p class="sim__eyebrow">Simulador de financiamento</p>
+        <h2 class="sim__titulo" id="sim-titulo">Quanto fica por mês?</h2>
+
+        <div class="sim__campo">
+            <label class="sim__rotulo" for="entrada">
+                <span>Entrada</span>
+                <span class="sim__entrada">{entradaTexto} · {entradaPct} %</span>
+            </label>
+            <input
+                class="sim__cursor"
+                id="entrada"
+                name="entrada"
+                type="range"
+                min="0"
+                max="50"
+                step="5"
+                value={entradaPct}
+                oninput={handleEntrada}
+            />
+        </div>
+
+        <div class="sim__campo">
+            <p class="sim__rotulo"><span>Prazo (meses)</span></p>
+            <div class="sim__prazos" role="group" aria-label="Prazo em meses">
+                <template for:each={prazos} for:item="prazo">
+                    <button
+                        key={prazo.meses}
+                        type="button"
+                        class={prazo.classe}
+                        data-meses={prazo.meses}
+                        aria-pressed={prazo.escolhido}
+                        onclick={handlePrazo}
+                    >
+                        {prazo.meses}
+                    </button>
+                </template>
+            </div>
+        </div>
+
+        <div class="sim__resultado">
+            <p class="sim__resultado-rotulo">Prestação estimada</p>
+            <p class="sim__prestacao">{prestacaoTexto}<span class="sim__mes"> /mês</span></p>
+            <p class="sim__detalhe">Financia {financiadoTexto} a {meses} meses · TAN {taxaTexto}</p>
+        </div>
+
+        <button type="button" class="sim__pedido" onclick={handlePedido}>Pedir proposta de financiamento</button>
+        <p class="sim__aviso">Simulação indicativa, sem valor contratual e sujeita a aprovação de crédito.</p>
+    </section>
+</template>

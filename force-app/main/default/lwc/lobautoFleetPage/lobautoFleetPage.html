@@ -1,0 +1,26 @@
+<template>
+    <div class="fp">
+        <c-lobauto-page-hero
+            variant="fleet"
+            eyebrow={heroEyebrow}
+            headline={heroHeadline}
+            subheadline={heroSubheadline}
+            image-url={heroImageUrl}
+        ></c-lobauto-page-hero>
+
+        <div class="fp__corpo">
+            <section class="fp__vantagens" aria-label="Porquê a Lobauto para a sua frota">
+                <template for:each={vantagens} for:item="vantagem">
+                    <article key={vantagem.chave} class="fp__vantagem">
+                        <h2 class="fp__vantagem-titulo">{vantagem.titulo}</h2>
+                        <p class="fp__vantagem-texto">{vantagem.texto}</p>
+                    </article>
+                </template>
+            </section>
+
+            <section class="fp__pedido" id="pedido">
+                <c-lobauto-fleet-form return-url={returnUrl}></c-lobauto-fleet-form>
+            </section>
+        </div>
+    </div>
+</template>

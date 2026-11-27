@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>LOBA_Config_Org.Campo_Valor</members>
+        <members>LOBA_Config_Org.Etapa_Qualificar</members>
+        <members>LOBA_Config_Org.Etapa_Demo</members>
+        <members>LOBA_Config_Org.Etapa_Proposta</members>
+        <members>LOBA_Config_Org.Etapa_Negociar</members>
+        <members>LOBA_Config_Org.Tipos_Registo</members>
+        <members>LOBA_Config_Org.Papel_Decisor</members>
+        <members>LOBA_Config_Org.Tipo_Cliente</members>
+        <members>LOBA_Config_Org.Horario_Empresa</members>
+        <members>LOBA_Config_Org.Campos_Extra_Oportunidade</members>
+        <members>LOBA_Config_Org.Campos_Extra_Proposta</members>
+        <name>CustomMetadata</name>
+    </types>
+    <types>
+        <members>Agentes_LOBA</members>
+        <name>PermissionSet</name>
+    </types>
+    <version>67.0</version>
+</Package>

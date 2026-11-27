@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Lobauto Página de Frotas</masterLabel>
+    <description
+    >Página de frotas só de contacto: abertura, três vantagens e o formulário que cria uma Lead Empresa B2B.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property
+                name="heroEyebrow"
+                type="String"
+                label="Texto acima do título"
+                default="Gestão de frotas Mercedes-Benz"
+            />
+            <property
+                name="heroHeadline"
+                type="String"
+                label="Título"
+                default="A frota certa. O custo certo. Sempre a rolar."
+            />
+            <property
+                name="heroSubheadline"
+                type="String"
+                label="Subtítulo"
+                default="Ligeiros, comerciais e pesados Mercedes-Benz, com compra, leasing ou renting e manutenção num só contrato."
+            />
+            <property
+                name="heroImageUrl"
+                type="String"
+                label="Fotografia do banner (URL)"
+                default="https://images.unsplash.com/photo-1765461734605-34657fa04db2?w=1600&amp;q=70&amp;fm=jpg&amp;fit=crop"
+                description="Em branco, o banner fica só com o degradé."
+            />
+            <property
+                name="returnUrl"
+                type="String"
+                label="Página de agradecimento"
+                default="/"
+                description="Para onde a empresa segue depois de enviar o pedido."
+            />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

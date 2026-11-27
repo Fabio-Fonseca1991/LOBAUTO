@@ -1,0 +1,61 @@
+:host {
+    display: block;
+    font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+    color: #12161a;
+}
+
+.fp__corpo {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 40px 16px 72px;
+    display: grid;
+    gap: 36px;
+}
+
+.fp__vantagens {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.fp__vantagem {
+    position: relative;
+    padding: 22px 22px 24px;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid rgba(18, 22, 26, 0.1);
+    overflow: hidden;
+}
+
+/* Um fio metalico no topo de cada cartao, preto a esquerda e prata a direita. */
+.fp__vantagem::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, #0a0a0a 0%, #59606a 60%, #c4c8cc 100%);
+}
+
+.fp__vantagem-titulo {
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.fp__vantagem-texto {
+    margin: 0;
+    color: #5c666e;
+    line-height: 1.5;
+}
+
+.fp__pedido {
+    max-width: 820px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+@media (max-width: 820px) {
+    .fp__vantagens {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "type": "sfdc_cms__route",
+    "title": "Modelo",
+    "contentBody": {
+        "activeViewId": "Modelo",
+        "configurationTags": [],
+        "pageAccess": "UseParent",
+        "routeType": "custom-modelo",
+        "urlPrefix": "modelo"
+    },
+    "urlName": "modelo"
+}

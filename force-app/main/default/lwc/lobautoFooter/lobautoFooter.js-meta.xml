@@ -26,16 +26,16 @@
                 type="String"
                 label="Coluna 1 — Links"
                 description="Um link por item, no formato &quot;Texto | destino&quot;, separados por &quot;;&quot;. Um destino que comece por http abre em separador novo."
-                default="Sobre nós | /sobre; Stands | /stand; Soluções de frota | /frotas; Trabalhar connosco | /carreiras; Notícias | /noticias"
+                default="Sobre nós | /sobre; Stand | /veiculos; Frotas | /frota; Contactos | /contactos"
             />
 
-            <property name="column2Title" type="String" label="Coluna 2 — Título" default="Veículos" />
+            <property name="column2Title" type="String" label="Coluna 2 — Título" default="Viaturas" />
             <property
                 name="column2Links"
                 type="String"
                 label="Coluna 2 — Links"
                 description="Mesmo formato da Coluna 1."
-                default="Modelos novos | /veiculos; Usados certificados | /veiculos?tipo=usado; Comerciais ligeiros | /veiculos?tipo=comercial; Pesados | /veiculos?tipo=pesado; Marcar test drive | /contacto"
+                default="Modelos | /veiculos; Marcar test drive | /contactos?mensagem=Gostava%20de%20marcar%20um%20test%20drive.; Pedir proposta de frota | /frota"
             />
 
             <property name="column3Title" type="String" label="Coluna 3 — Título" default="Serviços" />
@@ -44,7 +44,7 @@
                 type="String"
                 label="Coluna 3 — Links"
                 description="Mesmo formato da Coluna 1."
-                default="Manutenção e reparação | /servicos; Peças e acessórios | /pecas; Financiamento | /financiamento; Seguros | /seguros; Assistência em viagem | /assistencia"
+                default="Oficina e manutenção | /contactos?mensagem=Gostava%20de%20marcar%20uma%20revis%C3%A3o.; Simular financiamento | /veiculos; Falar connosco | /contactos"
             />
 
             <property name="contactTitle" type="String" label="Contactos — Título" default="Contactos" />
@@ -64,7 +64,7 @@
                 type="String"
                 label="Barra legal — Links"
                 description="Mesmo formato das colunas. O Livro de Reclamações é obrigatório para empresas em Portugal."
-                default="Política de Privacidade | /privacidade; Termos e Condições | /termos; Política de Cookies | /cookies; Livro de Reclamações | https://www.livroreclamacoes.pt/inicio"
+                default="Livro de Reclamações | https://www.livroreclamacoes.pt/inicio; Resolução de Litígios | https://www.livroreclamacoes.pt/inicio"
             />
             <property
                 name="legalNote"

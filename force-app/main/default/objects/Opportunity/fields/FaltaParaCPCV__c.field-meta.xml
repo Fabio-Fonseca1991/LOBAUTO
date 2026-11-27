@@ -25,7 +25,7 @@
         AND(NOT(ISBLANK(Account.PersonMailingStreet)), NOT(ISBLANK(Account.PersonMailingCity))),
         AND(NOT(ISBLANK(Account.BillingStreet)), NOT(ISBLANK(Account.BillingCity)))
       ),
-      NOT(DataTestDrive__c &gt; BLANKVALUE(DataCPCV__c, TODAY())),
+      OR(ISBLANK(DataTestDrive__c), DataTestDrive__c &lt;= BLANKVALUE(DataCPCV__c, TODAY())),
       NOT(AND(
         RecordType.DeveloperName = &quot;Frota_B2B&quot;,
         NOT(ISPICKVAL(ModalidadeDeFinanciamento__c, &quot;&quot;)),
