@@ -112,8 +112,8 @@ def correr(org):
     # V02, V03
     v.resultado("V02", "nenhum negócio aberto com data de fecho passada",
                 ["%s | %s | %s" % (r["Name"], r["StageName"], r["CloseDate"]) for r in q("SELECT Id, Name, StageName, CloseDate FROM Opportunity WHERE IsClosed = FALSE AND CloseDate < TODAY")])
-    v.resultado("V03", "nenhuma cotação apresentada ou em revisão expirada num negócio aberto",
-                ["%s | %s | %s" % (r["Name"], r["Status"], r["ExpirationDate"]) for r in q("SELECT Id, Name, Status, ExpirationDate FROM Quote WHERE Status IN ('Presented','In Review') AND ExpirationDate < TODAY AND Opportunity.IsClosed = FALSE")])
+    v.resultado("V03", "nenhuma cotação apresentada ou em revisão expirada ou sem validade num negócio aberto",
+                ["%s | %s | %s" % (r["Name"], r["Status"], r["ExpirationDate"]) for r in q("SELECT Id, Name, Status, ExpirationDate FROM Quote WHERE Status IN ('Presented','In Review') AND (ExpirationDate < TODAY OR ExpirationDate = NULL) AND Opportunity.IsClosed = FALSE")])
     # V04 stock per model
     contagem = {r["Product2Id"]: r["n"] for r in q("SELECT Product2Id, COUNT(Id) n FROM Asset WHERE EstadoDeStock__c = 'Em Stock' GROUP BY Product2Id")}
     v.resultado("V04", "por modelo, o stock guardado é igual às viaturas Em Stock",
@@ -220,7 +220,7 @@ def correr(org):
         erros.append("emails de demonstração: %d (esperava %d)" % (len(emails), len(atividades["emails"])))
     erros += ["email %s fora de um negócio aberto" % e["MessageIdentifier"] for e in emails if e["RelatedToId"] not in abertos]
     for r in atividades["reunioes"]:
-        achados = q("SELECT Id, StartDateTime FROM Event WHERE Subject = '%s' AND OwnerId IN (SELECT Id FROM User WHERE Username = '%s') AND WhatId IN (SELECT Id FROM Opportunity WHERE IsClosed = FALSE)" % (r["a"].replace("'", "\'"), REP_USER))
+        achados = q("SELECT Id, StartDateTime FROM Event WHERE Subject = '%s' AND OwnerId IN (SELECT Id FROM User WHERE Username = '%s') AND WhatId IN (SELECT Id FROM Opportunity WHERE IsClosed = FALSE)" % (r["a"].replace("'", "\\'"), REP_USER))
         agora = datetime.now(timezone.utc)
         bons = [e for e in achados if (datetime.strptime(e["StartDateTime"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc) < agora) == (r["q"] == "passada")]
         if len(achados) != 1 or len(bons) != 1:
