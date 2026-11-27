@@ -1,0 +1,310 @@
+{
+  "negocios": [
+    {
+      "antigo": "Aveiro Express - Renting de 3 carrinhas com manutenção",
+      "novo": "Rangel - Renting de 3 carrinhas com manutenção"
+    },
+    {
+      "antigo": "Construções Douro Norte - Viaturas de encarregado - 3 GLA",
+      "novo": "Mota-Engil - Viaturas de encarregado - 3 GLA"
+    },
+    {
+      "antigo": "Frota Atlântico - 2 Atego com manutenção",
+      "novo": "Luís Simões - 2 Atego com manutenção"
+    },
+    {
+      "antigo": "Transportes Silva - 2 Vito a crédito",
+      "novo": "TJA - 2 Vito a crédito"
+    },
+    {
+      "antigo": "Galp-",
+      "novo": "Galp - 5 Actros 1845 LS com manutenção"
+    },
+    {
+      "antigo": "EDP - Energias de Portugal, S.A.-",
+      "novo": "EDP - 7 Citan"
+    },
+    {
+      "antigo": "Rita Pereira-",
+      "novo": "Rita Pereira - Mercedes-Benz GLE 350 de 4MATIC"
+    },
+    {
+      "antigo": "Hugo Barbosa-",
+      "novo": "Hugo Barbosa - Mercedes-Benz GLA 200 d"
+    },
+    {
+      "antigo": "Paula Dinis-",
+      "novo": "Paula Dinis - Mercedes-Benz Classe E 220 d"
+    }
+  ],
+  "contactos": [
+    {
+      "conta_k": "tja",
+      "nome": "Nuno Silva",
+      "cargo": "Diretor de Frota"
+    },
+    {
+      "conta_k": "tja",
+      "nome": "Carla Marques",
+      "cargo": "Responsável de Manutenção"
+    },
+    {
+      "conta_k": "luissimoes",
+      "nome": "Tiago Nogueira",
+      "cargo": "Diretor de Operações"
+    },
+    {
+      "conta_k": "luissimoes",
+      "nome": "Inês Barbosa",
+      "cargo": "Gestora de Compras"
+    },
+    {
+      "conta_k": "motaengil",
+      "nome": "Álvaro Teixeira",
+      "cargo": "Diretor de Equipamentos"
+    },
+    {
+      "conta_k": "lactogal",
+      "nome": "Helena Costa",
+      "cargo": "Responsável de Logística"
+    },
+    {
+      "conta_k": "patinter",
+      "nome": "Miguel Pinto",
+      "cargo": "Diretor de Frota"
+    },
+    {
+      "conta_k": "rangel",
+      "nome": "Raquel Fonseca",
+      "cargo": "Coordenadora de Frota"
+    },
+    {
+      "conta_k": "secil",
+      "nome": "Vítor Almeida",
+      "cargo": "Diretor de Transportes"
+    },
+    {
+      "conta_k": "secil",
+      "nome": "Marta Lourenço",
+      "cargo": "Gestora de Contratos"
+    },
+    {
+      "conta_k": "cooprofar",
+      "nome": "Bruno Machado",
+      "cargo": "Diretor de Distribuição"
+    },
+    {
+      "conta_k": "cooprofar",
+      "nome": "Cátia Ribeiro",
+      "cargo": "Assistente de Frota"
+    },
+    {
+      "conta_k": "dst",
+      "nome": "Alberto Machado",
+      "cargo": "Diretor de Equipamentos"
+    },
+    {
+      "conta_k": "torrestir",
+      "nome": "Paulo Gonçalves",
+      "cargo": "Responsável de Frota"
+    },
+    {
+      "conta_k": "recheio",
+      "nome": "Ricardo Sousa",
+      "cargo": "Diretor de Operações"
+    },
+    {
+      "conta_k": "aguasnorte",
+      "nome": "Helena Castro",
+      "cargo": "Chefe de Divisão"
+    },
+    {
+      "conta_k": "torrepalma",
+      "nome": "Luísa Rebelo",
+      "cargo": "Diretora de Operações"
+    },
+    {
+      "conta_k": "delta",
+      "nome": "Henrique Salgueiro",
+      "cargo": "Diretor Financeiro",
+      "substitui": "Rui Nabeiro"
+    },
+    {
+      "conta_k": "galp",
+      "nome": "Maria Carioca",
+      "cargo": "Gestora de Frota"
+    },
+    {
+      "conta_k": "edp",
+      "nome": "Ana Cardoso",
+      "cargo": "Gestora de Frota"
+    }
+  ],
+  "compradores": [
+    {
+      "nome": "Rui Carvalho",
+      "nif": "204186358",
+      "rua": "Rua das Flores, 48",
+      "cp": "4050-262",
+      "cidade": "Porto"
+    },
+    {
+      "nome": "Maria Santos",
+      "nif": "203774183",
+      "rua": "Avenida da Liberdade, 120",
+      "cp": "1250-146",
+      "cidade": "Lisboa"
+    },
+    {
+      "nome": "João Ferreira",
+      "nif": "198412053",
+      "rua": "Rua Direita, 15",
+      "cp": "4700-001",
+      "cidade": "Braga"
+    },
+    {
+      "nome": "Ana Rodrigues",
+      "nif": "237237237",
+      "rua": "Rua do Sesmo, 7",
+      "cp": "2400-196",
+      "cidade": "Leiria"
+    },
+    {
+      "nome": "Pedro Oliveira",
+      "nif": "216739047",
+      "rua": "Rua de Santa Catarina, 230",
+      "cp": "4000-442",
+      "cidade": "Porto"
+    },
+    {
+      "nome": "Sofia Martins",
+      "nif": "199166323",
+      "rua": "Avenida Central, 33",
+      "cp": "4710-228",
+      "cidade": "Braga"
+    },
+    {
+      "nome": "João Morais",
+      "nif": "228514703",
+      "rua": "Rua Elias Garcia, 9",
+      "cp": "3880-146",
+      "cidade": "Ovar"
+    },
+    {
+      "nome": "Flávia Barros",
+      "nif": "231905866",
+      "rua": "Rua Alexandre Herculano, 21",
+      "cp": "1250-009",
+      "cidade": "Lisboa"
+    },
+    {
+      "nome": "Rita Pereira",
+      "nif": "243078153",
+      "rua": "Rua da Sorte, 4",
+      "cp": "2400-225",
+      "cidade": "Leiria"
+    },
+    {
+      "nome": "Hugo Barbosa",
+      "nif": "257649212",
+      "rua": "Rua do Souto, 61",
+      "cp": "4760-038",
+      "cidade": "Vila Nova de Famalicão"
+    },
+    {
+      "nome": "Paula Dinis",
+      "nif": "269801430",
+      "rua": "Rua de Cedofeita, 88",
+      "cp": "4050-180",
+      "cidade": "Porto"
+    }
+  ],
+  "textos": {
+    "prefixos_antigos": [
+      "Aveiro Express",
+      "Beira Transportes",
+      "Britas e Inertes",
+      "Cimentos do Tejo",
+      "Construções Douro Norte",
+      "Construcoes Douro Norte",
+      "Distribuidora Alimentar",
+      "Farmácias Reunidas",
+      "Farmacias Reunidas",
+      "Frescos do Minho",
+      "Frota Atlântico",
+      "Frota Atlantico",
+      "Serviços Municipalizados",
+      "Transportes Ribeira Lima",
+      "Transportes Silva"
+    ],
+    "substituicoes": [
+      {
+        "de": "Frescos do Minho — Logística Alimentar, Lda.",
+        "para": "Lactogal - Produtos Alimentares, S.A."
+      },
+      {
+        "de": "Serviços Municipalizados de Águas do Ave",
+        "para": "Águas do Norte, S.A."
+      },
+      {
+        "de": "Distribuidora Alimentar do Cávado, Lda.",
+        "para": "Recheio - Cash & Carry, S.A."
+      },
+      {
+        "de": "Frota Atlântico Distribuição, S.A.",
+        "para": "Luís Simões - Logística Integrada, S.A."
+      },
+      {
+        "de": "Farmácias Reunidas do Porto, Lda.",
+        "para": "Cooprofar - Cooperativa dos Proprietários de Farmácia, C.R.L."
+      },
+      {
+        "de": "Beira Transportes Interior, Lda.",
+        "para": "Patinter - Portuguesa de Automóveis Transportadores, S.A."
+      },
+      {
+        "de": "Transportes Silva & Filhos, Lda.",
+        "para": "TJA - Transportes J. Amaral, S.A."
+      },
+      {
+        "de": "Britas e Inertes do Minho, S.A.",
+        "para": "Domingos da Silva Teixeira, S.A."
+      },
+      {
+        "de": "Transportes Ribeira Lima, Lda.",
+        "para": "Torrestir Logistics, S.A."
+      },
+      {
+        "de": "Aveiro Express Entregas, Lda.",
+        "para": "Rangel - Distribuição e Logística, S.A."
+      },
+      {
+        "de": "Construções Douro Norte, Lda.",
+        "para": "Mota-Engil - Engenharia e Construção, S.A."
+      },
+      {
+        "de": "Cimentos do Tejo, S.A.",
+        "para": "Secil - Companhia Geral de Cal e Cimento, S.A."
+      },
+      {
+        "de": "Frota — Galp",
+        "para": "Frota — Petrogal, S.A."
+      }
+    ]
+  },
+  "proibidos": {
+    "leads": [
+      "Lara Croft",
+      "Fábio Fonseca",
+      "Maria Almeida",
+      "TesteCaso2",
+      "TesteSondaB2B",
+      "Liliana Venâncio"
+    ],
+    "empresas": [
+      "Teste",
+      "Frota Teste",
+      "__"
+    ]
+  }
+}
