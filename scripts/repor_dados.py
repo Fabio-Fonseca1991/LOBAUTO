@@ -175,10 +175,12 @@ def verificar_ficheiros(real=False):
 
 def hash_conteudo():
     h = hashlib.sha256()
-    for nome in DADOS_JSON + sorted(FICHEIROS.values()):
+    for nome in DADOS_JSON + sorted(FICHEIROS.values()) + ["6-verificar.py"]:
         if os.path.exists(caminho(nome)):
             h.update(nome.encode("utf-8"))
             h.update(ler(caminho(nome)).encode("utf-8"))
+    # The runner itself too: a change to how it runs the steps needs a new SIMULAR pass.
+    h.update(ler(os.path.abspath(__file__)).encode("utf-8"))
     return h.hexdigest()
 
 
@@ -531,7 +533,10 @@ def executar(a):
             return EXIT_PARAGEM
         print("   preflight sem problemas")
     resumo, limites = [], []
-    if a.real:
+    # Only a run that deletes (step 0 and 0b, or step 1's converted leads) shows the plan and asks for the word;
+    # a partial re-run of a build step (--only 3b) does not.
+    apaga = not a.only or a.only in ("0", "0b", "1")
+    if a.real and apaga:
         # (1) the plan of step 0 in SIMULAR, (2) the typed confirmation, (3) every step really.
         print("== Plano do passo 0 (SIMULAR) ==")
         estado_plano, _ = correr_passo(sf, "0 (plano)", "0", None, False, pasta, [], [])
