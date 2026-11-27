@@ -1,0 +1,468 @@
+status Failed
+checkOnly True
+numberComponentErrors 0
+numberComponentsDeployed 6
+numberTestErrors 196
+numberTestsTotal 196
+tests run 196 | failures 196 | total ms 846583
+
+====================================================================================================
+aprovarFabioNoNegocioDoRicardo | aprovar ator=Fabio negocioDe=Ricardo | OK=12 NAO=2 | SOQL 16/100 DML 5/150 | pages 4 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+OK  Q1 negocio para Proposta / Cotação
+OK  Q1 criar cotacao
+OK  Q1 linha do modelo x1
+OK  Q1 desconto de volume 7% | st=Draft tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=-
+NAO Q1 apresentar directamente acima dos limites | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Esta proposta precisa da aprovação da direcção comercial: é um leasing ou renting, ou passa de 5% de desconto ou de 1,5 milhões. Use Submit for Approval: quando for aprovada, fica Apresentada sozinha. (campo Status)
+OK  Q1 enviar para aprovacao | st=In Review tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=- instancia=Pending
+.. Q1 aprovar: o pedido espera por Fabio; tenta decidir Ricardo
+NAO Q1 aprovar (como Ricardo) | System.DmlException [INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY] Process failed. First exception on row 0; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: []
+OK  Q1 aprovar (como Fabio) | instancia=Approved
+.. lido por Fabio: st=Presented tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=35805.00 aceite=- prop=Presented viat=0.00 linhas=0.00 modal=-
+OK  Q2 criar cotacao
+OK  Q2 linha do modelo x1
+OK  Q2 desconto de volume 12% | st=Draft tot=33880.00 desc=12.00 dv=12.00 n=1.00 mens=-
+OK  Q2 enviar para aprovacao | st=In Review tot=33880.00 desc=12.00 dv=12.00 n=1.00 mens=- instancia=Pending
+OK  Q2 aprovar patamar 1 (como Fabio) | instancia=Pending
+.. lido por Fabio: st=In Review tot=33880.00 desc=12.00 dv=12.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=35805.00 aceite=- prop=In Review viat=0.00 linhas=0.00 modal=-OK  Q2 aprovar patamar 2 (como Fabio) | instancia=Approved
+.. lido por Fabio: st=Presented tot=33880.00 desc=12.00 dv=12.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=33880.00 aceite=- prop=Presented viat=0.00 linhas=0.00 modal=-
+.. limites no percurso: SOQL 42/100 DML 34/150 CPU 54ms filas 2
+.. depois do stopTest, como Fabio: QuoteDocument visto=0 em 2 cotacoes
+
+====================================================================================================
+aprovarFabioNoSeuNegocio | aprovar ator=Fabio negocioDe=Fabio | OK=12 NAO=2 | SOQL 16/100 DML 6/150 | pages 4 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+OK  Q1 negocio para Proposta / Cotação
+OK  Q1 criar cotacao
+OK  Q1 linha do modelo x1
+OK  Q1 desconto de volume 7% | st=Draft tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=-
+NAO Q1 apresentar directamente acima dos limites | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Esta proposta precisa da aprovação da direcção comercial: é um leasing ou renting, ou passa de 5% de desconto ou de 1,5 milhões. Use Submit for Approval: quando for aprovada, fica Apresentada sozinha. (campo Status)
+OK  Q1 enviar para aprovacao | st=In Review tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=- instancia=Pending
+.. Q1 aprovar: o pedido espera por Fabio; tenta decidir Ricardo
+NAO Q1 aprovar (como Ricardo) | System.DmlException [INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY] Process failed. First exception on row 0; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: []
+OK  Q1 aprovar (como Fabio) | instancia=Approved
+.. lido por Fabio: st=Presented tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=35805.00 aceite=- prop=Presented viat=0.00 linhas=0.00 modal=-
+OK  Q2 criar cotacao
+OK  Q2 linha do modelo x1
+OK  Q2 desconto de volume 12% | st=Draft tot=33880.00 desc=12.00 dv=12.00 n=1.00 mens=-
+OK  Q2 enviar para aprovacao | st=In Review tot=33880.00 desc=12.00 dv=12.00 n=1.00 mens=- instancia=Pending
+OK  Q2 aprovar patamar 1 (como Fabio) | instancia=Pending
+.. lido por Fabio: st=In Review tot=33880.00 desc=12.00 dv=12.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=35805.00 aceite=- prop=In Review viat=0.00 linhas=0.00 modal=-OK  Q2 aprovar patamar 2 (como Fabio) | instancia=Approved
+.. lido por Fabio: st=Presented tot=33880.00 desc=12.00 dv=12.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=33880.00 aceite=- prop=Presented viat=0.00 linhas=0.00 modal=-
+.. limites no percurso: SOQL 42/100 DML 34/150 CPU 61ms filas 2
+.. depois do stopTest, como Fabio: QuoteDocument visto=0 em 2 cotacoes
+
+====================================================================================================
+aprovarRicardoNoNegocioDoFabio | aprovar ator=Ricardo negocioDe=Fabio | OK=0 NAO=4 | SOQL 16/100 DML 6/150 | pages 2 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+NAO Q1 negocio para Proposta / Cotação | [INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY] insufficient access rights on cross-reference id: 006gK00000T1jRl
+NAO Q1 criar cotacao | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Uma cotação só se cria num negócio de frota que esteja em Proposta / Cotação ou em Negociação. Use New Quote na lista Quotes do negócio: a cotação copia as linhas do negócio.
+NAO Q2 negocio para Proposta / Cotação | [INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY] insufficient access rights on cross-reference id: 006gK00000T1jRm
+NAO Q2 criar cotacao | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Uma cotação só se cria num negócio de frota que esteja em Proposta / Cotação ou em Negociação. Use New Quote na lista Quotes do negócio: a cotação copia as linhas do negócio.
+.. limites no percurso: SOQL 0/100 DML 6/150 CPU 7ms filas 0
+.. depois do stopTest, como Ricardo: QuoteDocument visto=0 em 0 cotacoes
+
+====================================================================================================
+aprovarRicardoNoSeuNegocio | aprovar ator=Ricardo negocioDe=Ricardo | OK=12 NAO=2 | SOQL 16/100 DML 5/150 | pages 4 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+OK  Q1 negocio para Proposta / Cotação
+OK  Q1 criar cotacao
+OK  Q1 linha do modelo x1
+OK  Q1 desconto de volume 7% | st=Draft tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=-
+NAO Q1 apresentar directamente acima dos limites | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Esta proposta precisa da aprovação da direcção comercial: é um leasing ou renting, ou passa de 5% de desconto ou de 1,5 milhões. Use Submit for Approval: quando for aprovada, fica Apresentada sozinha. (campo Status)
+OK  Q1 enviar para aprovacao | st=In Review tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=- instancia=Pending
+.. Q1 aprovar: o pedido espera por Fabio; tenta decidir Ricardo
+NAO Q1 aprovar (como Ricardo) | System.DmlException [INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY] Process failed. First exception on row 0; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: []
+OK  Q1 aprovar (como Fabio) | instancia=Approved
+.. lido por Ricardo: st=Presented tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=35805.00 aceite=- prop=Presented viat=0.00 linhas=0.00 modal=-
+OK  Q2 criar cotacao
+OK  Q2 linha do modelo x1
+OK  Q2 desconto de volume 12% | st=Draft tot=33880.00 desc=12.00 dv=12.00 n=1.00 mens=-
+OK  Q2 enviar para aprovacao | st=In Review tot=33880.00 desc=12.00 dv=12.00 n=1.00 mens=- instancia=Pending
+OK  Q2 aprovar patamar 1 (como Fabio) | instancia=Pending
+.. lido por Ricardo: st=In Review tot=33880.00 desc=12.00 dv=12.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=35805.00 aceite=- prop=In Review viat=0.00 linhas=0.00 modal=-
+OK  Q2 aprovar patamar 2 (como Fabio) | instancia=Approved
+.. lido por Ricardo: st=Presented tot=33880.00 desc=12.00 dv=12.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=33880.00 aceite=- prop=Presented viat=0.00 linhas=0.00 modal=-
+.. limites no percurso: SOQL 42/100 DML 34/150 CPU 71ms filas 2
+.. depois do stopTest, como Ricardo: QuoteDocument visto=0 em 2 cotacoes
+
+====================================================================================================
+construirFabioNoNegocioDoRicardo | construir ator=Fabio negocioDe=Ricardo | OK=12 NAO=1 | SOQL 16/100 DML 5/150 | pages 4 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+OK  01 negocio para Proposta / Cotação | etapa=Proposta / Cotação valor=- aceite=- prop=- viat=0.00 linhas=0.00 modal=-
+OK  02 criar cotacao | st=Draft tot=0.00 desc=0.00 dv=- n=0.00 mens=-
+OK  03a linha do modelo x3
+OK  03b linha do plano x3 | st=Draft tot=129000.00 desc=0.00 dv=- n=2.00 mens=- | linhas 2: 3.00x(d-) 3.00x(d-)
+OK  04 mudar a linha do modelo para x2 | st=Draft tot=90500.00 desc=0.00 dv=- n=2.00 mens=-| linhas 2: 2.00x(d-) 3.00x(d-)
+OK  05 apagar a linha do plano | st=Draft tot=77000.00 desc=0.00 dv=- n=1.00 mens=- | linhas 1: 2.00x(d-)
+OK  06 desconto de volume 3% | st=Draft tot=74690.00 desc=3.00 dv=3.00 n=1.00 mens=- | linhas 1: 2.00x(d3.00)
+OK  07 ensaio: desconto 8% num savepoint | dentro: st=Draft tot=70840.00 desc=8.00 dv=8.00 n=1.00 mens=- || depois do rollback: st=Draft tot=74690.00 desc=3.00 dv=3.00 n=1.00 mens=- || filas+0 emails+0
+OK  08 apresentar dentro dos limites | st=Presented tot=74690.00 desc=3.00 dv=3.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=74690.00aceite=- prop=Presented viat=0.00 linhas=0.00 modal=-
+NAO 09 mudar o desconto depois de apresentada | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Depois de enviada para aprovação ou apresentada, a cotação já não muda. Para mudar a proposta, crie uma cotação nova.
+OK  10 proposta nova depois de apresentar | st=Draft tot=0.00 desc=0.00 dv=- n=0.00 mens=-
+OK  10b linha da proposta nova
+.. a anterior agora: st=Denied tot=74690.00 desc=3.00 dv=3.00 n=1.00 mens=- || negocio: etapa=Proposta / Cotação valor=74690.00 aceite=- prop=Draft viat=0.00 linhas=0.00 modal=-
+OK  11 apresentar a proposta nova| st=Presented tot=38500.00 desc=0.00 dv=- n=1.00 mens=-
+.. limites no percurso: SOQL 45/100 DML 25/150 CPU 12ms filas 2
+.. depois do stopTest, como Fabio: QuoteDocument visto=0 em 2 cotacoes
+
+====================================================================================================
+construirFabioNoSeuNegocio | construir ator=Fabio negocioDe=Fabio | OK=12 NAO=1 | SOQL 16/100 DML 6/150 | pages 4 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+OK  01 negocio para Proposta / Cotação | etapa=Proposta / Cotação valor=- aceite=- prop=- viat=0.00 linhas=0.00 modal=-
+OK  02 criar cotacao | st=Draft tot=0.00 desc=0.00 dv=- n=0.00 mens=-
+OK  03a linha do modelo x3
+OK  03b linha do plano x3 | st=Draft tot=129000.00 desc=0.00 dv=- n=2.00 mens=- | linhas 2: 3.00x(d-) 3.00x(d-)
+OK  04 mudar a linha do modelo para x2 | st=Draft tot=90500.00 desc=0.00 dv=- n=2.00 mens=-| linhas 2: 2.00x(d-) 3.00x(d-)
+OK  05 apagar a linha do plano | st=Draft tot=77000.00 desc=0.00 dv=- n=1.00 mens=- | linhas 1: 2.00x(d-)
+OK  06 desconto de volume 3% | st=Draft tot=74690.00 desc=3.00 dv=3.00 n=1.00 mens=- | linhas 1: 2.00x(d3.00)
+OK  07 ensaio: desconto 8% num savepoint | dentro: st=Draft tot=70840.00 desc=8.00 dv=8.00 n=1.00 mens=- || depois do rollback: st=Draft tot=74690.00 desc=3.00 dv=3.00 n=1.00 mens=- || filas+0 emails+0
+OK  08 apresentar dentro dos limites | st=Presented tot=74690.00 desc=3.00 dv=3.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=74690.00aceite=- prop=Presented viat=0.00 linhas=0.00 modal=-
+NAO 09 mudar o desconto depois de apresentada | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Depois de enviada para aprovação ou apresentada, a cotação já não muda. Para mudar a proposta, crie uma cotação nova.
+OK  10 proposta nova depois de apresentar | st=Draft tot=0.00 desc=0.00 dv=- n=0.00 mens=-
+OK  10b linha da proposta nova
+.. a anterior agora: st=Denied tot=74690.00 desc=3.00 dv=3.00 n=1.00 mens=- || negocio: etapa=Proposta / Cotação valor=74690.00 aceite=- prop=Draft viat=0.00 linhas=0.00 modal=-
+OK  11 apresentar a proposta nova| st=Presented tot=38500.00 desc=0.00 dv=- n=1.00 mens=-
+.. limites no percurso: SOQL 45/100 DML 25/150 CPU 18ms filas 2
+.. depois do stopTest, como Fabio: QuoteDocument visto=0 em 2 cotacoes
+
+====================================================================================================
+construirRicardoNoNegocioDoFabio | construir ator=Ricardo negocioDe=Fabio | OK=0 NAO=2 | SOQL 16/100 DML 6/150 | pages 2 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+NAO 01 negocio para Proposta / Cotação | [INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY] insufficient access rights on cross-reference id: 006gK00000T1nnd
+NAO 02 criar cotacao | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Uma cotação só se cria num negócio de frota que esteja em Proposta / Cotação ou em Negociação. Use New Quote na lista Quotes do negócio: a cotação copia as linhas do negócio.
+.. limites no percurso: SOQL 2/100 DML 3/150 CPU 16ms filas 0
+.. depois do stopTest, como Ricardo: QuoteDocument visto=0 em 0 cotacoes
+
+====================================================================================================
+construirRicardoNoSeuNegocio | construir ator=Ricardo negocioDe=Ricardo | OK=12 NAO=1 | SOQL 16/100 DML 5/150 | pages 4 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+OK  01 negocio para Proposta / Cotação | etapa=Proposta / Cotação valor=- aceite=- prop=- viat=0.00 linhas=0.00 modal=-
+OK  02 criar cotacao | st=Draft tot=0.00 desc=0.00 dv=- n=0.00 mens=-
+OK  03a linha do modelo x3
+OK  03b linha do plano x3 | st=Draft tot=129000.00 desc=0.00 dv=- n=2.00 mens=- | linhas 2: 3.00x(d-) 3.00x(d-)
+OK  04 mudar a linha do modelo para x2 | st=Draft tot=90500.00 desc=0.00 dv=- n=2.00 mens=-| linhas 2: 2.00x(d-) 3.00x(d-)
+OK  05 apagar a linha do plano | st=Draft tot=77000.00 desc=0.00 dv=- n=1.00 mens=- | linhas 1: 2.00x(d-)
+OK  06 desconto de volume 3% | st=Draft tot=74690.00 desc=3.00 dv=3.00 n=1.00 mens=- | linhas 1: 2.00x(d3.00)
+OK  07 ensaio: desconto 8% num savepoint | dentro: st=Draft tot=70840.00 desc=8.00 dv=8.00 n=1.00 mens=- || depois do rollback: st=Draft tot=74690.00 desc=3.00 dv=3.00 n=1.00 mens=- || filas+0 emails+0
+OK  08 apresentar dentro dos limites | st=Presented tot=74690.00 desc=3.00 dv=3.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=74690.00aceite=- prop=Presented viat=0.00 linhas=0.00 modal=-
+NAO 09 mudar o desconto depois de apresentada | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Depois de enviada para aprovação ou apresentada, a cotação já não muda. Para mudar a proposta, crie uma cotação nova.
+OK  10 proposta nova depois de apresentar | st=Draft tot=0.00 desc=0.00 dv=- n=0.00 mens=-
+OK  10b linha da proposta nova
+.. a anterior agora: st=Denied tot=74690.00 desc=3.00 dv=3.00 n=1.00 mens=- || negocio: etapa=Proposta / Cotação valor=74690.00 aceite=- prop=Draft viat=0.00 linhas=0.00 modal=-
+OK  11 apresentar a proposta nova| st=Presented tot=38500.00 desc=0.00 dv=- n=1.00 mens=-
+.. limites no percurso: SOQL 45/100 DML 25/150 CPU 15ms filas 2
+.. depois do stopTest, como Ricardo: QuoteDocument visto=0 em 2 cotacoes
+
+====================================================================================================
+cruzadoCotacaoDoFabioEnviadaPeloRicardo | cruzado ator=Fabio negocioDe=Fabio | OK=5 NAO=1 | SOQL 16/100 DML 6/150 | pages 2 | got [1, 2, 3]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+OK  Q negocio para Proposta / Cotação
+OK  Q criar cotacao
+OK  Q linha do modelo x1
+OK  Q desconto de volume 7% | st=Draft tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=-
+.. dono da cotacao=Fabio
+NAO o outro (Ricardo) envia a cotacao de Fabio | System.DmlException [NO_APPLICABLE_PROCESS] Process failed. First exception on row 0; first error: NO_APPLICABLE_PROCESS, No applicable approval process was found.: []
+OK  o dono (Fabio) envia a sua cotacao | instancia=Pending st=In Review tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=-
+.. limites no percurso: SOQL 15/100 DML 12/150 CPU 85ms filas 0
+.. depois do stopTest, como Fabio: QuoteDocument visto=0 em 1 cotacoes
+
+====================================================================================================
+cruzadoCotacaoDoRicardoEnviadaPeloFabio | cruzado ator=Ricardo negocioDe=Ricardo | OK=5 NAO=1 | SOQL 16/100 DML 5/150 | pages 2 | got [1, 2, 3]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+OK  Q negocio para Proposta / Cotação
+OK  Q criar cotacao
+OK  Q linha do modelo x1
+OK  Q desconto de volume 7% | st=Draft tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=-
+.. dono da cotacao=Ricardo
+OK  o outro (Fabio) envia a cotacao de Ricardo | instancia=Pending st=In Review tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=-
+NAO o dono (Ricardo) envia a sua cotacao | System.DmlException [ALREADY_IN_PROCESS] Process failed. First exception on row 0; first error: ALREADY_IN_PROCESS, This record is currently in an approval process. A record can be in only one approval process at a time.: []
+.. limites no percurso: SOQL 15/100 DML 12/150 CPU 27ms filas 0
+.. depois do stopTest, como Ricardo: QuoteDocument visto=0 em 1 cotacoes
+
+====================================================================================================
+ensaioDeApresentarFabio | ensaioApresentar ator=Fabio negocioDe=Fabio | OK=4 NAO=0 | SOQL 16/100 DML 6/150 | pages 2 | got [1, 2, 3]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+OK  E negocio para Proposta / Cotação
+OK  E criar cotacao
+OK  E linha do modelo x1
+OK  E ensaio: apresentar num savepoint | dentro: st=Presented tot=38500.00 desc=0.00 dv=- n=1.00 mens=- / etapa=Proposta / Cotação valor=38500.00 aceite=- prop=Presented viat=0.00 linhas=0.00 modal=- || filas+1 || depois do rollback: st=Draft tot=38500.00 desc=0.00 dv=- n=1.00 mens=- / etapa=Proposta / Cotação valor=- aceite=- prop=Draft viat=0.00 linhas=0.0~
+.. limites no percurso: SOQL 15/100 DML 10/150 CPU 43ms filas 1
+.. depois do stopTest, como Fabio: QuoteDocument visto=0 em 1 cotacoes
+
+====================================================================================================
+ensaioDeApresentarRicardo | ensaioApresentar ator=Ricardo negocioDe=Ricardo | OK=4 NAO=0 | SOQL 16/100 DML 5/150 | pages 2 | got [1, 2, 3]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+OK  E negocio para Proposta / Cotação
+OK  E criar cotacao
+OK  E linha do modelo x1
+OK  E ensaio: apresentar num savepoint | dentro: st=Presented tot=38500.00 desc=0.00 dv=- n=1.00 mens=- / etapa=Proposta / Cotação valor=38500.00 aceite=- prop=Presented viat=0.00 linhas=0.00 modal=- || filas+1 || depois do rollback: st=Draft tot=38500.00 desc=0.00 dv=- n=1.00 mens=- / etapa=Proposta / Cotação valor=- aceite=- prop=Draft viat=0.00 linhas=0.0~
+.. limites no percurso: SOQL 15/100 DML 10/150 CPU 44ms filas 1
+.. depois do stopTest, como Ricardo: QuoteDocument visto=0 em 1 cotacoes
+
+====================================================================================================
+fecharFabioNoNegocioDoRicardo | fechar ator=Fabio negocioDe=Ricardo | OK=9 NAO=0 | SOQL 16/100 DML 5/150 | pages 3 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+OK  01 negocio para Proposta / Cotação | etapa=Proposta / Cotação valor=- aceite=- prop=- viat=0.00 linhas=0.00 modal=-
+OK  02 criar cotacao
+OK  03 linha do modelo x2 (livres 10)
+OK  03b linha do plano x2
+OK  04 apresentar | st=Presented tot=86000.00 desc=0.00 dv=- n=2.00 mens=- || etapa=Proposta / Cotação valor=86000.00 aceite=- prop=Presented viat=0.00 linhas=0.00 modal=-
+OK  05 o cliente aceita | st=Accepted tot=86000.00 desc=0.00 dv=- n=2.00 mens=- || etapa=Proposta / Cotação valor=86000.00 aceite=86000.00 prop=Accepted viat=2.00 linhas=3.00 modal=Pronto pagamento
+.. viaturas: linhas=3 planos=1 semViatura=0 viaturas=2/2 estados={"Reservado":2} naContaDoCliente=0 emEncomenda=0 comContrato=0
+OK  06 negocio para Negociação | linhas=3 planos=1 semViatura=0 viaturas=2/2 estados={"Reservado":2} naContaDoCliente=0 emEncomenda=0 comContrato=0
+.. falta para o CPCV: Data prevista de entrega. Valor do sinal.
+OK  07 CPCV (entrega +45 dias, sinal 1000) | etapa=CPCV valor=86000.00 aceite=86000.00 prop=Accepted viat=2.00 linhas=3.00 modal=Pronto pagamento
+OK  08 Ganho | etapa=Ganho valor=86000.00 aceite=86000.00 prop=Accepted viat=2.00 linhas=3.00 modal=Pronto pagamento
+.. viaturas: linhas=3 planos=1 semViatura=0 viaturas=2/2 estados={"Vendido":2} naContaDoCliente=2 emEncomenda=0 comContrato=2
+.. contratos visto=0 SIS=0 contratoDeServicoNoNegocioSIS=1
+.. limites no percurso: SOQL 51/100 DML 26/150 CPU 42ms filas 2
+.. depois do stopTest, como Fabio: QuoteDocument visto=0 em 1 cotacoes
+
+====================================================================================================
+fecharFabioNoSeuNegocio | fechar ator=Fabio negocioDe=Fabio | OK=9 NAO=0 | SOQL 16/100 DML 6/150 | pages 3 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+OK  01 negocio para Proposta / Cotação | etapa=Proposta / Cotação valor=- aceite=- prop=- viat=0.00 linhas=0.00 modal=-
+OK  02 criar cotacao
+OK  03 linha do modelo x2 (livres 10)
+OK  03b linha do plano x2
+OK  04 apresentar | st=Presented tot=86000.00 desc=0.00 dv=- n=2.00 mens=- || etapa=Proposta / Cotação valor=86000.00 aceite=- prop=Presented viat=0.00 linhas=0.00 modal=-
+OK  05 o cliente aceita | st=Accepted tot=86000.00 desc=0.00 dv=- n=2.00 mens=- || etapa=Proposta / Cotação valor=86000.00 aceite=86000.00 prop=Accepted viat=2.00 linhas=3.00 modal=Pronto pagamento
+.. viaturas: linhas=3 planos=1 semViatura=0 viaturas=2/2 estados={"Reservado":2} naContaDoCliente=0 emEncomenda=0 comContrato=0
+OK  06 negocio para Negociação | linhas=3 planos=1 semViatura=0 viaturas=2/2 estados={"Reservado":2} naContaDoCliente=0 emEncomenda=0 comContrato=0
+.. falta para o CPCV: Data prevista de entrega. Valor do sinal.
+OK  07 CPCV (entrega +45 dias, sinal 1000) | etapa=CPCV valor=86000.00 aceite=86000.00 prop=Accepted viat=2.00 linhas=3.00 modal=Pronto pagamento
+OK  08 Ganho | etapa=Ganho valor=86000.00 aceite=86000.00 prop=Accepted viat=2.00 linhas=3.00 modal=Pronto pagamento
+.. viaturas: linhas=3 planos=1 semViatura=0 viaturas=2/2 estados={"Vendido":2} naContaDoCliente=2 emEncomenda=0 comContrato=2
+.. contratos visto=0 SIS=0 contratoDeServicoNoNegocioSIS=1
+.. limites no percurso: SOQL 51/100 DML 26/150 CPU 49ms filas 2
+.. depois do stopTest, como Fabio: QuoteDocument visto=0 em 1 cotacoes
+
+====================================================================================================
+fecharRicardoNoNegocioDoFabio | fechar ator=Ricardo negocioDe=Fabio | OK=0 NAO=2 | SOQL 16/100 DML 6/150 | pages 2 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+NAO 01 negocio para Proposta / Cotação | [INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY] insufficient access rights on cross-reference id: 006gK00000T1noL
+NAO 02 criar cotacao | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Uma cotação só se cria num negócio de frota que esteja em Proposta / Cotação ou em Negociação. Use New Quote na lista Quotes do negócio: a cotação copia as linhas do negócio.
+.. limites no percurso: SOQL 1/100 DML 3/150 CPU 7ms filas 0
+.. depois do stopTest, como Ricardo: QuoteDocument visto=0 em 0 cotacoes
+
+====================================================================================================
+fecharRicardoNoSeuNegocio | fechar ator=Ricardo negocioDe=Ricardo | OK=9 NAO=0 | SOQL 16/100 DML 5/150 | pages 3 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+OK  01 negocio para Proposta / Cotação | etapa=Proposta / Cotação valor=- aceite=- prop=- viat=0.00 linhas=0.00 modal=-
+OK  02 criar cotacao
+OK  03 linha do modelo x2 (livres 10)
+OK  03b linha do plano x2
+OK  04 apresentar | st=Presented tot=86000.00 desc=0.00 dv=- n=2.00 mens=- || etapa=Proposta / Cotação valor=86000.00 aceite=- prop=Presented viat=0.00 linhas=0.00 modal=-
+OK  05 o cliente aceita | st=Accepted tot=86000.00 desc=0.00 dv=- n=2.00 mens=- || etapa=Proposta / Cotação valor=86000.00 aceite=86000.00 prop=Accepted viat=2.00 linhas=3.00 modal=Pronto pagamento
+.. sem acesso de leitura a OpportunityLineItem.EhPlanoDeManutencao__c
+.. viaturas: linhas=3 planos=0 semViatura=1 viaturas=2/2 estados={"Reservado":2} naContaDoCliente=0 emEncomenda=0 comContrato=0
+OK  06 negocio para Negociação | linhas=3 planos=0 semViatura=1 viaturas=2/2 estados={"Reservado":2} naContaDoCliente=0 emEncomenda=0 comContrato=0
+.. falta para o CPCV: Data prevista de entrega. Valor do sinal.
+OK  07 CPCV (entrega +45 dias, sinal 1000) | etapa=CPCV valor=86000.00 aceite=86000.00 prop=Accepted viat=2.00 linhas=3.00 modal=Pronto pagamento
+OK  08 Ganho | etapa=Ganho valor=86000.00 aceite=86000.00 prop=Accepted viat=2.00 linhas=3.00 modal=Pronto pagamento
+.. viaturas: linhas=3 planos=0 semViatura=1 viaturas=2/2 estados={"Vendido":2} naContaDoCliente=2 emEncomenda=0 comContrato=2
+.. contratos visto=0 SIS=0 contratoDeServicoNoNegocioSIS=1
+.. limites no percurso: SOQL 51/100 DML 26/150 CPU 46ms filas 2
+.. depois do stopTest, como Ricardo: QuoteDocument visto=0 em 1 cotacoes
+
+====================================================================================================
+perdaFabioNoNegocioDoRicardo | perda ator=Fabio negocioDe=Ricardo | OK=7 NAO=2 | SOQL 16/100 DML 5/150 | pages 3 | got [1, 2, 3, 4, 5, 6]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+OK  01 negocio para Proposta / Cotação
+OK  02 criar cotacao
+OK  03 linha do modelo x1
+OK  04 apresentar | st=Presented tot=38500.00 desc=0.00 dv=- n=1.00 mens=-
+OK  05 o cliente aceita | st=Accepted tot=38500.00 desc=0.00 dv=- n=1.00 mens=-
+OK  06 negocio para Negociação | linhas=1 planos=0 semViatura=0 viaturas=1/1 estados={"Reservado":1} naContaDoCliente=0 emEncomenda=0 comContrato=0
+NAO 07 perder sem motivo | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Indique o Motivo de Perda antes de dar o negócio como perdido. (campo MotivoDePerda__c)
+NAO 08 perder: motivo "Escolheu concorrente" sem concorrente | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Indique o concorrente que ganhou o negócio. (campo MainCompetitors__c)
+OK  09 perder com motivo e concorrente | etapa=Perdido valor=38500.00 aceite=38500.00 prop=Accepted viat=1.00 linhas=1.00 modal=Pronto pagamento
+.. viaturas: linhas=1 planos=0 semViatura=0 viaturas=1/1 estados={"Em Stock":1} naContaDoCliente=0 emEncomenda=0 comContrato=0
+.. o que fica: cotacao Accepted || encomendas visto=0 SIS=0 estado=- linhas=0 unidades=0
+.. limites no percurso: SOQL 40/100 DML 21/150 CPU 48ms filas 1
+.. depois do stopTest, como Fabio: QuoteDocument visto=0 em 1 cotacoes
+
+====================================================================================================
+perdaFabioNoSeuNegocio | perda ator=Fabio negocioDe=Fabio | OK=7 NAO=2 | SOQL 16/100 DML 6/150 | pages 3 | got [1, 2, 3, 4, 5, 6]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+OK  01 negocio para Proposta / Cotação
+OK  02 criar cotacao
+OK  03 linha do modelo x1
+OK  04 apresentar | st=Presented tot=38500.00 desc=0.00 dv=- n=1.00 mens=-
+OK  05 o cliente aceita | st=Accepted tot=38500.00 desc=0.00 dv=- n=1.00 mens=-
+OK  06 negocio para Negociação | linhas=1 planos=0 semViatura=0 viaturas=1/1 estados={"Reservado":1} naContaDoCliente=0 emEncomenda=0 comContrato=0
+NAO 07 perder sem motivo | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Indique o Motivo de Perda antes de dar o negócio como perdido. (campo MotivoDePerda__c)
+NAO 08 perder: motivo "Escolheu concorrente" sem concorrente | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Indique o concorrente que ganhou o negócio. (campo MainCompetitors__c)
+OK  09 perder com motivo e concorrente | etapa=Perdido valor=38500.00 aceite=38500.00 prop=Accepted viat=1.00 linhas=1.00 modal=Pronto pagamento
+.. viaturas: linhas=1 planos=0 semViatura=0 viaturas=1/1 estados={"Em Stock":1} naContaDoCliente=0 emEncomenda=0 comContrato=0
+.. o que fica: cotacao Accepted || encomendas visto=0 SIS=0 estado=- linhas=0 unidades=0
+.. limites no percurso: SOQL 40/100 DML 21/150 CPU 59ms filas 1
+.. depois do stopTest, como Fabio: QuoteDocument visto=0 em 1 cotacoes
+
+====================================================================================================
+perdaRicardoNoNegocioDoFabio | perda ator=Ricardo negocioDe=Fabio | OK=0 NAO=2 | SOQL 16/100 DML 6/150 | pages 2 | got [1, 2, 3, 4, 5, 6]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+NAO 01 negocio para Proposta / Cotação | [INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY] insufficient access rights on cross-reference id: 006gK00000T1non
+NAO 02 criar cotacao | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Uma cotação só se cria num negócio de frota que esteja em Proposta / Cotação ou em Negociação. Use New Quote na lista Quotes do negócio: a cotação copia as linhas do negócio.
+.. limites no percurso: SOQL 0/100 DML 3/150 CPU 8ms filas 0
+.. depois do stopTest, como Ricardo: QuoteDocument visto=0 em 0 cotacoes
+
+====================================================================================================
+perdaRicardoNoSeuNegocio | perda ator=Ricardo negocioDe=Ricardo | OK=7 NAO=2 | SOQL 16/100 DML 5/150 | pages 3 | got [1, 2, 3, 4, 5, 6]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+OK  01 negocio para Proposta / Cotação
+OK  02 criar cotacao
+OK  03 linha do modelo x1
+OK  04 apresentar | st=Presented tot=38500.00 desc=0.00 dv=- n=1.00 mens=-
+OK  05 o cliente aceita | st=Accepted tot=38500.00 desc=0.00 dv=- n=1.00 mens=-
+.. sem acesso de leitura a OpportunityLineItem.EhPlanoDeManutencao__c
+OK  06 negocio para Negociação | linhas=1 planos=0 semViatura=0 viaturas=1/1 estados={"Reservado":1} naContaDoCliente=0 emEncomenda=0 comContrato=0
+NAO 07 perder sem motivo | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Indique o Motivo de Perda antes de dar o negócio como perdido. (campo MotivoDePerda__c)
+NAO 08 perder: motivo "Escolheu concorrente" sem concorrente | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Indique o concorrente que ganhou o negócio. (campo MainCompetitors__c)
+OK  09 perder com motivo e concorrente | etapa=Perdido valor=38500.00 aceite=38500.00 prop=Accepted viat=1.00 linhas=1.00 modal=Pronto pagamento
+.. viaturas: linhas=1 planos=0 semViatura=0 viaturas=1/1 estados={"Em Stock":1} naContaDoCliente=0 emEncomenda=0 comContrato=0
+.. sem acesso de leitura a Order.TotalAmount
+.. o que fica: cotacao Accepted || encomendas visto=0 SIS=0 estado=- linhas=0 unidades=0
+.. limites no percurso: SOQL 40/100 DML 21/150 CPU 50ms filas 1
+.. depois do stopTest, como Ricardo: QuoteDocument visto=0 em 1 cotacoes
+
+====================================================================================================
+rejeitarERecolherFabioNoNegocioDoRicardo | rejeitarERecolher ator=Fabio negocioDe=Ricardo | OK=14 NAO=0 | SOQL 16/100 DML 5/150 | pages 3 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+OK  Q3 negocio para Proposta / Cotação
+OK  Q3 criar cotacao
+OK  Q3 linha do modelo x1
+OK  Q3 desconto de volume 7% | st=Draft tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=-
+OK  Q3 enviar para aprovacao | st=In Review tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=- instancia=Pending
+OK  Q3 rejeitar (como Fabio) | instancia=Rejected
+.. lido por Fabio: st=Rejected tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=- aceite=- prop=Rejected viat=0.00 linhas=0.00 modal=-
+OK  Q3 corrigir o desconto para 4% depois de rejeitada | st=Rejected tot=36960.00 desc=4.00 dv=4.00 n=1.00 mens=-
+OK  Q3 apresentar dentro dos limites | st=Presented tot=36960.00 desc=4.00 dv=4.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=36960.00 aceite=- prop=Presented viat=0.00 linhas=0.00 modal=-
+OK  Q3 o cliente recusa (Denied) | st=Denied tot=36960.00 desc=4.00 dv=4.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=36960.00 aceite=- prop=Denied viat=0.00 linhas=0.00 modal=-
+OK  Q4 criar cotacao
+OK  Q4 linha do modelo x1
+OK  Q4 desconto de volume 7% | st=Draft tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=-
+OK  Q4 enviar para aprovacao | st=In Review tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=- instancia=Pending
+OK  Q4 recolher (como Fabio) | st=Draft tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=-
+.. limites no percurso: SOQL 45/100 DML 32/150 CPU 18ms filas 1
+.. depois do stopTest, como Fabio: QuoteDocument visto=0 em 2 cotacoes
+
+====================================================================================================
+rejeitarERecolherFabioNoSeuNegocio | rejeitarERecolher ator=Fabio negocioDe=Fabio | OK=14 NAO=0 | SOQL 16/100 DML 6/150 | pages 3 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+OK  Q3 negocio para Proposta / Cotação
+OK  Q3 criar cotacao
+OK  Q3 linha do modelo x1
+OK  Q3 desconto de volume 7% | st=Draft tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=-
+OK  Q3 enviar para aprovacao | st=In Review tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=- instancia=Pending
+OK  Q3 rejeitar (como Fabio) | instancia=Rejected
+.. lido por Fabio: st=Rejected tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=- aceite=- prop=Rejected viat=0.00 linhas=0.00 modal=-
+OK  Q3 corrigir o desconto para 4% depois de rejeitada | st=Rejected tot=36960.00 desc=4.00 dv=4.00 n=1.00 mens=-
+OK  Q3 apresentar dentro dos limites | st=Presented tot=36960.00 desc=4.00 dv=4.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=36960.00 aceite=- prop=Presented viat=0.00 linhas=0.00 modal=-
+OK  Q3 o cliente recusa (Denied) | st=Denied tot=36960.00 desc=4.00 dv=4.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=36960.00 aceite=- prop=Denied viat=0.00 linhas=0.00 modal=-
+OK  Q4 criar cotacao
+OK  Q4 linha do modelo x1
+OK  Q4 desconto de volume 7% | st=Draft tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=-
+OK  Q4 enviar para aprovacao | st=In Review tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=- instancia=Pending
+OK  Q4 recolher (como Fabio) | st=Draft tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=-
+.. limites no percurso: SOQL 45/100 DML 32/150 CPU 19ms filas 1
+.. depois do stopTest, como Fabio: QuoteDocument visto=0 em 2 cotacoes
+
+====================================================================================================
+rejeitarERecolherRicardoNoNegocioDoFabio | rejeitarERecolher ator=Ricardo negocioDe=Fabio | OK=0 NAO=4 | SOQL 16/100 DML 6/150 | pages 2 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+NAO Q3 negocio para Proposta / Cotação | [INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY] insufficient access rights on cross-reference id: 006gK00000T1oq9
+NAO Q3 criar cotacao | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Uma cotação só se cria num negócio de frota que esteja em Proposta / Cotação ou em Negociação. Use New Quote na lista Quotes do negócio: a cotação copia as linhas do negócio.
+NAO Q4 negocio para Proposta / Cotação | [INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY] insufficient access rights on cross-reference id: 006gK00000T1oqA
+NAO Q4 criar cotacao | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Uma cotação só se cria num negócio de frota que esteja em Proposta / Cotação ou em Negociação. Use New Quote na lista Quotes do negócio: a cotação copia as linhas do negócio.
+.. limites no percurso: SOQL 0/100 DML 6/150 CPU 7ms filas 0
+.. depois do stopTest, como Ricardo: QuoteDocument visto=0 em 0 cotacoes
+
+====================================================================================================
+rejeitarERecolherRicardoNoSeuNegocio | rejeitarERecolher ator=Ricardo negocioDe=Ricardo | OK=14 NAO=0 | SOQL 16/100 DML 5/150 | pages 3 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Classe A 180 d @38500.00 livres=10 plano=Manutenção Integral 36 meses
+OK  Q3 negocio para Proposta / Cotação
+OK  Q3 criar cotacao
+OK  Q3 linha do modelo x1
+OK  Q3 desconto de volume 7% | st=Draft tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=-
+OK  Q3 enviar para aprovacao | st=In Review tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=- instancia=Pending
+OK  Q3 rejeitar (como Fabio) | instancia=Rejected
+.. lido por Ricardo: st=Rejected tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=- || etapa=Propota / Cotação valor=- aceite=- prop=Rejected viat=0.00 linhas=0.00 modal=-
+OK  Q3 corrigir o desconto para 4% depois de rejeitada | st=Rejected tot=36960.00 desc=4.00 dv=4.00 n=1.00 mens=-
+OK  Q3 apresentar dentro dos limites | st=Presented tot=36960.00 desc=4.00 dv=4.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=36960.00 aceite=- prop=Presented viat=0.00 linhas=0.00 modal=-
+OK  Q3 o cliente recusa (Denied) | st=Denied tot=36960.00 desc=4.00 dv=4.00 n=1.00 mens=- || etapa=Proposta / Cotação valor=36960.00 aceite=- prop=Denied viat=0.00 linhas=0.00 modal=-
+OK  Q4 criar cotacao
+OK Q4 linha do modelo x1
+OK  Q4 desconto de volume 7% | st=Draft tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=-
+OK  Q4 enviar para aprovacao | st=In Review tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=- instancia=Pending
+OK  Q4 recolher (como Ricardo) | st=Draft tot=35805.00 desc=7.00 dv=7.00 n=1.00 mens=-
+.. limites no percurso: SOQL 45/100 DML 32/150 CPU 19ms filas 1
+.. depois do stopTest, como Ricardo: QuoteDocument visto=0 em 2 cotacoes
+
+====================================================================================================
+semStockFabioNoNegocioDoRicardo | semStock ator=Fabio negocioDe=Ricardo | OK=8 NAO=0 | SOQL 16/100 DML 5/150 | pages 4 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Citan 112 CDI Furgão Longa @25150.00 livres=3 plano=Manutenção Integral 36 meses
+OK  01 negocio para Proposta / Cotação | etapa=Proposta / Cotação valor=- aceite=- prop=- viat=0.00 linhas=0.00 modal=-
+OK  02 criar cotacao
+OK  03 linha do modelo x5 (livres 3)
+OK  04 apresentar | st=Presented tot=125750.00 desc=0.00 dv=- n=1.00 mens=- || etapa=Proposta / Cotação valor=125750.00 aceite=- prop=Presented viat=0.00 linhas=0.00 modal=-
+OK  05 o cliente aceita | st=Accepted tot=125750.00 desc=0.00 dv=- n=1.00 mens=- || etapa=Proposta / Cotação valor=125750.00 aceite=125750.00 prop=Accepted viat=5.00 linhas=5.00 modal=Pronto pagamento
+.. viaturas: linhas=5 planos=0 semViatura=0 viaturas=5/5 estados={"Em Trânsito":2,"Reservado":3} naContaDoCliente=0 emEncomenda=2 comContrato=0
+.. encomendas visto=1 SIS=1 estado=Encomendada linhas=1 unidades=2.00 || SIS Mercedes-Benz Portugal existe, tipo=Business_Account, dono=Fábio Fonseca
+OK  06 negocio para Negociação | linhas=5 planos=0 semViatura=0 viaturas=5/5 estados={"Em Trânsito":2,"Reservado":3} naContaDoCliente=0 emEncomenda=2 comContrato=0
+.. falta para o CPCV: Data prevista de entrega. Valor do sinal.
+OK  07 CPCV (entrega +45 dias, sinal 1000) | etapa=CPCV valor=125750.00 aceite=125750.00 prop=Accepted viat=5.00 linhas=5.00 modal=Pronto pagamento
+OK  08 Ganho | etapa=Ganho valor=125750.00 aceite=125750.00 prop=Accepted viat=5.00 linhas=5.00 modal=Pronto pagamento
+.. viaturas: linhas=5 planos=0 semViatura=0 viaturas=5/5 estados={"Vendido":5} naContaDoCliente=5 emEncomenda=2 comContrato=0
+.. contratos visto=0 SIS=0 contratoDeServicoNoNegocioSIS=0
+.. limites no percurso: SOQL 62/100 DML 26/150 CPU 39ms filas 2
+.. depois do stopTest, como Fabio: QuoteDocument visto=0 em 1 cotacoes
+
+====================================================================================================
+semStockFabioNoSeuNegocio | semStock ator=Fabio negocioDe=Fabio | OK=8 NAO=0 | SOQL 16/100 DML 6/150 | pages 4 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Citan 112 CDI Furgão Longa @25150.00 livres=3 plano=Manutenção Integral 36 meses
+OK  01 negocio para Proposta / Cotação | etapa=Proposta / Cotação valor=- aceite=- prop=- viat=0.00 linhas=0.00 modal=-
+OK  02 criar cotacao
+OK  03 linha do modelo x5 (livres 3)
+OK  04 apresentar | st=Presented tot=125750.00 desc=0.00 dv=- n=1.00 mens=- || etapa=Proposta / Cotação valor=125750.00 aceite=- prop=Presented viat=0.00 linhas=0.00 modal=-
+OK  05 o cliente aceita | st=Accepted tot=125750.00 desc=0.00 dv=- n=1.00 mens=- || etapa=Proposta / Cotação valor=125750.00 aceite=125750.00 prop=Accepted viat=5.00 linhas=5.00 modal=Pronto pagamento
+.. viaturas: linhas=5 planos=0 semViatura=0 viaturas=5/5 estados={"Em Trânsito":2,"Reservado":3} naContaDoCliente=0 emEncomenda=2 comContrato=0
+.. encomendas visto=1 SIS=1 estado=Encomendada linhas=1 unidades=2.00 || SIS Mercedes-Benz Portugal existe, tipo=Business_Account, dono=Fábio Fonseca
+OK  06 negocio para Negociação | linhas=5 planos=0 semViatura=0 viaturas=5/5 estados={"Em Trânsito":2,"Reservado":3} naContaDoCliente=0 emEncomenda=2 comContrato=0
+.. falta para o CPCV: Data prevista de entrega. Valor do sinal.
+OK  07 CPCV (entrega +45 dias, sinal 1000) | etapa=CPCV valor=125750.00 aceite=125750.00 prop=Accepted viat=5.00 linhas=5.00 modal=Pronto pagamento
+OK  08 Ganho | etapa=Ganho valor=125750.00 aceite=125750.00 prop=Accepted viat=5.00 linhas=5.00 modal=Pronto pagamento
+.. viaturas: linhas=5 planos=0 semViatura=0 viaturas=5/5 estados={"Vendido":5} naContaDoCliente=5 emEncomenda=2 comContrato=0
+.. contratos visto=0 SIS=0 contratoDeServicoNoNegocioSIS=0
+.. limites no percurso: SOQL 62/100 DML 26/150 CPU 34ms filas 2
+.. depois do stopTest, como Fabio: QuoteDocument visto=0 em 1 cotacoes
+
+====================================================================================================
+semStockRicardoNoNegocioDoFabio | semStock ator=Ricardo negocioDe=Fabio | OK=0 NAO=2 | SOQL 16/100 DML 6/150 | pages 2 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Citan 112 CDI Furgão Longa @25150.00 livres=3 plano=Manutenção Integral 36 meses
+NAO 01 negocio para Proposta / Cotação | [INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY] insufficient access rights on cross-reference id: 006gK00000T1oqf
+NAO 02 criar cotacao | [FIELD_CUSTOM_VALIDATION_EXCEPTION] Uma cotação só se cria num negócio de frota que esteja em Proposta / Cotação ou em Negociação. Use New Quote na lista Quotes do negócio: a cotação copia as linhas do negócio.
+.. limites no percurso: SOQL 1/100 DML 3/150 CPU 8ms filas 0
+.. depois do stopTest, como Ricardo: QuoteDocument visto=0 em 0 cotacoes
+
+====================================================================================================
+semStockRicardoNoSeuNegocio | semStock ator=Ricardo negocioDe=Ricardo | OK=8 NAO=0 | SOQL 16/100 DML 5/150 | pages 4 | got [1, 2, 3, 4, 5, 6, 7, 8]
+.. montagem(sistema): Frota_B2B/Prospeção conta=Aveiro Express Entregas, Lda. modelo=Mercedes-Benz Citan 112 CDI Furgão Longa @25150.00 livres=3 plano=Manutenção Integral 36 meses
+OK  01 negocio para Proposta / Cotação | etapa=Proposta / Cotação valor=- aceite=- prop=- viat=0.00 linhas=0.00 modal=-
+OK  02 criar cotacao
+OK  03 linha do modelo x5 (livres 3)
+OK  04 apresentar | st=Presented tot=125750.00 desc=0.00 dv=- n=1.00 mens=- || etapa=Proposta / Cotação valor=125750.00 aceite=- prop=Presented viat=0.00 linhas=0.00 modal=-
+OK  05 o cliente aceita | st=Accepted tot=125750.00 desc=0.00 dv=- n=1.00 mens=- || etapa=Proposta / Cotação valor=125750.00 aceite=125750.00 prop=Accepted viat=5.00 linhas=5.00 modal=Pronto pagamento
+.. sem acesso de leitura a OpportunityLineItem.EhPlanoDeManutencao__c
+.. viaturas: linhas=5 planos=0 semViatura=0 viaturas=5/5 estados={"Em Trânsito":2,"Reservado":3} naContaDoCliente=0 emEncomenda=2 comContrato=0
+.. sem acesso de leitura a Order.TotalAmount
+.. encomendas visto=1 SIS=1 estado=Encomendada linhas=1 unidades=2.00 || SIS Mercedes-Benz Portugal existe, tipo=Business_Account, dono=Fábio Fonseca
+OK  06 negocio para Negociação | linhas=5 planos=0 semViatura=0 viaturas=5/5 estados={"Em Trânsito":2,"Reservado":3} naContaDoCliente=0 emEncomenda=2 comContrato=0
+.. falta para o CPCV: Data prevista de entrega. Valor do sinal.
+OK  07 CPCV (entrega +45 dias, sinal 1000) | etapa=CPCV valor=125750.00 aceite=125750.00 prop=Accepted viat=5.00 linhas=5.00 modal=Pronto pagamento
+OK  08 Ganho | etapa=Ganho valor=125750.00 aceite=125750.00 prop=Accepted viat=5.00 linhas=5.00 modal=Pronto pagamento
+.. viaturas: linhas=5 planos=0 semViatura=0 viaturas=5/5 estados={"Vendido":5} naContaDoCliente=5 emEncomenda=2 comContrato=0
+.. contratos visto=0 SIS=0 contratoDeServicoNoNegocioSIS=0
+.. limites no percurso: SOQL 62/100 DML 26/150 CPU 44ms filas 2
+.. depois do stopTest, como Ricardo: QuoteDocument visto=0 em 1 cotacoes

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Para o comercial que usa os agentes LOBA: o Local dos eventos (os agentes escrevem a morada nas reunioes que marcam) e a leitura do Desconto Comercial do negocio, para aparecer nos resumos.</description>
+    <description>Para o comercial que usa os agentes LOBA: o Local dos eventos (moradas das reunioes), a leitura do Desconto Comercial do negocio e a pagina do PDF da proposta (Lobauto_Quote), para o PDF sair quando e o comercial a apresentar.</description>
     <fieldPermissions>
         <editable>true</editable>
         <field>Event.Location</field>
@@ -13,4 +13,8 @@
     </fieldPermissions>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Agentes LOBA</label>
+    <pageAccesses>
+        <apexPage>Lobauto_Quote</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
 </PermissionSet>

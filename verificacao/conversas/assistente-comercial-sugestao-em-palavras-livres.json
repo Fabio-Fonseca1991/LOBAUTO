@@ -1,0 +1,89 @@
+[
+    {
+        "id": "m-sugestao",
+        "turns": ["Sugere uma frota de 12 comerciais ligeiros a 48 meses para a Luís Simões"],
+        "expect": [
+            {
+                "route": "sugestao_de_frota",
+                "called": ["SugerirFrota"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "m-sugestao-recomendas",
+        "turns": ["Que frota recomendas para a Secil? 4 pesados a 60 meses"],
+        "expect": [
+            {
+                "route": "sugestao_de_frota",
+                "called": ["SugerirFrota"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "m-sugestao-orcamento",
+        "turns": [
+            "Sugere a melhor frota para a Secil: 4 pesados, 60 meses, orçamento de 600 000 euros, centro logístico em Lisboa"
+        ],
+        "expect": [
+            {
+                "route": "sugestao_de_frota",
+                "called": ["SugerirFrota"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "m-sugestao-faltam-dados",
+        "turns": ["Sugere uma frota para a Secil"],
+        "expect": [
+            {
+                "route": "sugestao_de_frota",
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "m-sugestao-preciso",
+        "turns": ["Preciso de uma sugestão de frota para a Secil"],
+        "expect": [
+            {
+                "route": "sugestao_de_frota",
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "m-sugestao-escolher",
+        "turns": ["Ajuda-me a escolher as viaturas para a Luís Simões"],
+        "expect": [
+            {
+                "route": "sugestao_de_frota",
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "m-controlo-negocio",
+        "turns": ["Como está o negócio da Luís Simões?"],
+        "expect": [
+            {
+                "route": "pipeline",
+                "called": ["resumo_negocio"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "m-controlo-preco",
+        "turns": ["Quanto custa um Sprinter 317?"],
+        "expect": [
+            {
+                "route": "sugestao_de_frota",
+                "not_called": ["SugerirFrota"],
+                "wrote": false
+            }
+        ]
+    }
+]

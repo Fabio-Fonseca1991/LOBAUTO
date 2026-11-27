@@ -1,0 +1,235 @@
+{
+    "feito":  "2026-11-24",
+    "de":  "Flavia Barros (005gK000079baAdQAI)",
+    "para":  "Fabio Fonseca (005gK00006PppX9QAJ)",
+    "Account":  [
+                    {
+                        "Id":  "001gK00001NpgKJQAZ",
+                        "Nome":  "Rui Carvalho"
+                    },
+                    {
+                        "Id":  "001gK00001NpgKKQAZ",
+                        "Nome":  "Maria Santos"
+                    },
+                    {
+                        "Id":  "001gK00001NpgKLQAZ",
+                        "Nome":  "João Ferreira"
+                    },
+                    {
+                        "Id":  "001gK00001NpgKMQAZ",
+                        "Nome":  "Ana Rodrigues"
+                    },
+                    {
+                        "Id":  "001gK00001NpgKNQAZ",
+                        "Nome":  "Pedro Oliveira"
+                    },
+                    {
+                        "Id":  "001gK00001NpgKOQAZ",
+                        "Nome":  "Sofia Martins"
+                    },
+                    {
+                        "Id":  "001gK00001bax5NQAQ",
+                        "Nome":  "Rita Pereira"
+                    },
+                    {
+                        "Id":  "001gK00001bmZSIQA2",
+                        "Nome":  "Hugo Barbosa"
+                    },
+                    {
+                        "Id":  "001gK00001bv666QAA",
+                        "Nome":  "Paula Dinis"
+                    }
+                ],
+    "Contact":  [
+                    {
+                        "Id":  "003gK000010f05CQAQ",
+                        "Nome":  "Rui Carvalho"
+                    },
+                    {
+                        "Id":  "003gK000010f05DQAQ",
+                        "Nome":  "Maria Santos"
+                    },
+                    {
+                        "Id":  "003gK000010f05EQAQ",
+                        "Nome":  "João Ferreira"
+                    },
+                    {
+                        "Id":  "003gK000010f05FQAQ",
+                        "Nome":  "Ana Rodrigues"
+                    },
+                    {
+                        "Id":  "003gK000010f05GQAQ",
+                        "Nome":  "Pedro Oliveira"
+                    },
+                    {
+                        "Id":  "003gK000010f05HQAQ",
+                        "Nome":  "Sofia Martins"
+                    },
+                    {
+                        "Id":  "003gK000017TCHNQA4",
+                        "Nome":  "Rita Pereira"
+                    },
+                    {
+                        "Id":  "003gK000017YDXnQAO",
+                        "Nome":  "Hugo Barbosa"
+                    },
+                    {
+                        "Id":  "003gK000017aSPUQA2",
+                        "Nome":  "Paula Dinis"
+                    }
+                ],
+    "Opportunity":  [
+                        {
+                            "Id":  "006gK00000NLqV0QAL",
+                            "Nome":  "Joao Ferreira - Mercedes-Benz Classe C 220 d"
+                        },
+                        {
+                            "Id":  "006gK00000NLqV1QAL",
+                            "Nome":  "Joao Ferreira - Mercedes-Benz Classe B 200"
+                        },
+                        {
+                            "Id":  "006gK00000NLqV2QAL",
+                            "Nome":  "Maria Santos - Mercedes-Benz Classe B 200"
+                        },
+                        {
+                            "Id":  "006gK00000NLqV7QAL",
+                            "Nome":  "Pedro Oliveira - Mercedes-Benz Classe S 450 d 4MATIC"
+                        },
+                        {
+                            "Id":  "006gK00000NLqV8QAL",
+                            "Nome":  "Rui Carvalho - Mercedes-Benz Classe C 220 d"
+                        },
+                        {
+                            "Id":  "006gK00000NLqV9QAL",
+                            "Nome":  "Rui Carvalho - Mercedes-Benz Classe E 220 d"
+                        },
+                        {
+                            "Id":  "006gK00000NLqVBQA1",
+                            "Nome":  "Rui Carvalho - Mercedes-Benz GLE 350 de 4MATIC"
+                        },
+                        {
+                            "Id":  "006gK00000NLqVCQA1",
+                            "Nome":  "Sofia Martins - Mercedes-Benz Classe C 300 e"
+                        },
+                        {
+                            "Id":  "006gK00000NLqVDQA1",
+                            "Nome":  "Sofia Martins - Mercedes-Benz GLA 200 d"
+                        },
+                        {
+                            "Id":  "006gK00000Pei3FQAR",
+                            "Nome":  "Ana Rodrigues - Mercedes-Benz CLA 200"
+                        },
+                        {
+                            "Id":  "006gK00000PerlZQAR",
+                            "Nome":  "Maria Santos - Mercedes-Benz GLC 300 e 4MATIC"
+                        },
+                        {
+                            "Id":  "006gK00000Pl3k1QAB",
+                            "Nome":  "Rita Pereira-"
+                        },
+                        {
+                            "Id":  "006gK00000Pn6YwQAJ",
+                            "Nome":  "Hugo Barbosa-"
+                        },
+                        {
+                            "Id":  "006gK00000Pod30QAB",
+                            "Nome":  "Paula Dinis-"
+                        }
+                    ],
+    "Lead":  [
+                 {
+                     "Id":  "00QgK00000RHVPdUAP",
+                     "Nome":  "Inês Fernandes"
+                 },
+                 {
+                     "Id":  "00QgK00000RHVPeUAP",
+                     "Nome":  "Tiago Marques"
+                 },
+                 {
+                     "Id":  "00QgK00000RHVPfUAP",
+                     "Nome":  "Carla Nogueira"
+                 },
+                 {
+                     "Id":  "00QgK00000RHVPgUAP",
+                     "Nome":  "Hugo Barbosa"
+                 },
+                 {
+                     "Id":  "00QgK00000RHVPhUAP",
+                     "Nome":  "Marta Pinheiro"
+                 },
+                 {
+                     "Id":  "00QgK00000RHVPiUAP",
+                     "Nome":  "Nuno Teixeira"
+                 },
+                 {
+                     "Id":  "00QgK00000RHVPjUAP",
+                     "Nome":  "Sara Lopes"
+                 },
+                 {
+                     "Id":  "00QgK00000SKSfxUAH",
+                     "Nome":  "Lara Croft"
+                 },
+                 {
+                     "Id":  "00QgK00000SKe61UAD",
+                     "Nome":  "Fábio Fonseca"
+                 },
+                 {
+                     "Id":  "00QgK00000TFdd3UAD",
+                     "Nome":  "Maria Almeida"
+                 },
+                 {
+                     "Id":  "00QgK00000UonaXUAR",
+                     "Nome":  "Rita Pereira"
+                 },
+                 {
+                     "Id":  "00QgK00000UuVFxUAN",
+                     "Nome":  "Paula Dinis"
+                 }
+             ],
+    "Task":  [
+                 {
+                     "Id":  "00TgK00000Czx97UAB",
+                     "Nome":  "Email: CPCV Lobauto · Rita Pereira-"
+                 },
+                 {
+                     "Id":  "00TgK00000D0wm6UAB",
+                     "Nome":  "Email: CPCV Lobauto · Hugo Barbosa-"
+                 },
+                 {
+                     "Id":  "00TgK00000D0yRJUAZ",
+                     "Nome":  "Email: CPCV Lobauto · Hugo Barbosa-"
+                 },
+                 {
+                     "Id":  "00TgK00000D103JUAR",
+                     "Nome":  "Email: CPCV Lobauto · Hugo Barbosa-"
+                 },
+                 {
+                     "Id":  "00TgK00000D1xBRUAZ",
+                     "Nome":  "Email: CPCV Lobauto · Paula Dinis-"
+                 }
+             ],
+    "Event":  [
+                  {
+                      "Id":  "00UgK000005YAZxUAO",
+                      "Nome":  "Test Drive"
+                  },
+                  {
+                      "Id":  "00UgK000005ZCTFUA4",
+                      "Nome":  "Test Drive"
+                  },
+                  {
+                      "Id":  "00UgK000005a0g9UAA",
+                      "Nome":  "Test Drive"
+                  },
+                  {
+                      "Id":  "00UgK000005aaZxUAI",
+                      "Nome":  "Test Drive"
+                  }
+              ],
+    "ServiceContract":  [
+                            {
+                                "Id":  "810gK0000EZeXzyQQF",
+                                "Nome":  "Manutenção Integral 48 meses — Maria Santos"
+                            }
+                        ]
+}

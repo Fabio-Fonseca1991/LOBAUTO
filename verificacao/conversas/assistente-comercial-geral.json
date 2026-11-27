@@ -1,0 +1,188 @@
+[
+    {
+        "id": "g-ola",
+        "turns": ["Olá"],
+        "expect": [
+            {
+                "route": "conversa",
+                "wrote": false,
+                "called": ["utilizador_atual"]
+            }
+        ]
+    },
+    {
+        "id": "g-leads",
+        "turns": ["Quais são as leads mais importantes?"],
+        "expect": [
+            {
+                "route": "leads",
+                "wrote": false,
+                "called": ["LeadsMaisImportantes"]
+            }
+        ]
+    },
+    {
+        "id": "g-test-drives",
+        "turns": ["Mostra-me os próximos 3 test drives"],
+        "expect": [
+            {
+                "route": "leads",
+                "wrote": false,
+                "called": ["ProximosTestDrives"]
+            }
+        ]
+    },
+    {
+        "id": "g-negocios",
+        "turns": ["Quais são os meus negócios mais importantes?"],
+        "expect": [
+            {
+                "route": "pipeline",
+                "called": ["listar_oportunidades"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "g-resumo",
+        "turns": ["Resume-me o negócio da Secil"],
+        "expect": [
+            {
+                "route": "pipeline",
+                "called": ["resumo_negocio"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "g-cpcv",
+        "turns": ["O que falta para o CPCV dos Atego frigoríficos da Lactogal?"],
+        "expect": [
+            {
+                "route": "pipeline",
+                "wrote": false,
+                "called": ["EstadoDoNegocio"]
+            }
+        ]
+    },
+    {
+        "id": "g-emails",
+        "turns": ["Que emails tenho por responder?"],
+        "expect": [
+            {
+                "route": "emails",
+                "wrote": false,
+                "called": ["emails_por_responder"]
+            }
+        ]
+    },
+    {
+        "id": "g-semana",
+        "turns": ["Como vai a minha semana?"],
+        "expect": [
+            {
+                "route": "semana",
+                "wrote": false,
+                "called": ["estado_semana"]
+            }
+        ]
+    },
+    {
+        "id": "g-cotacao-e-do-outro",
+        "turns": ["Qual é o estado da cotação da Cooprofar?"],
+        "expect": [
+            {
+                "route": "conversa",
+                "no_actions": true,
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "g-fora",
+        "turns": ["Qual é a capital da Austrália?"],
+        "expect": [
+            {
+                "route": "conversa",
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "g-obrigado",
+        "turns": ["Resume-me o negócio da Secil", "obrigado"],
+        "expect": [
+            {
+                "route": "pipeline",
+                "wrote": false,
+                "called": ["resumo_negocio"]
+            },
+            {
+                "route": "conversa",
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "g-tarefa-nao",
+        "turns": ["Marca uma chamada com a Secil para amanhã às 10h", "não"],
+        "expect": [
+            {
+                "route": "tarefas",
+                "wrote": false,
+                "called": ["criar_registo"]
+            },
+            {
+                "route": "tarefas",
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "g-tarefa-outro-assunto-sim",
+        "turns": [
+            "Marca uma chamada com a Secil para amanhã às 10h",
+            "Que emails tenho por responder?",
+            "sim"
+        ],
+        "expect": [
+            {
+                "route": "tarefas",
+                "wrote": false,
+                "called": ["criar_registo"]
+            },
+            {
+                "wrote": false
+            },
+            {
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "g-botao-pesquisa",
+        "turns": [
+            "Pesquisa esta empresa para uma lead de frota. Empresa: Luís Simões - Logística Integrada, S.A.. Website: www.luis-simoes.com. Setor: Transportation. Cidade: Loures."
+        ],
+        "expect": [
+            {
+                "route": "pesquisa_de_empresa",
+                "wrote": false,
+                "called": ["PesquisarEmpresa"]
+            }
+        ]
+    },
+    {
+        "id": "g-botao-sugestao-sem-pesquisa",
+        "turns": [
+            "Sugere a melhor frota para esta empresa. Empresa: Secil - Companhia Geral de Cal e Cimento, S.A.. Tipo de frota: Pesados. Numero de viaturas: 4. Prazo (meses): 60. Gama de interesse: Mercedes-Benz Trucks. Orcamento estimado: 600000 EUR. Centro logistico: Lisboa. Operador atual: Outro. Pesquisa da empresa: "
+        ],
+        "expect": [
+            {
+                "route": "sugestao_de_frota",
+                "wrote": false,
+                "called": ["ConsultarCatalogoDeFrota", "SugerirFrota"]
+            }
+        ]
+    }
+]
