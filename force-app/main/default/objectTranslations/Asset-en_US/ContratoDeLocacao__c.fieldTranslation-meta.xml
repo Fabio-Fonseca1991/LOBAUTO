@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- O leasing ou renting em que a viatura está. Ela continua a ser da Lobauto. --></help>
+    <label><!-- Contrato de Locação --></label>
+    <name>ContratoDeLocacao__c</name>
+    <relationshipLabel><!-- Viaturas --></relationshipLabel>
+</CustomFieldTranslation>

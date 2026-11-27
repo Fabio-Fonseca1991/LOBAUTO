@@ -4,6 +4,70 @@
         <label><!-- LOBAUTO --></label>
         <name>LOBAUTO</name>
     </customApplications>
+    <customTabs>
+        <label><!-- Catálogo --></label>
+        <name>Lobauto_Catalogo</name>
+    </customTabs>
+    <flowDefinitions>
+        <flows />
+        <fullName>Activar_o_Plano_de_Manutencao_em_Closed_Won</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Agendar_Test_Drive_no_Calendario</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Agrupar_Linhas_da_Cotacao</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Apagar_a_Data_do_CPCV_ao_Voltar</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Aplicar_Desconto_de_Volume</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Aprovar_Financiamento_ao_Aceitar_a_Cotacao</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Cliente_do_Caso_Segue_a_Viatura</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Cobertura_do_Caso_Segue_a_Viatura</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Contar_Stock_do_Modelo</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Cotacao_Sem_Aprovacao_Fica_Apresentada</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Criar_Contrato_de_Frota_em_Ganho</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Criar_Contrato_de_Locacao_em_Ganho</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Data_de_Fecho_do_CPCV</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Datar_o_CPCV_ao_Entrar</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Definir_Price_Book_da_Oficina</fullName>
+    </flowDefinitions>
     <flowDefinitions>
         <flows />
         <fullName>Definir_Price_Book_por_Funil</fullName>
@@ -13,8 +77,95 @@
         <fullName>Entregar_Viaturas_em_Closed_Won</fullName>
     </flowDefinitions>
     <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <name>Texto_Do_Pedido</name>
+                </fields>
+                <name>Confirmar</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>Texto_Do_Erro</name>
+                </fields>
+                <name>Erro</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>Texto_Do_Resultado</name>
+                </fields>
+                <name>Resultado</name>
+            </screens>
+        </flows>
+        <fullName>Enviar_CPCV</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <name>Texto_Do_Erro</name>
+                </fields>
+                <name>Erro</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>Texto_Do_Resultado</name>
+                </fields>
+                <name>Resultado</name>
+            </screens>
+        </flows>
+        <fullName>Escolher_Viaturas</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Estado_da_Proposta_no_Negocio</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Gerar_CPCV_ao_Entrar_no_CPCV</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Gerar_PDF_da_Proposta_ao_Apresentar</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
         <flows />
         <fullName>Herdar_Dados_da_Lead_Convertida</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <customErrorMessages>
+                <developerName>Erro_Negocio_com_Viaturas</developerName>
+            </customErrorMessages>
+        </flows>
+        <fullName>Impedir_Apagar_Negocio_com_Viaturas_Reservadas</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <customErrorMessages>
+                <developerName>Erro_Plano_em_Usado</developerName>
+            </customErrorMessages>
+        </flows>
+        <fullName>Impedir_Plano_em_Viatura_Usada</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <customErrorMessages>
+                <developerName>Erro_Viatura_Vendida</developerName>
+            </customErrorMessages>
+            <customErrorMessages>
+                <developerName>Erro_Viatura_Noutro_Negocio</developerName>
+            </customErrorMessages>
+        </flows>
+        <fullName>Impedir_Viatura_em_Dois_Negocios</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Libertar_Viatura_ao_Apagar_a_Linha</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Libertar_Viatura_ao_Trocar_na_Linha</fullName>
     </flowDefinitions>
     <flowDefinitions>
         <flows />
@@ -22,7 +173,292 @@
     </flowDefinitions>
     <flowDefinitions>
         <flows />
+        <fullName>Linha_Herda_o_Desconto_de_Volume</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <customErrorMessages>
+                <developerName>Erro_Cotacao_Congelada</developerName>
+            </customErrorMessages>
+        </flows>
+        <fullName>Linha_de_Cotacao_Congelada</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Marcar_Leads_da_Web_como_B2C</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Marcar_Linha_com_Viatura</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Marcar_Linha_de_Plano</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Marcar_Linha_de_Plano_na_Cotacao</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <name>Texto_Do_Erro</name>
+                </fields>
+                <name>Erro</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>Texto_Feito</name>
+                </fields>
+                <name>Feito</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>DataHora</name>
+                    <validationRule />
+                </fields>
+                <fields>
+                    <name>Local</name>
+                </fields>
+                <fields>
+                    <name>Texto_Do_Modelo</name>
+                </fields>
+                <name>Marcar</name>
+            </screens>
+        </flows>
+        <fullName>Marcar_Test_Drive</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <customErrorMessages>
+                <developerName>Erro_Cotacao_Em_Aprovacao</developerName>
+            </customErrorMessages>
+        </flows>
+        <fullName>Nova_Cotacao_Substitui_a_Anterior</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Passar_a_Cotacao_Aceite_ao_Negocio</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <name>Aviso_De_Substituicao</name>
+                </fields>
+                <fields>
+                    <name>Texto_Do_Pedido</name>
+                </fields>
+                <name>Confirmar</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>Texto_Do_Erro</name>
+                </fields>
+                <name>Erro</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>TextoDaPesquisa</name>
+                </fields>
+                <fields>
+                    <name>Texto_Do_Resultado</name>
+                </fields>
+                <name>Resultado</name>
+            </screens>
+            <textTemplates>
+                <name>DadosDaEmpresa</name>
+            </textTemplates>
+            <textTemplates>
+                <name>PalavrasDaPesquisa</name>
+            </textTemplates>
+        </flows>
+        <fullName>Pesquisar_Empresa</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <name>Aviso_De_Substituicao</name>
+                </fields>
+                <fields>
+                    <name>Texto_Do_Pedido</name>
+                </fields>
+                <name>Confirmar</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>Texto_Do_Erro</name>
+                </fields>
+                <name>Erro</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>TextoDaPesquisa</name>
+                </fields>
+                <fields>
+                    <name>Texto_Do_Resultado</name>
+                </fields>
+                <name>Resultado</name>
+            </screens>
+            <textTemplates>
+                <name>DadosDaEmpresa</name>
+            </textTemplates>
+            <textTemplates>
+                <name>PalavrasDaPesquisa</name>
+            </textTemplates>
+        </flows>
+        <fullName>Pesquisar_Empresa_da_Conta</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <customErrorMessages>
+                <developerName>Entrada_Demais</developerName>
+            </customErrorMessages>
+            <customErrorMessages>
+                <developerName>Falta_a_Manutencao</developerName>
+            </customErrorMessages>
+            <customErrorMessages>
+                <developerName>Faltam_Prazo_e_Residual</developerName>
+            </customErrorMessages>
+            <customErrorMessages>
+                <developerName>Falta_a_Modalidade</developerName>
+            </customErrorMessages>
+        </flows>
+        <fullName>Proposta_Completa</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Reabrir_Aprovacao_ao_Subir_Desconto</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Receber_Encomenda</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Receber_a_Retoma_em_Closed_Won</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Reservar_Viatura_ao_Entrar_na_Linha</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
         <fullName>Reservar_Viaturas_em_Negociacao</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Submeter_Aprovacao_do_Desconto</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <name>Aviso_De_Substituicao</name>
+                </fields>
+                <fields>
+                    <name>Com_Pesquisa</name>
+                </fields>
+                <fields>
+                    <name>Sem_Pesquisa</name>
+                </fields>
+                <fields>
+                    <name>Texto_Das_Necessidades</name>
+                </fields>
+                <name>Confirmar</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>Texto_Do_Erro</name>
+                </fields>
+                <name>Erro</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>Texto_Faltam_Dados</name>
+                </fields>
+                <name>Preencher_Dados</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>TextoDaSugestao</name>
+                </fields>
+                <fields>
+                    <name>Texto_Do_Resultado</name>
+                </fields>
+                <name>Resultado</name>
+            </screens>
+            <textTemplates>
+                <name>CatalogoDeFrota</name>
+            </textTemplates>
+            <textTemplates>
+                <name>Necessidades</name>
+            </textTemplates>
+            <textTemplates>
+                <name>PesquisaDaEmpresa</name>
+            </textTemplates>
+        </flows>
+        <fullName>Sugerir_Frota</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <name>Aviso_De_Substituicao</name>
+                </fields>
+                <fields>
+                    <name>Com_Pesquisa</name>
+                </fields>
+                <fields>
+                    <name>Sem_Pesquisa</name>
+                </fields>
+                <fields>
+                    <name>Texto_Das_Necessidades</name>
+                </fields>
+                <name>Confirmar</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>Texto_Do_Erro</name>
+                </fields>
+                <name>Erro</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>Texto_Faltam_Dados</name>
+                </fields>
+                <name>Preencher_Dados</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>TextoDaSugestao</name>
+                </fields>
+                <fields>
+                    <name>Texto_Do_Resultado</name>
+                </fields>
+                <name>Resultado</name>
+            </screens>
+            <textTemplates>
+                <name>CatalogoDeFrota</name>
+            </textTemplates>
+            <textTemplates>
+                <name>Necessidades</name>
+            </textTemplates>
+            <textTemplates>
+                <name>PesquisaDaEmpresa</name>
+            </textTemplates>
+        </flows>
+        <fullName>Sugerir_Frota_do_Negocio</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Validade_da_Cotacao</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Valor_do_Negocio_Segue_a_Proposta</fullName>
     </flowDefinitions>
     <flowDefinitions>
         <flows />
@@ -61,7 +497,7 @@
         <name>NewNote</name>
     </quickActions>
     <quickActions>
-        <label><!-- NewOpportunity --></label>
+        <label><!-- New Opportunity --></label>
         <name>NewOpportunity</name>
     </quickActions>
     <quickActions>
@@ -73,8 +509,17 @@
         <name>SendEmail</name>
     </quickActions>
     <reportTypes>
-        <description><!-- Frotas e Rentabilidade --></description>
-        <label><!-- Frotas e Rentabilidade --></label>
+        <description><!-- Contratos de Locação --></description>
+        <label><!-- Contratos de Locação --></label>
+        <name>Contratos_de_Locacao</name>
+        <sections>
+            <label><!-- Contratos de Locação --></label>
+            <name>Contratos de Locação</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Frotas e Manutenção --></description>
+        <label><!-- Frotas e Manutenção --></label>
         <name>Frotas_Rentabilidade</name>
         <sections>
             <label><!-- Frotas e Rentabilidade --></label>

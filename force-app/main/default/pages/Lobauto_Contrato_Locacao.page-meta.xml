@@ -6,4 +6,9 @@
     <description
     >Contrato de Leasing ou de Renting de uma frota em PDF: o documento que o cliente assina na fase CPCV quando as viaturas ficam da Lobauto. Le o negocio, o cliente, as viaturas e os planos de manutencao.</description>
     <label>Lobauto Contrato de Locação</label>
+    <packageVersions>
+        <majorNumber>1</majorNumber>
+        <minorNumber>26</minorNumber>
+        <namespace>sf_chttr_apps</namespace>
+    </packageVersions>
 </ApexPage>

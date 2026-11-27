@@ -2,9 +2,9 @@
 <AssignmentRules xmlns="http://soap.sforce.com/2006/04/metadata">
     <assignmentRule>
         <fullName>Encaminhamento_de_Leads</fullName>
-        <active>true</active>
+        <active>false</active>
         <ruleEntry>
-            <assignedTo>flaviabarros@lobauto.pt.dev</assignedTo>
+            <assignedTo>fabio@lobauto.com</assignedTo>
             <assignedToType>User</assignedToType>
             <booleanFilter>1</booleanFilter>
             <criteriaItems>
@@ -14,7 +14,7 @@
             </criteriaItems>
         </ruleEntry>
         <ruleEntry>
-            <assignedTo>ricardofilipe@gmail.com</assignedTo>
+            <assignedTo>ricardofilipe@lobauto.com</assignedTo>
             <assignedToType>User</assignedToType>
             <booleanFilter>1</booleanFilter>
             <criteriaItems>

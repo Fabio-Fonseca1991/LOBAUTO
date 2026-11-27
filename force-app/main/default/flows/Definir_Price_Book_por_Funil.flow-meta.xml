@@ -6,7 +6,7 @@
         <name>Definir_Price_Book</name>
         <label>Definir o Price Book</label>
         <locationX>176</locationX>
-        <locationY>407</locationY>
+        <locationY>395</locationY>
         <assignmentItems>
             <assignToReference>$Record.Pricebook2Id</assignToReference>
             <operator>Assign</operator>
@@ -28,6 +28,18 @@
     </formulas>
     <interviewLabel>Definir Price Book por Funil {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Definir Price Book por Funil</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
         <name>Obter_Price_Book</name>
@@ -77,5 +89,5 @@
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>Draft</status>
 </Flow>

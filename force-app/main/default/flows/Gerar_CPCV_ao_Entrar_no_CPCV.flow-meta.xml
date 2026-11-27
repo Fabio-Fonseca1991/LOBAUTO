@@ -6,7 +6,7 @@
         <name>Gerar_o_CPCV</name>
         <label>Gerar o CPCV em ficheiro</label>
         <locationX>176</locationX>
-        <locationY>107</locationY>
+        <locationY>323</locationY>
         <actionName>CpcvAutomatico</actionName>
         <actionType>apex</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -17,6 +17,7 @@
             </value>
         </inputParameters>
         <nameSegment>CpcvAutomatico</nameSegment>
+        <offset>0</offset>
     </actionCalls>
     <apiVersion>62.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
@@ -25,6 +26,18 @@
     <environments>Default</environments>
     <interviewLabel>Gerar CPCV ao Entrar no CPCV {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Gerar CPCV ao Entrar no CPCV</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
         <locationX>50</locationX>

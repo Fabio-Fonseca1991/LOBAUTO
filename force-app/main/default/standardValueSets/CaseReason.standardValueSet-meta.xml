@@ -5,60 +5,72 @@
         <fullName>Motor e Transmissão</fullName>
         <default>false</default>
         <label>Motor e Transmissão</label>
+        <cssExposed>false</cssExposed>
     </standardValue>
     <standardValue>
         <fullName>Elétrico e Bateria</fullName>
         <default>false</default>
         <label>Elétrico e Bateria</label>
+        <cssExposed>false</cssExposed>
     </standardValue>
     <standardValue>
         <fullName>Eletrónica e Multimédia</fullName>
         <default>false</default>
         <label>Eletrónica e Multimédia</label>
+        <cssExposed>false</cssExposed>
     </standardValue>
     <standardValue>
         <fullName>Travões e Suspensão</fullName>
         <default>false</default>
         <label>Travões e Suspensão</label>
+        <cssExposed>false</cssExposed>
     </standardValue>
     <standardValue>
         <fullName>Pneumático</fullName>
         <default>false</default>
         <label>Pneumático</label>
+        <cssExposed>false</cssExposed>
     </standardValue>
     <standardValue>
         <fullName>AdBlue e Emissões</fullName>
         <default>false</default>
         <label>AdBlue e Emissões</label>
+        <cssExposed>false</cssExposed>
     </standardValue>
     <standardValue>
         <fullName>Tacógrafo</fullName>
         <default>false</default>
         <label>Tacógrafo</label>
+        <cssExposed>false</cssExposed>
     </standardValue>
     <standardValue>
         <fullName>Climatização</fullName>
         <default>false</default>
         <label>Climatização</label>
+        <cssExposed>false</cssExposed>
     </standardValue>
     <standardValue>
         <fullName>Carroçaria e Chassis</fullName>
         <default>false</default>
         <label>Carroçaria e Chassis</label>
+        <cssExposed>false</cssExposed>
     </standardValue>
     <standardValue>
         <fullName>Equipamento (frio, basculante, grua)</fullName>
         <default>false</default>
         <label>Equipamento (frio, basculante, grua)</label>
+        <cssExposed>false</cssExposed>
     </standardValue>
     <standardValue>
         <fullName>Pneus</fullName>
         <default>false</default>
         <label>Pneus</label>
+        <cssExposed>false</cssExposed>
     </standardValue>
     <standardValue>
         <fullName>Outro</fullName>
         <default>false</default>
         <label>Outro</label>
+        <cssExposed>false</cssExposed>
     </standardValue>
 </StandardValueSet>

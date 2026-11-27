@@ -14,6 +14,18 @@
     </formulas>
     <interviewLabel>Marcar o Tipo das Leads da Web {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Marcar o Tipo das Leads da Web</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
         <description
@@ -21,7 +33,7 @@
         <name>Obter_Tipo_de_Registo</name>
         <label>Obter o tipo de registo da lead</label>
         <locationX>176</locationX>
-        <locationY>287</locationY>
+        <locationY>323</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Por_o_Tipo_de_Registo</targetReference>
@@ -58,7 +70,7 @@
         <name>Por_o_Tipo_de_Registo</name>
         <label>Pôr o tipo de registo na lead</label>
         <locationX>176</locationX>
-        <locationY>407</locationY>
+        <locationY>431</locationY>
         <inputAssignments>
             <field>RecordTypeId</field>
             <value>

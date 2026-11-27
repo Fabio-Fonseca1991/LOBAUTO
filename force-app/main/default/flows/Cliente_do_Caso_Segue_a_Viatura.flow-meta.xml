@@ -8,7 +8,7 @@
         <name>Cliente_da_Viatura</name>
         <label>Pôr o dono da viatura como cliente do caso</label>
         <locationX>176</locationX>
-        <locationY>107</locationY>
+        <locationY>287</locationY>
         <assignmentItems>
             <assignToReference>$Record.AccountId</assignToReference>
             <operator>Assign</operator>
@@ -22,6 +22,18 @@
     <environments>Default</environments>
     <interviewLabel>Cliente do Caso Segue a Viatura {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Cliente do Caso Segue a Viatura</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
         <locationX>50</locationX>

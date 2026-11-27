@@ -48,10 +48,12 @@
     <filter>
         <criteriaItems>
             <column>CONVERTED</column>
+            <columnToColumn>false</columnToColumn>
             <isUnlocked>true</isUnlocked>
             <operator>equals</operator>
             <value>0</value>
         </criteriaItems>
+        <language>en_US</language>
     </filter>
     <format>Summary</format>
     <groupingsDown>
@@ -60,6 +62,10 @@
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>Leads por Estado</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
     <reportType>LeadList</reportType>
     <scope>user</scope>
     <showDetails>true</showDetails>

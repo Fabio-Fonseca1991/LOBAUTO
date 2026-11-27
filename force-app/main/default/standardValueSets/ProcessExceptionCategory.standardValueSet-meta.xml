@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <sorted>false</sorted>
     <standardValue>
@@ -75,5 +75,10 @@
         <fullName>Order Summary Orchestration</fullName>
         <default>false</default>
         <label>Order Summary Orchestration</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Cart</fullName>
+        <default>false</default>
+        <label>Cart</label>
     </standardValue>
 </StandardValueSet>

@@ -18,6 +18,7 @@
         <showAxisLabels>true</showAxisLabels>
         <showPercentage>false</showPercentage>
         <showTotal>false</showTotal>
+        <showValues>false</showValues>
         <size>Medium</size>
         <summaryAxisRange>Auto</summaryAxisRange>
         <textColor>#000000</textColor>
@@ -64,6 +65,10 @@
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>Casos em Aberto</name>
+    <params>
+        <name>units</name>
+        <value>m</value>
+    </params>
     <params>
         <name>co</name>
         <value>1</value>

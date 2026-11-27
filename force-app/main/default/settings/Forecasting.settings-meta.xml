@@ -259,12 +259,12 @@
             <label>Last Modified Date</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004mARpF</field>
-            <label>Contrato de Serviço</label>
+            <field>00NgK00004TOfE5</field>
+            <label>Concorrente</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE3</field>
-            <label>Current Generator(s)</label>
+            <field>00NgK00004mARpF</field>
+            <label>Contrato de Serviço</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IM</field>
@@ -283,10 +283,6 @@
             <label>Data Prevista de Entrega</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE4</field>
-            <label>Delivery/Installation Status</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LD</field>
             <label>Desconto Comercial (%)</label>
         </opportunityListFieldsLabelMappings>
@@ -303,6 +299,14 @@
             <label>Estado da Aprovação</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wksUz</field>
+            <label>Estado da Proposta</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rcBhp</field>
+            <label>Falta para o CPCV</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IL</field>
             <label>Fim do Contrato Actual</label>
         </opportunityListFieldsLabelMappings>
@@ -311,16 +315,20 @@
             <label>Financiamento Aprovado</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE5</field>
-            <label>Main Competitor(s)</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LE</field>
             <label>Matrícula da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0X</field>
+            <label>Mensalidade</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IS</field>
             <label>Modalidade de Financiamento</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAU</field>
+            <label>Modelo da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004oQQ0F</field>
@@ -335,12 +343,12 @@
             <label>Nº de Linhas</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE6</field>
-            <label>Order Number</label>
+            <field>00NgK00004rVWUV</field>
+            <label>Planos de Manutenção (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IU</field>
-            <label>Poupanca Estimada a 48 Meses</label>
+            <label>Poupança Estimada a 48 Meses</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IV</field>
@@ -348,7 +356,15 @@
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IW</field>
-            <label>Processo de Decisao</label>
+            <label>Processo de Decisão</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAV</field>
+            <label>Quilometragem da Retoma</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004ustA9</field>
+            <label>Sugestão de Frota</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IX</field>
@@ -359,8 +375,12 @@
             <label>Tipo de Frota Pretendido</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE7</field>
-            <label>Tracking Number</label>
+            <field>00NgK00004vbY4f</field>
+            <label>Valor Aceite</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0Y</field>
+            <label>Valor de Entrada</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IZ</field>
@@ -373,6 +393,10 @@
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IY</field>
             <label>Valor Residual (%)</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rYZE6</field>
+            <label>Viaturas Escolhidas (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>PARTNER.NAME</field>
@@ -427,35 +451,41 @@
             <field>OPPORTUNITY.LAST_ACTIVITY</field>
             <field>OPPORTUNITY.CREATED_DATE</field>
             <field>OPPORTUNITY.LAST_UPDATE</field>
+            <field>00NgK00004TOfE5</field>
             <field>00NgK00004mARpF</field>
-            <field>00NgK00004TOfE3</field>
             <field>00NgK00004of2IM</field>
             <field>00NgK00004of2IN</field>
             <field>00NgK00004of2IP</field>
             <field>00NgK00004of2IO</field>
-            <field>00NgK00004TOfE4</field>
             <field>00NgK00004qP2LD</field>
             <field>00NgK00004of2IQ</field>
             <field>00NgK00004oQQ0E</field>
             <field>00NgK00004q9LA5</field>
+            <field>00NgK00004wksUz</field>
+            <field>00NgK00004rcBhp</field>
             <field>00NgK00004of2IL</field>
             <field>00NgK00004of2IR</field>
-            <field>00NgK00004TOfE5</field>
             <field>00NgK00004qP2LE</field>
+            <field>00NgK00004wjx0X</field>
             <field>00NgK00004of2IS</field>
+            <field>00NgK00004rVHAU</field>
             <field>00NgK00004oQQ0F</field>
             <field>00NgK00004of2IT</field>
             <field>00NgK00004q1dqX</field>
-            <field>00NgK00004TOfE6</field>
+            <field>00NgK00004rVWUV</field>
             <field>00NgK00004of2IU</field>
             <field>00NgK00004of2IV</field>
             <field>00NgK00004of2IW</field>
+            <field>00NgK00004rVHAV</field>
+            <field>00NgK00004ustA9</field>
             <field>00NgK00004of2IX</field>
             <field>00NgK00004oQQ0G</field>
-            <field>00NgK00004TOfE7</field>
+            <field>00NgK00004vbY4f</field>
+            <field>00NgK00004wjx0Y</field>
             <field>00NgK00004of2IZ</field>
             <field>00NgK00004of2Ia</field>
             <field>00NgK00004of2IY</field>
+            <field>00NgK00004rYZE6</field>
             <field>PARTNER.NAME</field>
             <field>OPPORTUNITY.LAST_STAGE_CHANGE</field>
             <field>OPPORTUNITY.PUSH_COUNT</field>
@@ -632,12 +662,12 @@
             <label>Last Modified Date</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004mARpF</field>
-            <label>Contrato de Serviço</label>
+            <field>00NgK00004TOfE5</field>
+            <label>Concorrente</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE3</field>
-            <label>Current Generator(s)</label>
+            <field>00NgK00004mARpF</field>
+            <label>Contrato de Serviço</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IM</field>
@@ -656,10 +686,6 @@
             <label>Data Prevista de Entrega</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE4</field>
-            <label>Delivery/Installation Status</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LD</field>
             <label>Desconto Comercial (%)</label>
         </opportunityListFieldsLabelMappings>
@@ -676,6 +702,14 @@
             <label>Estado da Aprovação</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wksUz</field>
+            <label>Estado da Proposta</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rcBhp</field>
+            <label>Falta para o CPCV</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IL</field>
             <label>Fim do Contrato Actual</label>
         </opportunityListFieldsLabelMappings>
@@ -684,16 +718,20 @@
             <label>Financiamento Aprovado</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE5</field>
-            <label>Main Competitor(s)</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LE</field>
             <label>Matrícula da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0X</field>
+            <label>Mensalidade</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IS</field>
             <label>Modalidade de Financiamento</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAU</field>
+            <label>Modelo da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004oQQ0F</field>
@@ -708,12 +746,12 @@
             <label>Nº de Linhas</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE6</field>
-            <label>Order Number</label>
+            <field>00NgK00004rVWUV</field>
+            <label>Planos de Manutenção (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IU</field>
-            <label>Poupanca Estimada a 48 Meses</label>
+            <label>Poupança Estimada a 48 Meses</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IV</field>
@@ -721,7 +759,15 @@
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IW</field>
-            <label>Processo de Decisao</label>
+            <label>Processo de Decisão</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAV</field>
+            <label>Quilometragem da Retoma</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004ustA9</field>
+            <label>Sugestão de Frota</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IX</field>
@@ -732,8 +778,12 @@
             <label>Tipo de Frota Pretendido</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE7</field>
-            <label>Tracking Number</label>
+            <field>00NgK00004vbY4f</field>
+            <label>Valor Aceite</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0Y</field>
+            <label>Valor de Entrada</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IZ</field>
@@ -746,6 +796,10 @@
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IY</field>
             <label>Valor Residual (%)</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rYZE6</field>
+            <label>Viaturas Escolhidas (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>PARTNER.NAME</field>
@@ -800,35 +854,41 @@
             <field>OPPORTUNITY.LAST_ACTIVITY</field>
             <field>OPPORTUNITY.CREATED_DATE</field>
             <field>OPPORTUNITY.LAST_UPDATE</field>
+            <field>00NgK00004TOfE5</field>
             <field>00NgK00004mARpF</field>
-            <field>00NgK00004TOfE3</field>
             <field>00NgK00004of2IM</field>
             <field>00NgK00004of2IN</field>
             <field>00NgK00004of2IP</field>
             <field>00NgK00004of2IO</field>
-            <field>00NgK00004TOfE4</field>
             <field>00NgK00004qP2LD</field>
             <field>00NgK00004of2IQ</field>
             <field>00NgK00004oQQ0E</field>
             <field>00NgK00004q9LA5</field>
+            <field>00NgK00004wksUz</field>
+            <field>00NgK00004rcBhp</field>
             <field>00NgK00004of2IL</field>
             <field>00NgK00004of2IR</field>
-            <field>00NgK00004TOfE5</field>
             <field>00NgK00004qP2LE</field>
+            <field>00NgK00004wjx0X</field>
             <field>00NgK00004of2IS</field>
+            <field>00NgK00004rVHAU</field>
             <field>00NgK00004oQQ0F</field>
             <field>00NgK00004of2IT</field>
             <field>00NgK00004q1dqX</field>
-            <field>00NgK00004TOfE6</field>
+            <field>00NgK00004rVWUV</field>
             <field>00NgK00004of2IU</field>
             <field>00NgK00004of2IV</field>
             <field>00NgK00004of2IW</field>
+            <field>00NgK00004rVHAV</field>
+            <field>00NgK00004ustA9</field>
             <field>00NgK00004of2IX</field>
             <field>00NgK00004oQQ0G</field>
-            <field>00NgK00004TOfE7</field>
+            <field>00NgK00004vbY4f</field>
+            <field>00NgK00004wjx0Y</field>
             <field>00NgK00004of2IZ</field>
             <field>00NgK00004of2Ia</field>
             <field>00NgK00004of2IY</field>
+            <field>00NgK00004rYZE6</field>
             <field>PARTNER.NAME</field>
             <field>OPPORTUNITY.LAST_STAGE_CHANGE</field>
             <field>OPPORTUNITY.PUSH_COUNT</field>
@@ -1009,12 +1069,12 @@
             <label>Last Modified Date</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004mARpF</field>
-            <label>Contrato de Serviço</label>
+            <field>00NgK00004TOfE5</field>
+            <label>Concorrente</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE3</field>
-            <label>Current Generator(s)</label>
+            <field>00NgK00004mARpF</field>
+            <label>Contrato de Serviço</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IM</field>
@@ -1033,10 +1093,6 @@
             <label>Data Prevista de Entrega</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE4</field>
-            <label>Delivery/Installation Status</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LD</field>
             <label>Desconto Comercial (%)</label>
         </opportunityListFieldsLabelMappings>
@@ -1053,6 +1109,14 @@
             <label>Estado da Aprovação</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wksUz</field>
+            <label>Estado da Proposta</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rcBhp</field>
+            <label>Falta para o CPCV</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IL</field>
             <label>Fim do Contrato Actual</label>
         </opportunityListFieldsLabelMappings>
@@ -1061,16 +1125,20 @@
             <label>Financiamento Aprovado</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE5</field>
-            <label>Main Competitor(s)</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LE</field>
             <label>Matrícula da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0X</field>
+            <label>Mensalidade</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IS</field>
             <label>Modalidade de Financiamento</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAU</field>
+            <label>Modelo da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004oQQ0F</field>
@@ -1085,12 +1153,12 @@
             <label>Nº de Linhas</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE6</field>
-            <label>Order Number</label>
+            <field>00NgK00004rVWUV</field>
+            <label>Planos de Manutenção (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IU</field>
-            <label>Poupanca Estimada a 48 Meses</label>
+            <label>Poupança Estimada a 48 Meses</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IV</field>
@@ -1098,7 +1166,15 @@
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IW</field>
-            <label>Processo de Decisao</label>
+            <label>Processo de Decisão</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAV</field>
+            <label>Quilometragem da Retoma</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004ustA9</field>
+            <label>Sugestão de Frota</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IX</field>
@@ -1109,8 +1185,12 @@
             <label>Tipo de Frota Pretendido</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE7</field>
-            <label>Tracking Number</label>
+            <field>00NgK00004vbY4f</field>
+            <label>Valor Aceite</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0Y</field>
+            <label>Valor de Entrada</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IZ</field>
@@ -1123,6 +1203,10 @@
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IY</field>
             <label>Valor Residual (%)</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rYZE6</field>
+            <label>Viaturas Escolhidas (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>PARTNER.NAME</field>
@@ -1178,35 +1262,41 @@
             <field>OPPORTUNITY.LAST_ACTIVITY</field>
             <field>OPPORTUNITY.CREATED_DATE</field>
             <field>OPPORTUNITY.LAST_UPDATE</field>
+            <field>00NgK00004TOfE5</field>
             <field>00NgK00004mARpF</field>
-            <field>00NgK00004TOfE3</field>
             <field>00NgK00004of2IM</field>
             <field>00NgK00004of2IN</field>
             <field>00NgK00004of2IP</field>
             <field>00NgK00004of2IO</field>
-            <field>00NgK00004TOfE4</field>
             <field>00NgK00004qP2LD</field>
             <field>00NgK00004of2IQ</field>
             <field>00NgK00004oQQ0E</field>
             <field>00NgK00004q9LA5</field>
+            <field>00NgK00004wksUz</field>
+            <field>00NgK00004rcBhp</field>
             <field>00NgK00004of2IL</field>
             <field>00NgK00004of2IR</field>
-            <field>00NgK00004TOfE5</field>
             <field>00NgK00004qP2LE</field>
+            <field>00NgK00004wjx0X</field>
             <field>00NgK00004of2IS</field>
+            <field>00NgK00004rVHAU</field>
             <field>00NgK00004oQQ0F</field>
             <field>00NgK00004of2IT</field>
             <field>00NgK00004q1dqX</field>
-            <field>00NgK00004TOfE6</field>
+            <field>00NgK00004rVWUV</field>
             <field>00NgK00004of2IU</field>
             <field>00NgK00004of2IV</field>
             <field>00NgK00004of2IW</field>
+            <field>00NgK00004rVHAV</field>
+            <field>00NgK00004ustA9</field>
             <field>00NgK00004of2IX</field>
             <field>00NgK00004oQQ0G</field>
-            <field>00NgK00004TOfE7</field>
+            <field>00NgK00004vbY4f</field>
+            <field>00NgK00004wjx0Y</field>
             <field>00NgK00004of2IZ</field>
             <field>00NgK00004of2Ia</field>
             <field>00NgK00004of2IY</field>
+            <field>00NgK00004rYZE6</field>
             <field>PARTNER.NAME</field>
             <field>OPPORTUNITY.LAST_STAGE_CHANGE</field>
             <field>OPPORTUNITY.PUSH_COUNT</field>
@@ -1383,12 +1473,12 @@
             <label>Last Modified Date</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004mARpF</field>
-            <label>Contrato de Serviço</label>
+            <field>00NgK00004TOfE5</field>
+            <label>Concorrente</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE3</field>
-            <label>Current Generator(s)</label>
+            <field>00NgK00004mARpF</field>
+            <label>Contrato de Serviço</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IM</field>
@@ -1407,10 +1497,6 @@
             <label>Data Prevista de Entrega</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE4</field>
-            <label>Delivery/Installation Status</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LD</field>
             <label>Desconto Comercial (%)</label>
         </opportunityListFieldsLabelMappings>
@@ -1427,6 +1513,14 @@
             <label>Estado da Aprovação</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wksUz</field>
+            <label>Estado da Proposta</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rcBhp</field>
+            <label>Falta para o CPCV</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IL</field>
             <label>Fim do Contrato Actual</label>
         </opportunityListFieldsLabelMappings>
@@ -1435,16 +1529,20 @@
             <label>Financiamento Aprovado</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE5</field>
-            <label>Main Competitor(s)</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LE</field>
             <label>Matrícula da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0X</field>
+            <label>Mensalidade</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IS</field>
             <label>Modalidade de Financiamento</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAU</field>
+            <label>Modelo da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004oQQ0F</field>
@@ -1459,12 +1557,12 @@
             <label>Nº de Linhas</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE6</field>
-            <label>Order Number</label>
+            <field>00NgK00004rVWUV</field>
+            <label>Planos de Manutenção (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IU</field>
-            <label>Poupanca Estimada a 48 Meses</label>
+            <label>Poupança Estimada a 48 Meses</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IV</field>
@@ -1472,7 +1570,15 @@
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IW</field>
-            <label>Processo de Decisao</label>
+            <label>Processo de Decisão</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAV</field>
+            <label>Quilometragem da Retoma</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004ustA9</field>
+            <label>Sugestão de Frota</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IX</field>
@@ -1483,8 +1589,12 @@
             <label>Tipo de Frota Pretendido</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE7</field>
-            <label>Tracking Number</label>
+            <field>00NgK00004vbY4f</field>
+            <label>Valor Aceite</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0Y</field>
+            <label>Valor de Entrada</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IZ</field>
@@ -1497,6 +1607,10 @@
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IY</field>
             <label>Valor Residual (%)</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rYZE6</field>
+            <label>Viaturas Escolhidas (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>PARTNER.NAME</field>
@@ -1551,35 +1665,41 @@
             <field>OPPORTUNITY.LAST_ACTIVITY</field>
             <field>OPPORTUNITY.CREATED_DATE</field>
             <field>OPPORTUNITY.LAST_UPDATE</field>
+            <field>00NgK00004TOfE5</field>
             <field>00NgK00004mARpF</field>
-            <field>00NgK00004TOfE3</field>
             <field>00NgK00004of2IM</field>
             <field>00NgK00004of2IN</field>
             <field>00NgK00004of2IP</field>
             <field>00NgK00004of2IO</field>
-            <field>00NgK00004TOfE4</field>
             <field>00NgK00004qP2LD</field>
             <field>00NgK00004of2IQ</field>
             <field>00NgK00004oQQ0E</field>
             <field>00NgK00004q9LA5</field>
+            <field>00NgK00004wksUz</field>
+            <field>00NgK00004rcBhp</field>
             <field>00NgK00004of2IL</field>
             <field>00NgK00004of2IR</field>
-            <field>00NgK00004TOfE5</field>
             <field>00NgK00004qP2LE</field>
+            <field>00NgK00004wjx0X</field>
             <field>00NgK00004of2IS</field>
+            <field>00NgK00004rVHAU</field>
             <field>00NgK00004oQQ0F</field>
             <field>00NgK00004of2IT</field>
             <field>00NgK00004q1dqX</field>
-            <field>00NgK00004TOfE6</field>
+            <field>00NgK00004rVWUV</field>
             <field>00NgK00004of2IU</field>
             <field>00NgK00004of2IV</field>
             <field>00NgK00004of2IW</field>
+            <field>00NgK00004rVHAV</field>
+            <field>00NgK00004ustA9</field>
             <field>00NgK00004of2IX</field>
             <field>00NgK00004oQQ0G</field>
-            <field>00NgK00004TOfE7</field>
+            <field>00NgK00004vbY4f</field>
+            <field>00NgK00004wjx0Y</field>
             <field>00NgK00004of2IZ</field>
             <field>00NgK00004of2Ia</field>
             <field>00NgK00004of2IY</field>
+            <field>00NgK00004rYZE6</field>
             <field>PARTNER.NAME</field>
             <field>OPPORTUNITY.LAST_STAGE_CHANGE</field>
             <field>OPPORTUNITY.PUSH_COUNT</field>
@@ -1760,12 +1880,12 @@
             <label>Last Modified Date</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004mARpF</field>
-            <label>Contrato de Serviço</label>
+            <field>00NgK00004TOfE5</field>
+            <label>Concorrente</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE3</field>
-            <label>Current Generator(s)</label>
+            <field>00NgK00004mARpF</field>
+            <label>Contrato de Serviço</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IM</field>
@@ -1784,10 +1904,6 @@
             <label>Data Prevista de Entrega</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE4</field>
-            <label>Delivery/Installation Status</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LD</field>
             <label>Desconto Comercial (%)</label>
         </opportunityListFieldsLabelMappings>
@@ -1804,6 +1920,14 @@
             <label>Estado da Aprovação</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wksUz</field>
+            <label>Estado da Proposta</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rcBhp</field>
+            <label>Falta para o CPCV</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IL</field>
             <label>Fim do Contrato Actual</label>
         </opportunityListFieldsLabelMappings>
@@ -1812,16 +1936,20 @@
             <label>Financiamento Aprovado</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE5</field>
-            <label>Main Competitor(s)</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LE</field>
             <label>Matrícula da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0X</field>
+            <label>Mensalidade</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IS</field>
             <label>Modalidade de Financiamento</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAU</field>
+            <label>Modelo da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004oQQ0F</field>
@@ -1836,12 +1964,12 @@
             <label>Nº de Linhas</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE6</field>
-            <label>Order Number</label>
+            <field>00NgK00004rVWUV</field>
+            <label>Planos de Manutenção (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IU</field>
-            <label>Poupanca Estimada a 48 Meses</label>
+            <label>Poupança Estimada a 48 Meses</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IV</field>
@@ -1849,7 +1977,15 @@
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IW</field>
-            <label>Processo de Decisao</label>
+            <label>Processo de Decisão</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAV</field>
+            <label>Quilometragem da Retoma</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004ustA9</field>
+            <label>Sugestão de Frota</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IX</field>
@@ -1860,8 +1996,12 @@
             <label>Tipo de Frota Pretendido</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE7</field>
-            <label>Tracking Number</label>
+            <field>00NgK00004vbY4f</field>
+            <label>Valor Aceite</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0Y</field>
+            <label>Valor de Entrada</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IZ</field>
@@ -1874,6 +2014,10 @@
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IY</field>
             <label>Valor Residual (%)</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rYZE6</field>
+            <label>Viaturas Escolhidas (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>PARTNER.NAME</field>
@@ -1929,35 +2073,41 @@
             <field>OPPORTUNITY.LAST_ACTIVITY</field>
             <field>OPPORTUNITY.CREATED_DATE</field>
             <field>OPPORTUNITY.LAST_UPDATE</field>
+            <field>00NgK00004TOfE5</field>
             <field>00NgK00004mARpF</field>
-            <field>00NgK00004TOfE3</field>
             <field>00NgK00004of2IM</field>
             <field>00NgK00004of2IN</field>
             <field>00NgK00004of2IP</field>
             <field>00NgK00004of2IO</field>
-            <field>00NgK00004TOfE4</field>
             <field>00NgK00004qP2LD</field>
             <field>00NgK00004of2IQ</field>
             <field>00NgK00004oQQ0E</field>
             <field>00NgK00004q9LA5</field>
+            <field>00NgK00004wksUz</field>
+            <field>00NgK00004rcBhp</field>
             <field>00NgK00004of2IL</field>
             <field>00NgK00004of2IR</field>
-            <field>00NgK00004TOfE5</field>
             <field>00NgK00004qP2LE</field>
+            <field>00NgK00004wjx0X</field>
             <field>00NgK00004of2IS</field>
+            <field>00NgK00004rVHAU</field>
             <field>00NgK00004oQQ0F</field>
             <field>00NgK00004of2IT</field>
             <field>00NgK00004q1dqX</field>
-            <field>00NgK00004TOfE6</field>
+            <field>00NgK00004rVWUV</field>
             <field>00NgK00004of2IU</field>
             <field>00NgK00004of2IV</field>
             <field>00NgK00004of2IW</field>
+            <field>00NgK00004rVHAV</field>
+            <field>00NgK00004ustA9</field>
             <field>00NgK00004of2IX</field>
             <field>00NgK00004oQQ0G</field>
-            <field>00NgK00004TOfE7</field>
+            <field>00NgK00004vbY4f</field>
+            <field>00NgK00004wjx0Y</field>
             <field>00NgK00004of2IZ</field>
             <field>00NgK00004of2Ia</field>
             <field>00NgK00004of2IY</field>
+            <field>00NgK00004rYZE6</field>
             <field>PARTNER.NAME</field>
             <field>OPPORTUNITY.LAST_STAGE_CHANGE</field>
             <field>OPPORTUNITY.PUSH_COUNT</field>
@@ -2134,12 +2284,12 @@
             <label>Last Modified Date</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004mARpF</field>
-            <label>Contrato de Serviço</label>
+            <field>00NgK00004TOfE5</field>
+            <label>Concorrente</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE3</field>
-            <label>Current Generator(s)</label>
+            <field>00NgK00004mARpF</field>
+            <label>Contrato de Serviço</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IM</field>
@@ -2158,10 +2308,6 @@
             <label>Data Prevista de Entrega</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE4</field>
-            <label>Delivery/Installation Status</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LD</field>
             <label>Desconto Comercial (%)</label>
         </opportunityListFieldsLabelMappings>
@@ -2178,6 +2324,14 @@
             <label>Estado da Aprovação</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wksUz</field>
+            <label>Estado da Proposta</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rcBhp</field>
+            <label>Falta para o CPCV</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IL</field>
             <label>Fim do Contrato Actual</label>
         </opportunityListFieldsLabelMappings>
@@ -2186,16 +2340,20 @@
             <label>Financiamento Aprovado</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE5</field>
-            <label>Main Competitor(s)</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LE</field>
             <label>Matrícula da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0X</field>
+            <label>Mensalidade</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IS</field>
             <label>Modalidade de Financiamento</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAU</field>
+            <label>Modelo da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004oQQ0F</field>
@@ -2210,12 +2368,12 @@
             <label>Nº de Linhas</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE6</field>
-            <label>Order Number</label>
+            <field>00NgK00004rVWUV</field>
+            <label>Planos de Manutenção (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IU</field>
-            <label>Poupanca Estimada a 48 Meses</label>
+            <label>Poupança Estimada a 48 Meses</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IV</field>
@@ -2223,7 +2381,15 @@
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IW</field>
-            <label>Processo de Decisao</label>
+            <label>Processo de Decisão</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAV</field>
+            <label>Quilometragem da Retoma</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004ustA9</field>
+            <label>Sugestão de Frota</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IX</field>
@@ -2234,8 +2400,12 @@
             <label>Tipo de Frota Pretendido</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE7</field>
-            <label>Tracking Number</label>
+            <field>00NgK00004vbY4f</field>
+            <label>Valor Aceite</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0Y</field>
+            <label>Valor de Entrada</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IZ</field>
@@ -2248,6 +2418,10 @@
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IY</field>
             <label>Valor Residual (%)</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rYZE6</field>
+            <label>Viaturas Escolhidas (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>PARTNER.NAME</field>
@@ -2302,35 +2476,41 @@
             <field>OPPORTUNITY.LAST_ACTIVITY</field>
             <field>OPPORTUNITY.CREATED_DATE</field>
             <field>OPPORTUNITY.LAST_UPDATE</field>
+            <field>00NgK00004TOfE5</field>
             <field>00NgK00004mARpF</field>
-            <field>00NgK00004TOfE3</field>
             <field>00NgK00004of2IM</field>
             <field>00NgK00004of2IN</field>
             <field>00NgK00004of2IP</field>
             <field>00NgK00004of2IO</field>
-            <field>00NgK00004TOfE4</field>
             <field>00NgK00004qP2LD</field>
             <field>00NgK00004of2IQ</field>
             <field>00NgK00004oQQ0E</field>
             <field>00NgK00004q9LA5</field>
+            <field>00NgK00004wksUz</field>
+            <field>00NgK00004rcBhp</field>
             <field>00NgK00004of2IL</field>
             <field>00NgK00004of2IR</field>
-            <field>00NgK00004TOfE5</field>
             <field>00NgK00004qP2LE</field>
+            <field>00NgK00004wjx0X</field>
             <field>00NgK00004of2IS</field>
+            <field>00NgK00004rVHAU</field>
             <field>00NgK00004oQQ0F</field>
             <field>00NgK00004of2IT</field>
             <field>00NgK00004q1dqX</field>
-            <field>00NgK00004TOfE6</field>
+            <field>00NgK00004rVWUV</field>
             <field>00NgK00004of2IU</field>
             <field>00NgK00004of2IV</field>
             <field>00NgK00004of2IW</field>
+            <field>00NgK00004rVHAV</field>
+            <field>00NgK00004ustA9</field>
             <field>00NgK00004of2IX</field>
             <field>00NgK00004oQQ0G</field>
-            <field>00NgK00004TOfE7</field>
+            <field>00NgK00004vbY4f</field>
+            <field>00NgK00004wjx0Y</field>
             <field>00NgK00004of2IZ</field>
             <field>00NgK00004of2Ia</field>
             <field>00NgK00004of2IY</field>
+            <field>00NgK00004rYZE6</field>
             <field>PARTNER.NAME</field>
             <field>OPPORTUNITY.LAST_STAGE_CHANGE</field>
             <field>OPPORTUNITY.PUSH_COUNT</field>
@@ -2511,12 +2691,12 @@
             <label>Last Modified Date</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004mARpF</field>
-            <label>Contrato de Serviço</label>
+            <field>00NgK00004TOfE5</field>
+            <label>Concorrente</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE3</field>
-            <label>Current Generator(s)</label>
+            <field>00NgK00004mARpF</field>
+            <label>Contrato de Serviço</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IM</field>
@@ -2535,10 +2715,6 @@
             <label>Data Prevista de Entrega</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE4</field>
-            <label>Delivery/Installation Status</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LD</field>
             <label>Desconto Comercial (%)</label>
         </opportunityListFieldsLabelMappings>
@@ -2555,6 +2731,14 @@
             <label>Estado da Aprovação</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wksUz</field>
+            <label>Estado da Proposta</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rcBhp</field>
+            <label>Falta para o CPCV</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IL</field>
             <label>Fim do Contrato Actual</label>
         </opportunityListFieldsLabelMappings>
@@ -2563,16 +2747,20 @@
             <label>Financiamento Aprovado</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE5</field>
-            <label>Main Competitor(s)</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LE</field>
             <label>Matrícula da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0X</field>
+            <label>Mensalidade</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IS</field>
             <label>Modalidade de Financiamento</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAU</field>
+            <label>Modelo da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004oQQ0F</field>
@@ -2587,12 +2775,12 @@
             <label>Nº de Linhas</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE6</field>
-            <label>Order Number</label>
+            <field>00NgK00004rVWUV</field>
+            <label>Planos de Manutenção (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IU</field>
-            <label>Poupanca Estimada a 48 Meses</label>
+            <label>Poupança Estimada a 48 Meses</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IV</field>
@@ -2600,7 +2788,15 @@
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IW</field>
-            <label>Processo de Decisao</label>
+            <label>Processo de Decisão</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAV</field>
+            <label>Quilometragem da Retoma</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004ustA9</field>
+            <label>Sugestão de Frota</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IX</field>
@@ -2611,8 +2807,12 @@
             <label>Tipo de Frota Pretendido</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE7</field>
-            <label>Tracking Number</label>
+            <field>00NgK00004vbY4f</field>
+            <label>Valor Aceite</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0Y</field>
+            <label>Valor de Entrada</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IZ</field>
@@ -2625,6 +2825,10 @@
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IY</field>
             <label>Valor Residual (%)</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rYZE6</field>
+            <label>Viaturas Escolhidas (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>PARTNER.NAME</field>
@@ -2680,35 +2884,41 @@
             <field>OPPORTUNITY.LAST_ACTIVITY</field>
             <field>OPPORTUNITY.CREATED_DATE</field>
             <field>OPPORTUNITY.LAST_UPDATE</field>
+            <field>00NgK00004TOfE5</field>
             <field>00NgK00004mARpF</field>
-            <field>00NgK00004TOfE3</field>
             <field>00NgK00004of2IM</field>
             <field>00NgK00004of2IN</field>
             <field>00NgK00004of2IP</field>
             <field>00NgK00004of2IO</field>
-            <field>00NgK00004TOfE4</field>
             <field>00NgK00004qP2LD</field>
             <field>00NgK00004of2IQ</field>
             <field>00NgK00004oQQ0E</field>
             <field>00NgK00004q9LA5</field>
+            <field>00NgK00004wksUz</field>
+            <field>00NgK00004rcBhp</field>
             <field>00NgK00004of2IL</field>
             <field>00NgK00004of2IR</field>
-            <field>00NgK00004TOfE5</field>
             <field>00NgK00004qP2LE</field>
+            <field>00NgK00004wjx0X</field>
             <field>00NgK00004of2IS</field>
+            <field>00NgK00004rVHAU</field>
             <field>00NgK00004oQQ0F</field>
             <field>00NgK00004of2IT</field>
             <field>00NgK00004q1dqX</field>
-            <field>00NgK00004TOfE6</field>
+            <field>00NgK00004rVWUV</field>
             <field>00NgK00004of2IU</field>
             <field>00NgK00004of2IV</field>
             <field>00NgK00004of2IW</field>
+            <field>00NgK00004rVHAV</field>
+            <field>00NgK00004ustA9</field>
             <field>00NgK00004of2IX</field>
             <field>00NgK00004oQQ0G</field>
-            <field>00NgK00004TOfE7</field>
+            <field>00NgK00004vbY4f</field>
+            <field>00NgK00004wjx0Y</field>
             <field>00NgK00004of2IZ</field>
             <field>00NgK00004of2Ia</field>
             <field>00NgK00004of2IY</field>
+            <field>00NgK00004rYZE6</field>
             <field>PARTNER.NAME</field>
             <field>OPPORTUNITY.LAST_STAGE_CHANGE</field>
             <field>OPPORTUNITY.PUSH_COUNT</field>
@@ -2885,12 +3095,12 @@
             <label>Last Modified Date</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004mARpF</field>
-            <label>Contrato de Serviço</label>
+            <field>00NgK00004TOfE5</field>
+            <label>Concorrente</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE3</field>
-            <label>Current Generator(s)</label>
+            <field>00NgK00004mARpF</field>
+            <label>Contrato de Serviço</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IM</field>
@@ -2909,10 +3119,6 @@
             <label>Data Prevista de Entrega</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE4</field>
-            <label>Delivery/Installation Status</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LD</field>
             <label>Desconto Comercial (%)</label>
         </opportunityListFieldsLabelMappings>
@@ -2929,6 +3135,14 @@
             <label>Estado da Aprovação</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wksUz</field>
+            <label>Estado da Proposta</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rcBhp</field>
+            <label>Falta para o CPCV</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IL</field>
             <label>Fim do Contrato Actual</label>
         </opportunityListFieldsLabelMappings>
@@ -2937,16 +3151,20 @@
             <label>Financiamento Aprovado</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE5</field>
-            <label>Main Competitor(s)</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LE</field>
             <label>Matrícula da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0X</field>
+            <label>Mensalidade</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IS</field>
             <label>Modalidade de Financiamento</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAU</field>
+            <label>Modelo da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004oQQ0F</field>
@@ -2961,12 +3179,12 @@
             <label>Nº de Linhas</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE6</field>
-            <label>Order Number</label>
+            <field>00NgK00004rVWUV</field>
+            <label>Planos de Manutenção (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IU</field>
-            <label>Poupanca Estimada a 48 Meses</label>
+            <label>Poupança Estimada a 48 Meses</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IV</field>
@@ -2974,7 +3192,15 @@
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IW</field>
-            <label>Processo de Decisao</label>
+            <label>Processo de Decisão</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAV</field>
+            <label>Quilometragem da Retoma</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004ustA9</field>
+            <label>Sugestão de Frota</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IX</field>
@@ -2985,8 +3211,12 @@
             <label>Tipo de Frota Pretendido</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE7</field>
-            <label>Tracking Number</label>
+            <field>00NgK00004vbY4f</field>
+            <label>Valor Aceite</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0Y</field>
+            <label>Valor de Entrada</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IZ</field>
@@ -2999,6 +3229,10 @@
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IY</field>
             <label>Valor Residual (%)</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rYZE6</field>
+            <label>Viaturas Escolhidas (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>PARTNER.NAME</field>
@@ -3053,35 +3287,41 @@
             <field>OPPORTUNITY.LAST_ACTIVITY</field>
             <field>OPPORTUNITY.CREATED_DATE</field>
             <field>OPPORTUNITY.LAST_UPDATE</field>
+            <field>00NgK00004TOfE5</field>
             <field>00NgK00004mARpF</field>
-            <field>00NgK00004TOfE3</field>
             <field>00NgK00004of2IM</field>
             <field>00NgK00004of2IN</field>
             <field>00NgK00004of2IP</field>
             <field>00NgK00004of2IO</field>
-            <field>00NgK00004TOfE4</field>
             <field>00NgK00004qP2LD</field>
             <field>00NgK00004of2IQ</field>
             <field>00NgK00004oQQ0E</field>
             <field>00NgK00004q9LA5</field>
+            <field>00NgK00004wksUz</field>
+            <field>00NgK00004rcBhp</field>
             <field>00NgK00004of2IL</field>
             <field>00NgK00004of2IR</field>
-            <field>00NgK00004TOfE5</field>
             <field>00NgK00004qP2LE</field>
+            <field>00NgK00004wjx0X</field>
             <field>00NgK00004of2IS</field>
+            <field>00NgK00004rVHAU</field>
             <field>00NgK00004oQQ0F</field>
             <field>00NgK00004of2IT</field>
             <field>00NgK00004q1dqX</field>
-            <field>00NgK00004TOfE6</field>
+            <field>00NgK00004rVWUV</field>
             <field>00NgK00004of2IU</field>
             <field>00NgK00004of2IV</field>
             <field>00NgK00004of2IW</field>
+            <field>00NgK00004rVHAV</field>
+            <field>00NgK00004ustA9</field>
             <field>00NgK00004of2IX</field>
             <field>00NgK00004oQQ0G</field>
-            <field>00NgK00004TOfE7</field>
+            <field>00NgK00004vbY4f</field>
+            <field>00NgK00004wjx0Y</field>
             <field>00NgK00004of2IZ</field>
             <field>00NgK00004of2Ia</field>
             <field>00NgK00004of2IY</field>
+            <field>00NgK00004rYZE6</field>
             <field>PARTNER.NAME</field>
             <field>OPPORTUNITY.LAST_STAGE_CHANGE</field>
             <field>OPPORTUNITY.PUSH_COUNT</field>
@@ -3262,12 +3502,12 @@
             <label>Last Modified Date</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004mARpF</field>
-            <label>Contrato de Serviço</label>
+            <field>00NgK00004TOfE5</field>
+            <label>Concorrente</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE3</field>
-            <label>Current Generator(s)</label>
+            <field>00NgK00004mARpF</field>
+            <label>Contrato de Serviço</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IM</field>
@@ -3286,10 +3526,6 @@
             <label>Data Prevista de Entrega</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE4</field>
-            <label>Delivery/Installation Status</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LD</field>
             <label>Desconto Comercial (%)</label>
         </opportunityListFieldsLabelMappings>
@@ -3306,6 +3542,14 @@
             <label>Estado da Aprovação</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wksUz</field>
+            <label>Estado da Proposta</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rcBhp</field>
+            <label>Falta para o CPCV</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IL</field>
             <label>Fim do Contrato Actual</label>
         </opportunityListFieldsLabelMappings>
@@ -3314,16 +3558,20 @@
             <label>Financiamento Aprovado</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE5</field>
-            <label>Main Competitor(s)</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LE</field>
             <label>Matrícula da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0X</field>
+            <label>Mensalidade</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IS</field>
             <label>Modalidade de Financiamento</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAU</field>
+            <label>Modelo da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004oQQ0F</field>
@@ -3338,12 +3586,12 @@
             <label>Nº de Linhas</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE6</field>
-            <label>Order Number</label>
+            <field>00NgK00004rVWUV</field>
+            <label>Planos de Manutenção (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IU</field>
-            <label>Poupanca Estimada a 48 Meses</label>
+            <label>Poupança Estimada a 48 Meses</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IV</field>
@@ -3351,7 +3599,15 @@
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IW</field>
-            <label>Processo de Decisao</label>
+            <label>Processo de Decisão</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAV</field>
+            <label>Quilometragem da Retoma</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004ustA9</field>
+            <label>Sugestão de Frota</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IX</field>
@@ -3362,8 +3618,12 @@
             <label>Tipo de Frota Pretendido</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE7</field>
-            <label>Tracking Number</label>
+            <field>00NgK00004vbY4f</field>
+            <label>Valor Aceite</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0Y</field>
+            <label>Valor de Entrada</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IZ</field>
@@ -3376,6 +3636,10 @@
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IY</field>
             <label>Valor Residual (%)</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rYZE6</field>
+            <label>Viaturas Escolhidas (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>PARTNER.NAME</field>
@@ -3431,35 +3695,41 @@
             <field>OPPORTUNITY.LAST_ACTIVITY</field>
             <field>OPPORTUNITY.CREATED_DATE</field>
             <field>OPPORTUNITY.LAST_UPDATE</field>
+            <field>00NgK00004TOfE5</field>
             <field>00NgK00004mARpF</field>
-            <field>00NgK00004TOfE3</field>
             <field>00NgK00004of2IM</field>
             <field>00NgK00004of2IN</field>
             <field>00NgK00004of2IP</field>
             <field>00NgK00004of2IO</field>
-            <field>00NgK00004TOfE4</field>
             <field>00NgK00004qP2LD</field>
             <field>00NgK00004of2IQ</field>
             <field>00NgK00004oQQ0E</field>
             <field>00NgK00004q9LA5</field>
+            <field>00NgK00004wksUz</field>
+            <field>00NgK00004rcBhp</field>
             <field>00NgK00004of2IL</field>
             <field>00NgK00004of2IR</field>
-            <field>00NgK00004TOfE5</field>
             <field>00NgK00004qP2LE</field>
+            <field>00NgK00004wjx0X</field>
             <field>00NgK00004of2IS</field>
+            <field>00NgK00004rVHAU</field>
             <field>00NgK00004oQQ0F</field>
             <field>00NgK00004of2IT</field>
             <field>00NgK00004q1dqX</field>
-            <field>00NgK00004TOfE6</field>
+            <field>00NgK00004rVWUV</field>
             <field>00NgK00004of2IU</field>
             <field>00NgK00004of2IV</field>
             <field>00NgK00004of2IW</field>
+            <field>00NgK00004rVHAV</field>
+            <field>00NgK00004ustA9</field>
             <field>00NgK00004of2IX</field>
             <field>00NgK00004oQQ0G</field>
-            <field>00NgK00004TOfE7</field>
+            <field>00NgK00004vbY4f</field>
+            <field>00NgK00004wjx0Y</field>
             <field>00NgK00004of2IZ</field>
             <field>00NgK00004of2Ia</field>
             <field>00NgK00004of2IY</field>
+            <field>00NgK00004rYZE6</field>
             <field>PARTNER.NAME</field>
             <field>OPPORTUNITY.LAST_STAGE_CHANGE</field>
             <field>OPPORTUNITY.PUSH_COUNT</field>
@@ -3636,12 +3906,12 @@
             <label>Last Modified Date</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004mARpF</field>
-            <label>Contrato de Serviço</label>
+            <field>00NgK00004TOfE5</field>
+            <label>Concorrente</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE3</field>
-            <label>Current Generator(s)</label>
+            <field>00NgK00004mARpF</field>
+            <label>Contrato de Serviço</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IM</field>
@@ -3660,10 +3930,6 @@
             <label>Data Prevista de Entrega</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE4</field>
-            <label>Delivery/Installation Status</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LD</field>
             <label>Desconto Comercial (%)</label>
         </opportunityListFieldsLabelMappings>
@@ -3680,6 +3946,14 @@
             <label>Estado da Aprovação</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wksUz</field>
+            <label>Estado da Proposta</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rcBhp</field>
+            <label>Falta para o CPCV</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IL</field>
             <label>Fim do Contrato Actual</label>
         </opportunityListFieldsLabelMappings>
@@ -3688,16 +3962,20 @@
             <label>Financiamento Aprovado</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE5</field>
-            <label>Main Competitor(s)</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LE</field>
             <label>Matrícula da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0X</field>
+            <label>Mensalidade</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IS</field>
             <label>Modalidade de Financiamento</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAU</field>
+            <label>Modelo da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004oQQ0F</field>
@@ -3712,12 +3990,12 @@
             <label>Nº de Linhas</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE6</field>
-            <label>Order Number</label>
+            <field>00NgK00004rVWUV</field>
+            <label>Planos de Manutenção (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IU</field>
-            <label>Poupanca Estimada a 48 Meses</label>
+            <label>Poupança Estimada a 48 Meses</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IV</field>
@@ -3725,7 +4003,15 @@
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IW</field>
-            <label>Processo de Decisao</label>
+            <label>Processo de Decisão</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAV</field>
+            <label>Quilometragem da Retoma</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004ustA9</field>
+            <label>Sugestão de Frota</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IX</field>
@@ -3736,8 +4022,12 @@
             <label>Tipo de Frota Pretendido</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE7</field>
-            <label>Tracking Number</label>
+            <field>00NgK00004vbY4f</field>
+            <label>Valor Aceite</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0Y</field>
+            <label>Valor de Entrada</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IZ</field>
@@ -3750,6 +4040,10 @@
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IY</field>
             <label>Valor Residual (%)</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rYZE6</field>
+            <label>Viaturas Escolhidas (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>PARTNER.NAME</field>
@@ -3804,35 +4098,41 @@
             <field>OPPORTUNITY.LAST_ACTIVITY</field>
             <field>OPPORTUNITY.CREATED_DATE</field>
             <field>OPPORTUNITY.LAST_UPDATE</field>
+            <field>00NgK00004TOfE5</field>
             <field>00NgK00004mARpF</field>
-            <field>00NgK00004TOfE3</field>
             <field>00NgK00004of2IM</field>
             <field>00NgK00004of2IN</field>
             <field>00NgK00004of2IP</field>
             <field>00NgK00004of2IO</field>
-            <field>00NgK00004TOfE4</field>
             <field>00NgK00004qP2LD</field>
             <field>00NgK00004of2IQ</field>
             <field>00NgK00004oQQ0E</field>
             <field>00NgK00004q9LA5</field>
+            <field>00NgK00004wksUz</field>
+            <field>00NgK00004rcBhp</field>
             <field>00NgK00004of2IL</field>
             <field>00NgK00004of2IR</field>
-            <field>00NgK00004TOfE5</field>
             <field>00NgK00004qP2LE</field>
+            <field>00NgK00004wjx0X</field>
             <field>00NgK00004of2IS</field>
+            <field>00NgK00004rVHAU</field>
             <field>00NgK00004oQQ0F</field>
             <field>00NgK00004of2IT</field>
             <field>00NgK00004q1dqX</field>
-            <field>00NgK00004TOfE6</field>
+            <field>00NgK00004rVWUV</field>
             <field>00NgK00004of2IU</field>
             <field>00NgK00004of2IV</field>
             <field>00NgK00004of2IW</field>
+            <field>00NgK00004rVHAV</field>
+            <field>00NgK00004ustA9</field>
             <field>00NgK00004of2IX</field>
             <field>00NgK00004oQQ0G</field>
-            <field>00NgK00004TOfE7</field>
+            <field>00NgK00004vbY4f</field>
+            <field>00NgK00004wjx0Y</field>
             <field>00NgK00004of2IZ</field>
             <field>00NgK00004of2Ia</field>
             <field>00NgK00004of2IY</field>
+            <field>00NgK00004rYZE6</field>
             <field>PARTNER.NAME</field>
             <field>OPPORTUNITY.LAST_STAGE_CHANGE</field>
             <field>OPPORTUNITY.PUSH_COUNT</field>
@@ -4013,12 +4313,12 @@
             <label>Last Modified Date</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004mARpF</field>
-            <label>Contrato de Serviço</label>
+            <field>00NgK00004TOfE5</field>
+            <label>Concorrente</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE3</field>
-            <label>Current Generator(s)</label>
+            <field>00NgK00004mARpF</field>
+            <label>Contrato de Serviço</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IM</field>
@@ -4037,10 +4337,6 @@
             <label>Data Prevista de Entrega</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE4</field>
-            <label>Delivery/Installation Status</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LD</field>
             <label>Desconto Comercial (%)</label>
         </opportunityListFieldsLabelMappings>
@@ -4057,6 +4353,14 @@
             <label>Estado da Aprovação</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wksUz</field>
+            <label>Estado da Proposta</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rcBhp</field>
+            <label>Falta para o CPCV</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IL</field>
             <label>Fim do Contrato Actual</label>
         </opportunityListFieldsLabelMappings>
@@ -4065,16 +4369,20 @@
             <label>Financiamento Aprovado</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE5</field>
-            <label>Main Competitor(s)</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LE</field>
             <label>Matrícula da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0X</field>
+            <label>Mensalidade</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IS</field>
             <label>Modalidade de Financiamento</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAU</field>
+            <label>Modelo da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004oQQ0F</field>
@@ -4089,12 +4397,12 @@
             <label>Nº de Linhas</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE6</field>
-            <label>Order Number</label>
+            <field>00NgK00004rVWUV</field>
+            <label>Planos de Manutenção (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IU</field>
-            <label>Poupanca Estimada a 48 Meses</label>
+            <label>Poupança Estimada a 48 Meses</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IV</field>
@@ -4102,7 +4410,15 @@
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IW</field>
-            <label>Processo de Decisao</label>
+            <label>Processo de Decisão</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAV</field>
+            <label>Quilometragem da Retoma</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004ustA9</field>
+            <label>Sugestão de Frota</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IX</field>
@@ -4113,8 +4429,12 @@
             <label>Tipo de Frota Pretendido</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE7</field>
-            <label>Tracking Number</label>
+            <field>00NgK00004vbY4f</field>
+            <label>Valor Aceite</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0Y</field>
+            <label>Valor de Entrada</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IZ</field>
@@ -4127,6 +4447,10 @@
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IY</field>
             <label>Valor Residual (%)</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rYZE6</field>
+            <label>Viaturas Escolhidas (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>PARTNER.NAME</field>
@@ -4182,35 +4506,41 @@
             <field>OPPORTUNITY.LAST_ACTIVITY</field>
             <field>OPPORTUNITY.CREATED_DATE</field>
             <field>OPPORTUNITY.LAST_UPDATE</field>
+            <field>00NgK00004TOfE5</field>
             <field>00NgK00004mARpF</field>
-            <field>00NgK00004TOfE3</field>
             <field>00NgK00004of2IM</field>
             <field>00NgK00004of2IN</field>
             <field>00NgK00004of2IP</field>
             <field>00NgK00004of2IO</field>
-            <field>00NgK00004TOfE4</field>
             <field>00NgK00004qP2LD</field>
             <field>00NgK00004of2IQ</field>
             <field>00NgK00004oQQ0E</field>
             <field>00NgK00004q9LA5</field>
+            <field>00NgK00004wksUz</field>
+            <field>00NgK00004rcBhp</field>
             <field>00NgK00004of2IL</field>
             <field>00NgK00004of2IR</field>
-            <field>00NgK00004TOfE5</field>
             <field>00NgK00004qP2LE</field>
+            <field>00NgK00004wjx0X</field>
             <field>00NgK00004of2IS</field>
+            <field>00NgK00004rVHAU</field>
             <field>00NgK00004oQQ0F</field>
             <field>00NgK00004of2IT</field>
             <field>00NgK00004q1dqX</field>
-            <field>00NgK00004TOfE6</field>
+            <field>00NgK00004rVWUV</field>
             <field>00NgK00004of2IU</field>
             <field>00NgK00004of2IV</field>
             <field>00NgK00004of2IW</field>
+            <field>00NgK00004rVHAV</field>
+            <field>00NgK00004ustA9</field>
             <field>00NgK00004of2IX</field>
             <field>00NgK00004oQQ0G</field>
-            <field>00NgK00004TOfE7</field>
+            <field>00NgK00004vbY4f</field>
+            <field>00NgK00004wjx0Y</field>
             <field>00NgK00004of2IZ</field>
             <field>00NgK00004of2Ia</field>
             <field>00NgK00004of2IY</field>
+            <field>00NgK00004rYZE6</field>
             <field>PARTNER.NAME</field>
             <field>OPPORTUNITY.LAST_STAGE_CHANGE</field>
             <field>OPPORTUNITY.PUSH_COUNT</field>
@@ -4387,12 +4717,12 @@
             <label>Last Modified Date</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004mARpF</field>
-            <label>Contrato de Serviço</label>
+            <field>00NgK00004TOfE5</field>
+            <label>Concorrente</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE3</field>
-            <label>Current Generator(s)</label>
+            <field>00NgK00004mARpF</field>
+            <label>Contrato de Serviço</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IM</field>
@@ -4411,10 +4741,6 @@
             <label>Data Prevista de Entrega</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE4</field>
-            <label>Delivery/Installation Status</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LD</field>
             <label>Desconto Comercial (%)</label>
         </opportunityListFieldsLabelMappings>
@@ -4431,6 +4757,14 @@
             <label>Estado da Aprovação</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wksUz</field>
+            <label>Estado da Proposta</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rcBhp</field>
+            <label>Falta para o CPCV</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IL</field>
             <label>Fim do Contrato Actual</label>
         </opportunityListFieldsLabelMappings>
@@ -4439,16 +4773,20 @@
             <label>Financiamento Aprovado</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE5</field>
-            <label>Main Competitor(s)</label>
-        </opportunityListFieldsLabelMappings>
-        <opportunityListFieldsLabelMappings>
             <field>00NgK00004qP2LE</field>
             <label>Matrícula da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0X</field>
+            <label>Mensalidade</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IS</field>
             <label>Modalidade de Financiamento</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAU</field>
+            <label>Modelo da Retoma</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004oQQ0F</field>
@@ -4463,12 +4801,12 @@
             <label>Nº de Linhas</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE6</field>
-            <label>Order Number</label>
+            <field>00NgK00004rVWUV</field>
+            <label>Planos de Manutenção (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IU</field>
-            <label>Poupanca Estimada a 48 Meses</label>
+            <label>Poupança Estimada a 48 Meses</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IV</field>
@@ -4476,7 +4814,15 @@
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IW</field>
-            <label>Processo de Decisao</label>
+            <label>Processo de Decisão</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rVHAV</field>
+            <label>Quilometragem da Retoma</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004ustA9</field>
+            <label>Sugestão de Frota</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IX</field>
@@ -4487,8 +4833,12 @@
             <label>Tipo de Frota Pretendido</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
-            <field>00NgK00004TOfE7</field>
-            <label>Tracking Number</label>
+            <field>00NgK00004vbY4f</field>
+            <label>Valor Aceite</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004wjx0Y</field>
+            <label>Valor de Entrada</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IZ</field>
@@ -4501,6 +4851,10 @@
         <opportunityListFieldsLabelMappings>
             <field>00NgK00004of2IY</field>
             <label>Valor Residual (%)</label>
+        </opportunityListFieldsLabelMappings>
+        <opportunityListFieldsLabelMappings>
+            <field>00NgK00004rYZE6</field>
+            <label>Viaturas Escolhidas (contador)</label>
         </opportunityListFieldsLabelMappings>
         <opportunityListFieldsLabelMappings>
             <field>PARTNER.NAME</field>
@@ -4555,35 +4909,41 @@
             <field>OPPORTUNITY.LAST_ACTIVITY</field>
             <field>OPPORTUNITY.CREATED_DATE</field>
             <field>OPPORTUNITY.LAST_UPDATE</field>
+            <field>00NgK00004TOfE5</field>
             <field>00NgK00004mARpF</field>
-            <field>00NgK00004TOfE3</field>
             <field>00NgK00004of2IM</field>
             <field>00NgK00004of2IN</field>
             <field>00NgK00004of2IP</field>
             <field>00NgK00004of2IO</field>
-            <field>00NgK00004TOfE4</field>
             <field>00NgK00004qP2LD</field>
             <field>00NgK00004of2IQ</field>
             <field>00NgK00004oQQ0E</field>
             <field>00NgK00004q9LA5</field>
+            <field>00NgK00004wksUz</field>
+            <field>00NgK00004rcBhp</field>
             <field>00NgK00004of2IL</field>
             <field>00NgK00004of2IR</field>
-            <field>00NgK00004TOfE5</field>
             <field>00NgK00004qP2LE</field>
+            <field>00NgK00004wjx0X</field>
             <field>00NgK00004of2IS</field>
+            <field>00NgK00004rVHAU</field>
             <field>00NgK00004oQQ0F</field>
             <field>00NgK00004of2IT</field>
             <field>00NgK00004q1dqX</field>
-            <field>00NgK00004TOfE6</field>
+            <field>00NgK00004rVWUV</field>
             <field>00NgK00004of2IU</field>
             <field>00NgK00004of2IV</field>
             <field>00NgK00004of2IW</field>
+            <field>00NgK00004rVHAV</field>
+            <field>00NgK00004ustA9</field>
             <field>00NgK00004of2IX</field>
             <field>00NgK00004oQQ0G</field>
-            <field>00NgK00004TOfE7</field>
+            <field>00NgK00004vbY4f</field>
+            <field>00NgK00004wjx0Y</field>
             <field>00NgK00004of2IZ</field>
             <field>00NgK00004of2Ia</field>
             <field>00NgK00004of2IY</field>
+            <field>00NgK00004rYZE6</field>
             <field>PARTNER.NAME</field>
             <field>OPPORTUNITY.LAST_STAGE_CHANGE</field>
             <field>OPPORTUNITY.PUSH_COUNT</field>

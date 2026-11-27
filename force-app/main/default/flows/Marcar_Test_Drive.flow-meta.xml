@@ -6,8 +6,8 @@
         <description>Guarda o nome do modelo para o mostrar no ecra e na descricao do evento.</description>
         <name>Guardar_Nome_Do_Modelo</name>
         <label>Guardar o nome do modelo</label>
-        <locationX>50</locationX>
-        <locationY>458</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>NomeDoModelo</assignToReference>
             <operator>Assign</operator>
@@ -24,8 +24,8 @@
         >O estado so avanca, nunca recua: uma lead que ja passou do test drive, ou que esta fechada, fica no estado em que esta.</description>
         <name>Avancar_O_Estado</name>
         <label>Avancar o estado?</label>
-        <locationX>314</locationX>
-        <locationY>1106</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Guardar_So_A_Data</targetReference>
         </defaultConnector>
@@ -65,8 +65,8 @@
         >Se a lead ja tem um test drive marcado, muda-se a hora desse evento em vez de criar outro. Assim, remarcar nao deixa dois eventos no calendario.</description>
         <name>Ja_Tem_Evento</name>
         <label>Ja tem um test drive marcado?</label>
-        <locationX>314</locationX>
-        <locationY>782</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Criar_Evento</targetReference>
         </defaultConnector>
@@ -92,8 +92,8 @@
         >Sem modelo de interesse nao ha nome para ir buscar; o ecra mostra entao o texto por omissao da variavel NomeDoModelo.</description>
         <name>Tem_Modelo</name>
         <label>A lead tem modelo de interesse?</label>
-        <locationX>182</locationX>
-        <locationY>242</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <defaultConnector>
             <targetReference>Marcar</targetReference>
         </defaultConnector>
@@ -115,7 +115,7 @@
         </rules>
     </decisions>
     <description
-    >Marca o test drive de uma lead particular num so passo: cria (ou muda) o evento "Test Drive" no calendario do comercial, poe a data na lead e avanca o estado para Test Drive Agendado. O assunto e exactamente "Test Drive" porque, depois da conversao, e por esse nome que o fluxo Agendar_Test_Drive_no_Calendario encontra o evento no negocio.</description>
+    >Marca o test drive de uma lead particular num so passo: cria (ou muda) o evento &quot;Test Drive&quot; no calendario do comercial, poe a data na lead e avanca o estado para Test Drive Agendado. O assunto e exactamente &quot;Test Drive&quot; porque, depois da conversao, e por esse nome que o fluxo Agendar_Test_Drive_no_Calendario encontra o evento no negocio.</description>
     <environments>Default</environments>
     <formulas>
         <description
@@ -132,16 +132,29 @@
     <interviewLabel>Marcar test drive {!$Flow.CurrentDateTime}</interviewLabel>
     <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
     <label>Marcar test drive</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
     <processType>Flow</processType>
     <recordCreates>
         <name>Criar_Evento</name>
         <label>Criar o evento no calendario</label>
-        <locationX>446</locationX>
-        <locationY>890</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <connector>
             <targetReference>Avancar_O_Estado</targetReference>
         </connector>
         <faultConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>Erro</targetReference>
         </faultConnector>
         <inputAssignments>
@@ -186,8 +199,8 @@
     <recordLookups>
         <name>Obter_Evento</name>
         <label>Obter o test drive ja marcado</label>
-        <locationX>314</locationX>
-        <locationY>674</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Ja_Tem_Evento</targetReference>
@@ -215,8 +228,8 @@
     <recordLookups>
         <name>Obter_Lead</name>
         <label>Obter a lead</label>
-        <locationX>182</locationX>
-        <locationY>134</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Tem_Modelo</targetReference>
@@ -239,8 +252,8 @@
     <recordLookups>
         <name>Obter_Modelo</name>
         <label>Obter o modelo de interesse</label>
-        <locationX>50</locationX>
-        <locationY>350</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Guardar_Nome_Do_Modelo</targetReference>
@@ -262,8 +275,8 @@
     <recordUpdates>
         <name>Guardar_Data_E_Estado</name>
         <label>Guardar a data e avancar o estado</label>
-        <locationX>182</locationX>
-        <locationY>1214</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <connector>
             <targetReference>Feito</targetReference>
         </connector>
@@ -295,12 +308,13 @@
     <recordUpdates>
         <name>Guardar_So_A_Data</name>
         <label>Guardar so a data</label>
-        <locationX>446</locationX>
-        <locationY>1214</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <connector>
             <targetReference>Feito</targetReference>
         </connector>
         <faultConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>Erro</targetReference>
         </faultConnector>
         <filterLogic>and</filterLogic>
@@ -323,12 +337,13 @@
         <description>A hora muda e a duracao volta a uma hora, para o fim nunca ficar antes do inicio.</description>
         <name>Mudar_Evento</name>
         <label>Mudar a hora do evento</label>
-        <locationX>182</locationX>
-        <locationY>890</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <connector>
             <targetReference>Avancar_O_Estado</targetReference>
         </connector>
         <faultConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>Erro</targetReference>
         </faultConnector>
         <filterLogic>and</filterLogic>
@@ -362,8 +377,8 @@
     <screens>
         <name>Erro</name>
         <label>Erro</label>
-        <locationX>710</locationX>
-        <locationY>998</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -372,6 +387,14 @@
             <fieldText
             >&lt;p&gt;Não foi possível marcar o test drive:&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -379,8 +402,8 @@
     <screens>
         <name>Feito</name>
         <label>Test drive marcado</label>
-        <locationX>314</locationX>
-        <locationY>1430</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -389,6 +412,14 @@
             <fieldText
             >&lt;p&gt;Test drive marcado. O evento já está no teu calendário e a data ficou na lead.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -396,8 +427,8 @@
     <screens>
         <name>Marcar</name>
         <label>Marcar test drive</label>
-        <locationX>182</locationX>
-        <locationY>566</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -408,13 +439,30 @@
             <name>Texto_Do_Modelo</name>
             <fieldText>&lt;p&gt;&lt;strong&gt;Modelo:&lt;/strong&gt; {!NomeDoModelo}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>DataHora</name>
             <dataType>DateTime</dataType>
             <fieldText>Data e hora</fieldText>
             <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
             <validationRule>
                 <errorMessage>&lt;p&gt;Escolhe uma data e hora no futuro.&lt;/p&gt;</errorMessage>
                 <formulaExpression>{!DataHora} &gt; NOW()</formulaExpression>
@@ -426,13 +474,22 @@
             <fieldText>Local</fieldText>
             <fieldType>InputField</fieldType>
             <helpText>&lt;p&gt;Opcional. Por exemplo: Stand Lobauto Porto.&lt;/p&gt;</helpText>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>56</locationX>
+        <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_Lead</targetReference>

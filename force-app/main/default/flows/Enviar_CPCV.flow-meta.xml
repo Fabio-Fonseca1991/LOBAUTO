@@ -5,8 +5,8 @@
         >Envia ao cliente o email do CPCV (CPCV Particular ou CPCV Empresa) com o PDF mais recente do contrato do negocio em anexo (Apex EnviarCpcv).</description>
         <name>Enviar</name>
         <label>Enviar o CPCV ao cliente</label>
-        <locationX>176</locationX>
-        <locationY>242</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <actionName>EnviarCpcv</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -22,6 +22,8 @@
                 <elementReference>recordId</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>EnviarCpcv</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>67.0</apiVersion>
@@ -32,12 +34,24 @@
     <interviewLabel>Enviar CPCV {!$Flow.CurrentDateTime}</interviewLabel>
     <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
     <label>Enviar CPCV</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
     <processType>Flow</processType>
     <screens>
         <name>Confirmar</name>
         <label>Enviar CPCV</label>
-        <locationX>176</locationX>
-        <locationY>134</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -49,6 +63,14 @@
             <fieldText
             >&lt;p&gt;Vai enviar ao cliente deste negócio o email do &lt;strong&gt;CPCV&lt;/strong&gt;, com as viaturas escolhidas e o PDF mais recente do contrato em anexo (numa frota em leasing ou renting, o contrato de leasing ou renting).&lt;/p&gt;&lt;p&gt;Num particular o email vai para o email do cliente na conta; numa frota, para o contacto principal do negócio (Contact Roles). Fica nas actividades do negócio.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Enviar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -57,8 +79,8 @@
     <screens>
         <name>Erro</name>
         <label>Erro</label>
-        <locationX>440</locationX>
-        <locationY>350</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -67,6 +89,14 @@
             <fieldText
             >&lt;p&gt;Não foi possível enviar o CPCV.&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -74,8 +104,8 @@
     <screens>
         <name>Resultado</name>
         <label>Enviar CPCV</label>
-        <locationX>176</locationX>
-        <locationY>350</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -83,18 +113,26 @@
             <name>Texto_Do_Resultado</name>
             <fieldText>&lt;p&gt;{!Enviar.resultado}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>50</locationX>
+        <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Confirmar</targetReference>
         </connector>
     </start>
-    <status>Active</status>
+    <status>Obsolete</status>
     <variables>
         <description>O Id do negocio. A accao rapida preenche-o sozinha.</description>
         <name>recordId</name>

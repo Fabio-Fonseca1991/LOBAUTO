@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
     <available>true</available>
     <description
     >Envia ao contacto principal de um negócio de frota o CPCV (ou o Contrato de Leasing / Renting) com as viaturas da frota: botão Enviar CPCV do negócio, que anexa o PDF do contrato. Abre com o logotipo da barra do site.</description>
     <encodingKey>UTF-8</encodingKey>
     <name>CPCV Empresa</name>
+    <packageVersions>
+        <majorNumber>1</majorNumber>
+        <minorNumber>26</minorNumber>
+        <namespace>sf_chttr_apps</namespace>
+    </packageVersions>
     <style>none</style>
     <subject
-    >{!IF(relatedTo.ModalidadeDeFinanciamento__c = 'Leasing', 'Contrato de Leasing', IF(relatedTo.ModalidadeDeFinanciamento__c = 'Renting', 'Contrato de Renting', 'CPCV'))} Lobauto · {!relatedTo.Name}</subject>
+    >{!IF(relatedTo.ModalidadeDeFinanciamento__c = &apos;Leasing&apos;, &apos;Contrato de Leasing&apos;, IF(relatedTo.ModalidadeDeFinanciamento__c = &apos;Renting&apos;, &apos;Contrato de Renting&apos;, &apos;CPCV&apos;))} Lobauto · {!relatedTo.Name}</subject>
     <type>visualforce</type>
     <uiType>Aloha</uiType>
 </EmailTemplate>

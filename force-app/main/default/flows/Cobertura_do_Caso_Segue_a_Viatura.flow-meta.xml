@@ -6,8 +6,8 @@
         <description>A cobertura em vigor da viatura e o contrato de manutenção a que ela pertence.</description>
         <name>Com_Cobertura</name>
         <label>Pôr a cobertura da viatura no caso</label>
-        <locationX>314</locationX>
-        <locationY>539</locationY>
+        <locationX>50</locationX>
+        <locationY>611</locationY>
         <assignmentItems>
             <assignToReference>$Record.EntitlementId</assignToReference>
             <operator>Assign</operator>
@@ -28,8 +28,8 @@
         >Sem viatura, ou com uma viatura sem plano em vigor, o caso não tem cobertura. Apaga também a que viesse de outra viatura.</description>
         <name>Sem_Cobertura</name>
         <label>Tirar a cobertura do caso</label>
-        <locationX>578</locationX>
-        <locationY>539</locationY>
+        <locationX>336</locationX>
+        <locationY>995</locationY>
         <assignmentItems>
             <assignToReference>$Record.EntitlementId</assignToReference>
             <operator>Assign</operator>
@@ -42,8 +42,8 @@
     <decisions>
         <name>Tem_Cobertura</name>
         <label>A viatura tem um plano em vigor?</label>
-        <locationX>446</locationX>
-        <locationY>431</locationY>
+        <locationX>182</locationX>
+        <locationY>503</locationY>
         <defaultConnector>
             <targetReference>Sem_Cobertura</targetReference>
         </defaultConnector>
@@ -69,8 +69,8 @@
         >Um caso sem viatura nunca procura coberturas: a procura por viatura vazia apanhava coberturas sem viatura.</description>
         <name>Tem_Viatura</name>
         <label>O caso tem viatura?</label>
-        <locationX>578</locationX>
-        <locationY>215</locationY>
+        <locationX>336</locationX>
+        <locationY>287</locationY>
         <defaultConnector>
             <targetReference>Sem_Cobertura</targetReference>
         </defaultConnector>
@@ -96,13 +96,25 @@
     <environments>Default</environments>
     <interviewLabel>Cobertura do Caso Segue a Viatura {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Cobertura do Caso Segue a Viatura</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
         <description>O plano de manutenção em vigor da viatura; com mais de um, o que acaba mais tarde.</description>
         <name>Cobertura_da_Viatura</name>
         <label>Procurar o plano em vigor da viatura</label>
-        <locationX>446</locationX>
-        <locationY>323</locationY>
+        <locationX>182</locationX>
+        <locationY>395</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Tem_Cobertura</targetReference>
@@ -131,7 +143,7 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <start>
-        <locationX>452</locationX>
+        <locationX>210</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Tem_Viatura</targetReference>

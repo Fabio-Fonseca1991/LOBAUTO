@@ -3,17 +3,15 @@
     <fullName>PrecisaDeAprovacao__c</fullName>
     <description
     >Diz, ao vivo, se esta proposta só chega ao cliente depois de aprovada pela direcção comercial: é um leasing ou renting, ou passa de 5% de desconto ou de 1,5 milhões. São os limites do processo Aprovação da Cotação, escritos aqui uma vez: a regra Apresentar só com desconto aprovado e a entrada do processo de aprovação lêem este campo. O flow Cotação sem Aprovação fica Apresentada corre antes de gravar, quando uma fórmula ainda mostra o valor antigo, e por isso guarda os mesmos limites escritos por extenso. O desconto numa fórmula vale em fracção: 5% escreve-se 0.05.</description>
-    <externalId>false</externalId>
     <formula>OR(
   BLANKVALUE(Discount, 0) &gt; 0.05,
   BLANKVALUE(TotalPrice, 0) &gt; 1500000,
   ISPICKVAL(Modalidade__c, &quot;Leasing&quot;),
   ISPICKVAL(Modalidade__c, &quot;Renting&quot;)
 )</formula>
-    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
     <inlineHelpText
     >Actualiza-se sozinho. Marcado: a proposta vai à direcção comercial (Submit for Approval) antes de ser apresentada.</inlineHelpText>
     <label>Precisa de aprovação</label>
-    <trackTrending>false</trackTrending>
+    <trackHistory>false</trackHistory>
     <type>Checkbox</type>
 </CustomField>

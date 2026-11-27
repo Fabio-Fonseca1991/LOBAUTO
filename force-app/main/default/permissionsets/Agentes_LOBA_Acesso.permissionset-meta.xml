@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Acesso ao agente Gestor_de_Propostas. So pode ser implementado depois de o agente existir na org (nao esta no manifesto agentes-loba.xml).</description>
     <agentAccesses>
         <agentName>Gestor_de_Propostas</agentName>
         <enabled>true</enabled>
     </agentAccesses>
+    <description>Acesso ao agente Gestor_de_Propostas. So pode ser implementado depois de o agente existir na org (nao esta no manifesto agentes-loba.xml).</description>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Agentes LOBA (acesso aos agentes)</label>
 </PermissionSet>

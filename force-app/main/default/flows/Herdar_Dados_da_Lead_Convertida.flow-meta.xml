@@ -7,8 +7,8 @@
         >A conversao de uma lead pode criar uma oportunidade nova ou encaixar-se numa que ja existe. No primeiro caso nada se perde ao escrever por cima, porque o registo acabou de nascer. No segundo, reescrever o funil e o catalogo de um negocio em curso estragava-o: as linhas ja lancadas foram cotadas noutro catalogo. Ter produtos e o sinal de que o negocio ja e de alguem, e por isso a partir dai nao se lhe toca.</description>
         <name>Ja_Tem_Produtos</name>
         <label>O negócio já tem produtos?</label>
-        <locationX>176</locationX>
-        <locationY>323</locationY>
+        <locationX>50</locationX>
+        <locationY>839</locationY>
         <defaultConnector>
             <targetReference>Obter_Price_Book</targetReference>
         </defaultConnector>
@@ -31,8 +31,8 @@
         >Uma lead pode ser convertida sem criar negocio. A pesquisa ja foi para a conta antes deste ponto; tudo o que vem a seguir e sobre o negocio, por isso sem negocio o fluxo acaba aqui.</description>
         <name>Tem_Negocio</name>
         <label>A conversão criou ou ligou um negócio?</label>
-        <locationX>176</locationX>
-        <locationY>158</locationY>
+        <locationX>347</locationX>
+        <locationY>623</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Com_Negocio</name>
@@ -55,8 +55,8 @@
         >A pesquisa so passa para a conta quando a lead a tem. Assim uma lead sem pesquisa nao apaga a que a conta ja tenha de uma lead anterior.</description>
         <name>Tem_Pesquisa</name>
         <label>A lead traz pesquisa da empresa?</label>
-        <locationX>176</locationX>
-        <locationY>50</locationY>
+        <locationX>347</locationX>
+        <locationY>323</locationY>
         <defaultConnector>
             <targetReference>Tem_Negocio</targetReference>
         </defaultConnector>
@@ -82,8 +82,8 @@
         >A sugestao so passa para o negocio quando a lead a tem, pela mesma razao da pesquisa: uma lead vazia nunca apaga nada.</description>
         <name>Tem_Sugestao</name>
         <label>A lead traz sugestão de frota?</label>
-        <locationX>176</locationX>
-        <locationY>515</locationY>
+        <locationX>248</locationX>
+        <locationY>1271</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Com_Sugestao</name>
@@ -122,13 +122,25 @@
     </formulas>
     <interviewLabel>Herdar Dados da Lead Convertida {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Herdar Dados da Lead Convertida</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
         <description>Precisa-se de saber se a oportunidade ja tem produtos antes de lhe mexer no funil.</description>
         <name>Obter_Oportunidade</name>
         <label>Obter a oportunidade convertida</label>
-        <locationX>176</locationX>
-        <locationY>215</locationY>
+        <locationX>50</locationX>
+        <locationY>731</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Ja_Tem_Produtos</targetReference>
@@ -150,8 +162,8 @@
     <recordLookups>
         <name>Obter_Price_Book</name>
         <label>Obter o price book do funil</label>
-        <locationX>176</locationX>
-        <locationY>287</locationY>
+        <locationX>248</locationX>
+        <locationY>947</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_Record_Type</targetReference>
@@ -180,8 +192,8 @@
         >Procura-se o record type pelo nome interno, tal como se procura o price book, para o fluxo continuar a funcionar noutra org sem reescrever nada.</description>
         <name>Obter_Record_Type</name>
         <label>Obter o record type do funil</label>
-        <locationX>176</locationX>
-        <locationY>647</locationY>
+        <locationX>248</locationX>
+        <locationY>1055</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Actualizar_Oportunidade</targetReference>
@@ -208,8 +220,8 @@
     <recordUpdates>
         <name>Actualizar_Conta</name>
         <label>Levar a pesquisa para a conta</label>
-        <locationX>50</locationX>
-        <locationY>104</locationY>
+        <locationX>215</locationX>
+        <locationY>431</locationY>
         <connector>
             <targetReference>Tem_Negocio</targetReference>
         </connector>
@@ -234,8 +246,8 @@
         >A lista de preços é reescrita sem condição, mas só se chega aqui quando a oportunidade ainda não tem produtos: a que lá está foi posta pela conversão e não por uma escolha do comercial, porque o ecrã de conversão nem sequer a deixa escolher.</description>
         <name>Actualizar_Oportunidade</name>
         <label>Actualizar a oportunidade criada</label>
-        <locationX>176</locationX>
-        <locationY>407</locationY>
+        <locationX>248</locationX>
+        <locationY>1163</locationY>
         <connector>
             <targetReference>Tem_Sugestao</targetReference>
         </connector>
@@ -306,8 +318,8 @@
     <recordUpdates>
         <name>Actualizar_Sugestao</name>
         <label>Levar a sugestão para o negócio</label>
-        <locationX>50</locationX>
-        <locationY>569</locationY>
+        <locationX>116</locationX>
+        <locationY>1379</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -325,7 +337,7 @@
         <object>Opportunity</object>
     </recordUpdates>
     <start>
-        <locationX>50</locationX>
+        <locationX>221</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Tem_Pesquisa</targetReference>

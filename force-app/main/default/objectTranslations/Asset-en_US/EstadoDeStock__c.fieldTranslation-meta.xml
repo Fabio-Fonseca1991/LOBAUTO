@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Estado de Stock --></label>
+    <name>EstadoDeStock__c</name>
+    <picklistValues>
+        <masterLabel>Em Contrato</masterLabel>
+        <translation><!-- Em Contrato --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Em Preparação</masterLabel>
+        <translation><!-- Em Preparação --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Em Stock</masterLabel>
+        <translation><!-- Em Stock --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Em Trânsito</masterLabel>
+        <translation><!-- Em Trânsito --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Reservado</masterLabel>
+        <translation><!-- Reservado --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Vendido</masterLabel>
+        <translation><!-- Vendido --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

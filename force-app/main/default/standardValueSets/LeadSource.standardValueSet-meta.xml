@@ -17,12 +17,6 @@
         <label>Recomendação de parceiro</label>
     </standardValue>
     <standardValue>
-        <fullName>Purchased List</fullName>
-        <default>false</default>
-        <isActive>false</isActive>
-        <label>Lista comprada</label>
-    </standardValue>
-    <standardValue>
         <fullName>Other</fullName>
         <default>false</default>
         <label>Outra</label>

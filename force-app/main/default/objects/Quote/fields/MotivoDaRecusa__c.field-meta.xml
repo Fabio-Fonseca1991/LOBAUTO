@@ -7,8 +7,7 @@
     >Preencha quando o cliente recusa a proposta. Fica em branco quando a cotação foi substituída por uma nova.</inlineHelpText>
     <label>Motivo da Recusa</label>
     <required>false</required>
-    <trackFeedHistory>false</trackFeedHistory>
-    <trackTrending>false</trackTrending>
+    <trackHistory>false</trackHistory>
     <type>Picklist</type>
     <valueSet>
         <restricted>true</restricted>

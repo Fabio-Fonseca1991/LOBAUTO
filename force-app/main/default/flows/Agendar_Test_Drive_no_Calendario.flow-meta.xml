@@ -7,8 +7,8 @@
         >Se o negócio já tem um evento de test drive, muda-se a data desse em vez de criar outro. Assim, remarcar o test drive não deixa dois eventos no calendário.</description>
         <name>Ja_Ha_Evento</name>
         <label>Já há evento de test drive?</label>
-        <locationX>176</locationX>
-        <locationY>323</locationY>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
         <defaultConnector>
             <targetReference>Criar_Evento</targetReference>
         </defaultConnector>
@@ -50,14 +50,26 @@
     </formulas>
     <interviewLabel>Agendar Test Drive no Calendário {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Agendar Test Drive no Calendário</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordCreates>
         <description
         >O evento fica com o dono do negócio, para aparecer no calendário do comercial certo, e ligado ao cliente através do contacto da Person Account.</description>
         <name>Criar_Evento</name>
         <label>Criar o evento no calendário</label>
-        <locationX>264</locationX>
-        <locationY>431</locationY>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
         <inputAssignments>
             <field>ActivityDate</field>
             <value>
@@ -105,11 +117,11 @@
     </recordCreates>
     <recordLookups>
         <description
-        >Procura-se pelo assunto fixo "Test Drive" e pelo negócio, que é o que o próprio fluxo escreve ao criar o evento.</description>
+        >Procura-se pelo assunto fixo &quot;Test Drive&quot; e pelo negócio, que é o que o próprio fluxo escreve ao criar o evento.</description>
         <name>Obter_Evento</name>
         <label>Obter o evento de test drive deste negócio</label>
-        <locationX>176</locationX>
-        <locationY>215</locationY>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Ja_Ha_Evento</targetReference>
@@ -136,8 +148,8 @@
     <recordUpdates>
         <name>Mudar_Data_do_Evento</name>
         <label>Mudar a data do evento</label>
-        <locationX>88</locationX>
-        <locationY>431</locationY>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -155,7 +167,7 @@
         <object>Event</object>
     </recordUpdates>
     <start>
-        <locationX>50</locationX>
+        <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_Evento</targetReference>

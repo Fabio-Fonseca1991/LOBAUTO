@@ -8,5 +8,133 @@
         <plural>true</plural>
         <value>Viaturas</value>
     </caseValues>
+    <layouts>
+        <layout>Viatura Comercial Ligeiro Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Descrição --></label>
+            <section>Descrição</section>
+        </sections>
+        <sections>
+            <label><!-- Estado e Utilização --></label>
+            <section>Estado e Utilização</section>
+        </sections>
+        <sections>
+            <label><!-- Identificação da Viatura --></label>
+            <section>Identificação da Viatura</section>
+        </sections>
+        <sections>
+            <label><!-- Informação de Sistema --></label>
+            <section>Informação de Sistema</section>
+        </sections>
+        <sections>
+            <label><!-- Registo e Datas --></label>
+            <section>Registo e Datas</section>
+        </sections>
+        <sections>
+            <label><!-- Stock e Localização --></label>
+            <section>Stock e Localização</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Viatura Comercial Pesado Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Descrição --></label>
+            <section>Descrição</section>
+        </sections>
+        <sections>
+            <label><!-- Estado e Utilização --></label>
+            <section>Estado e Utilização</section>
+        </sections>
+        <sections>
+            <label><!-- Identificação da Viatura --></label>
+            <section>Identificação da Viatura</section>
+        </sections>
+        <sections>
+            <label><!-- Informação de Sistema --></label>
+            <section>Informação de Sistema</section>
+        </sections>
+        <sections>
+            <label><!-- Registo e Datas --></label>
+            <section>Registo e Datas</section>
+        </sections>
+        <sections>
+            <label><!-- Stock e Localização --></label>
+            <section>Stock e Localização</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Viatura Ligeiro Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Descrição --></label>
+            <section>Descrição</section>
+        </sections>
+        <sections>
+            <label><!-- Estado e Utilização --></label>
+            <section>Estado e Utilização</section>
+        </sections>
+        <sections>
+            <label><!-- Identificação da Viatura --></label>
+            <section>Identificação da Viatura</section>
+        </sections>
+        <sections>
+            <label><!-- Informação de Sistema --></label>
+            <section>Informação de Sistema</section>
+        </sections>
+        <sections>
+            <label><!-- Registo e Datas --></label>
+            <section>Registo e Datas</section>
+        </sections>
+        <sections>
+            <label><!-- Stock e Localização --></label>
+            <section>Stock e Localização</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <description><!-- Furgões e comerciais ligeiros pertencentes a um cliente --></description>
+        <label><!-- Comercial Ligeiro --></label>
+        <name>Comercial_Ligeiro</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Camiões e pesados pertencentes a um cliente ou frota --></description>
+        <label><!-- Comercial Pesado --></label>
+        <name>Comercial_Pesado</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Viaturas ligeiras de passageiros pertencentes a um cliente --></description>
+        <label><!-- Ligeiro --></label>
+        <name>Ligeiro</name>
+    </recordTypes>
     <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage
+        ><!-- A condição não corresponde à quilometragem: Novo só até 1.000 km, Seminovo (Demonstração) só até 15.000 km. Acima disso a viatura é Usada. --></errorMessage>
+        <name>Condicao_coerente_com_quilometragem</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage
+        ><!-- A data de fabrico é posterior ao início do contrato de frota. Uma viatura não pode ser entregue antes de ser fabricada. --></errorMessage>
+        <name>Fabrico_anterior_ao_contrato</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage
+        ><!-- Venda em usado incompleta ou incoerente: indique um valor de venda positivo, com data que não esteja no futuro nem seja anterior à entrada em stock. --></errorMessage>
+        <name>Venda_em_usado_completa</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage
+        ><!-- Uma viatura vendida tem de ter data de compra: a data em que o negócio fechou. --></errorMessage>
+        <name>Vendida_tem_data_de_compra</name>
+    </validationRules>
 </CustomObjectTranslation>

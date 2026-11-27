@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Condição --></label>
+    <name>Condicao__c</name>
+    <picklistValues>
+        <masterLabel>Novo</masterLabel>
+        <translation><!-- Novo --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Seminovo (Demonstração)</masterLabel>
+        <translation><!-- Seminovo (Demonstração) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Usado</masterLabel>
+        <translation><!-- Usado --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

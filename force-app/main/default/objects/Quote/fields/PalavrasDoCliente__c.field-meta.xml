@@ -6,8 +6,7 @@
     <inlineHelpText>O que o cliente disse ao recusar, pelas palavras dele.</inlineHelpText>
     <label>Palavras do Cliente</label>
     <length>1000</length>
-    <trackFeedHistory>false</trackFeedHistory>
-    <trackTrending>false</trackTrending>
+    <trackHistory>false</trackHistory>
     <type>LongTextArea</type>
     <visibleLines>3</visibleLines>
 </CustomField>

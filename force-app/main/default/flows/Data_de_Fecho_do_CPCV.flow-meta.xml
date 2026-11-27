@@ -7,6 +7,18 @@
     <environments>Default</environments>
     <interviewLabel>Data de Fecho do CPCV {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Data de Fecho do CPCV</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordUpdates>
         <description
@@ -14,7 +26,7 @@
         <name>Por_a_Data_do_CPCV</name>
         <label>Pôr a data do CPCV na data de fecho</label>
         <locationX>176</locationX>
-        <locationY>287</locationY>
+        <locationY>323</locationY>
         <inputAssignments>
             <field>CloseDate</field>
             <value>

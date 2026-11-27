@@ -8,7 +8,7 @@
         <name>Datar</name>
         <label>Pôr a data de hoje no CPCV</label>
         <locationX>176</locationX>
-        <locationY>107</locationY>
+        <locationY>287</locationY>
         <assignmentItems>
             <assignToReference>$Record.DataCPCV__c</assignToReference>
             <operator>Assign</operator>
@@ -22,6 +22,18 @@
     <environments>Default</environments>
     <interviewLabel>Datar o CPCV ao Entrar {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Datar o CPCV ao Entrar</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
         <locationX>50</locationX>

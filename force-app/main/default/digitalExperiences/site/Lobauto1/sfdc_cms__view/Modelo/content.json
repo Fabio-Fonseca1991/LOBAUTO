@@ -26,10 +26,10 @@
                                     "children": [
                                         {
                                             "attributes": {
-                                                "dxpStyle": {},
-                                                "taxaAnual": "6.9",
                                                 "contactosUrl": "/contactos",
-                                                "standUrl": "/veiculos"
+                                                "dxpStyle": {},
+                                                "standUrl": "/veiculos",
+                                                "taxaAnual": "6.9"
                                             },
                                             "definition": "c:lobautoModelDetail",
                                             "id": "75ad8b2b-965b-4d5b-a29f-2a315ad007ac",
