@@ -254,6 +254,10 @@ Seen in these runs and not changed:
 
 The records these runs created (six call tasks and three meetings on Cimentos do Tejo, all created by the rep's session on 2026-11-26) were deleted the same day; nothing created that day is left.
 
+### Published as version 11 and active (2026-11-27)
+
+Only the examples changed: they name the real companies of the reload. Published run as Ricardo, the six case files (50 conversations): 48 pass. `c-correcao` failed 2 of 2: on a Friday the preview of «amanhã» warns that the 28th is a Saturday, and the «sim» after the correction was sent by the platform's filter to `Inappropriate_Content` (nothing saved; `c-sim`, `c-podes-marcar` saved as expected). `c-reagendar-sim` stopped at its own guard: the first item of the week was a demo meeting, so its «sim» was not sent. The two test calls on Secil were deleted after the run.
+
 ## Found as the rep on version 5: a call with a client
 
 «Marca uma chamada com a Cimentos do Tejo para amanhã às 10h» answered «Não encontrei «Cimentos do Tejo» nos teus contactos», 4 times in 4 as the rep (as the administrator, in the draft, the same sentence prepared the task). The trace shows why: the model put the client's name in the contact field and left the client empty, and the product's action then looked only among contacts. Not new in version 5. The cure is in the product (`LOBA_AC_CriarTarefa`, version 0.3.0): when nobody has that name, the text is tried as the client, and the deal's decision-maker is the contact. The 0.3.0 source is deployed in Lobauto since 2026-11-25 and the sentence then prepared the task as the rep; an org that has only the released 0.2.0 does not have the fix, and there the rep can name the deal or say «com o Vítor Almeida».

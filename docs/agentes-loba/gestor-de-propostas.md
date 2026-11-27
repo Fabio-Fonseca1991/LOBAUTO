@@ -239,3 +239,17 @@ Open for the next version:
 2. After the stage is saved the rep still asks for the proposal again (a limit of the design, see "What version 7 changed").
 
 The test deals were removed after the run (none left, no approval pending); the showcase proposals were not touched. One stream throughout, and the agents were never blocked.
+
+### Version 8 (BotVersion 8, published and active 2026-11-27): the real company names
+
+What changed: the examples follow the real company names of the reload (`data/demo/nomes.json`), and the router's refusal route is offered only when a review was shown the turn before (`pedido_turno == turno`), so «Rejeita a proposta da X» is a new request. Template commit `98d0c02` on `produto/pacote-agentes`.
+
+Published run, one stream, on the six «Teste agente · …» deals (now DST, Recheio, Águas do Norte, Torrestir, Mota-Engil):
+
+| Conversations                                     | Result                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The rep's file (41), as Ricardo                   | 39 pass, every saving story among them. `s-outro-agente` answered from `consultas` (as on version 6). `s-stock` failed 3 of 3: «Quantos Vito 114 há em stock para o negócio da Recheio?» goes to `consultas` and answers about the deal's lines; the same question for Águas do Norte, without a client, or as «…para a proposta da Recheio» goes to the catalogue and answers right |
+| The approver's file (11), as Fábio, one at a time | 11 pass. `w-rejeitar-motivo-depois` turn 3, «Rejeita a proposta da Águas do Norte», now goes to `propostas` (the open point of version 7 is closed). The showcase proposal waiting for approval (Rangel, 00000108) was checked after each story and never touched                                                                                                                    |
+| CPCV re-entry on the same day (Recheio)           | Accepted, Negociação, CPCV (20/01/2027, 5 000 €), back to Negociação, CPCV again (27/01/2027, 6 000 €): one CPCV file with two versions, the second «O negócio voltou a entrar no CPCV» with the new date and deposit (Lobauto's `CpcvAutomatico` fix of 2026-11-26)                                                                                                                 |
+
+Test deals and their records removed after the run; `data/demo/6-verificar.py` 21 pass, 0 fail afterwards.
