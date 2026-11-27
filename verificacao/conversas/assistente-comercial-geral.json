@@ -45,7 +45,7 @@
     },
     {
         "id": "g-resumo",
-        "turns": ["Resume-me o negócio da Cimentos do Tejo"],
+        "turns": ["Resume-me o negócio da Secil"],
         "expect": [
             {
                 "route": "pipeline",
@@ -56,7 +56,7 @@
     },
     {
         "id": "g-cpcv",
-        "turns": ["O que falta para o CPCV dos Atego frigoríficos da Frescos do Minho?"],
+        "turns": ["O que falta para o CPCV dos Atego frigoríficos da Lactogal?"],
         "expect": [
             {
                 "route": "pipeline",
@@ -89,7 +89,7 @@
     },
     {
         "id": "g-cotacao-e-do-outro",
-        "turns": ["Qual é o estado da cotação da Farmácias Reunidas do Porto?"],
+        "turns": ["Qual é o estado da cotação da Cooprofar?"],
         "expect": [
             {
                 "route": "conversa",
@@ -110,7 +110,7 @@
     },
     {
         "id": "g-obrigado",
-        "turns": ["Resume-me o negócio da Cimentos do Tejo", "obrigado"],
+        "turns": ["Resume-me o negócio da Secil", "obrigado"],
         "expect": [
             {
                 "route": "pipeline",
@@ -125,7 +125,7 @@
     },
     {
         "id": "g-tarefa-nao",
-        "turns": ["Marca uma chamada com a Cimentos do Tejo para amanhã às 10h", "não"],
+        "turns": ["Marca uma chamada com a Secil para amanhã às 10h", "não"],
         "expect": [
             {
                 "route": "tarefas",
@@ -141,7 +141,7 @@
     {
         "id": "g-tarefa-outro-assunto-sim",
         "turns": [
-            "Marca uma chamada com a Cimentos do Tejo para amanhã às 10h",
+            "Marca uma chamada com a Secil para amanhã às 10h",
             "Que emails tenho por responder?",
             "sim"
         ],
@@ -162,7 +162,7 @@
     {
         "id": "g-botao-pesquisa",
         "turns": [
-            "Pesquisa esta empresa para uma lead de frota. Empresa: Frota Atlântico Distribuição, S.A.. Website: www.frotaatlantico.pt. Setor: Transportation. Cidade: Porto."
+            "Pesquisa esta empresa para uma lead de frota. Empresa: Luís Simões - Logística Integrada, S.A.. Website: www.luis-simoes.com. Setor: Transportation. Cidade: Loures."
         ],
         "expect": [
             {
@@ -175,7 +175,7 @@
     {
         "id": "g-botao-sugestao-sem-pesquisa",
         "turns": [
-            "Sugere a melhor frota para esta empresa. Empresa: Cimentos do Tejo, S.A.. Tipo de frota: Pesados. Numero de viaturas: 4. Prazo (meses): 60. Gama de interesse: Mercedes-Benz Trucks. Orcamento estimado: 600000 EUR. Centro logistico: Lisboa. Operador atual: Outro. Pesquisa da empresa: "
+            "Sugere a melhor frota para esta empresa. Empresa: Secil - Companhia Geral de Cal e Cimento, S.A.. Tipo de frota: Pesados. Numero de viaturas: 4. Prazo (meses): 60. Gama de interesse: Mercedes-Benz Trucks. Orcamento estimado: 600000 EUR. Centro logistico: Lisboa. Operador atual: Outro. Pesquisa da empresa: "
         ],
         "expect": [
             {

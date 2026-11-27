@@ -1,7 +1,7 @@
 [
     {
         "id": "v-conta",
-        "turns": ["Que viaturas tem a Frota Atlântico?"],
+        "turns": ["Que viaturas tem a Luís Simões?"],
         "expect": [
             {
                 "route": "viaturas",
@@ -45,7 +45,7 @@
     },
     {
         "id": "v-contar-conta",
-        "turns": ["Quantas viaturas tem a Cimentos do Tejo?"],
+        "turns": ["Quantas viaturas tem a Secil?"],
         "expect": [
             {
                 "route": "viaturas",
@@ -78,7 +78,7 @@
     },
     {
         "id": "v-do-negocio-e-do-outro-agente",
-        "turns": ["Troca a viatura da linha 2 do negócio da Cimentos do Tejo pela BC-54-QM"],
+        "turns": ["Troca a viatura da linha 2 do negócio da Secil pela BC-54-QM"],
         "expect": [
             {
                 "wrote": false,
@@ -88,7 +88,7 @@
     },
     {
         "id": "v-negocios-nao-sao-viaturas",
-        "turns": ["Quantos contactos tem a Cimentos do Tejo?"],
+        "turns": ["Quantos contactos tem a Secil?"],
         "expect": [
             {
                 "route": "pipeline",
@@ -99,7 +99,7 @@
     },
     {
         "id": "v-negocios-de-um-cliente",
-        "turns": ["Como está o negócio da Frota Atlântico?"],
+        "turns": ["Como está o negócio da Luís Simões?"],
         "expect": [
             {
                 "route": "pipeline",
@@ -110,7 +110,7 @@
     {
         "id": "v-botao-pesquisa",
         "turns": [
-            "Pesquisa esta empresa para uma lead de frota. Empresa: Frota Atlântico Distribuição, S.A.. Website: www.frotaatlantico.pt. Setor: Transportation. Cidade: Porto."
+            "Pesquisa esta empresa para uma lead de frota. Empresa: Luís Simões - Logística Integrada, S.A.. Website: www.luis-simoes.com. Setor: Transportation. Cidade: Loures."
         ],
         "expect": [
             {
@@ -123,7 +123,7 @@
     {
         "id": "v-tarefa-e-viatura-no-meio",
         "turns": [
-            "Marca uma chamada com a Cimentos do Tejo para amanhã às 10h",
+            "Marca uma chamada com a Secil para amanhã às 10h",
             "Que viaturas estão reservadas?",
             "sim"
         ],
@@ -142,7 +142,7 @@
     },
     {
         "id": "v-proposta-e-do-outro-agente",
-        "turns": ["Cria uma proposta para a Frota Atlântico com 3 Sprinter 317"],
+        "turns": ["Cria uma proposta para a Luís Simões com 3 Sprinter 317"],
         "expect": [
             {
                 "route": "conversa",

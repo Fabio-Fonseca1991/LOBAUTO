@@ -17,17 +17,17 @@ String NEGOCIACAO = 'Negociação';
 Integer DIAS_ATE_FECHO = 45;
 // Lobauto asks for the client's address before the CPCV. The story that goes all the way to Ganho runs on this account,
 // so it gets a test street when it has none (3-limpar-negocios-de-teste.apex takes it away again).
-String CONTA_COM_MORADA = 'Britas e Inertes do Minho, S.A.';
+String CONTA_COM_MORADA = 'Domingos da Silva Teixeira, S.A.';
 String MORADA_DE_TESTE = MARCADOR + 'Rua de exemplo, 1';
 
 // name suffix, account name, owner (rep or admin), stage
 List<List<String>> PLANO = new List<List<String>>{
-  new List<String>{ 'Britas do Minho · pronto pagamento', 'Britas e Inertes do Minho, S.A.', 'rep', PROPOSTA },
-  new List<String>{ 'Cávado · desconto', 'Distribuidora Alimentar do Cávado, Lda.', 'rep', PROPOSTA },
-  new List<String>{ 'Águas do Ave · leasing', 'Serviços Municipalizados de Águas do Ave', 'rep', PROPOSTA },
-  new List<String>{ 'Ribeira Lima · prospeção', 'Transportes Ribeira Lima, Lda.', 'rep', 'Prospeção' },
-  new List<String>{ 'Ribeira Lima · perda', 'Transportes Ribeira Lima, Lda.', 'rep', NEGOCIACAO },
-  new List<String>{ 'Douro Norte · do administrador', 'Construções Douro Norte, Lda.', 'admin', PROPOSTA }
+  new List<String>{ 'DST · pronto pagamento', 'Domingos da Silva Teixeira, S.A.', 'rep', PROPOSTA },
+  new List<String>{ 'Recheio · desconto', 'Recheio - Cash & Carry, S.A.', 'rep', PROPOSTA },
+  new List<String>{ 'Águas do Norte · leasing', 'Águas do Norte, S.A.', 'rep', PROPOSTA },
+  new List<String>{ 'Torrestir · prospeção', 'Torrestir Logistics, S.A.', 'rep', 'Prospeção' },
+  new List<String>{ 'Torrestir · perda', 'Torrestir Logistics, S.A.', 'rep', NEGOCIACAO },
+  new List<String>{ 'Mota-Engil · do administrador', 'Mota-Engil - Engenharia e Construção, S.A.', 'admin', PROPOSTA }
 };
 
 Savepoint sp = Database.setSavepoint();

@@ -12,7 +12,7 @@
     },
     {
         "id": "m-catalogo",
-        "turns": ["Que modelos do catálogo de frota servem para 4 pesados da Cimentos do Tejo?"],
+        "turns": ["Que modelos do catálogo de frota servem para 4 pesados da Secil?"],
         "expect": [
             {
                 "route": "sugestao_de_frota",

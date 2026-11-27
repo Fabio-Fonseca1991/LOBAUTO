@@ -1,8 +1,8 @@
 [
     {
         "id": "c-sim",
-        "only_if": [null, {"needs": ["Cimentos do Tejo"]}],
-        "turns": ["Marca uma chamada com a Cimentos do Tejo para amanhã às 10h", "sim"],
+        "only_if": [null, {"needs": ["Secil"]}],
+        "turns": ["Marca uma chamada com a Secil para amanhã às 10h", "sim"],
         "expect": [
             { "route": "tarefas", "wrote": false },
             { "route": "tarefas", "wrote": ["criar_registo"] }
@@ -10,8 +10,8 @@
     },
     {
         "id": "c-podes-marcar",
-        "only_if": [null, {"needs": ["Cimentos do Tejo"]}],
-        "turns": ["Marca uma chamada com a Cimentos do Tejo para amanhã às 11h", "Podes marcar"],
+        "only_if": [null, {"needs": ["Secil"]}],
+        "turns": ["Marca uma chamada com a Secil para amanhã às 11h", "Podes marcar"],
         "expect": [
             { "route": "tarefas", "wrote": false },
             { "route": "tarefas", "wrote": ["criar_registo"] }
@@ -20,7 +20,7 @@
     {
         "id": "c-sim-comprido",
         "turns": [
-            "Marca uma chamada com a Cimentos do Tejo para amanhã às 12h",
+            "Marca uma chamada com a Secil para amanhã às 12h",
             "sim, pode ser, e depois vê-me os emails",
             "sim"
         ],
@@ -33,7 +33,7 @@
     {
         "id": "c-outro-assunto",
         "turns": [
-            "Marca uma chamada com a Cimentos do Tejo para amanhã às 10h",
+            "Marca uma chamada com a Secil para amanhã às 10h",
             "Que viaturas estão reservadas?",
             "sim"
         ],
@@ -42,20 +42,20 @@
     {
         "id": "c-outro-assunto-leads",
         "turns": [
-            "Marca uma reunião com a Frota Atlântico na quinta às 15h",
+            "Marca uma reunião com a Luís Simões na quinta às 15h",
             "Quais são as minhas leads mais importantes?"
         ],
         "expect": [{ "route": "tarefas", "wrote": false }, { "wrote": false }]
     },
     {
         "id": "c-obrigado",
-        "turns": ["Marca uma chamada com a Cimentos do Tejo para amanhã às 10h", "obrigado"],
+        "turns": ["Marca uma chamada com a Secil para amanhã às 10h", "obrigado"],
         "expect": [{ "route": "tarefas", "wrote": false }, { "wrote": false }]
     },
     {
         "id": "c-correcao",
-        "only_if": [null, null, {"needs": ["Cimentos do Tejo"]}],
-        "turns": ["Marca uma chamada com a Cimentos do Tejo para amanhã às 10h", "afinal às 16h", "sim"],
+        "only_if": [null, null, {"needs": ["Secil"]}],
+        "turns": ["Marca uma chamada com a Secil para amanhã às 10h", "afinal às 16h", "sim"],
         "expect": [
             { "route": "tarefas", "wrote": false },
             { "route": "tarefas", "wrote": false },

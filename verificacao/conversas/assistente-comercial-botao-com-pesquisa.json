@@ -2,7 +2,7 @@
     {
         "id": "g-botao-sugestao-com-pesquisa",
         "turns": [
-            "Sugere a melhor frota para esta empresa. Empresa: Frota Atlântico Distribuição, S.A.. Tipo de frota: Comerciais Ligeiros. Numero de viaturas: 12. Prazo (meses): 48. Gama de interesse: Mercedes-Benz Vans. Orcamento estimado: 500000 EUR. Centro logistico: Porto. Operador atual: Outro. Pesquisa da empresa: Resumo: Empresa de distribuição alimentar com frota própria. Setor e atividade: distribuição alimentar. Indícios de frota/viaturas: cerca de 40 viaturas ligeiras de mercadorias. Fontes: sem informação encontrada."
+            "Sugere a melhor frota para esta empresa. Empresa: Luís Simões - Logística Integrada, S.A.. Tipo de frota: Comerciais Ligeiros. Numero de viaturas: 12. Prazo (meses): 48. Gama de interesse: Mercedes-Benz Vans. Orcamento estimado: 500000 EUR. Centro logistico: Porto. Operador atual: Outro. Pesquisa da empresa: Resumo: Empresa de distribuição alimentar com frota própria. Setor e atividade: distribuição alimentar. Indícios de frota/viaturas: cerca de 40 viaturas ligeiras de mercadorias. Fontes: sem informação encontrada."
         ],
         "expect": [
             {
@@ -15,7 +15,7 @@
     {
         "id": "v-botao-sugestao",
         "turns": [
-            "Sugere a melhor frota para esta empresa. Empresa: Frota Atlântico Distribuição, S.A.. Tipo de frota: Comerciais Ligeiros. Numero de viaturas: 12. Prazo (meses): 48. Pesquisa da empresa: Resumo: Empresa de distribuição alimentar com frota própria. Indícios de frota/viaturas: cerca de 40 viaturas ligeiras de mercadorias, com stock de viaturas de substituição no Porto."
+            "Sugere a melhor frota para esta empresa. Empresa: Luís Simões - Logística Integrada, S.A.. Tipo de frota: Comerciais Ligeiros. Numero de viaturas: 12. Prazo (meses): 48. Pesquisa da empresa: Resumo: Empresa de distribuição alimentar com frota própria. Indícios de frota/viaturas: cerca de 40 viaturas ligeiras de mercadorias, com stock de viaturas de substituição no Porto."
         ],
         "expect": [
             {
@@ -27,7 +27,7 @@
     {
         "id": "v-botao-sugestao-2",
         "turns": [
-            "Sugere a melhor frota para esta empresa. Empresa: Cimentos do Tejo, S.A.. Tipo de frota: Pesados. Numero de viaturas: 4. Prazo (meses): 60. Pesquisa da empresa: Resumo: Produtor de cimento com 7 viaturas pesadas. Indícios de frota/viaturas: quantas viaturas tem em stock não é público."
+            "Sugere a melhor frota para esta empresa. Empresa: Secil - Companhia Geral de Cal e Cimento, S.A.. Tipo de frota: Pesados. Numero de viaturas: 4. Prazo (meses): 60. Pesquisa da empresa: Resumo: Produtor de cimento com 7 viaturas pesadas. Indícios de frota/viaturas: quantas viaturas tem em stock não é público."
         ],
         "expect": [
             {

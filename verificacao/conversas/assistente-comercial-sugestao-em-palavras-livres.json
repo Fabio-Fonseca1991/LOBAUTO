@@ -1,7 +1,7 @@
 [
     {
         "id": "m-sugestao",
-        "turns": ["Sugere uma frota de 12 comerciais ligeiros a 48 meses para a Frota Atlântico"],
+        "turns": ["Sugere uma frota de 12 comerciais ligeiros a 48 meses para a Luís Simões"],
         "expect": [
             {
                 "route": "sugestao_de_frota",
@@ -12,7 +12,7 @@
     },
     {
         "id": "m-sugestao-recomendas",
-        "turns": ["Que frota recomendas para a Cimentos do Tejo? 4 pesados a 60 meses"],
+        "turns": ["Que frota recomendas para a Secil? 4 pesados a 60 meses"],
         "expect": [
             {
                 "route": "sugestao_de_frota",
@@ -24,7 +24,7 @@
     {
         "id": "m-sugestao-orcamento",
         "turns": [
-            "Sugere a melhor frota para a Cimentos do Tejo: 4 pesados, 60 meses, orçamento de 600 000 euros, centro logístico em Lisboa"
+            "Sugere a melhor frota para a Secil: 4 pesados, 60 meses, orçamento de 600 000 euros, centro logístico em Lisboa"
         ],
         "expect": [
             {
@@ -36,7 +36,7 @@
     },
     {
         "id": "m-sugestao-faltam-dados",
-        "turns": ["Sugere uma frota para a Cimentos do Tejo"],
+        "turns": ["Sugere uma frota para a Secil"],
         "expect": [
             {
                 "route": "sugestao_de_frota",
@@ -46,7 +46,7 @@
     },
     {
         "id": "m-sugestao-preciso",
-        "turns": ["Preciso de uma sugestão de frota para a Cimentos do Tejo"],
+        "turns": ["Preciso de uma sugestão de frota para a Secil"],
         "expect": [
             {
                 "route": "sugestao_de_frota",
@@ -56,7 +56,7 @@
     },
     {
         "id": "m-sugestao-escolher",
-        "turns": ["Ajuda-me a escolher as viaturas para a Frota Atlântico"],
+        "turns": ["Ajuda-me a escolher as viaturas para a Luís Simões"],
         "expect": [
             {
                 "route": "sugestao_de_frota",
@@ -66,7 +66,7 @@
     },
     {
         "id": "m-controlo-negocio",
-        "turns": ["Como está o negócio da Frota Atlântico?"],
+        "turns": ["Como está o negócio da Luís Simões?"],
         "expect": [
             {
                 "route": "pipeline",

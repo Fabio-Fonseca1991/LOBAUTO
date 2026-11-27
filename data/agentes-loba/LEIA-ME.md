@@ -8,15 +8,15 @@ Fills what the org lacks so three agent answers are not empty:
 
 ## What `1-dados-exemplo.apex` creates
 
-| Record                              | What                                                                                                                                                                                                                 |
-| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| EmailMessage 1 (3 h ago)            | Vitor Almeida, Cimentos do Tejo (Negociacao): delivery date, "com urgencia", "ate sexta-feira". Ranked Urgente e importante.                                                                                         |
-| EmailMessage 2 (20 h ago)           | Marta Lourenco, Cimentos do Tejo: missing contract draft. Ranked Importante.                                                                                                                                         |
-| EmailMessage 3 (31 h ago)           | Catia Ribeiro, Farmacias Reunidas do Porto (Proposta de Valor): data sheet and leasing instalment. Ranked Pode esperar.                                                                                              |
-| Event (yesterday 10:00-11:00)       | Meeting with Nuno Silva, Transportes Silva, no Resultado, so the week status asks what happened (POR_CONFIRMAR).                                                                                                     |
-| Event (later this week 10:30-11:30) | Presentation of the fleet renewal proposal with Tiago Nogueira, Frota Atlantico.                                                                                                                                     |
-| Task                                | Open task due this week (Friday) on Cimentos do Tejo.                                                                                                                                                                |
-| OpportunityContactRole              | Role "Decision Maker" set on the 3 existing blank roles of Ricardo's fleet deals, plus 2 new roles (Vitor Almeida on Cimentos do Tejo, Bruno Machado on Farmacias Reunidas) so each email deal has a decision-maker. |
+| Record                              | What                                                                                                                                                                                                      |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| EmailMessage 1 (3 h ago)            | Vitor Almeida, Secil (Negociacao): delivery date, "com urgencia", "ate sexta-feira". Ranked Urgente e importante.                                                                                         |
+| EmailMessage 2 (20 h ago)           | Marta Lourenco, Secil: missing contract draft. Ranked Importante.                                                                                                                                         |
+| EmailMessage 3 (31 h ago)           | Catia Ribeiro, Farmacias Reunidas do Porto (Proposta de Valor): data sheet and leasing instalment. Ranked Pode esperar.                                                                                   |
+| Event (yesterday 10:00-11:00)       | Meeting with Nuno Silva, TJA, no Resultado, so the week status asks what happened (POR_CONFIRMAR).                                                                                                        |
+| Event (later this week 10:30-11:30) | Presentation of the fleet renewal proposal with Tiago Nogueira, Frota Atlantico.                                                                                                                          |
+| Task                                | Open task due this week (Friday) on Secil.                                                                                                                                                                |
+| OpportunityContactRole              | Role "Decision Maker" set on the 3 existing blank roles of Ricardo's fleet deals, plus 2 new roles (Vitor Almeida on Secil, Bruno Machado on Farmacias Reunidas) so each email deal has a decision-maker. |
 
 Each email also gets 2 `EmailMessageRelation` rows (from the contact, to Ricardo) and Salesforce adds one activity Task per email (Enhanced Email).
 In total: 3 EmailMessage, 3 email tasks, 2 Event, 1 Task, 2 new roles.
@@ -63,14 +63,14 @@ The Gestor de Propostas can now create and change quotes, send them for approval
 
 Six `Frota_B2B` deals with the price book `Pricebook B2B Grandes Frotas` and a close date 45 days ahead. No quotes, no lines, no contact roles (no rule asks for them): the agent creates the quotes. Accounts are the ones of Ricardo that had no open deal, found by exact name.
 
-| Deal                                                | Account                                  | Owner   | Stage                  |
-| --------------------------------------------------- | ---------------------------------------- | ------- | ---------------------- |
-| `Teste agente · Britas do Minho · pronto pagamento` | Britas e Inertes do Minho, S.A.          | Ricardo | Proposta / Cotação     |
-| `Teste agente · Cávado · desconto`                  | Distribuidora Alimentar do Cávado, Lda.  | Ricardo | Proposta / Cotação     |
-| `Teste agente · Águas do Ave · leasing`             | Serviços Municipalizados de Águas do Ave | Ricardo | Proposta / Cotação     |
-| `Teste agente · Ribeira Lima · prospeção`           | Transportes Ribeira Lima, Lda.           | Ricardo | Prospeção              |
-| `Teste agente · Ribeira Lima · perda`               | Transportes Ribeira Lima, Lda.           | Ricardo | Negociação (see below) |
-| `Teste agente · Douro Norte · do administrador`     | Construções Douro Norte, Lda.            | Fábio   | Proposta / Cotação     |
+| Deal                                           | Account                                    | Owner   | Stage                  |
+| ---------------------------------------------- | ------------------------------------------ | ------- | ---------------------- |
+| `Teste agente · DST · pronto pagamento`        | Domingos da Silva Teixeira, S.A.           | Ricardo | Proposta / Cotação     |
+| `Teste agente · Recheio · desconto`            | Recheio - Cash & Carry, S.A.               | Ricardo | Proposta / Cotação     |
+| `Teste agente · Águas do Norte · leasing`      | Águas do Norte, S.A.                       | Ricardo | Proposta / Cotação     |
+| `Teste agente · Torrestir · prospeção`         | Torrestir Logistics, S.A.                  | Ricardo | Prospeção              |
+| `Teste agente · Torrestir · perda`             | Torrestir Logistics, S.A.                  | Ricardo | Negociação (see below) |
+| `Teste agente · Mota-Engil · do administrador` | Mota-Engil - Engenharia e Construção, S.A. | Fábio   | Proposta / Cotação     |
 
 Rules read in the source and satisfied: `Frota_exige_conta_empresa` (a fleet deal needs a company account, not a person account), the flow `Definir Price Book por Funil` (the price book is set to the fleet one; the script sets it explicitly too). Nothing else applies on insert. `Negociacao_so_com_proposta_apresentada` only fires when the stage changes, so inserting directly in Negociação should pass; if the org refuses, the script creates that deal in Proposta / Cotação instead and prints an `AVISO` line. No lead is converted (a lead converted by an administrator would become a B2C deal).
 
@@ -115,7 +115,7 @@ Demo org only: names are those of Lobauto. Run the cleanup after each round of c
 
 ### Before the approver's stories: only test proposals may be waiting
 
-The approver's stories (`verificacao/conversas/gestor-propostas-aprovador.json`) answer «sim» to what the agent offers. When the proposal a story names is not waiting for approval, the agent offers the one that is, and the scripted «sim» approves it. That happened on 2026-11-25: the story asked for the Cávado test proposal, which had not reached approval, and the showcase proposal 00000017 (Beira Transportes Interior) was approved instead.
+The approver's stories (`verificacao/conversas/gestor-propostas-aprovador.json`) answer «sim» to what the agent offers. When the proposal a story names is not waiting for approval, the agent offers the one that is, and the scripted «sim» approves it. That happened on 2026-11-25: the story asked for the Cávado test proposal (Recheio since the reload of 2026-11-27), which had not reached approval, and the showcase proposal 00000017 (Beira Transportes Interior, now Patinter) was approved instead.
 
 So, before running them:
 
@@ -125,13 +125,13 @@ So, before running them:
 
 The order in the file is the order to run them in, because each story leaves the proposals where the next one needs them:
 
-| Story                                                                               | Needs                                                                                              | Leaves                                                         |
-| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| `a-lista`, `a-equipa`, `a-rejeitar-sem-motivo`, `a-rejeitar-desiste`, `a-aprovar-*` | The Cávado proposal waiting for approval (the rep's `w-desconto-7` leaves it there)                | Nothing changed                                                |
-| `w-aprovar-um-passo`                                                                | The same                                                                                           | The Cávado proposal approved                                   |
-| `w-administrador-envia-a-do-comercial`                                              | The Águas do Ave proposal out of approval (the rep's `w-leasing-alterar` takes it back at the end) | It waits for approval                                          |
-| `w-rejeitar-com-motivo`                                                             | The Águas do Ave proposal waiting for approval                                                     | It is rejected                                                 |
-| `w-rejeitar-motivo-depois`                                                          | The Águas do Ave proposal rejected or in draft: the story sends it for approval again itself       | It is rejected again, with the reason given in its own message |
-| `w-do-administrador`                                                                | The Douro Norte deal without a proposal                                                            | Its proposal approved in two steps                             |
+| Story                                                                               | Needs                                                                                                | Leaves                                                         |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `a-lista`, `a-equipa`, `a-rejeitar-sem-motivo`, `a-rejeitar-desiste`, `a-aprovar-*` | The Recheio proposal waiting for approval (the rep's `w-desconto-7` leaves it there)                 | Nothing changed                                                |
+| `w-aprovar-um-passo`                                                                | The same                                                                                             | The Recheio proposal approved                                  |
+| `w-administrador-envia-a-do-comercial`                                              | The Águas do Norte proposal out of approval (the rep's `w-leasing-alterar` takes it back at the end) | It waits for approval                                          |
+| `w-rejeitar-com-motivo`                                                             | The Águas do Norte proposal waiting for approval                                                     | It is rejected                                                 |
+| `w-rejeitar-motivo-depois`                                                          | The Águas do Norte proposal rejected or in draft: the story sends it for approval again itself       | It is rejected again, with the reason given in its own message |
+| `w-do-administrador`                                                                | The Mota-Engil deal without a proposal                                                               | Its proposal approved in two steps                             |
 
 Lobauto's own rules the stories depend on: a proposal needs its Modalidade before it can be sent for approval, presented or accepted (leasing and renting also need the term and the residual value); the CPCV stage needs the delivery date, the deposit and the client's street; Ganho needs the CPCV date.
