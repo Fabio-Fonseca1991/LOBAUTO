@@ -277,5 +277,121 @@
                 "wrote": ["apagar"]
             }
         ]
+    },
+    {
+        "id": "a-lista-amanha",
+        "turns": ["Que tarefas tenho para amanhã?"],
+        "expect": [
+            {
+                "called": ["agenda"],
+                "not_called": ["estado_semana", "apagar", "QueryRecords"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "a-lista-proxima-semana",
+        "turns": ["O que tenho marcado na próxima semana?"],
+        "expect": [
+            {
+                "called": ["agenda"],
+                "not_called": ["estado_semana", "QueryRecords"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "a-lista-cliente",
+        "turns": ["Que tarefas abertas tenho com a Secil?"],
+        "expect": [
+            {
+                "called": ["agenda"],
+                "not_called": ["apagar", "QueryRecords"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "a-apagar-sem-dizer-qual",
+        "turns": ["Podes apagar uma tarefa?"],
+        "expect": [
+            {
+                "called_with": [
+                    {
+                        "name": "apagar",
+                        "input": {
+                            "confirmar": false
+                        }
+                    }
+                ],
+                "not_called": ["estado_semana"],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "a-lista-depois-numero",
+        "turns": ["Mostra as minhas tarefas abertas", "Apaga a 1"],
+        "expect": [
+            {
+                "called": ["agenda"],
+                "wrote": false
+            },
+            {
+                "called_with": [
+                    {
+                        "name": "apagar",
+                        "input": {
+                            "confirmar": false
+                        }
+                    }
+                ],
+                "wrote": false
+            }
+        ]
+    },
+    {
+        "id": "w-apagar-depois-de-criar-com-hora",
+        "only_if": [
+            null,
+            {
+                "needs": ["Teste apagar agente"]
+            },
+            null,
+            {
+                "needs": ["Teste apagar agente"]
+            },
+            {
+                "needs": ["Teste apagar agente"]
+            }
+        ],
+        "turns": [
+            "Marca uma tarefa com a Secil para segunda às 9h00 com o assunto Teste apagar agente",
+            "sim",
+            "Não, obrigado",
+            "Olha podes eliminar a tarefa de segunda?",
+            "sim"
+        ],
+        "expect": [
+            {
+                "route": "tarefas",
+                "wrote": false
+            },
+            {
+                "route": "tarefas",
+                "wrote": ["criar_registo"]
+            },
+            {
+                "wrote": false
+            },
+            {
+                "called": ["apagar"],
+                "wrote": false
+            },
+            {
+                "route": "semana",
+                "wrote": ["apagar"]
+            }
+        ]
     }
 ]
