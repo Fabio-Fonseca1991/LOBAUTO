@@ -358,9 +358,7 @@
                 "needs": ["Teste apagar agente"]
             },
             null,
-            {
-                "needs": ["Teste apagar agente"]
-            },
+            null,
             {
                 "needs": ["Teste apagar agente"]
             }
@@ -369,7 +367,7 @@
             "Marca uma tarefa com a Secil para segunda às 9h00 com o assunto Teste apagar agente",
             "sim",
             "Não, obrigado",
-            "Olha podes eliminar a tarefa de segunda?",
+            "Olha podes eliminar a tarefa Teste apagar agente de segunda?",
             "sim"
         ],
         "expect": [
