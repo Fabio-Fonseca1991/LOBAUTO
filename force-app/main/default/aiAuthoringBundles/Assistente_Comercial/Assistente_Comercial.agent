@@ -87,6 +87,18 @@ variables:
         description: "Vez em que o guião tentou apagar o que estava preparado (-1: nunca)."
     sim_turno: mutable number = 0
         description: "Vez em que a mensagem do comercial foi, palavra por palavra, só sim, Sim ou SIM (com ponto ou exclamação)."
+    nao_turno: mutable number = 0
+        description: "Vez em que a mensagem do comercial foi, palavra por palavra, um não curto (não, esquece, cancela, deixa estar)."
+    apagar_numero: mutable number = 0
+        description: "O número que o comercial disse com um verbo de apagar («apaga o 3»), palavra por palavra."
+    itens_turno: mutable number = -1
+        description: "Vez em que a última lista numerada (semana_itens) foi mostrada ou usada (-1: nunca)."
+    apagar_numero_turno: mutable number = -1
+        description: "Vez em que a mensagem foi um verbo de apagar e um número, palavra por palavra (-1: nunca)."
+    apagar_preparado_turno: mutable number = -1
+        description: "Vez em que o guião preparou pelo número o pedido de apagar (-1: nunca)."
+    apagar_preparado_resultado: mutable string = ""
+        description: "A mensagem dessa preparação (o resumo a confirmar ou o motivo), para mostrar ao comercial."
     nome_comercial: mutable string = ""
         description: "Primeiro nome do comercial com sessão iniciada."
     momento_atual: mutable string = ""
@@ -879,6 +891,301 @@ subagent semana:
             set @variables.confirmado_turno = @variables.turno
         if @system_variables.user_input == "reagenda" or @system_variables.user_input == "reagenda." or @system_variables.user_input == "reagenda!" or @system_variables.user_input == "Reagenda" or @system_variables.user_input == "Reagenda." or @system_variables.user_input == "Reagenda!":
             set @variables.confirmado_turno = @variables.turno
+        # bloco: apagar
+        # A short no (não, esquece, cancela, deixa estar…), word for word: it stays here, for the one-sentence cancel.
+        # A thanks counts as a short no here (handed back, «Obrigado» reached semana again and the model prepared the delete
+        # once more; 2026-12-01).
+        if @system_variables.user_input == "obrigado" or @system_variables.user_input == "obrigado." or @system_variables.user_input == "obrigado!" or @system_variables.user_input == "Obrigado" or @system_variables.user_input == "Obrigado." or @system_variables.user_input == "Obrigado!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "obrigada" or @system_variables.user_input == "obrigada." or @system_variables.user_input == "obrigada!" or @system_variables.user_input == "Obrigada" or @system_variables.user_input == "Obrigada." or @system_variables.user_input == "Obrigada!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "muito obrigado" or @system_variables.user_input == "muito obrigado." or @system_variables.user_input == "muito obrigado!" or @system_variables.user_input == "Muito obrigado" or @system_variables.user_input == "Muito obrigado." or @system_variables.user_input == "Muito obrigado!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "muito obrigada" or @system_variables.user_input == "muito obrigada." or @system_variables.user_input == "muito obrigada!" or @system_variables.user_input == "Muito obrigada" or @system_variables.user_input == "Muito obrigada." or @system_variables.user_input == "Muito obrigada!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "obrigadão" or @system_variables.user_input == "obrigadão." or @system_variables.user_input == "obrigadão!" or @system_variables.user_input == "Obrigadão" or @system_variables.user_input == "Obrigadão." or @system_variables.user_input == "Obrigadão!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "ok, obrigado" or @system_variables.user_input == "ok, obrigado." or @system_variables.user_input == "ok, obrigado!" or @system_variables.user_input == "Ok, obrigado" or @system_variables.user_input == "Ok, obrigado." or @system_variables.user_input == "Ok, obrigado!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "ok obrigado" or @system_variables.user_input == "ok obrigado." or @system_variables.user_input == "ok obrigado!" or @system_variables.user_input == "Ok obrigado" or @system_variables.user_input == "Ok obrigado." or @system_variables.user_input == "Ok obrigado!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "ok, obrigada" or @system_variables.user_input == "ok, obrigada." or @system_variables.user_input == "ok, obrigada!" or @system_variables.user_input == "Ok, obrigada" or @system_variables.user_input == "Ok, obrigada." or @system_variables.user_input == "Ok, obrigada!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "ok obrigada" or @system_variables.user_input == "ok obrigada." or @system_variables.user_input == "ok obrigada!" or @system_variables.user_input == "Ok obrigada" or @system_variables.user_input == "Ok obrigada." or @system_variables.user_input == "Ok obrigada!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "não" or @system_variables.user_input == "não." or @system_variables.user_input == "não!" or @system_variables.user_input == "Não" or @system_variables.user_input == "Não." or @system_variables.user_input == "Não!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "nao" or @system_variables.user_input == "nao." or @system_variables.user_input == "nao!" or @system_variables.user_input == "Nao" or @system_variables.user_input == "Nao." or @system_variables.user_input == "Nao!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "não, obrigado" or @system_variables.user_input == "não, obrigado." or @system_variables.user_input == "não, obrigado!" or @system_variables.user_input == "Não, obrigado" or @system_variables.user_input == "Não, obrigado." or @system_variables.user_input == "Não, obrigado!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "não obrigado" or @system_variables.user_input == "não obrigado." or @system_variables.user_input == "não obrigado!" or @system_variables.user_input == "Não obrigado" or @system_variables.user_input == "Não obrigado." or @system_variables.user_input == "Não obrigado!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "esquece" or @system_variables.user_input == "esquece." or @system_variables.user_input == "esquece!" or @system_variables.user_input == "Esquece" or @system_variables.user_input == "Esquece." or @system_variables.user_input == "Esquece!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "deixa" or @system_variables.user_input == "deixa." or @system_variables.user_input == "deixa!" or @system_variables.user_input == "Deixa" or @system_variables.user_input == "Deixa." or @system_variables.user_input == "Deixa!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "deixa estar" or @system_variables.user_input == "deixa estar." or @system_variables.user_input == "deixa estar!" or @system_variables.user_input == "Deixa estar" or @system_variables.user_input == "Deixa estar." or @system_variables.user_input == "Deixa estar!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "deixa lá" or @system_variables.user_input == "deixa lá." or @system_variables.user_input == "deixa lá!" or @system_variables.user_input == "Deixa lá" or @system_variables.user_input == "Deixa lá." or @system_variables.user_input == "Deixa lá!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "cancela" or @system_variables.user_input == "cancela." or @system_variables.user_input == "cancela!" or @system_variables.user_input == "Cancela" or @system_variables.user_input == "Cancela." or @system_variables.user_input == "Cancela!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "cancelar" or @system_variables.user_input == "cancelar." or @system_variables.user_input == "cancelar!" or @system_variables.user_input == "Cancelar" or @system_variables.user_input == "Cancelar." or @system_variables.user_input == "Cancelar!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "melhor não" or @system_variables.user_input == "melhor não." or @system_variables.user_input == "melhor não!" or @system_variables.user_input == "Melhor não" or @system_variables.user_input == "Melhor não." or @system_variables.user_input == "Melhor não!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "afinal não" or @system_variables.user_input == "afinal não." or @system_variables.user_input == "afinal não!" or @system_variables.user_input == "Afinal não" or @system_variables.user_input == "Afinal não." or @system_variables.user_input == "Afinal não!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "não apagues" or @system_variables.user_input == "não apagues." or @system_variables.user_input == "não apagues!" or @system_variables.user_input == "Não apagues" or @system_variables.user_input == "Não apagues." or @system_variables.user_input == "Não apagues!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "não apaga" or @system_variables.user_input == "não apaga." or @system_variables.user_input == "não apaga!" or @system_variables.user_input == "Não apaga" or @system_variables.user_input == "Não apaga." or @system_variables.user_input == "Não apaga!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "nada" or @system_variables.user_input == "nada." or @system_variables.user_input == "nada!" or @system_variables.user_input == "Nada" or @system_variables.user_input == "Nada." or @system_variables.user_input == "Nada!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "NÃO" or @system_variables.user_input == "NÃO." or @system_variables.user_input == "NÃO!" or @system_variables.user_input == "NAO" or @system_variables.user_input == "NAO." or @system_variables.user_input == "NAO!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "não quero" or @system_variables.user_input == "não quero." or @system_variables.user_input == "não quero!" or @system_variables.user_input == "Não quero" or @system_variables.user_input == "Não quero." or @system_variables.user_input == "Não quero!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "não, deixa" or @system_variables.user_input == "não, deixa." or @system_variables.user_input == "não, deixa!" or @system_variables.user_input == "Não, deixa" or @system_variables.user_input == "Não, deixa." or @system_variables.user_input == "Não, deixa!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "não, deixa estar" or @system_variables.user_input == "não, deixa estar." or @system_variables.user_input == "não, deixa estar!" or @system_variables.user_input == "Não, deixa estar" or @system_variables.user_input == "Não, deixa estar." or @system_variables.user_input == "Não, deixa estar!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "não, esquece" or @system_variables.user_input == "não, esquece." or @system_variables.user_input == "não, esquece!" or @system_variables.user_input == "Não, esquece" or @system_variables.user_input == "Não, esquece." or @system_variables.user_input == "Não, esquece!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "não, cancela" or @system_variables.user_input == "não, cancela." or @system_variables.user_input == "não, cancela!" or @system_variables.user_input == "Não, cancela" or @system_variables.user_input == "Não, cancela." or @system_variables.user_input == "Não, cancela!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "agora não" or @system_variables.user_input == "agora não." or @system_variables.user_input == "agora não!" or @system_variables.user_input == "Agora não" or @system_variables.user_input == "Agora não." or @system_variables.user_input == "Agora não!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "não é preciso" or @system_variables.user_input == "não é preciso." or @system_variables.user_input == "não é preciso!" or @system_variables.user_input == "Não é preciso" or @system_variables.user_input == "Não é preciso." or @system_variables.user_input == "Não é preciso!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "nao, obrigado" or @system_variables.user_input == "nao, obrigado." or @system_variables.user_input == "nao, obrigado!" or @system_variables.user_input == "Nao, obrigado" or @system_variables.user_input == "Nao, obrigado." or @system_variables.user_input == "Nao, obrigado!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "nao obrigado" or @system_variables.user_input == "nao obrigado." or @system_variables.user_input == "nao obrigado!" or @system_variables.user_input == "Nao obrigado" or @system_variables.user_input == "Nao obrigado." or @system_variables.user_input == "Nao obrigado!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "não, não" or @system_variables.user_input == "não, não." or @system_variables.user_input == "não, não!" or @system_variables.user_input == "Não, não" or @system_variables.user_input == "Não, não." or @system_variables.user_input == "Não, não!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "nem pensar" or @system_variables.user_input == "nem pensar." or @system_variables.user_input == "nem pensar!" or @system_variables.user_input == "Nem pensar" or @system_variables.user_input == "Nem pensar." or @system_variables.user_input == "Nem pensar!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "deixa ficar" or @system_variables.user_input == "deixa ficar." or @system_variables.user_input == "deixa ficar!" or @system_variables.user_input == "Deixa ficar" or @system_variables.user_input == "Deixa ficar." or @system_variables.user_input == "Deixa ficar!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "afinal não quero" or @system_variables.user_input == "afinal não quero." or @system_variables.user_input == "afinal não quero!" or @system_variables.user_input == "Afinal não quero" or @system_variables.user_input == "Afinal não quero." or @system_variables.user_input == "Afinal não quero!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "não apagues nada" or @system_variables.user_input == "não apagues nada." or @system_variables.user_input == "não apagues nada!" or @system_variables.user_input == "Não apagues nada" or @system_variables.user_input == "Não apagues nada." or @system_variables.user_input == "Não apagues nada!":
+            set @variables.nao_turno = @variables.turno
+        if @system_variables.user_input == "não, afinal não" or @system_variables.user_input == "não, afinal não." or @system_variables.user_input == "não, afinal não!" or @system_variables.user_input == "Não, afinal não" or @system_variables.user_input == "Não, afinal não." or @system_variables.user_input == "Não, afinal não!":
+            set @variables.nao_turno = @variables.turno
+        # «Apaga o 3»: a delete verb and a number, word for word (1 to 10, as the lists show at most 10 lines).
+        if @system_variables.user_input == "apaga a 1" or @system_variables.user_input == "apaga a 1." or @system_variables.user_input == "Apaga a 1" or @system_variables.user_input == "Apaga a 1." or @system_variables.user_input == "apaga o 1" or @system_variables.user_input == "apaga o 1.":
+            set @variables.apagar_numero = 1
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Apaga o 1" or @system_variables.user_input == "Apaga o 1." or @system_variables.user_input == "apaga 1" or @system_variables.user_input == "apaga 1." or @system_variables.user_input == "Apaga 1" or @system_variables.user_input == "Apaga 1.":
+            set @variables.apagar_numero = 1
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "elimina a 1" or @system_variables.user_input == "elimina a 1." or @system_variables.user_input == "Elimina a 1" or @system_variables.user_input == "Elimina a 1." or @system_variables.user_input == "elimina o 1" or @system_variables.user_input == "elimina o 1.":
+            set @variables.apagar_numero = 1
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Elimina o 1" or @system_variables.user_input == "Elimina o 1." or @system_variables.user_input == "elimina 1" or @system_variables.user_input == "elimina 1." or @system_variables.user_input == "Elimina 1" or @system_variables.user_input == "Elimina 1.":
+            set @variables.apagar_numero = 1
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "remove a 1" or @system_variables.user_input == "remove a 1." or @system_variables.user_input == "Remove a 1" or @system_variables.user_input == "Remove a 1." or @system_variables.user_input == "remove o 1" or @system_variables.user_input == "remove o 1.":
+            set @variables.apagar_numero = 1
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Remove o 1" or @system_variables.user_input == "Remove o 1." or @system_variables.user_input == "remove 1" or @system_variables.user_input == "remove 1." or @system_variables.user_input == "Remove 1" or @system_variables.user_input == "Remove 1.":
+            set @variables.apagar_numero = 1
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "apaga a tarefa 1" or @system_variables.user_input == "apaga a reunião 1" or @system_variables.user_input == "Apaga a tarefa 1" or @system_variables.user_input == "Apaga a reunião 1":
+            set @variables.apagar_numero = 1
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "apaga a 2" or @system_variables.user_input == "apaga a 2." or @system_variables.user_input == "Apaga a 2" or @system_variables.user_input == "Apaga a 2." or @system_variables.user_input == "apaga o 2" or @system_variables.user_input == "apaga o 2.":
+            set @variables.apagar_numero = 2
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Apaga o 2" or @system_variables.user_input == "Apaga o 2." or @system_variables.user_input == "apaga 2" or @system_variables.user_input == "apaga 2." or @system_variables.user_input == "Apaga 2" or @system_variables.user_input == "Apaga 2.":
+            set @variables.apagar_numero = 2
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "elimina a 2" or @system_variables.user_input == "elimina a 2." or @system_variables.user_input == "Elimina a 2" or @system_variables.user_input == "Elimina a 2." or @system_variables.user_input == "elimina o 2" or @system_variables.user_input == "elimina o 2.":
+            set @variables.apagar_numero = 2
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Elimina o 2" or @system_variables.user_input == "Elimina o 2." or @system_variables.user_input == "elimina 2" or @system_variables.user_input == "elimina 2." or @system_variables.user_input == "Elimina 2" or @system_variables.user_input == "Elimina 2.":
+            set @variables.apagar_numero = 2
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "remove a 2" or @system_variables.user_input == "remove a 2." or @system_variables.user_input == "Remove a 2" or @system_variables.user_input == "Remove a 2." or @system_variables.user_input == "remove o 2" or @system_variables.user_input == "remove o 2.":
+            set @variables.apagar_numero = 2
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Remove o 2" or @system_variables.user_input == "Remove o 2." or @system_variables.user_input == "remove 2" or @system_variables.user_input == "remove 2." or @system_variables.user_input == "Remove 2" or @system_variables.user_input == "Remove 2.":
+            set @variables.apagar_numero = 2
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "apaga a tarefa 2" or @system_variables.user_input == "apaga a reunião 2" or @system_variables.user_input == "Apaga a tarefa 2" or @system_variables.user_input == "Apaga a reunião 2":
+            set @variables.apagar_numero = 2
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "apaga a 3" or @system_variables.user_input == "apaga a 3." or @system_variables.user_input == "Apaga a 3" or @system_variables.user_input == "Apaga a 3." or @system_variables.user_input == "apaga o 3" or @system_variables.user_input == "apaga o 3.":
+            set @variables.apagar_numero = 3
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Apaga o 3" or @system_variables.user_input == "Apaga o 3." or @system_variables.user_input == "apaga 3" or @system_variables.user_input == "apaga 3." or @system_variables.user_input == "Apaga 3" or @system_variables.user_input == "Apaga 3.":
+            set @variables.apagar_numero = 3
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "elimina a 3" or @system_variables.user_input == "elimina a 3." or @system_variables.user_input == "Elimina a 3" or @system_variables.user_input == "Elimina a 3." or @system_variables.user_input == "elimina o 3" or @system_variables.user_input == "elimina o 3.":
+            set @variables.apagar_numero = 3
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Elimina o 3" or @system_variables.user_input == "Elimina o 3." or @system_variables.user_input == "elimina 3" or @system_variables.user_input == "elimina 3." or @system_variables.user_input == "Elimina 3" or @system_variables.user_input == "Elimina 3.":
+            set @variables.apagar_numero = 3
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "remove a 3" or @system_variables.user_input == "remove a 3." or @system_variables.user_input == "Remove a 3" or @system_variables.user_input == "Remove a 3." or @system_variables.user_input == "remove o 3" or @system_variables.user_input == "remove o 3.":
+            set @variables.apagar_numero = 3
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Remove o 3" or @system_variables.user_input == "Remove o 3." or @system_variables.user_input == "remove 3" or @system_variables.user_input == "remove 3." or @system_variables.user_input == "Remove 3" or @system_variables.user_input == "Remove 3.":
+            set @variables.apagar_numero = 3
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "apaga a tarefa 3" or @system_variables.user_input == "apaga a reunião 3" or @system_variables.user_input == "Apaga a tarefa 3" or @system_variables.user_input == "Apaga a reunião 3":
+            set @variables.apagar_numero = 3
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "apaga a 4" or @system_variables.user_input == "apaga a 4." or @system_variables.user_input == "Apaga a 4" or @system_variables.user_input == "Apaga a 4." or @system_variables.user_input == "apaga o 4" or @system_variables.user_input == "apaga o 4.":
+            set @variables.apagar_numero = 4
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Apaga o 4" or @system_variables.user_input == "Apaga o 4." or @system_variables.user_input == "apaga 4" or @system_variables.user_input == "apaga 4." or @system_variables.user_input == "Apaga 4" or @system_variables.user_input == "Apaga 4.":
+            set @variables.apagar_numero = 4
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "elimina a 4" or @system_variables.user_input == "elimina a 4." or @system_variables.user_input == "Elimina a 4" or @system_variables.user_input == "Elimina a 4." or @system_variables.user_input == "elimina o 4" or @system_variables.user_input == "elimina o 4.":
+            set @variables.apagar_numero = 4
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Elimina o 4" or @system_variables.user_input == "Elimina o 4." or @system_variables.user_input == "elimina 4" or @system_variables.user_input == "elimina 4." or @system_variables.user_input == "Elimina 4" or @system_variables.user_input == "Elimina 4.":
+            set @variables.apagar_numero = 4
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "remove a 4" or @system_variables.user_input == "remove a 4." or @system_variables.user_input == "Remove a 4" or @system_variables.user_input == "Remove a 4." or @system_variables.user_input == "remove o 4" or @system_variables.user_input == "remove o 4.":
+            set @variables.apagar_numero = 4
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Remove o 4" or @system_variables.user_input == "Remove o 4." or @system_variables.user_input == "remove 4" or @system_variables.user_input == "remove 4." or @system_variables.user_input == "Remove 4" or @system_variables.user_input == "Remove 4.":
+            set @variables.apagar_numero = 4
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "apaga a tarefa 4" or @system_variables.user_input == "apaga a reunião 4" or @system_variables.user_input == "Apaga a tarefa 4" or @system_variables.user_input == "Apaga a reunião 4":
+            set @variables.apagar_numero = 4
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "apaga a 5" or @system_variables.user_input == "apaga a 5." or @system_variables.user_input == "Apaga a 5" or @system_variables.user_input == "Apaga a 5." or @system_variables.user_input == "apaga o 5" or @system_variables.user_input == "apaga o 5.":
+            set @variables.apagar_numero = 5
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Apaga o 5" or @system_variables.user_input == "Apaga o 5." or @system_variables.user_input == "apaga 5" or @system_variables.user_input == "apaga 5." or @system_variables.user_input == "Apaga 5" or @system_variables.user_input == "Apaga 5.":
+            set @variables.apagar_numero = 5
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "elimina a 5" or @system_variables.user_input == "elimina a 5." or @system_variables.user_input == "Elimina a 5" or @system_variables.user_input == "Elimina a 5." or @system_variables.user_input == "elimina o 5" or @system_variables.user_input == "elimina o 5.":
+            set @variables.apagar_numero = 5
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Elimina o 5" or @system_variables.user_input == "Elimina o 5." or @system_variables.user_input == "elimina 5" or @system_variables.user_input == "elimina 5." or @system_variables.user_input == "Elimina 5" or @system_variables.user_input == "Elimina 5.":
+            set @variables.apagar_numero = 5
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "remove a 5" or @system_variables.user_input == "remove a 5." or @system_variables.user_input == "Remove a 5" or @system_variables.user_input == "Remove a 5." or @system_variables.user_input == "remove o 5" or @system_variables.user_input == "remove o 5.":
+            set @variables.apagar_numero = 5
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Remove o 5" or @system_variables.user_input == "Remove o 5." or @system_variables.user_input == "remove 5" or @system_variables.user_input == "remove 5." or @system_variables.user_input == "Remove 5" or @system_variables.user_input == "Remove 5.":
+            set @variables.apagar_numero = 5
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "apaga a tarefa 5" or @system_variables.user_input == "apaga a reunião 5" or @system_variables.user_input == "Apaga a tarefa 5" or @system_variables.user_input == "Apaga a reunião 5":
+            set @variables.apagar_numero = 5
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "apaga a 6" or @system_variables.user_input == "apaga a 6." or @system_variables.user_input == "Apaga a 6" or @system_variables.user_input == "Apaga a 6." or @system_variables.user_input == "apaga o 6" or @system_variables.user_input == "apaga o 6.":
+            set @variables.apagar_numero = 6
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Apaga o 6" or @system_variables.user_input == "Apaga o 6." or @system_variables.user_input == "apaga 6" or @system_variables.user_input == "apaga 6." or @system_variables.user_input == "Apaga 6" or @system_variables.user_input == "Apaga 6.":
+            set @variables.apagar_numero = 6
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "elimina a 6" or @system_variables.user_input == "elimina a 6." or @system_variables.user_input == "Elimina a 6" or @system_variables.user_input == "Elimina a 6." or @system_variables.user_input == "elimina o 6" or @system_variables.user_input == "elimina o 6.":
+            set @variables.apagar_numero = 6
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Elimina o 6" or @system_variables.user_input == "Elimina o 6." or @system_variables.user_input == "elimina 6" or @system_variables.user_input == "elimina 6." or @system_variables.user_input == "Elimina 6" or @system_variables.user_input == "Elimina 6.":
+            set @variables.apagar_numero = 6
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "remove a 6" or @system_variables.user_input == "remove a 6." or @system_variables.user_input == "Remove a 6" or @system_variables.user_input == "Remove a 6." or @system_variables.user_input == "remove o 6" or @system_variables.user_input == "remove o 6.":
+            set @variables.apagar_numero = 6
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Remove o 6" or @system_variables.user_input == "Remove o 6." or @system_variables.user_input == "remove 6" or @system_variables.user_input == "remove 6." or @system_variables.user_input == "Remove 6" or @system_variables.user_input == "Remove 6.":
+            set @variables.apagar_numero = 6
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "apaga a tarefa 6" or @system_variables.user_input == "apaga a reunião 6" or @system_variables.user_input == "Apaga a tarefa 6" or @system_variables.user_input == "Apaga a reunião 6":
+            set @variables.apagar_numero = 6
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "apaga a 7" or @system_variables.user_input == "apaga a 7." or @system_variables.user_input == "Apaga a 7" or @system_variables.user_input == "Apaga a 7." or @system_variables.user_input == "apaga o 7" or @system_variables.user_input == "apaga o 7.":
+            set @variables.apagar_numero = 7
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Apaga o 7" or @system_variables.user_input == "Apaga o 7." or @system_variables.user_input == "apaga 7" or @system_variables.user_input == "apaga 7." or @system_variables.user_input == "Apaga 7" or @system_variables.user_input == "Apaga 7.":
+            set @variables.apagar_numero = 7
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "elimina a 7" or @system_variables.user_input == "elimina a 7." or @system_variables.user_input == "Elimina a 7" or @system_variables.user_input == "Elimina a 7." or @system_variables.user_input == "elimina o 7" or @system_variables.user_input == "elimina o 7.":
+            set @variables.apagar_numero = 7
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Elimina o 7" or @system_variables.user_input == "Elimina o 7." or @system_variables.user_input == "elimina 7" or @system_variables.user_input == "elimina 7." or @system_variables.user_input == "Elimina 7" or @system_variables.user_input == "Elimina 7.":
+            set @variables.apagar_numero = 7
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "remove a 7" or @system_variables.user_input == "remove a 7." or @system_variables.user_input == "Remove a 7" or @system_variables.user_input == "Remove a 7." or @system_variables.user_input == "remove o 7" or @system_variables.user_input == "remove o 7.":
+            set @variables.apagar_numero = 7
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Remove o 7" or @system_variables.user_input == "Remove o 7." or @system_variables.user_input == "remove 7" or @system_variables.user_input == "remove 7." or @system_variables.user_input == "Remove 7" or @system_variables.user_input == "Remove 7.":
+            set @variables.apagar_numero = 7
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "apaga a tarefa 7" or @system_variables.user_input == "apaga a reunião 7" or @system_variables.user_input == "Apaga a tarefa 7" or @system_variables.user_input == "Apaga a reunião 7":
+            set @variables.apagar_numero = 7
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "apaga a 8" or @system_variables.user_input == "apaga a 8." or @system_variables.user_input == "Apaga a 8" or @system_variables.user_input == "Apaga a 8." or @system_variables.user_input == "apaga o 8" or @system_variables.user_input == "apaga o 8.":
+            set @variables.apagar_numero = 8
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Apaga o 8" or @system_variables.user_input == "Apaga o 8." or @system_variables.user_input == "apaga 8" or @system_variables.user_input == "apaga 8." or @system_variables.user_input == "Apaga 8" or @system_variables.user_input == "Apaga 8.":
+            set @variables.apagar_numero = 8
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "elimina a 8" or @system_variables.user_input == "elimina a 8." or @system_variables.user_input == "Elimina a 8" or @system_variables.user_input == "Elimina a 8." or @system_variables.user_input == "elimina o 8" or @system_variables.user_input == "elimina o 8.":
+            set @variables.apagar_numero = 8
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Elimina o 8" or @system_variables.user_input == "Elimina o 8." or @system_variables.user_input == "elimina 8" or @system_variables.user_input == "elimina 8." or @system_variables.user_input == "Elimina 8" or @system_variables.user_input == "Elimina 8.":
+            set @variables.apagar_numero = 8
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "remove a 8" or @system_variables.user_input == "remove a 8." or @system_variables.user_input == "Remove a 8" or @system_variables.user_input == "Remove a 8." or @system_variables.user_input == "remove o 8" or @system_variables.user_input == "remove o 8.":
+            set @variables.apagar_numero = 8
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Remove o 8" or @system_variables.user_input == "Remove o 8." or @system_variables.user_input == "remove 8" or @system_variables.user_input == "remove 8." or @system_variables.user_input == "Remove 8" or @system_variables.user_input == "Remove 8.":
+            set @variables.apagar_numero = 8
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "apaga a tarefa 8" or @system_variables.user_input == "apaga a reunião 8" or @system_variables.user_input == "Apaga a tarefa 8" or @system_variables.user_input == "Apaga a reunião 8":
+            set @variables.apagar_numero = 8
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "apaga a 9" or @system_variables.user_input == "apaga a 9." or @system_variables.user_input == "Apaga a 9" or @system_variables.user_input == "Apaga a 9." or @system_variables.user_input == "apaga o 9" or @system_variables.user_input == "apaga o 9.":
+            set @variables.apagar_numero = 9
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Apaga o 9" or @system_variables.user_input == "Apaga o 9." or @system_variables.user_input == "apaga 9" or @system_variables.user_input == "apaga 9." or @system_variables.user_input == "Apaga 9" or @system_variables.user_input == "Apaga 9.":
+            set @variables.apagar_numero = 9
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "elimina a 9" or @system_variables.user_input == "elimina a 9." or @system_variables.user_input == "Elimina a 9" or @system_variables.user_input == "Elimina a 9." or @system_variables.user_input == "elimina o 9" or @system_variables.user_input == "elimina o 9.":
+            set @variables.apagar_numero = 9
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Elimina o 9" or @system_variables.user_input == "Elimina o 9." or @system_variables.user_input == "elimina 9" or @system_variables.user_input == "elimina 9." or @system_variables.user_input == "Elimina 9" or @system_variables.user_input == "Elimina 9.":
+            set @variables.apagar_numero = 9
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "remove a 9" or @system_variables.user_input == "remove a 9." or @system_variables.user_input == "Remove a 9" or @system_variables.user_input == "Remove a 9." or @system_variables.user_input == "remove o 9" or @system_variables.user_input == "remove o 9.":
+            set @variables.apagar_numero = 9
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Remove o 9" or @system_variables.user_input == "Remove o 9." or @system_variables.user_input == "remove 9" or @system_variables.user_input == "remove 9." or @system_variables.user_input == "Remove 9" or @system_variables.user_input == "Remove 9.":
+            set @variables.apagar_numero = 9
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "apaga a tarefa 9" or @system_variables.user_input == "apaga a reunião 9" or @system_variables.user_input == "Apaga a tarefa 9" or @system_variables.user_input == "Apaga a reunião 9":
+            set @variables.apagar_numero = 9
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "apaga a 10" or @system_variables.user_input == "apaga a 10." or @system_variables.user_input == "Apaga a 10" or @system_variables.user_input == "Apaga a 10." or @system_variables.user_input == "apaga o 10" or @system_variables.user_input == "apaga o 10.":
+            set @variables.apagar_numero = 10
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Apaga o 10" or @system_variables.user_input == "Apaga o 10." or @system_variables.user_input == "apaga 10" or @system_variables.user_input == "apaga 10." or @system_variables.user_input == "Apaga 10" or @system_variables.user_input == "Apaga 10.":
+            set @variables.apagar_numero = 10
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "elimina a 10" or @system_variables.user_input == "elimina a 10." or @system_variables.user_input == "Elimina a 10" or @system_variables.user_input == "Elimina a 10." or @system_variables.user_input == "elimina o 10" or @system_variables.user_input == "elimina o 10.":
+            set @variables.apagar_numero = 10
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Elimina o 10" or @system_variables.user_input == "Elimina o 10." or @system_variables.user_input == "elimina 10" or @system_variables.user_input == "elimina 10." or @system_variables.user_input == "Elimina 10" or @system_variables.user_input == "Elimina 10.":
+            set @variables.apagar_numero = 10
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "remove a 10" or @system_variables.user_input == "remove a 10." or @system_variables.user_input == "Remove a 10" or @system_variables.user_input == "Remove a 10." or @system_variables.user_input == "remove o 10" or @system_variables.user_input == "remove o 10.":
+            set @variables.apagar_numero = 10
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "Remove o 10" or @system_variables.user_input == "Remove o 10." or @system_variables.user_input == "remove 10" or @system_variables.user_input == "remove 10." or @system_variables.user_input == "Remove 10" or @system_variables.user_input == "Remove 10.":
+            set @variables.apagar_numero = 10
+            set @variables.apagar_numero_turno = @variables.turno
+        if @system_variables.user_input == "apaga a tarefa 10" or @system_variables.user_input == "apaga a reunião 10" or @system_variables.user_input == "Apaga a tarefa 10" or @system_variables.user_input == "Apaga a reunião 10":
+            set @variables.apagar_numero = 10
+            set @variables.apagar_numero_turno = @variables.turno
         # The save: with the yes key, the move prepared in the turn before is done here, from its token alone.
         # The model has no tool that moves.
         if @variables.reagendar_pedido != "" and @variables.reagendar_turno + 1 == @variables.turno and @variables.confirmado_turno == @variables.turno:
@@ -939,6 +1246,106 @@ subagent semana:
         if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "pode apagar" or @system_variables.user_input == "pode apagar." or @system_variables.user_input == "pode apagar!" or @system_variables.user_input == "Pode apagar" or @system_variables.user_input == "Pode apagar." or @system_variables.user_input == "Pode apagar!"):
             set @variables.apagar_turno = @variables.turno
             set @variables.apagar_espera_turno = @variables.turno
+        # More yes phrasings for the delete (2026-11-30, the review: a yes outside the lists would now be handed back and lose
+        # the summary).
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "sim senhor" or @system_variables.user_input == "sim senhor." or @system_variables.user_input == "sim senhor!" or @system_variables.user_input == "Sim senhor" or @system_variables.user_input == "Sim senhor." or @system_variables.user_input == "Sim senhor!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "sim senhora" or @system_variables.user_input == "sim senhora." or @system_variables.user_input == "sim senhora!" or @system_variables.user_input == "Sim senhora" or @system_variables.user_input == "Sim senhora." or @system_variables.user_input == "Sim senhora!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "sim sim" or @system_variables.user_input == "sim sim." or @system_variables.user_input == "sim sim!" or @system_variables.user_input == "Sim sim" or @system_variables.user_input == "Sim sim." or @system_variables.user_input == "Sim sim!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "claro que sim" or @system_variables.user_input == "claro que sim." or @system_variables.user_input == "claro que sim!" or @system_variables.user_input == "Claro que sim" or @system_variables.user_input == "Claro que sim." or @system_variables.user_input == "Claro que sim!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "sim pode" or @system_variables.user_input == "sim pode." or @system_variables.user_input == "sim pode!" or @system_variables.user_input == "Sim pode" or @system_variables.user_input == "Sim pode." or @system_variables.user_input == "Sim pode!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "sim, quero" or @system_variables.user_input == "sim, quero." or @system_variables.user_input == "sim, quero!" or @system_variables.user_input == "Sim, quero" or @system_variables.user_input == "Sim, quero." or @system_variables.user_input == "Sim, quero!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "sim quero" or @system_variables.user_input == "sim quero." or @system_variables.user_input == "sim quero!" or @system_variables.user_input == "Sim quero" or @system_variables.user_input == "Sim quero." or @system_variables.user_input == "Sim quero!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "quero" or @system_variables.user_input == "quero." or @system_variables.user_input == "quero!" or @system_variables.user_input == "Quero" or @system_variables.user_input == "Quero." or @system_variables.user_input == "Quero!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "sim, apaga a tarefa" or @system_variables.user_input == "sim, apaga a tarefa." or @system_variables.user_input == "sim, apaga a tarefa!" or @system_variables.user_input == "Sim, apaga a tarefa" or @system_variables.user_input == "Sim, apaga a tarefa." or @system_variables.user_input == "Sim, apaga a tarefa!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "sim, apaga a reunião" or @system_variables.user_input == "sim, apaga a reunião." or @system_variables.user_input == "sim, apaga a reunião!" or @system_variables.user_input == "Sim, apaga a reunião" or @system_variables.user_input == "Sim, apaga a reunião." or @system_variables.user_input == "Sim, apaga a reunião!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "apaga a tarefa" or @system_variables.user_input == "apaga a tarefa." or @system_variables.user_input == "apaga a tarefa!" or @system_variables.user_input == "Apaga a tarefa" or @system_variables.user_input == "Apaga a tarefa." or @system_variables.user_input == "Apaga a tarefa!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "apaga a reunião" or @system_variables.user_input == "apaga a reunião." or @system_variables.user_input == "apaga a reunião!" or @system_variables.user_input == "Apaga a reunião" or @system_variables.user_input == "Apaga a reunião." or @system_variables.user_input == "Apaga a reunião!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "sim, apaga isso" or @system_variables.user_input == "sim, apaga isso." or @system_variables.user_input == "sim, apaga isso!" or @system_variables.user_input == "Sim, apaga isso" or @system_variables.user_input == "Sim, apaga isso." or @system_variables.user_input == "Sim, apaga isso!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "apaga isso" or @system_variables.user_input == "apaga isso." or @system_variables.user_input == "apaga isso!" or @system_variables.user_input == "Apaga isso" or @system_variables.user_input == "Apaga isso." or @system_variables.user_input == "Apaga isso!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "sim, é essa" or @system_variables.user_input == "sim, é essa." or @system_variables.user_input == "sim, é essa!" or @system_variables.user_input == "Sim, é essa" or @system_variables.user_input == "Sim, é essa." or @system_variables.user_input == "Sim, é essa!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "é essa" or @system_variables.user_input == "é essa." or @system_variables.user_input == "é essa!" or @system_variables.user_input == "É essa" or @system_variables.user_input == "É essa." or @system_variables.user_input == "É essa!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "essa mesmo" or @system_variables.user_input == "essa mesmo." or @system_variables.user_input == "essa mesmo!" or @system_variables.user_input == "Essa mesmo" or @system_variables.user_input == "Essa mesmo." or @system_variables.user_input == "Essa mesmo!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "sim, essa" or @system_variables.user_input == "sim, essa." or @system_variables.user_input == "sim, essa!" or @system_variables.user_input == "Sim, essa" or @system_variables.user_input == "Sim, essa." or @system_variables.user_input == "Sim, essa!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "força" or @system_variables.user_input == "força." or @system_variables.user_input == "força!" or @system_variables.user_input == "Força" or @system_variables.user_input == "Força." or @system_variables.user_input == "Força!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "sim, força" or @system_variables.user_input == "sim, força." or @system_variables.user_input == "sim, força!" or @system_variables.user_input == "Sim, força" or @system_variables.user_input == "Sim, força." or @system_variables.user_input == "Sim, força!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "sim, apaga-a" or @system_variables.user_input == "sim, apaga-a." or @system_variables.user_input == "sim, apaga-a!" or @system_variables.user_input == "Sim, apaga-a" or @system_variables.user_input == "Sim, apaga-a." or @system_variables.user_input == "Sim, apaga-a!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and (@system_variables.user_input == "apaga-a" or @system_variables.user_input == "apaga-a." or @system_variables.user_input == "apaga-a!" or @system_variables.user_input == "Apaga-a" or @system_variables.user_input == "Apaga-a." or @system_variables.user_input == "Apaga-a!"):
+            set @variables.apagar_turno = @variables.turno
+            set @variables.apagar_espera_turno = @variables.turno
+        # bloco: apagar
+        # «Apaga o 3» after a numbered list of this conversation (semana_itens): the script prepares it with that item, as
+        # the tool would, and the model only shows the system's message (in Lobite's draft the model skipped the tool for
+        # «Apaga a 1» in 5 of 19 runs, 3 of them writing a summary of its own; 2026-11-30). A fresh summary moves
+        # apagar_turno to this turn, so the hand-back below does not fire; a failed one clears apagar_pedido.
+        if @variables.apagar_numero_turno == @variables.turno and @variables.semana_itens != "" and @variables.itens_turno + 1 == @variables.turno:
+            run @actions.apagar
+                with confirmar = False
+                with pedido = ""
+                with itens = @variables.semana_itens
+                with numero = @variables.apagar_numero
+                with tipo = ""
+                with dia = ""
+                with hora = ""
+                with palavras = ""
+                set @variables.semana_itens = @outputs.lista if @outputs.lista != "" else @variables.semana_itens
+                set @variables.itens_turno = @variables.turno
+                set @variables.apagar_pedido = @outputs.pedido if @outputs.sucesso == True else ""
+                set @variables.registo_pedido = "" if @outputs.sucesso == True else @variables.registo_pedido
+                set @variables.reagendar_pedido = "" if @outputs.sucesso == True else @variables.reagendar_pedido
+                set @variables.apagar_turno = @variables.turno if @outputs.sucesso == True else @variables.apagar_turno
+                set @variables.apagar_preparado_resultado = @outputs.resumo if @outputs.sucesso == True else @outputs.erro
+                set @variables.apagar_preparado_turno = @variables.turno
+        # bloco: apagar
+        # Any other message in the turn right after a delete summary (not a bare sim, not the yes key, not a yes in delete
+        # words, which moved apagar_turno above, not a short no) is handed back to the router by the script, not by the
+        # model (in Lobite's draft the model wrote text instead of calling outro_pedido in 5 of 6 runs). The turn counter
+        # has moved on, so the router offers every route again; a message of this area comes back here and, the summary
+        # cleared, is handled as a new request. No loop: on the way back apagar_pedido is empty.
+        if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno and @variables.confirmado_turno != @variables.turno and @variables.nao_turno != @variables.turno:
+            set @variables.apagar_pedido = ""
+            transition to @subagent.agent_router
 
     reasoning:
         instructions: ->
@@ -953,11 +1360,13 @@ subagent semana:
                 | O comercial confirmou e o sistema já apagou nesta vez. Não uses nenhuma ferramenta nesta vez e não há mais nada para apagar. A tua resposta começa pela mensagem do sistema, tal como vem, sem lhe mudar nada: {!@variables.gravado_resultado}
             if @variables.gravado_turno == @variables.turno and @variables.gravado_ok == False and @variables.apagado_turno == @variables.turno:
                 | O comercial confirmou, o sistema tentou apagar e NADA foi apagado. Não uses nenhuma ferramenta nesta vez. Diz que nada foi apagado e mostra o motivo, tal como vem: {!@variables.gravado_resultado}
+            if @variables.apagar_preparado_turno == @variables.turno:
+                | O sistema já preparou, pelo número que o comercial disse, o pedido para apagar. Não uses nenhuma ferramenta nesta vez. A tua resposta é só a mensagem do sistema, tal como vem, sem lhe mudar nada: {!@variables.apagar_preparado_resultado}
             if @variables.apagar_espera_turno == @variables.turno:
                 | O comercial respondeu ao resumo do que ia ser apagado com um sim por outras palavras (por exemplo «ok», «confirmo» ou «sim, apaga»). Nada foi apagado e o resumo continua válido. Não uses nenhuma ferramenta nesta vez. Responde só isto, numa frase: para apagar, precisas que ele responda só «sim».
             if @variables.apagar_pedido != "" and @variables.apagar_turno + 1 == @variables.turno and @variables.sim_turno != @variables.turno:
                 | A mensagem atual do comercial não é só um «sim» ao resumo do que ia ser apagado, por isso nada foi apagado: não digas que foi. Se ela é de outra área, a tua única ação é a ferramenta outro_pedido. Se é outro pedido desta área (a semana, outra tarefa ou reunião a apagar), trata-o normalmente. Se desiste, diz numa frase que não apagaste nada. Se confirma por outras palavras (por exemplo «ok» ou «sim, apaga») ou junta mais alguma coisa ao sim, usa obrigatoriamente preparar_apagar outra vez com os mesmos dados (sem isso o resumo expira), mostra o resumo e pede-lhe que responda só «sim».
-            if @variables.apagar_pedido == "" and @variables.apagar_turno + 1 == @variables.turno and @variables.gravado_turno != @variables.turno:
+            if @variables.apagar_pedido == "" and @variables.apagar_turno + 1 == @variables.turno and @variables.gravado_turno != @variables.turno and @variables.apagar_preparado_turno != @variables.turno:
                 | O pedido anterior para apagar não ficou pronto para confirmar (vieram candidatos): nada foi apagado e não digas que foi. Se a mensagem atual escolhe um dos candidatos («a 2», «o segundo»), usa preparar_apagar com esse número; se acrescenta o dia, a hora ou o nome, usa preparar_apagar com as palavras dele. Se é só um sim, pergunta qual é. Se é outro pedido desta área, trata-o normalmente; se é de outra área, a tua única ação é a ferramenta outro_pedido. Se desiste, diz numa frase que não apagaste nada.
             | Responde ao pedido atual do comercial sobre a semana dele:
               - Estado da semana («como vai a minha semana?», «o que me falta esta semana?»): {!@actions.estado_semana} com o detalhe vazio. Para ver as tarefas, as reuniões ou os emails da semana: {!@actions.estado_semana} com o detalhe tarefas, reuniões ou emails. Nunca escrevas um estado da semana, contagens, tarefas, reuniões ou emails sem chamar estado_semana nesta vez: sem o resultado dela não tens nenhum desses dados, e um estado escrito de memória é inventado.
@@ -974,6 +1383,7 @@ subagent semana:
             estado_semana: @actions.estado_semana
                 with detalhe = ...
                 set @variables.semana_itens = @outputs.estado if @outputs.sucesso == True else @variables.semana_itens
+                set @variables.itens_turno = @variables.turno if @outputs.sucesso == True else @variables.itens_turno
                 set @variables.semana_turno = @variables.turno
             registar_resultado: @actions.registar_resultado
                 description: "Regista se uma reunião do estado da semana se realizou, com a resposta do comercial à tua pergunta."
@@ -997,6 +1407,7 @@ subagent semana:
             # bloco: apagar
             preparar_apagar: @actions.apagar
                 description: "Prepara apagar uma tarefa ou reunião do comercial, pelo número de uma lista numerada ou pelas palavras dele, e devolve o resumo para ele confirmar ou os candidatos para escolher. Não apaga nada."
+                available when @variables.apagar_preparado_turno != @variables.turno
                 with confirmar = False
                 with pedido = ""
                 with itens = @variables.semana_itens
@@ -1006,6 +1417,7 @@ subagent semana:
                 with hora = ...
                 with palavras = ...
                 set @variables.semana_itens = @outputs.lista if @outputs.lista != "" else @variables.semana_itens
+                set @variables.itens_turno = @variables.turno if @outputs.lista != "" else @variables.itens_turno
                 set @variables.apagar_pedido = @outputs.pedido if @outputs.sucesso == True else ""
                 set @variables.registo_pedido = "" if @outputs.sucesso == True else @variables.registo_pedido
                 set @variables.reagendar_pedido = "" if @outputs.sucesso == True else @variables.reagendar_pedido
@@ -1017,6 +1429,7 @@ subagent semana:
                 with dia = ...
                 with palavras = ...
                 set @variables.semana_itens = @outputs.lista if @outputs.sucesso == True else @variables.semana_itens
+                set @variables.itens_turno = @variables.turno if @outputs.sucesso == True else @variables.itens_turno
             outro_pedido: @utils.transition to @subagent.agent_router
                 description: "Só quando o último pedido do comercial é claramente de outra área (negócios, viaturas, leads e test drives, emails por responder, marcar uma tarefa ou reunião nova, conversa): volta a encaminhá-lo. Nunca para um pedido desta área."
 
@@ -1460,6 +1873,7 @@ subagent tarefas:
             # bloco: apagar
             preparar_apagar: @actions.apagar
                 description: "Prepara apagar uma tarefa ou reunião do comercial, pelo número de uma lista numerada ou pelas palavras dele, e devolve o resumo para ele confirmar ou os candidatos para escolher. Não apaga nada."
+                available when @variables.apagar_preparado_turno != @variables.turno
                 with confirmar = False
                 with pedido = ""
                 with itens = @variables.semana_itens
@@ -1469,6 +1883,7 @@ subagent tarefas:
                 with hora = ...
                 with palavras = ...
                 set @variables.semana_itens = @outputs.lista if @outputs.lista != "" else @variables.semana_itens
+                set @variables.itens_turno = @variables.turno if @outputs.lista != "" else @variables.itens_turno
                 set @variables.apagar_pedido = @outputs.pedido if @outputs.sucesso == True else ""
                 set @variables.registo_pedido = "" if @outputs.sucesso == True else @variables.registo_pedido
                 set @variables.reagendar_pedido = "" if @outputs.sucesso == True else @variables.reagendar_pedido
@@ -1480,6 +1895,7 @@ subagent tarefas:
                 with dia = ...
                 with palavras = ...
                 set @variables.semana_itens = @outputs.lista if @outputs.sucesso == True else @variables.semana_itens
+                set @variables.itens_turno = @variables.turno if @outputs.sucesso == True else @variables.itens_turno
             outro_pedido: @utils.transition to @subagent.agent_router
                 description: "Só quando o último pedido do comercial é claramente de outra área (negócios, viaturas, leads e test drives, emails por responder, a semana, conversa): volta a encaminhá-lo. Nunca para um pedido desta área."
 
