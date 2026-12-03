@@ -134,4 +134,13 @@ The order in the file is the order to run them in, because each story leaves the
 | `w-rejeitar-motivo-depois`                                                          | The Águas do Norte proposal rejected or in draft: the story sends it for approval again itself       | It is rejected again, with the reason given in its own message |
 | `w-do-administrador`                                                                | The Mota-Engil deal without a proposal                                                               | Its proposal approved in two steps                             |
 
+## The administrator's own activity (`4-atividades-do-administrador.apex`)
+
+`data/demo/5-atividades.apex` gives the rep emails, meetings and tasks on his fleet deals. The administrator (Fábio) owns the open private deals and had none, so the agents answered him with an empty week. This script gives his user the same kind of set on five of his open private deals: 4 client emails to answer, a meeting on the last working day with no result (the week status asks about it), a meeting on the next working day, and 3 open tasks (today, the next working day, two working days from now).
+
+- Run it **after** the demo reload (`npm run demo:repor`): everything it creates hangs on an open deal, and the reload deletes the open deals with all that hangs on them.
+- `SIMULAR = true` as shipped (rollback); a temporary copy with `false` writes. It first removes its own earlier output, so it can be re-run to refresh the dates.
+- Markers: emails by `MessageIdentifier` `<loba-admin-N@exemplo.invalid>` (not the `<loba-demo-…>` of step 5, so `6-verificar` still counts the rep's 3); meetings and tasks by their exact subjects, owned by the administrator, on an open deal. The rep's records are never touched.
+- First run: 2026-12-03, checked on the published `Assistente_Comercial` as the administrator («Que emails tenho por responder?» lists the 4; «Como vai a minha semana?» shows 2 tasks to do, 1 meeting to confirm, 1 to come, and asks about the ended one).
+
 Lobauto's own rules the stories depend on: a proposal needs its Modalidade before it can be sent for approval, presented or accepted (leasing and renting also need the term and the residual value); the CPCV stage needs the delivery date, the deposit and the client's street; Ganho needs the CPCV date.
